@@ -4,7 +4,7 @@ import {
   isValidElement,
   type ReactElement,
 } from "react";
-import { ChevronRight, MoreHorizontal } from "lucide-react";
+import { ChevronRight, MoreHorizontal } from "../../utils/icons";
 import type {
   BreadcrumbProps,
   BreadcrumbListProps,

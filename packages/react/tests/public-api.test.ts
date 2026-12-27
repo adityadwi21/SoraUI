@@ -70,7 +70,7 @@ describe("Phase 10.5A — Public API Snapshot & Identity Verification", () => {
       "input-group": "InputGroup",
       field: "Field",
       "scroll-area": "ScrollArea",
-      resizable: "Resizable",
+      resizable: "ResizablePanelGroup",
       carousel: "Carousel",
       "code-block": "CodeBlock",
       bubble: "Bubble",

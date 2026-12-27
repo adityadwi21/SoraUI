@@ -3,6 +3,7 @@ const EXPORT_NAMES: Record<string, string> = {
   chart: "ChartContainer",
   direction: "DirectionProvider",
   "input-otp": "InputOTP",
+  resizable: "ResizablePanelGroup",
 };
 
 /** Registry id or display name -> the name exported by @soraui/react. */

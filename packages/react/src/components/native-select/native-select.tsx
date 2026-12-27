@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "../../utils/icons";
 import { createPart, cx } from "../../utils/part";
 import type {
   NativeSelectOptGroupProps,

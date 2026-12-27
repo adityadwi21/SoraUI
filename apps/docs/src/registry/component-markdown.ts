@@ -32,22 +32,29 @@ const optionalPackages = (doc: ComponentDoc) =>
 /** A component page as Markdown: for "Copy page" and for content/components. */
 export function componentMarkdown(doc: ComponentDoc): string {
   const composition = getCompositionSnippet(doc.id) ?? doc.composition;
+  const examples = doc.examples.map((example) => ({
+    ...example,
+    code: withImports(example.code),
+  }));
+  const usesIcons = examples.some(({ code }) =>
+    code.includes('"lucide-react"'),
+  );
   const parts = [...new Set(doc.props.map((prop) => prop.part ?? doc.name))];
 
   return [
     `# ${doc.name}`,
     doc.description,
     "## Installation",
-    `\`\`\`bash\n# Copy the source into your project\nnpx @soraui/cli add ${doc.id}\n\n# Or install the package\nnpm install @soraui/react @soraui/core @soraui/hooks lucide-react${optionalPackages(doc)}\n\`\`\``,
+    `\`\`\`bash\n# Copy the source into your project\nnpx @soraui/cli add ${doc.id}\n\n# Or install the package\nnpm install @soraui/react @soraui/core @soraui/hooks${optionalPackages(doc)}\n${usesIcons ? "\n# Icons used in the examples below\nnpm install lucide-react\n" : ""}\`\`\``,
     "## Usage",
     `\`\`\`tsx\n${getImportSnippet(doc)}\n\n${getMinimalUsageSnippet(doc)}\n\`\`\``,
     composition && `## Composition\n\n\`\`\`text\n${composition}\n\`\`\``,
     doc.examples.length > 0 && "## Examples",
-    ...doc.examples.map((example) =>
+    ...examples.map((example) =>
       [
         `### ${example.title}`,
         example.description,
-        `\`\`\`tsx\n${withImports(example.code)}\n\`\`\``,
+        `\`\`\`tsx\n${example.code}\n\`\`\``,
       ]
         .filter(Boolean)
         .join("\n\n"),

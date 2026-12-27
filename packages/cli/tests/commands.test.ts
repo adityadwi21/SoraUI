@@ -75,6 +75,19 @@ describe("CLI commands", () => {
     expect(has("components/ui/utils/as-child.ts")).toBe(true);
   });
 
+  it("add copies the icons with their licence instead of needing lucide-react", async () => {
+    await runAdd(["checkbox"], {}, cwd);
+    const icons = await readFile(
+      join(cwd, "components/ui/utils/icons.tsx"),
+      "utf8",
+    );
+    expect(icons).toContain("Lucide Icons and Contributors");
+    expect(icons).toContain("Cole Bemis");
+    expect(
+      await readFile(join(cwd, "components/ui/checkbox.tsx"), "utf8"),
+    ).toContain('from "./utils/icons"');
+  });
+
   it("add keeps an edited component, and replaces it with --overwrite", async () => {
     const file = join(cwd, "components/ui/button.tsx");
     await mkdir(join(cwd, "components/ui"), { recursive: true });
@@ -127,8 +140,10 @@ describe("CLI commands", () => {
       expect([...packages].sort()).toEqual([
         "@soraui/hooks",
         "@soraui/react",
-        "lucide-react",
+        "@tanstack/react-table",
         "react",
+        "react-hook-form",
+        "recharts",
       ]);
     },
   );
@@ -146,13 +161,12 @@ describe("CLI commands", () => {
     await install("@soraui/react", "0.0.9");
     await runAdd(["combobox"], {}, cwd);
     expect(output()).toContain(
-      "pnpm add @soraui/hooks@latest @soraui/react@latest lucide-react",
+      "pnpm add @soraui/hooks@latest @soraui/react@latest",
     );
 
     log.mockClear();
     await install("@soraui/react", VERSION);
     await install("@soraui/hooks", VERSION);
-    await install("lucide-react", "1.0.0");
     await install("react", "19.0.0");
     await runAdd(["combobox"], { overwrite: true }, cwd);
     expect(output()).not.toContain("pnpm add");

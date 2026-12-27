@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef, forwardRef } from "react";
-import { Calendar as CalendarIcon, X } from "lucide-react";
+import { Calendar as CalendarIcon, X } from "../../utils/icons";
 import { Popover, PopoverTrigger, PopoverContent } from "../popover/popover";
 import { Calendar } from "../calendar/calendar";
 import { formatDate as defaultFormatDate } from "../calendar/calendar.utils";

@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy } from "../../utils/icons";
 import { chain } from "../../utils/events";
 import { highlightCode } from "../../utils/highlight";
 import { createPart, cx } from "../../utils/part";

@@ -29,6 +29,13 @@ describe("Phase 10.5D — Granular Bundle Size & Tree-Shaking Budget Contract", 
     }
   });
 
+  it("ships no source maps, which would double the install size", () => {
+    for (const dist of [reactDist, coreDist, hooksDist]) {
+      const files = fs.readdirSync(dist, { recursive: true }) as string[];
+      expect(files.filter((file) => file.endsWith(".map"))).toEqual([]);
+    }
+  });
+
   it("@soraui/core ESM satisfies budget (< 15 KB)", () => {
     const coreJs = path.join(coreDist, "index.js");
     if (fs.existsSync(coreJs)) {

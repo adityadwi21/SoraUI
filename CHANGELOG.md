@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `lucide-react` (37.6 MB) is no longer installed with `@soraui/react`. The Lucide icons that the components use are part of the package and look the same. If your own code imports `lucide-react`, add it to your project: `npm install lucide-react`. `LucideProvider` no longer affects the icons inside SoraUI components.
+- `soraui add` copies those icons to `utils/icons.tsx` next to your components instead of asking you to install `lucide-react`.
+- The npm packages no longer contain source maps, which were more than half of `@soraui/react`.
+
 ## [0.2.0] - 2026-12-27
 
 ### Added

@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "../../utils/icons";
 import { cx } from "../../utils/part";
 import type { SpinnerProps } from "./spinner.types";
 

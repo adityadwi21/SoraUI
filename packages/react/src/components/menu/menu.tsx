@@ -13,7 +13,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
-import { Check, ChevronRight } from "lucide-react";
+import { Check, ChevronRight } from "../../utils/icons";
 import {
   Portal,
   useDirection,

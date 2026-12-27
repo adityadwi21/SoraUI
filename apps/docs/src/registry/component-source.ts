@@ -2,7 +2,7 @@
 const SOURCES = import.meta.glob<string>(
   [
     "../../../../packages/react/src/components/*/*.{ts,tsx}",
-    "../../../../packages/react/src/utils/*.ts",
+    "../../../../packages/react/src/utils/*.{ts,tsx}",
     "!**/*.test.tsx",
     "!**/index.ts",
   ],

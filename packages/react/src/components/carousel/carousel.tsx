@@ -8,7 +8,7 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "../../utils/icons";
 import { useDirection } from "@soraui/hooks";
 import { chain } from "../../utils/events";
 import { createPart, cx } from "../../utils/part";

@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowUp } from "../../utils/icons";
 import { chain } from "../../utils/events";
 import { createPart, cx } from "../../utils/part";
 import { Button } from "../button/button";

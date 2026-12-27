@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "../../utils/icons";
 import { createPart, cx } from "../../utils/part";
 import {
   Collapsible,

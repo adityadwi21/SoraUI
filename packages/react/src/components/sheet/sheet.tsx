@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { X } from "lucide-react";
+import { X } from "../../utils/icons";
 import { cx } from "../../utils/part";
 import {
   Drawer,

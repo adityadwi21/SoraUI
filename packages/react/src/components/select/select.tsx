@@ -17,7 +17,7 @@ import {
   useEscapeKey,
   useDismissableLayer,
 } from "@soraui/hooks";
-import { ChevronDown, Check } from "lucide-react";
+import { ChevronDown, Check } from "../../utils/icons";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import { chain } from "../../utils/events";
 import { OnMount, returnFocus } from "../../utils/focus";

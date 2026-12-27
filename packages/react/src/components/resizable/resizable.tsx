@@ -8,7 +8,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
-import { GripVertical } from "lucide-react";
+import { GripVertical } from "../../utils/icons";
 import { useDirection } from "@soraui/hooks";
 import { chain } from "../../utils/events";
 import { cx } from "../../utils/part";

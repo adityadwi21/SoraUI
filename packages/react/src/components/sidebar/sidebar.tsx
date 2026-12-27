@@ -8,7 +8,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import { PanelLeft } from "lucide-react";
+import { PanelLeft } from "../../utils/icons";
 import { useMediaQuery } from "@soraui/hooks";
 import { cloneAsChild } from "../../utils/as-child";
 import { chain } from "../../utils/events";

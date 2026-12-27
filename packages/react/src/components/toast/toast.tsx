@@ -7,7 +7,7 @@ import {
   forwardRef,
   type ReactNode,
 } from "react";
-import { X } from "lucide-react";
+import { X } from "../../utils/icons";
 import { Spinner } from "../spinner/spinner";
 import { Portal } from "@soraui/hooks";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";

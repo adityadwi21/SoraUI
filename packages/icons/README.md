@@ -10,7 +10,7 @@
 
 `@soraui/icons` provides internal brand icon SVG assets and helpers used across the SoraUI documentation platform and templates.
 
-For general component iconography, SoraUI standardizes universally on [`lucide-react`](https://lucide.dev).
+The components in `@soraui/react` contain the [Lucide](https://lucide.dev) icons they use. For icons in your own code, install `lucide-react` or any other set.
 
 ---
 

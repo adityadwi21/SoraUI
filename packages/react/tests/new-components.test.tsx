@@ -1,6 +1,6 @@
 /** Behaviour of the components that were added after 0.2.0. */
 import { useState } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import {
   act,
   fireEvent,
@@ -58,6 +58,14 @@ import {
   createDataGridColumns,
 } from "../src/components/data-grid/data-grid";
 import { Form, FormField } from "../src/components/form/form";
+
+// jsdom has no media queries. Nothing matches, as on a wide screen.
+beforeAll(() => {
+  window.matchMedia ??= vi.fn(
+    (media: string) =>
+      Object.assign(new EventTarget(), { media, matches: false }) as never,
+  );
+});
 
 describe("Toggle and ToggleGroup", () => {
   it("turns on and off", async () => {
