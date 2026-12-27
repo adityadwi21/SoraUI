@@ -126,13 +126,13 @@ export const VitePage: React.FC<VitePageProps> = ({ onNavigate }) => {
             >
               {copied ? (
                 <>
-                  <Check size={13} style={{ color: "#22c55e" }} />
+                  <Check size={13} />
                   <span>Copied</span>
                 </>
               ) : (
                 <>
                   <Copy size={13} />
-                  <span>Copy Page</span>
+                  <span>Copy page</span>
                 </>
               )}
             </button>
@@ -281,7 +281,7 @@ export const VitePage: React.FC<VitePageProps> = ({ onNavigate }) => {
                     onClick={() => copyText(getCmd("init-t", tab1), "cmd1")}
                   >
                     {copiedCmd === "cmd1" ? (
-                      <Check size={13} style={{ color: "#22c55e" }} />
+                      <Check size={13} />
                     ) : (
                       <Copy size={13} />
                     )}
@@ -328,7 +328,7 @@ export const VitePage: React.FC<VitePageProps> = ({ onNavigate }) => {
                     }
                   >
                     {copiedCmd === "cmd2" ? (
-                      <Check size={13} style={{ color: "#22c55e" }} />
+                      <Check size={13} />
                     ) : (
                       <Copy size={13} />
                     )}
@@ -408,7 +408,7 @@ export function App() {
                     onClick={() => copyText(getCmd("init-t", tab3), "cmd3")}
                   >
                     {copiedCmd === "cmd3" ? (
-                      <Check size={13} style={{ color: "#22c55e" }} />
+                      <Check size={13} />
                     ) : (
                       <Copy size={13} />
                     )}
@@ -452,7 +452,7 @@ export function App() {
                     }
                   >
                     {copiedCmd === "cmd4" ? (
-                      <Check size={13} style={{ color: "#22c55e" }} />
+                      <Check size={13} />
                     ) : (
                       <Copy size={13} />
                     )}
@@ -515,7 +515,7 @@ export function App() {
                     }
                   >
                     {copiedCmd === "cmd5" ? (
-                      <Check size={13} style={{ color: "#22c55e" }} />
+                      <Check size={13} />
                     ) : (
                       <Copy size={13} />
                     )}
@@ -587,7 +587,7 @@ export default defineConfig({
                     onClick={() => copyText(getCmd("init", tab5), "cmd6")}
                   >
                     {copiedCmd === "cmd6" ? (
-                      <Check size={13} style={{ color: "#22c55e" }} />
+                      <Check size={13} />
                     ) : (
                       <Copy size={13} />
                     )}

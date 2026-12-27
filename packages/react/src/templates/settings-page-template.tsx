@@ -18,7 +18,7 @@ export function SettingsPageTemplate({
   shellProps,
   settingsProps,
   pageTitle = "Account & Preferences",
-  pageDescription = "Manage your profile credentials, notification channels, and security settings.",
+  pageDescription = "Your profile, notifications and security.",
 }: SettingsPageTemplateProps) {
   return (
     <DashboardShell {...shellProps}>
@@ -34,7 +34,7 @@ export function SettingsPageTemplate({
           <h1
             style={{
               fontSize: "1.75rem",
-              fontWeight: 700,
+              fontWeight: 600,
               margin: "0 0 0.25rem 0",
               color: "var(--ui-foreground, #0c1a2b)",
             }}

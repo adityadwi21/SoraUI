@@ -1,6 +1,104 @@
 ---
-title: Tree View
-description: Hierarchical tree list with expand/collapse.
+title: "Tree View"
+description: "A hierarchical list of items with expand and collapse interactions."
 ---
+
 # Tree View
-Tree view with keyboard navigation and nested items.
+
+A hierarchical list of items with expand and collapse interactions.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add tree-view
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { TreeView } from "@soraui/react";
+
+<TreeView
+  items={[
+    {
+      id: "src",
+      label: "src",
+      children: [
+        { id: "components", label: "components" },
+        { id: "app", label: "App.tsx" },
+      ],
+    },
+  ]}
+  onSelectNode={(node) => console.log(node.id)}
+/>
+```
+
+## Examples
+
+### Folder Tree Hierarchy
+
+```tsx
+import { TreeView } from "@soraui/react";
+
+<TreeView
+  items={[
+    {
+      id: "src",
+      label: "src",
+      children: [
+        { id: "components", label: "components" },
+        { id: "index.ts", label: "index.ts" },
+      ],
+    },
+    { id: "package.json", label: "package.json" },
+  ]}
+/>
+```
+
+### Selecting a node
+
+`onSelectNode` gets the node that was clicked.
+
+```tsx
+import { useState } from "react";
+import { TreeView, Typography } from "@soraui/react";
+
+export default function TreeViewSelect() {
+  const [selected, setSelected] = useState("Nothing yet");
+
+  return (
+    <div style={{ display: "grid", gap: "0.75rem", width: "240px" }}>
+      <TreeView
+        onSelectNode={(node) => setSelected(String(node.label))}
+        items={[
+          {
+            id: "drinks",
+            label: "Drinks",
+            children: [
+              { id: "coffee", label: "Coffee" },
+              { id: "tea", label: "Tea" },
+            ],
+          },
+          { id: "snacks", label: "Snacks" },
+        ]}
+      />
+      <Typography variant="muted" aria-live="polite">
+        Selected: {selected}
+      </Typography>
+    </div>
+  );
+}
+```
+
+## API reference
+
+### TreeView
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` (required) | `TreeItemData[]` | `[]` | Nodes, each with an id, a label and optional children. |
+| `onSelectNode` | `(node: TreeItemData) => void` | None | Called with the node that was chosen. |

@@ -95,8 +95,8 @@ export const AstroPage: React.FC<AstroPageProps> = ({ onNavigate }) => {
               type="button"
               className="docs-intro-copy-btn"
               onClick={handleCopyPage}
-              title="Copy Page as Markdown"
-              aria-label="Copy Page as Markdown"
+              title="Copy page as Markdown"
+              aria-label="Copy page as Markdown"
             >
               {copied ? (
                 <>
@@ -106,7 +106,7 @@ export const AstroPage: React.FC<AstroPageProps> = ({ onNavigate }) => {
               ) : (
                 <>
                   <Copy size={14} />
-                  <span>Copy Page</span>
+                  <span>Copy page</span>
                 </>
               )}
             </button>
@@ -188,7 +188,7 @@ export const AstroPage: React.FC<AstroPageProps> = ({ onNavigate }) => {
             #
           </a>
         </h2>
-        <p>Configure and preview your cosmic theme preset for Astro:</p>
+        <p>Configure and preview your theme preset for Astro:</p>
         <div style={{ marginTop: "0.75rem" }}>
           <Button
             variant="primary"
@@ -297,7 +297,8 @@ export const AstroPage: React.FC<AstroPageProps> = ({ onNavigate }) => {
           language="astro"
           title="src/layouts/Layout.astro"
           code={`---
-import '@soraui/core/dist/index.css';
+import '@soraui/react/styles';
+import '@soraui/core/theme/presets/sky.css';
 import '../styles/global.css';
 
 interface Props {
@@ -348,7 +349,7 @@ import { Dialog, DialogTrigger, DialogContent, DialogTitle } from '@/components/
       <DialogContent>
         <DialogTitle>Interactive React Island</DialogTitle>
         <p class="text-sm text-muted-foreground mt-2">
-          This dialog was hydrated client-side with zero overhead on static sections.
+          Only this dialog loads JavaScript. The rest of the page is static.
         </p>
       </DialogContent>
     </Dialog>

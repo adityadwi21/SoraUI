@@ -1,3 +1,4 @@
+import { EXAMPLE_FILES } from "../src/registry/examples";
 import { describe, it, expect } from "vitest";
 import { COMPONENT_DOCS } from "../src/registry/components";
 import { BLOCK_DOCS } from "../src/registry/blocks";
@@ -18,6 +19,19 @@ describe("Phase 10 — Docs Registry Consistency & Validation", () => {
       ).toBeDefined();
       expect(doc?.description.length).toBeGreaterThan(10);
       expect(doc?.examples.length).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it("shows every example file on its component page", () => {
+    const listed = COMPONENT_DOCS.flatMap((doc) =>
+      doc.examples.map((example) => `./${doc.id}/${example.id}.tsx`),
+    );
+    for (const file of EXAMPLE_FILES) expect(listed).toContain(file);
+    for (const doc of COMPONENT_DOCS) {
+      const ids = doc.examples.map((example) => example.id);
+      expect(new Set(ids).size, `Repeated example in ${doc.id}`).toBe(
+        ids.length,
+      );
     }
   });
 

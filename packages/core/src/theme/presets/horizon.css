@@ -19,7 +19,7 @@
   --ui-secondary: #fed7aa;
   --ui-secondary-foreground: #7c2d12;
   --ui-muted: #fff7ed;
-  --ui-muted-foreground: #9a3412;
+  --ui-muted-foreground: #6b5a50;
   --ui-accent: #ffedd5;
   --ui-accent-foreground: #c2410c;
   --ui-destructive: #dc2626;
@@ -29,8 +29,8 @@
   --ui-success-foreground: #ffffff;
   --ui-warning: #f59e0b;
   --ui-warning-foreground: #ffffff;
-  --ui-border: #fed7aa;
-  --ui-input: #fed7aa;
+  --ui-border: #eedfcf;
+  --ui-input: #e3cfba;
   --ui-ring: #c2410c;
 
   --ui-radius: 0.5rem;
@@ -56,7 +56,7 @@
   --ui-secondary: #3b1c10;
   --ui-secondary-foreground: #ffedd5;
   --ui-muted: #3b1c10;
-  --ui-muted-foreground: #fdba74;
+  --ui-muted-foreground: #c2aea2;
   --ui-accent: #3b1c10;
   --ui-accent-foreground: #fff7ed;
 

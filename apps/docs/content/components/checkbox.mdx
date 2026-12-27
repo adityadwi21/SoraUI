@@ -1,6 +1,182 @@
 ---
-title: Checkbox
-description: A control that allows the user to toggle between checked and not checked.
+title: "Checkbox"
+description: "A control that allows the user to toggle between checked and not checked."
 ---
+
 # Checkbox
-Interactive binary selection control.
+
+A control that allows the user to toggle between checked and not checked.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add checkbox
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { Checkbox, Label } from "@soraui/react";
+
+<div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+  <Checkbox id="terms" />
+  <Label htmlFor="terms">Accept terms and conditions</Label>
+</div>
+```
+
+## Examples
+
+### Checkbox Control
+
+```tsx
+import { Checkbox, Label } from "@soraui/react";
+
+<div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+  <Checkbox id="demo-check" defaultChecked />
+  <Label htmlFor="demo-check">Accept terms and conditions</Label>
+</div>
+```
+
+### With description
+
+```tsx
+import { Checkbox, Label, Typography } from "@soraui/react";
+
+export default function CheckboxDescriptionExample() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "flex-start",
+        gap: "0.75rem",
+        maxWidth: "360px",
+      }}
+    >
+      <Checkbox id="weekly-report" aria-describedby="weekly-report-help" />
+      <div style={{ display: "grid", gap: "0.25rem" }}>
+        <Label htmlFor="weekly-report">Weekly report</Label>
+        <Typography id="weekly-report-help" variant="muted">
+          Sales and stock, every Monday at 08.00.
+        </Typography>
+      </div>
+    </div>
+  );
+}
+```
+
+### Disabled
+
+```tsx
+import { Checkbox, Label } from "@soraui/react";
+
+export default function CheckboxDisabledExample() {
+  return (
+    <div style={{ display: "grid", gap: "0.75rem" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+        <Checkbox id="locked-off" disabled />
+        <Label htmlFor="locked-off" disabled>
+          Priority support
+        </Label>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+        <Checkbox id="locked-on" disabled defaultChecked />
+        <Label htmlFor="locked-on" disabled>
+          Security alerts
+        </Label>
+      </div>
+    </div>
+  );
+}
+```
+
+### Group with select all
+
+The parent is `"indeterminate"` while only some are checked.
+
+```tsx
+import { useState } from "react";
+import { Checkbox, Label } from "@soraui/react";
+
+export default function CheckboxGroup() {
+  const days = ["Monday", "Wednesday", "Friday"];
+  const [picked, setPicked] = useState(["Monday"]);
+  const all =
+    picked.length === days.length
+      ? true
+      : picked.length > 0
+        ? "indeterminate"
+        : false;
+
+  return (
+    <fieldset
+      style={{
+        display: "grid",
+        gap: "0.75rem",
+        border: 0,
+        margin: 0,
+        padding: 0,
+      }}
+    >
+      <legend
+        style={{
+          marginBottom: "0.75rem",
+          fontWeight: 500,
+          fontSize: "0.875rem",
+        }}
+      >
+        Delivery days
+      </legend>
+      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+        <Checkbox
+          id="day-all"
+          checked={all}
+          onCheckedChange={(checked) =>
+            setPicked(
+              checked === true && picked.length < days.length ? days : [],
+            )
+          }
+        />
+        <Label htmlFor="day-all">All days</Label>
+      </div>
+      {days.map((day) => (
+        <div
+          key={day}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.5rem",
+            paddingInlineStart: "1.5rem",
+          }}
+        >
+          <Checkbox
+            id={`day-${day}`}
+            checked={picked.includes(day)}
+            onCheckedChange={(checked) =>
+              setPicked(
+                checked
+                  ? [...picked, day]
+                  : picked.filter((name) => name !== day),
+              )
+            }
+          />
+          <Label htmlFor={`day-${day}`}>{day}</Label>
+        </div>
+      ))}
+    </fieldset>
+  );
+}
+```
+
+## API reference
+
+### Checkbox
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean \| "indeterminate"` | None | Whether it is checked. Set it together with onCheckedChange to control it yourself. |
+| `defaultChecked` | `boolean \| "indeterminate"` | `false` | The state it starts in. |
+| `onCheckedChange` | `(checked: boolean \| "indeterminate") => void` | None | Called with the new state. |

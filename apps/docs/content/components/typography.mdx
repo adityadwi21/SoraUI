@@ -1,19 +1,99 @@
+---
+title: "Typography"
+description: "Polymorphic typography component with 10 heading, body, lead, code, and caption variants."
+---
+
 # Typography
 
-Semantic typography component with heading, body, lead, code, and caption variants.
+Polymorphic typography component with 10 heading, body, lead, code, and caption variants.
 
-## Import
-```tsx
-import { Typography } from '@soraui/react';
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add typography
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
+
 ```tsx
-<Typography variant="h1">Hero Title</Typography>
-<Typography variant="body">Regular body copy paragraph.</Typography>
-<Typography variant="code">const x = 10;</Typography>
+import { Typography } from "@soraui/react";
+
+<Typography variant="h1">Release notes</Typography>
 ```
 
-## Props
-- `variant`: `'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'body' | 'body-sm' | 'caption' | 'lead' | 'code'`
-- `as`: polymorphic HTML element override (`'h1' | 'h2' | 'p' | 'span' | 'code' | ...`)
+## Examples
+
+### Typography Variants
+
+```tsx
+import { Typography } from "@soraui/react";
+
+<div style={{ display: "grid", gap: "0.75rem", maxWidth: "440px" }}>
+  <Typography variant="h2">Release notes</Typography>
+  <Typography variant="lead">What changed in this version and what to do before you upgrade.</Typography>
+  <Typography variant="body">The add command now copies the full component source into your project.</Typography>
+  <Typography variant="code">pnpm add @soraui/react</Typography>
+</div>
+```
+
+### Article
+
+```tsx
+import { Typography } from "@soraui/react";
+
+export default function TypographyArticleExample() {
+  return (
+    <article style={{ display: "grid", gap: "1rem", maxWidth: "480px" }}>
+      <Typography variant="h2">Brewing for a crowd</Typography>
+      <Typography variant="lead">
+        One pot, eight cups, no bitter last pour.
+      </Typography>
+      <Typography>
+        Use 60 grams of coffee for each liter of water, and grind it a little
+        coarser than usual. Larger batches brew longer.
+      </Typography>
+      <Typography variant="h4" as="h3">
+        Before you start
+      </Typography>
+      <Typography>
+        Warm the pot first. Set the kettle to{" "}
+        <Typography variant="code">94 °C</Typography>.
+      </Typography>
+    </article>
+  );
+}
+```
+
+### Tag and style
+
+`as` sets the HTML tag, and `variant` sets the look.
+
+```tsx
+import { Typography } from "@soraui/react";
+
+export default function TypographySemanticTagExample() {
+  return (
+    <div style={{ display: "grid", gap: "0.25rem" }}>
+      <Typography variant="h4" as="h2">
+        Looks like h4, is an h2
+      </Typography>
+      <Typography variant="caption" as="p">
+        Keeps the heading order right for screen readers.
+      </Typography>
+    </div>
+  );
+}
+```
+
+## API reference
+
+### Typography
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"h1" \| "h2" \| "h3" \| "h4" \| "body" \| "body-sm" \| "caption" \| "code" \| "lead" \| "muted"` | `"body"` | Text style. |
+| `as` | `"h1" \| "h2" \| "h3" \| "h4" \| "code" \| "h5" \| "h6" \| "p" \| "span" \| "div" \| "small"` | None | HTML element to render, when it should differ from the text style. |

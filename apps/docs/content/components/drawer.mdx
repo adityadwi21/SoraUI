@@ -1,6 +1,225 @@
 ---
-title: Drawer
-description: Slide-over drawer panel.
+title: "Drawer"
+description: "A panel that slides in from the edge of the screen."
 ---
+
 # Drawer
-Slide-over sheet panel from screen edges.
+
+A panel that slides in from the edge of the screen.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add drawer
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import {
+  Drawer,
+  DrawerTrigger,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerClose,
+  Button,
+} from "@soraui/react";
+
+<Drawer side="right">
+  <DrawerTrigger asChild>
+    <Button variant="outline">Open cart</Button>
+  </DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Cart</DrawerTitle>
+      <DrawerDescription>2 items, Rp 180.000</DrawerDescription>
+    </DrawerHeader>
+    <DrawerFooter>
+      <Button>Check out</Button>
+      <DrawerClose>Keep shopping</DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+## Composition
+
+```text
+Drawer
+├── DrawerTrigger
+└── DrawerContent
+    ├── DrawerHeader
+    │   ├── DrawerTitle
+    │   └── DrawerDescription
+    └── DrawerFooter
+        └── DrawerClose
+```
+
+## Examples
+
+### Slide-in Drawer
+
+```tsx
+import {
+  Button,
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@soraui/react";
+
+<Drawer>
+  <DrawerTrigger asChild>
+    <Button variant="outline">Open Side Drawer</Button>
+  </DrawerTrigger>
+  <DrawerContent style={{ padding: '1.5rem', width: '320px' }}>
+    <DrawerHeader>
+      <DrawerTitle>Cart Overview</DrawerTitle>
+    </DrawerHeader>
+    <p style={{ fontSize: '0.875rem', color: 'var(--ui-muted-foreground)' }}>Your selected items appear here.</p>
+  </DrawerContent>
+</Drawer>
+```
+
+### Sides
+
+`side` sets the edge it slides in from.
+
+```tsx
+import {
+  Button,
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@soraui/react";
+
+export default function DrawerSidesExample() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+      {(["top", "right", "bottom", "left"] as const).map((side) => (
+        <Drawer key={side} side={side}>
+          <DrawerTrigger asChild>
+            <Button variant="outline">{side}</Button>
+          </DrawerTrigger>
+          <DrawerContent>
+            <DrawerHeader>
+              <DrawerTitle>Filters</DrawerTitle>
+              <DrawerDescription>
+                This one comes from the {side}.
+              </DrawerDescription>
+            </DrawerHeader>
+          </DrawerContent>
+        </Drawer>
+      ))}
+    </div>
+  );
+}
+```
+
+### With actions
+
+Put the main action in the footer.
+
+```tsx
+import { useState } from "react";
+import { Minus, Plus } from "lucide-react";
+import {
+  Button,
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@soraui/react";
+
+export default function DrawerGoal() {
+  const [cups, setCups] = useState(8);
+
+  return (
+    <Drawer side="bottom">
+      <DrawerTrigger asChild>
+        <Button variant="outline">Set water goal</Button>
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Daily water goal</DrawerTitle>
+          <DrawerDescription>Cups of 250 ml.</DrawerDescription>
+        </DrawerHeader>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "1.5rem",
+            padding: "1rem 0",
+          }}
+        >
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="One cup less"
+            disabled={cups <= 1}
+            onClick={() => setCups(cups - 1)}
+          >
+            <Minus size={16} />
+          </Button>
+          <span
+            aria-live="polite"
+            style={{
+              minWidth: "3ch",
+              textAlign: "center",
+              fontSize: "2.5rem",
+              fontWeight: 600,
+            }}
+          >
+            {cups}
+          </span>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="One cup more"
+            disabled={cups >= 16}
+            onClick={() => setCups(cups + 1)}
+          >
+            <Plus size={16} />
+          </Button>
+        </div>
+        <DrawerFooter>
+          <DrawerClose>Save goal</DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+```
+
+## API reference
+
+### Drawer
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Whether it is open. Set it together with onOpenChange to control it yourself. |
+| `defaultOpen` | `boolean` | `false` | Whether it starts open. |
+| `onOpenChange` | `(open: boolean) => void` | None | Called when it opens or closes. |
+| `side` | `"top" \| "bottom" \| "left" \| "right"` | `"right"` | Edge of the screen it slides in from. |
+
+### DrawerTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | `false` | Puts the behavior and styles on the child element instead of rendering an extra one. |

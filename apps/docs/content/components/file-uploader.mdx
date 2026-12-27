@@ -1,36 +1,89 @@
 ---
-title: FileUploader
-description: Accessible drag-and-drop file upload zone with client-side validation and file queue management.
+title: "File Uploader"
+description: "Drag-and-drop file upload zone with file queue and size validation."
 ---
 
-# FileUploader
+# File Uploader
 
-Drag-and-drop file uploader with size, MIME type validation, and queue preview.
-
-> **Note on Scope**: SoraUI FileUploader handles file selection, drag-and-drop interaction, size/MIME validation, and local file queue metadata. It intentionally leaves network upload transport (e.g. S3 multipart, Axios/fetch, progress webhooks) to your application layer for maximum flexibility.
+Drag-and-drop file upload zone with file queue and size validation.
 
 ## Installation
 
 ```bash
+# Copy the source into your project
 npx @soraui/cli add file-uploader
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
 
 ```tsx
-import { FileUploader } from '@soraui/react';
-import { useState } from 'react';
+import { FileUploader } from "@soraui/react";
 
-export default function Example() {
-  const [files, setFiles] = useState<File[]>([]);
+<FileUploader
+  accept="image/*,.pdf"
+  maxSize={10 * 1024 * 1024}
+  onFilesChange={(files) => console.log(files)}
+/>
+```
 
+## Examples
+
+### File Dropzone
+
+```tsx
+import { FileUploader } from "@soraui/react";
+
+<FileUploader style={{ maxWidth: '440px' }} />
+```
+
+### Images only
+
+Limit the type and the size. Files over the limit are turned down.
+
+```tsx
+import { FileUploader } from "@soraui/react";
+
+export default function FileUploaderImagesExample() {
   return (
     <FileUploader
+      accept="image/png,image/jpeg"
+      maxSize={2 * 1024 * 1024}
       multiple
-      maxSize={5 * 1024 * 1024} // 5 MB
-      accept="image/*,.pdf"
-      onFilesChange={(newFiles) => setFiles(newFiles)}
+      promptText="Drop PNG or JPG photos, up to 2 MB each"
+      style={{ maxWidth: "440px" }}
     />
   );
 }
 ```
+
+### Disabled
+
+```tsx
+import { FileUploader } from "@soraui/react";
+
+export default function FileUploaderDisabledExample() {
+  return (
+    <FileUploader
+      disabled
+      promptText="Uploads open on Monday"
+      style={{ maxWidth: "440px" }}
+    />
+  );
+}
+```
+
+## API reference
+
+### FileUploader
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `accept` | `string` | None | Comma-separated list of accepted file extensions or MIME types |
+| `maxSize` | `number` | None | Maximum file size in bytes (e.g. 5 * 1024 * 1024 for 5MB) |
+| `multiple` | `boolean` | `false` | Allow multiple file selection |
+| `onFilesChange` | `(files: File[]) => void` | None | Callback fired when files list changes |
+| `promptText` | `ReactNode` | `"Drag & drop files here or click to browse"` | Custom drag prompt |
+| `disabled` | `boolean` | `false` | Disabled state |

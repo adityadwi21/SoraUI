@@ -41,18 +41,18 @@ export const McpGuidePage: React.FC<McpGuidePageProps> = ({ onNavigate }) => {
               type="button"
               className="docs-intro-copy-btn"
               onClick={handleCopyPage}
-              title="Copy Page Markdown"
-              aria-label="Copy Page Markdown"
+              title="Copy page Markdown"
+              aria-label="Copy page Markdown"
             >
               {copied ? (
                 <>
-                  <Check size={13} style={{ color: "#22c55e" }} />
+                  <Check size={13} />
                   <span>Copied</span>
                 </>
               ) : (
                 <>
                   <Copy size={13} />
-                  <span>Copy Page</span>
+                  <span>Copy page</span>
                 </>
               )}
             </button>
@@ -231,7 +231,7 @@ export const McpGuidePage: React.FC<McpGuidePageProps> = ({ onNavigate }) => {
               background: "var(--docs-bg-card)",
             }}
           >
-            <code style={{ fontWeight: 700, color: "var(--docs-accent)" }}>
+            <code style={{ fontWeight: 600, color: "var(--docs-accent)" }}>
               soraui_get_context
             </code>
             <p
@@ -254,7 +254,7 @@ export const McpGuidePage: React.FC<McpGuidePageProps> = ({ onNavigate }) => {
               background: "var(--docs-bg-card)",
             }}
           >
-            <code style={{ fontWeight: 700, color: "var(--docs-accent)" }}>
+            <code style={{ fontWeight: 600, color: "var(--docs-accent)" }}>
               soraui_search
             </code>
             <p
@@ -277,7 +277,7 @@ export const McpGuidePage: React.FC<McpGuidePageProps> = ({ onNavigate }) => {
               background: "var(--docs-bg-card)",
             }}
           >
-            <code style={{ fontWeight: 700, color: "var(--docs-accent)" }}>
+            <code style={{ fontWeight: 600, color: "var(--docs-accent)" }}>
               soraui_list
             </code>
             <p
@@ -287,8 +287,8 @@ export const McpGuidePage: React.FC<McpGuidePageProps> = ({ onNavigate }) => {
                 color: "var(--docs-fg-muted)",
               }}
             >
-              Filtered listing of primitives, blocks, templates, and 9 space
-              theme presets.
+              Filtered listing of primitives, blocks, templates, and 9 theme
+              presets.
             </p>
           </div>
 
@@ -300,7 +300,7 @@ export const McpGuidePage: React.FC<McpGuidePageProps> = ({ onNavigate }) => {
               background: "var(--docs-bg-card)",
             }}
           >
-            <code style={{ fontWeight: 700, color: "var(--docs-accent)" }}>
+            <code style={{ fontWeight: 600, color: "var(--docs-accent)" }}>
               soraui_inspect_component
             </code>
             <p
@@ -323,7 +323,7 @@ export const McpGuidePage: React.FC<McpGuidePageProps> = ({ onNavigate }) => {
               background: "var(--docs-bg-card)",
             }}
           >
-            <code style={{ fontWeight: 700, color: "var(--docs-accent)" }}>
+            <code style={{ fontWeight: 600, color: "var(--docs-accent)" }}>
               soraui_inspect_block
             </code>
             <p
@@ -346,7 +346,7 @@ export const McpGuidePage: React.FC<McpGuidePageProps> = ({ onNavigate }) => {
               background: "var(--docs-bg-card)",
             }}
           >
-            <code style={{ fontWeight: 700, color: "var(--docs-accent)" }}>
+            <code style={{ fontWeight: 600, color: "var(--docs-accent)" }}>
               soraui_inspect_template
             </code>
             <p
@@ -369,7 +369,7 @@ export const McpGuidePage: React.FC<McpGuidePageProps> = ({ onNavigate }) => {
               background: "var(--docs-bg-card)",
             }}
           >
-            <code style={{ fontWeight: 700, color: "var(--docs-accent)" }}>
+            <code style={{ fontWeight: 600, color: "var(--docs-accent)" }}>
               soraui_inspect_theme
             </code>
             <p
@@ -392,7 +392,7 @@ export const McpGuidePage: React.FC<McpGuidePageProps> = ({ onNavigate }) => {
               background: "var(--docs-bg-card)",
             }}
           >
-            <code style={{ fontWeight: 700, color: "var(--docs-accent)" }}>
+            <code style={{ fontWeight: 600, color: "var(--docs-accent)" }}>
               soraui_compose_recipe
             </code>
             <p
@@ -415,7 +415,7 @@ export const McpGuidePage: React.FC<McpGuidePageProps> = ({ onNavigate }) => {
               background: "var(--docs-bg-card)",
             }}
           >
-            <code style={{ fontWeight: 700, color: "var(--docs-accent)" }}>
+            <code style={{ fontWeight: 600, color: "var(--docs-accent)" }}>
               soraui_validate_composition
             </code>
             <p
@@ -463,8 +463,8 @@ export const McpGuidePage: React.FC<McpGuidePageProps> = ({ onNavigate }) => {
                 </td>
                 <td>Design System</td>
                 <td>
-                  Zero hardcoded colors. Flags inline hex/rgb/hsl colors that
-                  should use <code>var(--ui-*)</code>.
+                  Flags inline hex/rgb/hsl colors that should use{" "}
+                  <code>var(--ui-*)</code>.
                 </td>
               </tr>
               <tr>
@@ -472,10 +472,7 @@ export const McpGuidePage: React.FC<McpGuidePageProps> = ({ onNavigate }) => {
                   <code>SORA-BOUNDARY-001</code>
                 </td>
                 <td>Architecture</td>
-                <td>
-                  Zero backend coupling. Flags hardcoded fetch/axios calls in UI
-                  components.
-                </td>
+                <td>Flags fetch/axios calls in UI components.</td>
               </tr>
               <tr>
                 <td>

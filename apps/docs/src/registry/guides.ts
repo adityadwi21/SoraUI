@@ -5,8 +5,7 @@ export const GUIDE_DOCS: GuideDoc[] = [
     id: "introduction",
     title: "Introduction",
     category: "Getting Started",
-    description:
-      "The philosophy of SoraUI: Build fast. Ship less. Own your UI.",
+    description: "What SoraUI is and the two ways to use it.",
   },
   {
     id: "installation",
@@ -20,28 +19,25 @@ export const GUIDE_DOCS: GuideDoc[] = [
     title: "Theming",
     category: "Theming",
     description:
-      "3-layer design tokens, ThemeProvider, ThemeScope, and 9 space presets.",
+      "CSS variables, ThemeProvider, ThemeScope and the nine presets.",
   },
   {
     id: "cli-reference",
     title: "CLI",
     category: "Getting Started",
-    description:
-      "Comprehensive guide to soraui init, add, list, and search commands.",
+    description: "The init, add, list and search commands.",
   },
   {
     id: "migration",
     title: "Migration Guide",
     category: "Getting Started",
-    description:
-      "Step-by-step migration guide from Tailwind CSS, Radix UI, and Shadcn UI.",
+    description: "Move from Tailwind CSS, Radix UI or shadcn/ui.",
   },
   {
     id: "skills",
     title: "Skills",
     category: "Getting Started",
-    description:
-      "Give your AI assistant deep knowledge of SoraUI components, patterns, and best practices.",
+    description: "Teach a coding assistant how to use SoraUI.",
   },
   {
     id: "mcp-guide",
@@ -55,7 +51,6 @@ export const GUIDE_DOCS: GuideDoc[] = [
     title: "Changelog",
     category: "Getting Started",
     hasDotBadge: true,
-    description:
-      "Latest updates, releases, and announcements for the SoraUI ecosystem.",
+    description: "What changed in each release.",
   },
 ];

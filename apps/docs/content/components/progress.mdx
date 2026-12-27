@@ -1,6 +1,100 @@
 ---
-title: Progress
-description: Progress indicator bar.
+title: "Progress"
+description: "Displays an indicator showing the completion progress of a task."
 ---
+
 # Progress
-Progress bar with ARIA attributes.
+
+Displays an indicator showing the completion progress of a task.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add progress
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { Progress } from "@soraui/react";
+
+<Progress value={66} />
+```
+
+## Examples
+
+### Progress Bar
+
+```tsx
+import { Progress } from "@soraui/react";
+
+<Progress value={65} style={{ maxWidth: '320px' }} />
+```
+
+### With label
+
+```tsx
+import { Progress } from "@soraui/react";
+
+export default function ProgressLabelExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "0.5rem",
+        width: "100%",
+        maxWidth: "320px",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          fontSize: "0.875rem",
+        }}
+      >
+        <span id="upload-label">Uploading photos</span>
+        <span>12 of 18</span>
+      </div>
+      <Progress aria-labelledby="upload-label" value={12} max={18} />
+    </div>
+  );
+}
+```
+
+### Controlled
+
+```tsx
+import { useState } from "react";
+import { Progress, Slider } from "@soraui/react";
+
+export default function ProgressControlled() {
+  const [value, setValue] = useState(40);
+
+  return (
+    <div
+      style={{ display: "grid", gap: "1rem", width: "100%", maxWidth: "320px" }}
+    >
+      <Progress aria-label="Profile completed" value={value} />
+      <Slider
+        aria-label="Change the progress"
+        value={value}
+        onValueChange={setValue}
+      />
+    </div>
+  );
+}
+```
+
+## API reference
+
+### Progress
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | None | Amount done. Leave it out while the amount is unknown. |
+| `max` | `number` | `100` | Value that counts as complete. |

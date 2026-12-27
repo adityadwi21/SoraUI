@@ -98,8 +98,8 @@ export const ReactRouterPage: React.FC<ReactRouterPageProps> = ({
               type="button"
               className="docs-intro-copy-btn"
               onClick={handleCopyPage}
-              title="Copy Page as Markdown"
-              aria-label="Copy Page as Markdown"
+              title="Copy page as Markdown"
+              aria-label="Copy page as Markdown"
             >
               {copied ? (
                 <>
@@ -109,7 +109,7 @@ export const ReactRouterPage: React.FC<ReactRouterPageProps> = ({
               ) : (
                 <>
                   <Copy size={14} />
-                  <span>Copy Page</span>
+                  <span>Copy page</span>
                 </>
               )}
             </button>
@@ -304,7 +304,8 @@ export const ReactRouterPage: React.FC<ReactRouterPageProps> = ({
           language="tsx"
           title="app/root.tsx"
           code={`import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
-import '@soraui/core/dist/index.css';
+import '@soraui/react/styles';
+import '@soraui/core/theme/presets/sky.css';
 import './app.css';
 
 export default function Root() {

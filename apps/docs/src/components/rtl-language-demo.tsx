@@ -98,7 +98,8 @@ export const RtlLanguageDemo: React.FC<RtlLanguageDemoProps> = ({
               background: "transparent",
               color: "var(--docs-fg-muted)",
               cursor: "pointer",
-              transition: "all 150ms ease",
+              transition:
+                "color 150ms, background-color 150ms, border-color 150ms",
             }}
             title="AI Translation Disclaimer"
           >
@@ -120,7 +121,8 @@ export const RtlLanguageDemo: React.FC<RtlLanguageDemoProps> = ({
                 borderRadius: "var(--docs-radius, 8px)",
                 background: "var(--docs-bg, #ffffff)",
                 border: "1px solid var(--docs-border)",
-                boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1)",
+                boxShadow:
+                  "0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1)",
                 zIndex: 50,
                 fontSize: "0.75rem",
                 lineHeight: 1.45,
@@ -144,12 +146,36 @@ export const RtlLanguageDemo: React.FC<RtlLanguageDemoProps> = ({
               <p style={{ margin: 0, color: "var(--docs-fg-muted)" }}>
                 {AI_TRANSLATION_DISCLAIMERS.en}
               </p>
-              <div style={{ borderTop: "1px solid var(--docs-border)", margin: "0.4rem 0" }} />
-              <p style={{ margin: 0, direction: "rtl", textAlign: "right", color: "var(--docs-fg-muted)" }}>
+              <div
+                style={{
+                  borderTop: "1px solid var(--docs-border)",
+                  margin: "0.4rem 0",
+                }}
+              />
+              <p
+                style={{
+                  margin: 0,
+                  direction: "rtl",
+                  textAlign: "right",
+                  color: "var(--docs-fg-muted)",
+                }}
+              >
                 {AI_TRANSLATION_DISCLAIMERS.ar}
               </p>
-              <div style={{ borderTop: "1px solid var(--docs-border)", margin: "0.4rem 0" }} />
-              <p style={{ margin: 0, direction: "rtl", textAlign: "right", color: "var(--docs-fg-muted)" }}>
+              <div
+                style={{
+                  borderTop: "1px solid var(--docs-border)",
+                  margin: "0.4rem 0",
+                }}
+              />
+              <p
+                style={{
+                  margin: 0,
+                  direction: "rtl",
+                  textAlign: "right",
+                  color: "var(--docs-fg-muted)",
+                }}
+              >
                 {AI_TRANSLATION_DISCLAIMERS.he}
               </p>
             </div>
@@ -168,9 +194,7 @@ export const RtlLanguageDemo: React.FC<RtlLanguageDemoProps> = ({
           width: "100%",
         }}
       >
-        <div style={{ width: "100%" }}>
-          {children(lang, dir)}
-        </div>
+        <div style={{ width: "100%" }}>{children(lang, dir)}</div>
       </div>
     </div>
   );

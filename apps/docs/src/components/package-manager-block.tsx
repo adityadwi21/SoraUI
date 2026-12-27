@@ -76,14 +76,10 @@ export const PackageManagerBlock: React.FC<PackageManagerBlockProps> = ({
           type="button"
           className={`docs-tabbed-codeblock-copy${copied ? " copied" : ""}`}
           onClick={handleCopy}
-          title={copied ? "Copied!" : "Copy command"}
+          title={copied ? "Copied" : "Copy command"}
           aria-label={copied ? "Copied" : "Copy command"}
         >
-          {copied ? (
-            <Check size={13} style={{ color: "#22c55e" }} />
-          ) : (
-            <Copy size={13} />
-          )}
+          {copied ? <Check size={13} /> : <Copy size={13} />}
         </button>
       </div>
 

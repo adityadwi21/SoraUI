@@ -1,6 +1,189 @@
 ---
-title: Collapsible
-description: Expandable disclosure section.
+title: "Collapsible"
+description: "An interactive component which can be expanded or collapsed."
 ---
+
 # Collapsible
-Expandable disclosure component.
+
+An interactive component which can be expanded or collapsed.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add collapsible
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+  Button,
+} from "@soraui/react";
+
+<Collapsible>
+  <CollapsibleTrigger asChild>
+    <Button variant="outline" size="sm">Delivery details</Button>
+  </CollapsibleTrigger>
+  <CollapsibleContent>Estimated arrival: 2 to 3 working days.</CollapsibleContent>
+</Collapsible>
+```
+
+## Composition
+
+```text
+Collapsible
+├── CollapsibleTrigger
+└── CollapsibleContent
+```
+
+## Examples
+
+### Collapsible Area
+
+```tsx
+import { ChevronDown } from "lucide-react";
+import {
+  Button,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@soraui/react";
+
+<Collapsible defaultOpen style={{ width: "100%", maxWidth: "360px" }}>
+  <CollapsibleTrigger asChild>
+    <Button variant="outline" size="sm">
+      Delivery details <ChevronDown size={16} />
+    </Button>
+  </CollapsibleTrigger>
+  <CollapsibleContent>
+    <p style={{ margin: "0.75rem 0 0", fontSize: "0.875rem" }}>
+      Courier: JNE Reguler. Estimated arrival: 2 to 3 working days.
+    </p>
+  </CollapsibleContent>
+</Collapsible>
+```
+
+### Controlled
+
+Show a few items, and the rest on request.
+
+```tsx
+import { useState } from "react";
+import { ChevronsUpDown } from "lucide-react";
+import {
+  Button,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@soraui/react";
+
+export default function CollapsibleControlled() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Collapsible
+      open={open}
+      onOpenChange={setOpen}
+      style={{ width: "100%", maxWidth: "320px", fontSize: "0.875rem" }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <span style={{ fontWeight: 500 }}>Order #4189</span>
+        <CollapsibleTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={open ? "Hide items" : "Show items"}
+          >
+            <ChevronsUpDown size={16} />
+          </Button>
+        </CollapsibleTrigger>
+      </div>
+      <p style={{ margin: "0.5rem 0" }}>Gayo beans, 500 g</p>
+      <CollapsibleContent>
+        <p style={{ margin: "0.5rem 0" }}>Paper filters, 100 pieces</p>
+        <p style={{ margin: "0.5rem 0" }}>Glass server, 600 ml</p>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+}
+```
+
+### Settings panel
+
+```tsx
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  Input,
+  Label,
+} from "@soraui/react";
+
+export default function CollapsibleSettingsExample() {
+  return (
+    <Card size="sm" style={{ width: "100%", maxWidth: "320px" }}>
+      <CardHeader>
+        <CardTitle>Label size</CardTitle>
+        <CardDescription>In millimeters.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Collapsible>
+          <div style={{ display: "flex", gap: "0.5rem" }}>
+            <Input aria-label="Width" defaultValue="100" />
+            <Input aria-label="Height" defaultValue="150" />
+          </div>
+          <CollapsibleContent>
+            <div
+              style={{ display: "grid", gap: "0.5rem", marginTop: "0.75rem" }}
+            >
+              <Label htmlFor="label-margin">Margin</Label>
+              <Input id="label-margin" defaultValue="4" />
+            </div>
+          </CollapsibleContent>
+          <CollapsibleTrigger asChild>
+            <Button variant="ghost" size="sm" style={{ marginTop: "0.75rem" }}>
+              Margin settings
+            </Button>
+          </CollapsibleTrigger>
+        </Collapsible>
+      </CardContent>
+    </Card>
+  );
+}
+```
+
+## API reference
+
+### Collapsible
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Whether it is open. Set it together with onOpenChange to control it yourself. |
+| `defaultOpen` | `boolean` | `false` | Whether it starts open. |
+| `onOpenChange` | `(open: boolean) => void` | None | Called when it opens or closes. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the element. |
+
+### CollapsibleTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | `false` | Puts the behavior and styles on the child element instead of rendering an extra one. |

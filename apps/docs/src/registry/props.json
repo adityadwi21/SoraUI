@@ -1,0 +1,2602 @@
+{
+  "button": [
+    {
+      "part": "Button",
+      "name": "variant",
+      "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"link\"",
+      "default": "\"primary\"",
+      "description": "Visual style."
+    },
+    {
+      "part": "Button",
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"icon\"",
+      "default": "\"md\"",
+      "description": "Height and padding."
+    },
+    {
+      "part": "Button",
+      "name": "rounded",
+      "type": "boolean",
+      "default": "false",
+      "description": "Fully rounded ends."
+    },
+    {
+      "part": "Button",
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a spinner and disables the button."
+    },
+    {
+      "part": "Button",
+      "name": "asChild",
+      "type": "boolean",
+      "default": "false",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    }
+  ],
+  "input": [
+    {
+      "part": "Input",
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "description": "Size variant"
+    },
+    {
+      "part": "Input",
+      "name": "error",
+      "type": "boolean",
+      "default": "false",
+      "description": "Error state"
+    },
+    {
+      "part": "Input",
+      "name": "errorMessage",
+      "type": "string",
+      "description": "Message under the field. Also marks the field as invalid."
+    }
+  ],
+  "label": [
+    {
+      "part": "Label",
+      "name": "required",
+      "type": "boolean",
+      "description": "Whether the associated field is required — shows visual indicator"
+    },
+    {
+      "part": "Label",
+      "name": "disabled",
+      "type": "boolean",
+      "description": "Whether the associated field is disabled — mutes label appearance"
+    }
+  ],
+  "card": [
+    {
+      "part": "Card",
+      "name": "elevated",
+      "type": "boolean",
+      "description": "Optional elevated shadow variant"
+    },
+    {
+      "part": "Card",
+      "name": "size",
+      "type": "\"sm\" | \"default\"",
+      "default": "\"default\"",
+      "description": "Size variant controlling card padding and inner spacing"
+    }
+  ],
+  "badge": [
+    {
+      "part": "Badge",
+      "name": "variant",
+      "type": "\"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"default\" | \"success\" | \"warning\" | \"info\" | \"custom\"",
+      "default": "\"default\"",
+      "description": "Visual variant"
+    },
+    {
+      "part": "Badge",
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "description": "Badge size"
+    },
+    {
+      "part": "Badge",
+      "name": "shape",
+      "type": "\"pill\" | \"rounded\" | \"square\"",
+      "default": "\"pill\"",
+      "description": "Corner radius shape"
+    },
+    {
+      "part": "Badge",
+      "name": "color",
+      "type": "string",
+      "description": "Custom color (Hex, RGB, HSL, or CSS color name, e.g. '#8b5cf6', 'purple', 'pink')"
+    },
+    {
+      "part": "Badge",
+      "name": "dot",
+      "type": "BadgeDotStatus",
+      "description": "Render a status dot indicator inside the badge"
+    },
+    {
+      "part": "Badge",
+      "name": "pulse",
+      "type": "boolean",
+      "default": "false",
+      "description": "Add a pulse glow animation to the dot indicator"
+    },
+    {
+      "part": "Badge",
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "Loading state showing an animated spinner"
+    },
+    {
+      "part": "Badge",
+      "name": "spinner",
+      "type": "ReactNode",
+      "description": "Custom spinner component (defaults to a sleek animated circle spinner)"
+    },
+    {
+      "part": "Badge",
+      "name": "dir",
+      "type": "\"ltr\" | \"rtl\"",
+      "description": "Text reading direction ('ltr' | 'rtl')"
+    },
+    {
+      "part": "Badge",
+      "name": "leftIcon",
+      "type": "ReactNode",
+      "description": "Optional leading icon (icon depan)"
+    },
+    {
+      "part": "Badge",
+      "name": "icon",
+      "type": "ReactNode",
+      "description": "Alias for leftIcon (icon depan)"
+    },
+    {
+      "part": "Badge",
+      "name": "rightIcon",
+      "type": "ReactNode",
+      "description": "Optional trailing icon (icon belakang)"
+    },
+    {
+      "part": "Badge",
+      "name": "asChild",
+      "type": "boolean",
+      "default": "false",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    },
+    {
+      "part": "Badge",
+      "name": "onRemove",
+      "type": "(e: MouseEvent<HTMLButtonElement>) => void",
+      "description": "Callback when the remove button is clicked. If provided, renders a close (x) button."
+    }
+  ],
+  "textarea": [
+    {
+      "part": "Textarea",
+      "name": "error",
+      "type": "boolean",
+      "description": "Shows the error style and sets aria-invalid."
+    },
+    {
+      "part": "Textarea",
+      "name": "resize",
+      "type": "\"none\" | \"vertical\" | \"horizontal\" | \"both\"",
+      "default": "\"vertical\"",
+      "description": "Directions the person can resize the field in."
+    }
+  ],
+  "separator": [
+    {
+      "part": "Separator",
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\"",
+      "default": "\"horizontal\"",
+      "description": "Direction it is laid out in."
+    },
+    {
+      "part": "Separator",
+      "name": "decorative",
+      "type": "boolean",
+      "default": "true",
+      "description": "Hides the line from screen readers. Turn it off when the line separates meaning."
+    }
+  ],
+  "skeleton": [
+    {
+      "part": "Skeleton",
+      "name": "width",
+      "type": "string | number",
+      "description": "Custom width"
+    },
+    {
+      "part": "Skeleton",
+      "name": "height",
+      "type": "string | number",
+      "description": "Custom height"
+    },
+    {
+      "part": "Skeleton",
+      "name": "circle",
+      "type": "boolean",
+      "description": "Circle shape variant"
+    }
+  ],
+  "typography": [
+    {
+      "part": "Typography",
+      "name": "variant",
+      "type": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"body\" | \"body-sm\" | \"caption\" | \"code\" | \"lead\" | \"muted\"",
+      "default": "\"body\"",
+      "description": "Text style."
+    },
+    {
+      "part": "Typography",
+      "name": "as",
+      "type": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"code\" | \"h5\" | \"h6\" | \"p\" | \"span\" | \"div\" | \"small\"",
+      "description": "HTML element to render, when it should differ from the text style."
+    }
+  ],
+  "tooltip": [
+    {
+      "part": "Tooltip",
+      "name": "open",
+      "type": "boolean",
+      "description": "Controlled open state"
+    },
+    {
+      "part": "Tooltip",
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Default open state for uncontrolled usage"
+    },
+    {
+      "part": "Tooltip",
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Callback fired when open state changes"
+    },
+    {
+      "part": "Tooltip",
+      "name": "delay",
+      "type": "number",
+      "default": "200",
+      "description": "Delay in milliseconds before showing tooltip"
+    },
+    {
+      "part": "TooltipTrigger",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    },
+    {
+      "part": "TooltipContent",
+      "name": "placement",
+      "type": "\"top\" | \"top-start\" | \"top-end\" | \"bottom\" | \"bottom-start\" | \"bottom-end\" | \"left\" | \"left-start\" | \"left-end\" | \"right\" | \"right-start\" | \"right-end\"",
+      "default": "\"top\"",
+      "description": "Placement relative to trigger"
+    },
+    {
+      "part": "TooltipContent",
+      "name": "offset",
+      "type": "number",
+      "default": "6",
+      "description": "Distance from trigger in pixels"
+    }
+  ],
+  "popover": [
+    {
+      "part": "Popover",
+      "name": "open",
+      "type": "boolean",
+      "description": "Controlled open state"
+    },
+    {
+      "part": "Popover",
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Default open state for uncontrolled usage"
+    },
+    {
+      "part": "Popover",
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Callback fired when open state changes"
+    },
+    {
+      "part": "PopoverTrigger",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    },
+    {
+      "part": "PopoverContent",
+      "name": "placement",
+      "type": "\"top\" | \"top-start\" | \"top-end\" | \"bottom\" | \"bottom-start\" | \"bottom-end\" | \"left\" | \"left-start\" | \"left-end\" | \"right\" | \"right-start\" | \"right-end\"",
+      "default": "\"bottom\"",
+      "description": "Side of the trigger it opens on. It flips when there is no room."
+    },
+    {
+      "part": "PopoverContent",
+      "name": "offset",
+      "type": "number",
+      "default": "8",
+      "description": "Distance from the trigger, in pixels."
+    },
+    {
+      "part": "PopoverContent",
+      "name": "trapFocus",
+      "type": "boolean",
+      "default": "false",
+      "description": "Keeps keyboard focus inside and marks the content as a modal dialog."
+    },
+    {
+      "part": "PopoverClose",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    }
+  ],
+  "tabs": [
+    {
+      "part": "Tabs",
+      "name": "value",
+      "type": "string",
+      "description": "The value of the currently active tab (controlled)"
+    },
+    {
+      "part": "Tabs",
+      "name": "defaultValue",
+      "type": "string",
+      "default": "\"\"",
+      "description": "The default active tab value (uncontrolled)"
+    },
+    {
+      "part": "Tabs",
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "description": "Callback fired when the active tab changes"
+    },
+    {
+      "part": "Tabs",
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\"",
+      "default": "\"horizontal\"",
+      "description": "Orientation of the tablist"
+    },
+    {
+      "part": "TabsTrigger",
+      "name": "value",
+      "type": "string",
+      "description": "Unique value identifying this tab",
+      "required": true
+    },
+    {
+      "part": "TabsContent",
+      "name": "value",
+      "type": "string",
+      "description": "Unique value matching the corresponding trigger",
+      "required": true
+    }
+  ],
+  "accordion": [
+    {
+      "part": "Accordion",
+      "name": "type",
+      "type": "\"single\" | \"multiple\"",
+      "description": "Whether one item or several can be open at a time.",
+      "required": true
+    },
+    {
+      "part": "Accordion",
+      "name": "value",
+      "type": "string | string[]",
+      "description": "The open item, or items when type is \"multiple\"."
+    },
+    {
+      "part": "Accordion",
+      "name": "defaultValue",
+      "type": "string | string[]",
+      "description": "The item, or items, open at the start."
+    },
+    {
+      "part": "Accordion",
+      "name": "onValueChange",
+      "type": "(value: string) => void | (value: string[]) => void",
+      "description": "Called with the new value when it changes."
+    },
+    {
+      "part": "Accordion",
+      "name": "collapsible",
+      "type": "boolean",
+      "description": "Lets the open item be closed again when type is \"single\"."
+    },
+    {
+      "part": "AccordionItem",
+      "name": "value",
+      "type": "string",
+      "description": "Unique name of this item.",
+      "required": true
+    },
+    {
+      "part": "AccordionItem",
+      "name": "disabled",
+      "type": "boolean",
+      "description": "Prevents interaction and dims the element."
+    }
+  ],
+  "dialog": [
+    {
+      "part": "Dialog",
+      "name": "open",
+      "type": "boolean",
+      "description": "Whether it is open. Set it together with onOpenChange to control it yourself."
+    },
+    {
+      "part": "Dialog",
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether it starts open."
+    },
+    {
+      "part": "Dialog",
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Called when it opens or closes."
+    },
+    {
+      "part": "DialogTrigger",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    },
+    {
+      "part": "DialogContent",
+      "name": "closeOnOverlayClick",
+      "type": "boolean",
+      "default": "true",
+      "description": "If true, clicking on overlay backdrop will close dialog"
+    },
+    {
+      "part": "DialogClose",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    }
+  ],
+  "dropdown": [
+    {
+      "part": "Dropdown",
+      "name": "open",
+      "type": "boolean",
+      "description": "Whether it is open. Set it together with onOpenChange to control it yourself."
+    },
+    {
+      "part": "Dropdown",
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether it starts open."
+    },
+    {
+      "part": "Dropdown",
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Called when it opens or closes."
+    },
+    {
+      "part": "DropdownTrigger",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    },
+    {
+      "part": "DropdownContent",
+      "name": "placement",
+      "type": "\"top\" | \"top-start\" | \"top-end\" | \"bottom\" | \"bottom-start\" | \"bottom-end\" | \"left\" | \"left-start\" | \"left-end\" | \"right\" | \"right-start\" | \"right-end\"",
+      "default": "\"bottom-start\"",
+      "description": "Side of the trigger it opens on. It flips when there is no room."
+    },
+    {
+      "part": "DropdownContent",
+      "name": "align",
+      "type": "\"start\" | \"end\" | \"center\"",
+      "description": "Shorthand that lines the menu up with one edge of the trigger, or its center."
+    },
+    {
+      "part": "DropdownContent",
+      "name": "offset",
+      "type": "number",
+      "default": "6",
+      "description": "Distance from the trigger, in pixels."
+    },
+    {
+      "part": "DropdownItem",
+      "name": "disabled",
+      "type": "boolean",
+      "description": "Prevents interaction and dims the element."
+    },
+    {
+      "part": "DropdownItem",
+      "name": "destructive",
+      "type": "boolean",
+      "description": "Marks an action that removes something."
+    }
+  ],
+  "select": [
+    {
+      "part": "Select",
+      "name": "value",
+      "type": "string",
+      "description": "The current value. Set it together with onValueChange to control it yourself."
+    },
+    {
+      "part": "Select",
+      "name": "defaultValue",
+      "type": "string",
+      "default": "\"\"",
+      "description": "The value it starts with."
+    },
+    {
+      "part": "Select",
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "description": "Called with the new value when it changes."
+    },
+    {
+      "part": "Select",
+      "name": "open",
+      "type": "boolean",
+      "description": "Whether it is open. Set it together with onOpenChange to control it yourself."
+    },
+    {
+      "part": "Select",
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether it starts open."
+    },
+    {
+      "part": "Select",
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Called when it opens or closes."
+    },
+    {
+      "part": "Select",
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Prevents interaction and dims the element."
+    },
+    {
+      "part": "Select",
+      "name": "name",
+      "type": "string",
+      "description": "Name the value is submitted with in a form."
+    },
+    {
+      "part": "Select",
+      "name": "placeholder",
+      "type": "string",
+      "description": "Text shown while there is no value."
+    },
+    {
+      "part": "SelectValue",
+      "name": "placeholder",
+      "type": "string",
+      "description": "Text shown while there is no value."
+    },
+    {
+      "part": "SelectContent",
+      "name": "placement",
+      "type": "\"top\" | \"top-start\" | \"top-end\" | \"bottom\" | \"bottom-start\" | \"bottom-end\" | \"left\" | \"left-start\" | \"left-end\" | \"right\" | \"right-start\" | \"right-end\"",
+      "default": "\"bottom-start\"",
+      "description": "Side of the trigger it opens on. It flips when there is no room."
+    },
+    {
+      "part": "SelectContent",
+      "name": "offset",
+      "type": "number",
+      "default": "4",
+      "description": "Distance from the trigger, in pixels."
+    },
+    {
+      "part": "SelectItem",
+      "name": "value",
+      "type": "string",
+      "description": "Value this option selects.",
+      "required": true
+    },
+    {
+      "part": "SelectItem",
+      "name": "disabled",
+      "type": "boolean",
+      "description": "Prevents interaction and dims the element."
+    }
+  ],
+  "toast": [
+    {
+      "part": "ToastProvider",
+      "name": "maxToasts",
+      "type": "number",
+      "default": "5",
+      "description": "Maximum number of toasts visible simultaneously"
+    },
+    {
+      "part": "Toast",
+      "name": "id",
+      "type": "string",
+      "description": "Unique id, used to dismiss the toast.",
+      "required": true
+    },
+    {
+      "part": "Toast",
+      "name": "variant",
+      "type": "\"destructive\" | \"default\" | \"success\"",
+      "default": "\"default\"",
+      "description": "Visual style."
+    }
+  ],
+  "calendar": [
+    {
+      "part": "Calendar",
+      "name": "mode",
+      "type": "\"multiple\" | \"single\" | \"range\"",
+      "default": "\"single\"",
+      "description": "Selection mode: 'single' (default), 'range', or 'multiple'"
+    },
+    {
+      "part": "Calendar",
+      "name": "selected",
+      "type": "Date | Date[] | DateRange | null",
+      "description": "The selected date/range/array in controlled mode"
+    },
+    {
+      "part": "Calendar",
+      "name": "defaultSelected",
+      "type": "Date | Date[] | DateRange | null",
+      "description": "The default selected date/range/array in uncontrolled mode"
+    },
+    {
+      "part": "Calendar",
+      "name": "onSelect",
+      "type": "((date: Date | undefined) => void) | ((dates: Date[] | undefined) => void) | ((range: DateRange | undefined) => void) | ((value: any) => void)",
+      "description": "Callback fired when selection changes"
+    },
+    {
+      "part": "Calendar",
+      "name": "value",
+      "type": "Date | null",
+      "description": "Backward-compatibility alias for selected in single mode"
+    },
+    {
+      "part": "Calendar",
+      "name": "defaultValue",
+      "type": "Date | null",
+      "description": "Backward-compatibility alias for defaultSelected in single mode"
+    },
+    {
+      "part": "Calendar",
+      "name": "onValueChange",
+      "type": "(date: Date) => void",
+      "description": "Backward-compatibility alias for onSelect in single mode"
+    },
+    {
+      "part": "Calendar",
+      "name": "locale",
+      "type": "string | { code?: string }",
+      "description": "Locale string (e.g. 'fa-IR', 'ar-SA', 'en-US') or object with code"
+    },
+    {
+      "part": "Calendar",
+      "name": "calendarSystem",
+      "type": "\"gregory\" | \"persian\" | \"islamic\" | \"islamic-umalqura\" | \"islamic-tbla\" | \"islamic-civil\" | \"hebrew\" | \"buddhist\" | \"japanese\"",
+      "description": "Calendar system for localization (e.g. 'persian', 'islamic-umalqura', 'gregory')"
+    },
+    {
+      "part": "Calendar",
+      "name": "formatters",
+      "type": "CalendarFormatters",
+      "description": "Custom formatters for dates and labels"
+    },
+    {
+      "part": "Calendar",
+      "name": "minDate",
+      "type": "Date",
+      "description": "Minimum selectable date"
+    },
+    {
+      "part": "Calendar",
+      "name": "maxDate",
+      "type": "Date",
+      "description": "Maximum selectable date"
+    },
+    {
+      "part": "Calendar",
+      "name": "isDateDisabled",
+      "type": "(date: Date) => boolean",
+      "description": "Custom function to determine if a date is disabled"
+    },
+    {
+      "part": "Calendar",
+      "name": "disabled",
+      "type": "Matcher | Matcher[]",
+      "description": "Date matcher(s) to disable"
+    },
+    {
+      "part": "Calendar",
+      "name": "numberOfMonths",
+      "type": "number",
+      "default": "1",
+      "description": "Number of months to show side-by-side"
+    },
+    {
+      "part": "Calendar",
+      "name": "showOutsideDays",
+      "type": "boolean",
+      "default": "true",
+      "description": "Whether to show days from adjacent months"
+    },
+    {
+      "part": "Calendar",
+      "name": "showWeekNumber",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether to show ISO week numbers column"
+    },
+    {
+      "part": "Calendar",
+      "name": "timeZone",
+      "type": "string",
+      "description": "Custom IANA TimeZone identifier (e.g. 'UTC', 'America/New_York')"
+    },
+    {
+      "part": "Calendar",
+      "name": "fixedWeeks",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether to always render 6 calendar weeks/rows"
+    },
+    {
+      "part": "Calendar",
+      "name": "weekStartsOn",
+      "type": "(0 | 1 | 2 | 3 | 4 | 5 | 6)",
+      "default": "0",
+      "description": "First day of week: 0 (Sunday) to 6 (Saturday)"
+    },
+    {
+      "part": "Calendar",
+      "name": "captionLayout",
+      "type": "\"label\" | \"dropdown\" | \"dropdown-buttons\"",
+      "default": "\"label\"",
+      "description": "Caption layout type: 'label' (default), 'dropdown', or 'dropdown-buttons'"
+    },
+    {
+      "part": "Calendar",
+      "name": "fromYear",
+      "type": "number",
+      "description": "Earliest year for dropdown"
+    },
+    {
+      "part": "Calendar",
+      "name": "toYear",
+      "type": "number",
+      "description": "Latest year for dropdown"
+    },
+    {
+      "part": "Calendar",
+      "name": "fromDate",
+      "type": "Date",
+      "description": "Earliest date for navigation"
+    },
+    {
+      "part": "Calendar",
+      "name": "toDate",
+      "type": "Date",
+      "description": "Latest date for navigation"
+    },
+    {
+      "part": "Calendar",
+      "name": "month",
+      "type": "Date",
+      "description": "Controlled month view"
+    },
+    {
+      "part": "Calendar",
+      "name": "defaultMonth",
+      "type": "Date",
+      "description": "Default month view"
+    },
+    {
+      "part": "Calendar",
+      "name": "onMonthChange",
+      "type": "(month: Date) => void",
+      "description": "Callback when viewed month changes"
+    }
+  ],
+  "date-picker": [
+    {
+      "part": "DatePicker",
+      "name": "value",
+      "type": "Date | null",
+      "description": "The selected date (controlled)"
+    },
+    {
+      "part": "DatePicker",
+      "name": "defaultValue",
+      "type": "Date | null",
+      "default": "null",
+      "description": "The default selected date (uncontrolled)"
+    },
+    {
+      "part": "DatePicker",
+      "name": "onValueChange",
+      "type": "(date: Date | null) => void",
+      "description": "Callback fired when selected date changes"
+    },
+    {
+      "part": "DatePicker",
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"Select date...\"",
+      "description": "Placeholder text"
+    },
+    {
+      "part": "DatePicker",
+      "name": "minDate",
+      "type": "Date",
+      "description": "Minimum selectable date"
+    },
+    {
+      "part": "DatePicker",
+      "name": "maxDate",
+      "type": "Date",
+      "description": "Maximum selectable date"
+    },
+    {
+      "part": "DatePicker",
+      "name": "formatDate",
+      "type": "(date: Date | null) => string",
+      "description": "Custom date formatter"
+    },
+    {
+      "part": "DatePicker",
+      "name": "parseDate",
+      "type": "(str: string) => Date | null",
+      "description": "Custom date parser"
+    },
+    {
+      "part": "DatePicker",
+      "name": "clearable",
+      "type": "boolean",
+      "default": "true",
+      "description": "Whether to show a clear button when a date is selected"
+    },
+    {
+      "part": "DatePicker",
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Disabled state"
+    }
+  ],
+  "combobox": [
+    {
+      "part": "Combobox",
+      "name": "items",
+      "type": "T[]",
+      "description": "Items to filter, when you build the list from the parts."
+    },
+    {
+      "part": "Combobox",
+      "name": "options",
+      "type": "ComboboxOption[]",
+      "description": "Fixed list of options. Use this for a simple combobox without its own parts."
+    },
+    {
+      "part": "Combobox",
+      "name": "itemToStringValue",
+      "type": "(item: T) => string",
+      "description": "Text of an item, used for searching and for the field."
+    },
+    {
+      "part": "Combobox",
+      "name": "filterItem",
+      "type": "(item: T, query: string) => boolean",
+      "description": "Decides whether an item matches the search text."
+    },
+    {
+      "part": "Combobox",
+      "name": "autoHighlight",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether to automatically highlight the first matching item on query change"
+    },
+    {
+      "part": "Combobox",
+      "name": "open",
+      "type": "boolean",
+      "description": "Controlled open state"
+    },
+    {
+      "part": "Combobox",
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Initial open state"
+    },
+    {
+      "part": "Combobox",
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Callback when open state changes"
+    },
+    {
+      "part": "Combobox",
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"Search...\"",
+      "description": "Placeholder of the field, when you use options."
+    },
+    {
+      "part": "Combobox",
+      "name": "emptyText",
+      "type": "ReactNode",
+      "default": "\"No options found.\"",
+      "description": "Shown when nothing matches, when you use options."
+    },
+    {
+      "part": "Combobox",
+      "name": "clearable",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether selection can be cleared"
+    },
+    {
+      "part": "Combobox",
+      "name": "showClear",
+      "type": "boolean",
+      "default": "false",
+      "description": "Alias for clearable"
+    },
+    {
+      "part": "Combobox",
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "Show animated loading spinner"
+    },
+    {
+      "part": "Combobox",
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Disabled state"
+    },
+    {
+      "part": "Combobox",
+      "name": "multiple",
+      "type": "false | true",
+      "description": "Lets the person pick several items. The value is then an array."
+    },
+    {
+      "part": "Combobox",
+      "name": "value",
+      "type": "T | T[]",
+      "description": "Controlled active value"
+    },
+    {
+      "part": "Combobox",
+      "name": "defaultValue",
+      "type": "T | T[]",
+      "description": "Initial value for uncontrolled state"
+    },
+    {
+      "part": "Combobox",
+      "name": "onValueChange",
+      "type": "(value: T | undefined) => void | (value: T[]) => void",
+      "description": "Callback fired when selected value changes"
+    },
+    {
+      "part": "ComboboxInput",
+      "name": "showClear",
+      "type": "boolean",
+      "default": "false",
+      "description": "Inline clear button"
+    },
+    {
+      "part": "ComboboxInput",
+      "name": "clearable",
+      "type": "boolean",
+      "default": "false",
+      "description": "Alias for showClear"
+    },
+    {
+      "part": "ComboboxInput",
+      "name": "icon",
+      "type": "ReactNode",
+      "description": "Leading icon or addon"
+    },
+    {
+      "part": "ComboboxInput",
+      "name": "loading",
+      "type": "boolean",
+      "description": "Loading indicator"
+    },
+    {
+      "part": "ComboboxChip",
+      "name": "value",
+      "type": "T",
+      "description": "The selected item this chip stands for.",
+      "required": true
+    },
+    {
+      "part": "ComboboxChip",
+      "name": "disabled",
+      "type": "boolean",
+      "description": "Prevents interaction and dims the element."
+    },
+    {
+      "part": "ComboboxChip",
+      "name": "onRemove",
+      "type": "() => void",
+      "description": "Called when the chip is removed."
+    },
+    {
+      "part": "ComboboxChipsInput",
+      "name": "showClear",
+      "type": "boolean",
+      "description": "Inline clear button"
+    },
+    {
+      "part": "ComboboxChipsInput",
+      "name": "clearable",
+      "type": "boolean",
+      "description": "Alias for showClear"
+    },
+    {
+      "part": "ComboboxChipsInput",
+      "name": "icon",
+      "type": "ReactNode",
+      "description": "Leading icon or addon"
+    },
+    {
+      "part": "ComboboxChipsInput",
+      "name": "loading",
+      "type": "boolean",
+      "description": "Loading indicator"
+    },
+    {
+      "part": "ComboboxTrigger",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    },
+    {
+      "part": "ComboboxItem",
+      "name": "value",
+      "type": "T",
+      "description": "Item value",
+      "required": true
+    },
+    {
+      "part": "ComboboxItem",
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Disabled state for this option"
+    }
+  ],
+  "file-uploader": [
+    {
+      "part": "FileUploader",
+      "name": "accept",
+      "type": "string",
+      "description": "Comma-separated list of accepted file extensions or MIME types"
+    },
+    {
+      "part": "FileUploader",
+      "name": "maxSize",
+      "type": "number",
+      "description": "Maximum file size in bytes (e.g. 5 * 1024 * 1024 for 5MB)"
+    },
+    {
+      "part": "FileUploader",
+      "name": "multiple",
+      "type": "boolean",
+      "default": "false",
+      "description": "Allow multiple file selection"
+    },
+    {
+      "part": "FileUploader",
+      "name": "onFilesChange",
+      "type": "(files: File[]) => void",
+      "description": "Callback fired when files list changes"
+    },
+    {
+      "part": "FileUploader",
+      "name": "promptText",
+      "type": "ReactNode",
+      "default": "\"Drag & drop files here or click to browse\"",
+      "description": "Custom drag prompt"
+    },
+    {
+      "part": "FileUploader",
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Disabled state"
+    }
+  ],
+  "data-table": [
+    {
+      "part": "DataTable",
+      "name": "data",
+      "type": "T[]",
+      "default": "[]",
+      "description": "Rows to show.",
+      "required": true
+    },
+    {
+      "part": "DataTable",
+      "name": "columns",
+      "type": "DataTableColumn<T>[]",
+      "default": "[]",
+      "description": "Columns, each with an accessorKey, a header and optional sorting and cell renderer.",
+      "required": true
+    },
+    {
+      "part": "DataTable",
+      "name": "pageSize",
+      "type": "number",
+      "default": "10",
+      "description": "Rows per page."
+    },
+    {
+      "part": "DataTable",
+      "name": "searchable",
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows a search field above the table."
+    },
+    {
+      "part": "DataTable",
+      "name": "searchPlaceholder",
+      "type": "string",
+      "default": "\"Filter records...\"",
+      "description": "Placeholder of the search field."
+    },
+    {
+      "part": "DataTable",
+      "name": "selectable",
+      "type": "boolean",
+      "default": "false",
+      "description": "Adds a checkbox to each row."
+    },
+    {
+      "part": "DataTable",
+      "name": "getRowId",
+      "type": "(row: T, index: number) => string | number",
+      "description": "Returns a stable id for a row, so the selection survives new data."
+    },
+    {
+      "part": "DataTable",
+      "name": "onSelectionChange",
+      "type": "(selectedRows: T[]) => void",
+      "description": "Called with the selected rows."
+    },
+    {
+      "part": "DataTable",
+      "name": "emptyText",
+      "type": "ReactNode",
+      "default": "\"No records found.\"",
+      "description": "Shown when there are no rows."
+    },
+    {
+      "part": "DataTable",
+      "name": "caption",
+      "type": "string",
+      "description": "Table caption, read by screen readers."
+    }
+  ],
+  "checkbox": [
+    {
+      "part": "Checkbox",
+      "name": "checked",
+      "type": "boolean | \"indeterminate\"",
+      "description": "Whether it is checked. Set it together with onCheckedChange to control it yourself."
+    },
+    {
+      "part": "Checkbox",
+      "name": "defaultChecked",
+      "type": "boolean | \"indeterminate\"",
+      "default": "false",
+      "description": "The state it starts in."
+    },
+    {
+      "part": "Checkbox",
+      "name": "onCheckedChange",
+      "type": "(checked: boolean | \"indeterminate\") => void",
+      "description": "Called with the new state."
+    }
+  ],
+  "radio-group": [
+    {
+      "part": "RadioGroup",
+      "name": "value",
+      "type": "string",
+      "description": "The current value. Set it together with onValueChange to control it yourself."
+    },
+    {
+      "part": "RadioGroup",
+      "name": "defaultValue",
+      "type": "string",
+      "default": "\"\"",
+      "description": "The value it starts with."
+    },
+    {
+      "part": "RadioGroup",
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "description": "Called with the new value when it changes."
+    },
+    {
+      "part": "RadioGroup",
+      "name": "name",
+      "type": "string",
+      "description": "Name the value is submitted with in a form."
+    },
+    {
+      "part": "RadioGroup",
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Prevents interaction and dims the element."
+    },
+    {
+      "part": "RadioGroup",
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\"",
+      "default": "\"vertical\"",
+      "description": "Direction it is laid out in."
+    },
+    {
+      "part": "RadioGroupItem",
+      "name": "value",
+      "type": "string",
+      "description": "Value this option selects.",
+      "required": true
+    }
+  ],
+  "switch": [
+    {
+      "part": "Switch",
+      "name": "checked",
+      "type": "boolean",
+      "description": "Whether it is on. Set it together with onCheckedChange to control it yourself."
+    },
+    {
+      "part": "Switch",
+      "name": "defaultChecked",
+      "type": "boolean",
+      "default": "false",
+      "description": "The state it starts in."
+    },
+    {
+      "part": "Switch",
+      "name": "onCheckedChange",
+      "type": "(checked: boolean) => void",
+      "description": "Called with the new state."
+    }
+  ],
+  "slider": [
+    {
+      "part": "Slider",
+      "name": "value",
+      "type": "number",
+      "description": "The current value. Set it together with onValueChange to control it yourself."
+    },
+    {
+      "part": "Slider",
+      "name": "defaultValue",
+      "type": "number",
+      "default": "0",
+      "description": "The value it starts with."
+    },
+    {
+      "part": "Slider",
+      "name": "min",
+      "type": "number",
+      "default": "0",
+      "description": "Lowest value allowed."
+    },
+    {
+      "part": "Slider",
+      "name": "max",
+      "type": "number",
+      "default": "100",
+      "description": "Highest value allowed."
+    },
+    {
+      "part": "Slider",
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "description": "Amount the value changes by at a time."
+    },
+    {
+      "part": "Slider",
+      "name": "onValueChange",
+      "type": "(val: number) => void",
+      "description": "Called with the new value when it changes."
+    },
+    {
+      "part": "Slider",
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Prevents interaction and dims the element."
+    }
+  ],
+  "input-otp": [
+    {
+      "part": "InputOTP",
+      "name": "length",
+      "type": "number",
+      "default": "6",
+      "description": "Number of characters in the code."
+    },
+    {
+      "part": "InputOTP",
+      "name": "value",
+      "type": "string",
+      "description": "The current value. Set it together with onValueChange to control it yourself."
+    },
+    {
+      "part": "InputOTP",
+      "name": "defaultValue",
+      "type": "string",
+      "default": "\"\"",
+      "description": "The value it starts with."
+    },
+    {
+      "part": "InputOTP",
+      "name": "onValueChange",
+      "type": "(code: string) => void",
+      "description": "Called with the new value when it changes."
+    },
+    {
+      "part": "InputOTP",
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Prevents interaction and dims the element."
+    },
+    {
+      "part": "InputOTP",
+      "name": "autoFocus",
+      "type": "boolean",
+      "default": "false",
+      "description": "Focuses the first box when it appears."
+    }
+  ],
+  "number-input": [
+    {
+      "part": "NumberInput",
+      "name": "value",
+      "type": "number",
+      "description": "The current value. Set it together with onValueChange to control it yourself."
+    },
+    {
+      "part": "NumberInput",
+      "name": "defaultValue",
+      "type": "number",
+      "default": "0",
+      "description": "The value it starts with."
+    },
+    {
+      "part": "NumberInput",
+      "name": "min",
+      "type": "number",
+      "default": "-Infinity",
+      "description": "Lowest value allowed."
+    },
+    {
+      "part": "NumberInput",
+      "name": "max",
+      "type": "number",
+      "default": "Infinity",
+      "description": "Highest value allowed."
+    },
+    {
+      "part": "NumberInput",
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "description": "Amount the value changes by at a time."
+    },
+    {
+      "part": "NumberInput",
+      "name": "onValueChange",
+      "type": "(val: number) => void",
+      "description": "Called with the new value when it changes."
+    }
+  ],
+  "breadcrumb": [
+    {
+      "part": "BreadcrumbLink",
+      "name": "asChild",
+      "type": "boolean",
+      "default": "false",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    }
+  ],
+  "navigation-menu": [],
+  "menubar": [
+    {
+      "part": "MenubarItem",
+      "name": "disabled",
+      "type": "boolean",
+      "description": "Prevents interaction and dims the element."
+    }
+  ],
+  "pagination": [
+    {
+      "part": "PaginationLink",
+      "name": "isActive",
+      "type": "boolean",
+      "description": "Marks the current page."
+    }
+  ],
+  "stepper": [
+    {
+      "part": "Stepper",
+      "name": "currentStep",
+      "type": "number",
+      "description": "Number of the active step."
+    },
+    {
+      "part": "Stepper",
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\"",
+      "default": "\"horizontal\"",
+      "description": "Direction it is laid out in."
+    },
+    {
+      "part": "StepperItem",
+      "name": "step",
+      "type": "number",
+      "description": "Number of this step.",
+      "required": true
+    },
+    {
+      "part": "StepperItem",
+      "name": "completed",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the step as done."
+    },
+    {
+      "part": "StepperItem",
+      "name": "active",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the step as the current one."
+    }
+  ],
+  "command-palette": [
+    {
+      "part": "CommandPalette",
+      "name": "open",
+      "type": "boolean",
+      "description": "Whether it is open. Set it together with onOpenChange to control it yourself."
+    },
+    {
+      "part": "CommandPalette",
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Called when it opens or closes."
+    },
+    {
+      "part": "CommandPalette",
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"Type a command or search...\"",
+      "description": "Text shown while there is no value."
+    },
+    {
+      "part": "CommandItem",
+      "name": "onSelect",
+      "type": "() => void",
+      "description": "Called when the item is chosen by click or Enter."
+    },
+    {
+      "part": "CommandItem",
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Prevents interaction and dims the element."
+    }
+  ],
+  "alert-dialog": [
+    {
+      "part": "AlertDialog",
+      "name": "open",
+      "type": "boolean",
+      "description": "Whether it is open. Set it together with onOpenChange to control it yourself."
+    },
+    {
+      "part": "AlertDialog",
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether it starts open."
+    },
+    {
+      "part": "AlertDialog",
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Called when it opens or closes."
+    },
+    {
+      "part": "AlertDialogTrigger",
+      "name": "asChild",
+      "type": "boolean",
+      "default": "false",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    },
+    {
+      "part": "AlertDialogTrigger",
+      "name": "render",
+      "type": "ReactNode",
+      "description": "Element to use as the trigger, as an alternative to asChild."
+    },
+    {
+      "part": "AlertDialogContent",
+      "name": "size",
+      "type": "\"sm\" | \"default\"",
+      "default": "\"default\"",
+      "description": "Width of the dialog."
+    },
+    {
+      "part": "AlertDialogAction",
+      "name": "variant",
+      "type": "\"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"default\" | \"soft-destructive\"",
+      "default": "\"default\"",
+      "description": "Button style."
+    },
+    {
+      "part": "AlertDialogCancel",
+      "name": "variant",
+      "type": "\"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"default\" | \"soft-destructive\"",
+      "default": "\"outline\"",
+      "description": "Button style."
+    }
+  ],
+  "drawer": [
+    {
+      "part": "Drawer",
+      "name": "open",
+      "type": "boolean",
+      "description": "Whether it is open. Set it together with onOpenChange to control it yourself."
+    },
+    {
+      "part": "Drawer",
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether it starts open."
+    },
+    {
+      "part": "Drawer",
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Called when it opens or closes."
+    },
+    {
+      "part": "Drawer",
+      "name": "side",
+      "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+      "default": "\"right\"",
+      "description": "Edge of the screen it slides in from."
+    },
+    {
+      "part": "DrawerTrigger",
+      "name": "asChild",
+      "type": "boolean",
+      "default": "false",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    }
+  ],
+  "hover-card": [
+    {
+      "part": "HoverCard",
+      "name": "openDelay",
+      "type": "number",
+      "default": "200",
+      "description": "Milliseconds before it opens."
+    },
+    {
+      "part": "HoverCard",
+      "name": "closeDelay",
+      "type": "number",
+      "default": "300",
+      "description": "Milliseconds before it closes."
+    }
+  ],
+  "context-menu": [
+    {
+      "part": "ContextMenuItem",
+      "name": "disabled",
+      "type": "boolean",
+      "description": "Prevents interaction and dims the element."
+    }
+  ],
+  "progress": [
+    {
+      "part": "Progress",
+      "name": "value",
+      "type": "number",
+      "description": "Amount done. Leave it out while the amount is unknown."
+    },
+    {
+      "part": "Progress",
+      "name": "max",
+      "type": "number",
+      "default": "100",
+      "description": "Value that counts as complete."
+    }
+  ],
+  "avatar": [
+    {
+      "part": "Avatar",
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\" | \"2xl\"",
+      "description": "Diameter of the avatar."
+    },
+    {
+      "part": "Avatar",
+      "name": "shape",
+      "type": "\"rounded\" | \"square\" | \"circle\"",
+      "default": "\"circle\"",
+      "description": "Outline of the avatar."
+    },
+    {
+      "part": "Avatar",
+      "name": "bordered",
+      "type": "boolean",
+      "default": "false",
+      "description": "Adds a ring around the avatar."
+    },
+    {
+      "part": "AvatarImage",
+      "name": "onLoadingStatusChange",
+      "type": "(status: \"idle\" | \"loading\" | \"loaded\" | \"error\") => void",
+      "description": "Called when the image starts loading, loads or fails."
+    },
+    {
+      "part": "AvatarFallback",
+      "name": "delayMs",
+      "type": "number",
+      "description": "Milliseconds to wait before showing the fallback, to avoid a flash."
+    },
+    {
+      "part": "AvatarBadge",
+      "name": "status",
+      "type": "\"custom\" | \"online\" | \"offline\" | \"busy\" | \"away\" | \"verified\"",
+      "default": "\"online\"",
+      "description": "Status the dot stands for."
+    },
+    {
+      "part": "AvatarBadge",
+      "name": "position",
+      "type": "\"top-right\" | \"top-left\" | \"bottom-right\" | \"bottom-left\"",
+      "default": "\"bottom-right\"",
+      "description": "Corner the badge sits in."
+    },
+    {
+      "part": "AvatarBadge",
+      "name": "pulse",
+      "type": "boolean",
+      "default": "false",
+      "description": "Animates the badge."
+    },
+    {
+      "part": "AvatarGroup",
+      "name": "max",
+      "type": "number",
+      "description": "Avatars to show before the rest become a count."
+    },
+    {
+      "part": "AvatarGroup",
+      "name": "spacing",
+      "type": "\"tight\" | \"normal\" | \"loose\"",
+      "default": "\"normal\"",
+      "description": "How far the avatars overlap."
+    },
+    {
+      "part": "AvatarGroup",
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\" | \"2xl\"",
+      "default": "\"md\"",
+      "description": "Size of every avatar in the group."
+    },
+    {
+      "part": "AvatarGroup",
+      "name": "dir",
+      "type": "\"ltr\" | \"rtl\"",
+      "description": "Text direction."
+    }
+  ],
+  "collapsible": [
+    {
+      "part": "Collapsible",
+      "name": "open",
+      "type": "boolean",
+      "description": "Whether it is open. Set it together with onOpenChange to control it yourself."
+    },
+    {
+      "part": "Collapsible",
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether it starts open."
+    },
+    {
+      "part": "Collapsible",
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Called when it opens or closes."
+    },
+    {
+      "part": "Collapsible",
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Prevents interaction and dims the element."
+    },
+    {
+      "part": "CollapsibleTrigger",
+      "name": "asChild",
+      "type": "boolean",
+      "default": "false",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    }
+  ],
+  "timeline": [
+    {
+      "part": "TimelineItem",
+      "name": "active",
+      "type": "boolean",
+      "default": "false",
+      "description": "Highlights this item as the current one."
+    }
+  ],
+  "statistic": [
+    {
+      "part": "Statistic",
+      "name": "title",
+      "type": "ReactNode",
+      "description": "Name of the metric.",
+      "required": true
+    },
+    {
+      "part": "Statistic",
+      "name": "value",
+      "type": "ReactNode",
+      "description": "Value of the metric.",
+      "required": true
+    },
+    {
+      "part": "Statistic",
+      "name": "prefix",
+      "type": "ReactNode",
+      "description": "Shown before the value, like a currency sign."
+    },
+    {
+      "part": "Statistic",
+      "name": "suffix",
+      "type": "ReactNode",
+      "description": "Shown after the value, like a unit."
+    },
+    {
+      "part": "Statistic",
+      "name": "trend",
+      "type": "\"up\" | \"down\"",
+      "description": "Direction of the change."
+    },
+    {
+      "part": "Statistic",
+      "name": "trendValue",
+      "type": "string",
+      "description": "The change, and what it compares to."
+    }
+  ],
+  "tree-view": [
+    {
+      "part": "TreeView",
+      "name": "items",
+      "type": "TreeItemData[]",
+      "default": "[]",
+      "description": "Nodes, each with an id, a label and optional children.",
+      "required": true
+    },
+    {
+      "part": "TreeView",
+      "name": "onSelectNode",
+      "type": "(node: TreeItemData) => void",
+      "description": "Called with the node that was chosen."
+    }
+  ],
+  "alert": [
+    {
+      "part": "Alert",
+      "name": "variant",
+      "type": "\"destructive\" | \"default\"",
+      "default": "\"default\"",
+      "description": "Visual style."
+    }
+  ],
+  "aspect-ratio": [
+    {
+      "part": "AspectRatio",
+      "name": "ratio",
+      "type": "number",
+      "default": "16 / 9",
+      "description": "The desired aspect ratio (e.g., 16/9, 4/3, 1, 21/9). Default: 16 / 9 (1.7777777777777777)"
+    }
+  ],
+  "attachment": [
+    {
+      "part": "Attachment",
+      "name": "layout",
+      "type": "\"list\" | \"grid\"",
+      "default": "\"list\"",
+      "description": "Lays the items out in a list or a grid."
+    },
+    {
+      "part": "AttachmentItem",
+      "name": "elevated",
+      "type": "boolean",
+      "description": "Adds a soft shadow."
+    },
+    {
+      "part": "AttachmentItem",
+      "name": "variant",
+      "type": "\"default\" | \"pill\" | \"elevated\"",
+      "default": "\"default\"",
+      "description": "Visual style."
+    },
+    {
+      "part": "AttachmentItem",
+      "name": "loading",
+      "type": "boolean",
+      "description": "Marks the item as loading."
+    },
+    {
+      "part": "AttachmentIcon",
+      "name": "type",
+      "type": "\"code\" | \"image\" | \"pdf\" | \"video\" | \"audio\" | \"archive\" | \"document\" | \"file\" | \"spinner\"",
+      "default": "\"file\"",
+      "description": "File type the icon stands for."
+    },
+    {
+      "part": "AttachmentIcon",
+      "name": "spinner",
+      "type": "boolean",
+      "description": "Shows a spinner in place of the icon."
+    },
+    {
+      "part": "AttachmentName",
+      "name": "shimmer",
+      "type": "boolean",
+      "description": "Animates the text while the file loads."
+    },
+    {
+      "part": "AttachmentSize",
+      "name": "status",
+      "type": "\"uploading\" | \"processing\" | \"completed\" | \"error\"",
+      "description": "Upload state shown next to the size."
+    },
+    {
+      "part": "AttachmentSize",
+      "name": "shimmer",
+      "type": "boolean",
+      "description": "Animates the text while the file loads."
+    },
+    {
+      "part": "AttachmentStatus",
+      "name": "shimmer",
+      "type": "boolean",
+      "description": "Animates the text while the file loads."
+    },
+    {
+      "part": "AttachmentStatus",
+      "name": "variant",
+      "type": "\"success\" | \"warning\" | \"info\" | \"error\"",
+      "default": "\"info\"",
+      "description": "Meaning of the status text."
+    },
+    {
+      "part": "AttachmentProgress",
+      "name": "value",
+      "type": "number",
+      "default": "0",
+      "description": "Upload progress, from 0 to 100."
+    },
+    {
+      "part": "AttachmentPreview",
+      "name": "src",
+      "type": "string",
+      "description": "Image address."
+    },
+    {
+      "part": "AttachmentPreview",
+      "name": "alt",
+      "type": "string",
+      "default": "\"\"",
+      "description": "Text alternative of the image."
+    }
+  ],
+  "login-form": [
+    {
+      "part": "LoginForm",
+      "name": "title",
+      "type": "string",
+      "default": "\"Welcome back\"",
+      "description": "Heading text."
+    },
+    {
+      "part": "LoginForm",
+      "name": "description",
+      "type": "string",
+      "default": "\"Enter your credentials to access your account\"",
+      "description": "Text under the heading."
+    },
+    {
+      "part": "LoginForm",
+      "name": "socialProviders",
+      "type": "SocialProvider[]",
+      "description": "Sign-in providers to show as buttons."
+    },
+    {
+      "part": "LoginForm",
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a loading state and blocks submitting."
+    },
+    {
+      "part": "LoginForm",
+      "name": "error",
+      "type": "string",
+      "description": "Error message shown to the person."
+    },
+    {
+      "part": "LoginForm",
+      "name": "forgotPasswordHref",
+      "type": "string",
+      "default": "\"#forgot-password\"",
+      "description": "Link to the password reset page."
+    },
+    {
+      "part": "LoginForm",
+      "name": "registerHref",
+      "type": "string",
+      "default": "\"#register\"",
+      "description": "Link to the registration page."
+    },
+    {
+      "part": "LoginForm",
+      "name": "onSubmit",
+      "type": "(data: { email: string; password: string; rememberMe: boolean; }) => void",
+      "description": "Called with the entered data."
+    },
+    {
+      "part": "LoginForm",
+      "name": "onSocialLogin",
+      "type": "(providerId: string) => void",
+      "description": "Called with the provider id when one of its buttons is pressed."
+    },
+    {
+      "part": "LoginForm",
+      "name": "onForgotPasswordClick",
+      "type": "() => void",
+      "description": "Called when the password reset link is pressed, instead of following it."
+    },
+    {
+      "part": "LoginForm",
+      "name": "onRegisterClick",
+      "type": "() => void",
+      "description": "Called when the registration link is pressed, instead of following it."
+    }
+  ],
+  "register-form": [
+    {
+      "part": "RegisterForm",
+      "name": "title",
+      "type": "string",
+      "default": "\"Create an account\"",
+      "description": "Heading text."
+    },
+    {
+      "part": "RegisterForm",
+      "name": "description",
+      "type": "string",
+      "default": "\"It takes a name, an email address and a password.\"",
+      "description": "Text under the heading."
+    },
+    {
+      "part": "RegisterForm",
+      "name": "socialProviders",
+      "type": "SocialProvider[]",
+      "description": "Sign-in providers to show as buttons."
+    },
+    {
+      "part": "RegisterForm",
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a loading state and blocks submitting."
+    },
+    {
+      "part": "RegisterForm",
+      "name": "error",
+      "type": "string",
+      "description": "Error message shown to the person."
+    },
+    {
+      "part": "RegisterForm",
+      "name": "loginHref",
+      "type": "string",
+      "default": "\"#login\"",
+      "description": "Link to the login page."
+    },
+    {
+      "part": "RegisterForm",
+      "name": "termsHref",
+      "type": "string",
+      "default": "\"#terms\"",
+      "description": "Link to the terms of service."
+    },
+    {
+      "part": "RegisterForm",
+      "name": "privacyHref",
+      "type": "string",
+      "default": "\"#privacy\"",
+      "description": "Link to the privacy policy."
+    },
+    {
+      "part": "RegisterForm",
+      "name": "onSubmit",
+      "type": "(data: { name: string; email: string; password: string }) => void",
+      "description": "Called with the entered data."
+    },
+    {
+      "part": "RegisterForm",
+      "name": "onSocialLogin",
+      "type": "(providerId: string) => void",
+      "description": "Called with the provider id when one of its buttons is pressed."
+    },
+    {
+      "part": "RegisterForm",
+      "name": "onLoginClick",
+      "type": "() => void",
+      "description": "Called when the login link is pressed, instead of following it."
+    }
+  ],
+  "forgot-password-form": [
+    {
+      "part": "ForgotPasswordForm",
+      "name": "title",
+      "type": "string",
+      "default": "\"Reset your password\"",
+      "description": "Heading text."
+    },
+    {
+      "part": "ForgotPasswordForm",
+      "name": "description",
+      "type": "string",
+      "default": "\"Enter your email address and we will send you password reset instructions.\"",
+      "description": "Text under the heading."
+    },
+    {
+      "part": "ForgotPasswordForm",
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a loading state and blocks submitting."
+    },
+    {
+      "part": "ForgotPasswordForm",
+      "name": "success",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the confirmation that the email was sent."
+    },
+    {
+      "part": "ForgotPasswordForm",
+      "name": "error",
+      "type": "string",
+      "description": "Error message shown to the person."
+    },
+    {
+      "part": "ForgotPasswordForm",
+      "name": "loginHref",
+      "type": "string",
+      "default": "\"#login\"",
+      "description": "Link to the login page."
+    },
+    {
+      "part": "ForgotPasswordForm",
+      "name": "onSubmit",
+      "type": "(email: string) => void",
+      "description": "Called with the entered email address."
+    },
+    {
+      "part": "ForgotPasswordForm",
+      "name": "onLoginClick",
+      "type": "() => void",
+      "description": "Called when the login link is pressed, instead of following it."
+    }
+  ],
+  "otp-verification": [
+    {
+      "part": "OTPVerification",
+      "name": "title",
+      "type": "string",
+      "default": "\"Two-Factor Authentication\"",
+      "description": "Heading text."
+    },
+    {
+      "part": "OTPVerification",
+      "name": "description",
+      "type": "string",
+      "default": "`Enter the ${ length}-digit code sent to your device`",
+      "description": "Text under the heading."
+    },
+    {
+      "part": "OTPVerification",
+      "name": "recipient",
+      "type": "string",
+      "description": "Address or number the code was sent to."
+    },
+    {
+      "part": "OTPVerification",
+      "name": "length",
+      "type": "number",
+      "default": "6",
+      "description": "Number of digits in the code."
+    },
+    {
+      "part": "OTPVerification",
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a loading state and blocks submitting."
+    },
+    {
+      "part": "OTPVerification",
+      "name": "error",
+      "type": "string",
+      "description": "Error message shown to the person."
+    },
+    {
+      "part": "OTPVerification",
+      "name": "onVerify",
+      "type": "(otp: string) => void",
+      "description": "Called with the complete code."
+    },
+    {
+      "part": "OTPVerification",
+      "name": "onResend",
+      "type": "() => void",
+      "description": "Called when the person asks for a new code."
+    }
+  ],
+  "dashboard-shell": [
+    {
+      "part": "DashboardShell",
+      "name": "brand",
+      "type": "ReactNode",
+      "default": "\"SoraUI\"",
+      "description": "Logo or product name."
+    },
+    {
+      "part": "DashboardShell",
+      "name": "navigation",
+      "type": "NavigationItem[]",
+      "description": "Sidebar items.",
+      "required": true
+    },
+    {
+      "part": "DashboardShell",
+      "name": "user",
+      "type": "{ name: string; email: string; avatar?: string; }",
+      "default": "{ name: \"Alex Johnson\", email: \"alex@example.com\" }",
+      "description": "Person shown in the account menu."
+    },
+    {
+      "part": "DashboardShell",
+      "name": "breadcrumbs",
+      "type": "ReactNode",
+      "description": "Shown at the start of the top bar."
+    },
+    {
+      "part": "DashboardShell",
+      "name": "topbarActions",
+      "type": "ReactNode",
+      "description": "Shown at the end of the top bar."
+    },
+    {
+      "part": "DashboardShell",
+      "name": "onNavigate",
+      "type": "(item: NavigationItem) => void",
+      "description": "Called with the item that was chosen in the sidebar."
+    },
+    {
+      "part": "DashboardShell",
+      "name": "onLogout",
+      "type": "() => void",
+      "description": "Called when the person logs out."
+    }
+  ],
+  "metric-grid": [
+    {
+      "part": "MetricGrid",
+      "name": "items",
+      "type": "MetricItem[]",
+      "description": "Metrics to show.",
+      "required": true
+    },
+    {
+      "part": "MetricGrid",
+      "name": "columns",
+      "type": "1 | 2 | 3 | 4",
+      "default": "4",
+      "description": "Number of columns on wide screens."
+    }
+  ],
+  "data-table-block": [
+    {
+      "part": "DataTableBlock",
+      "name": "title",
+      "type": "string",
+      "default": "\"Data Management\"",
+      "description": "Heading text."
+    },
+    {
+      "part": "DataTableBlock",
+      "name": "description",
+      "type": "string",
+      "description": "Text under the heading."
+    },
+    {
+      "part": "DataTableBlock",
+      "name": "columns",
+      "type": "DataTableColumn<TData>[]",
+      "description": "Columns, as in DataTable.",
+      "required": true
+    },
+    {
+      "part": "DataTableBlock",
+      "name": "data",
+      "type": "TData[]",
+      "description": "Rows of the current page.",
+      "required": true
+    },
+    {
+      "part": "DataTableBlock",
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a loading state and blocks submitting."
+    },
+    {
+      "part": "DataTableBlock",
+      "name": "totalCount",
+      "type": "number",
+      "default": "data.length",
+      "description": "Rows on all pages together."
+    },
+    {
+      "part": "DataTableBlock",
+      "name": "page",
+      "type": "number",
+      "default": "1",
+      "description": "Current page, starting at 1."
+    },
+    {
+      "part": "DataTableBlock",
+      "name": "pageSize",
+      "type": "number",
+      "default": "10",
+      "description": "Rows per page."
+    },
+    {
+      "part": "DataTableBlock",
+      "name": "onPageChange",
+      "type": "(page: number) => void",
+      "description": "Called with the page the person moves to."
+    },
+    {
+      "part": "DataTableBlock",
+      "name": "onSearch",
+      "type": "(query: string) => void",
+      "description": "Called with the search text."
+    },
+    {
+      "part": "DataTableBlock",
+      "name": "onSelectionChange",
+      "type": "(selectedRows: TData[]) => void",
+      "description": "Called with the selected rows."
+    },
+    {
+      "part": "DataTableBlock",
+      "name": "onBulkDelete",
+      "type": "(selectedRows: TData[]) => void",
+      "description": "Called with the selected rows when Delete is pressed."
+    },
+    {
+      "part": "DataTableBlock",
+      "name": "onExport",
+      "type": "() => void",
+      "description": "Called when Export is pressed."
+    }
+  ],
+  "hero-section": [
+    {
+      "part": "HeroSection",
+      "name": "badge",
+      "type": "{ text: string; href?: string; }",
+      "description": "Short line above the title, with an optional link."
+    },
+    {
+      "part": "HeroSection",
+      "name": "title",
+      "type": "ReactNode",
+      "description": "Headline.",
+      "required": true
+    },
+    {
+      "part": "HeroSection",
+      "name": "description",
+      "type": "ReactNode",
+      "description": "Text under the headline.",
+      "required": true
+    },
+    {
+      "part": "HeroSection",
+      "name": "primaryCta",
+      "type": "{ label: string; href?: string; onClick?: () => void; }",
+      "default": "{ label: \"Get Started\" }",
+      "description": "Main action."
+    },
+    {
+      "part": "HeroSection",
+      "name": "secondaryCta",
+      "type": "{ label: string; href?: string; onClick?: () => void; }",
+      "default": "{ label: \"Documentation\" }",
+      "description": "Second action."
+    },
+    {
+      "part": "HeroSection",
+      "name": "preview",
+      "type": "ReactNode",
+      "description": "Screenshot or live example below the actions."
+    }
+  ],
+  "feature-grid": [
+    {
+      "part": "FeatureGrid",
+      "name": "badge",
+      "type": "string",
+      "description": "Short line above the title."
+    },
+    {
+      "part": "FeatureGrid",
+      "name": "title",
+      "type": "string",
+      "description": "Heading text.",
+      "required": true
+    },
+    {
+      "part": "FeatureGrid",
+      "name": "description",
+      "type": "string",
+      "description": "Text under the heading."
+    },
+    {
+      "part": "FeatureGrid",
+      "name": "features",
+      "type": "FeatureItem[]",
+      "description": "Features to show.",
+      "required": true
+    },
+    {
+      "part": "FeatureGrid",
+      "name": "columns",
+      "type": "2 | 3 | 4",
+      "default": "3",
+      "description": "Number of columns on wide screens."
+    }
+  ],
+  "pricing-table": [
+    {
+      "part": "PricingTable",
+      "name": "title",
+      "type": "string",
+      "default": "\"Simple, transparent pricing\"",
+      "description": "Heading text."
+    },
+    {
+      "part": "PricingTable",
+      "name": "description",
+      "type": "string",
+      "default": "\"Change or cancel your plan at any time.\"",
+      "description": "Text under the heading."
+    },
+    {
+      "part": "PricingTable",
+      "name": "plans",
+      "type": "PricingPlan[]",
+      "description": "Plans to compare.",
+      "required": true
+    },
+    {
+      "part": "PricingTable",
+      "name": "billingInterval",
+      "type": "\"monthly\" | \"annual\"",
+      "description": "Interval the prices are shown for. Leave it out to let the table keep track."
+    },
+    {
+      "part": "PricingTable",
+      "name": "annualDiscountBadge",
+      "type": "string",
+      "description": "Text next to the annual option."
+    },
+    {
+      "part": "PricingTable",
+      "name": "onBillingIntervalChange",
+      "type": "(interval: \"monthly\" | \"annual\") => void",
+      "description": "Called when the person switches the interval."
+    },
+    {
+      "part": "PricingTable",
+      "name": "onSelectPlan",
+      "type": "(plan: PricingPlan) => void",
+      "description": "Called with the plan that was chosen."
+    }
+  ],
+  "faq-section": [
+    {
+      "part": "FAQSection",
+      "name": "title",
+      "type": "string",
+      "default": "\"Frequently asked questions\"",
+      "description": "Heading text."
+    },
+    {
+      "part": "FAQSection",
+      "name": "description",
+      "type": "string",
+      "description": "Text under the heading."
+    },
+    {
+      "part": "FAQSection",
+      "name": "items",
+      "type": "FAQItem[]",
+      "description": "Questions with their answers.",
+      "required": true
+    }
+  ],
+  "footer-section": [
+    {
+      "part": "FooterSection",
+      "name": "brand",
+      "type": "ReactNode",
+      "default": "\"SoraUI\"",
+      "description": "Logo or product name."
+    },
+    {
+      "part": "FooterSection",
+      "name": "description",
+      "type": "string",
+      "description": "Text under the heading."
+    },
+    {
+      "part": "FooterSection",
+      "name": "columns",
+      "type": "FooterColumn[]",
+      "description": "Columns of links.",
+      "required": true
+    },
+    {
+      "part": "FooterSection",
+      "name": "newsletter",
+      "type": "{ title?: string; description?: string; placeholder?: string; buttonText?: string; }",
+      "description": "Texts of the newsletter form."
+    },
+    {
+      "part": "FooterSection",
+      "name": "copyright",
+      "type": "string",
+      "default": "`© ${ new Date().getFullYear()} SoraUI. All rights reserved.`",
+      "description": "Copyright line."
+    },
+    {
+      "part": "FooterSection",
+      "name": "onNewsletterSubmit",
+      "type": "(email: string) => void",
+      "description": "Called with the entered email address."
+    }
+  ],
+  "multi-step-wizard": [
+    {
+      "part": "MultiStepWizard",
+      "name": "steps",
+      "type": "WizardStep[]",
+      "description": "Steps, each with a title and its content.",
+      "required": true
+    },
+    {
+      "part": "MultiStepWizard",
+      "name": "currentStep",
+      "type": "number",
+      "description": "Index of the active step, starting at 0. Set it together with onStepChange to control it yourself."
+    },
+    {
+      "part": "MultiStepWizard",
+      "name": "onStepChange",
+      "type": "(stepIndex: number) => void",
+      "description": "Called with the index of the step the person moves to."
+    },
+    {
+      "part": "MultiStepWizard",
+      "name": "onComplete",
+      "type": "() => void",
+      "description": "Called when the last step is finished."
+    },
+    {
+      "part": "MultiStepWizard",
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a loading state and blocks submitting."
+    }
+  ],
+  "settings-form": [
+    {
+      "part": "SettingsForm",
+      "name": "initialData",
+      "type": "{ name?: string; email?: string; avatar?: string; emailNotifications?: boolean; marketingEmails?: boolean; twoFactorAuth?: boolean; }",
+      "default": "{ name: \"Jane Doe\", email: \"jane@example.com\", emailNotifications: true, marketingEmails: false, twoFactorAuth: true }",
+      "description": "Values the form starts with."
+    },
+    {
+      "part": "SettingsForm",
+      "name": "onSave",
+      "type": "(data: Record<string, any>) => void",
+      "description": "Called with the changed settings."
+    },
+    {
+      "part": "SettingsForm",
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a loading state and blocks submitting."
+    }
+  ]
+}

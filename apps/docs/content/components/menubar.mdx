@@ -1,6 +1,155 @@
 ---
-title: Menubar
-description: Desktop application menubar.
+title: "Menubar"
+description: "A horizontal menu bar with dropdown menus, like the one in desktop apps."
 ---
+
 # Menubar
-Desktop style top menubar with keyboard roving focus.
+
+A horizontal menu bar with dropdown menus, like the one in desktop apps.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add menubar
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import {
+  Menubar,
+  MenubarMenu,
+  MenubarTrigger,
+  MenubarContent,
+  MenubarItem,
+  MenubarSeparator,
+} from "@soraui/react";
+
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>New file</MenubarItem>
+      <MenubarItem>Open recent</MenubarItem>
+      <MenubarSeparator />
+      <MenubarItem>Print</MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+## Composition
+
+```text
+Menubar
+└── MenubarMenu
+    ├── MenubarTrigger
+    └── MenubarContent
+        ├── MenubarItem
+        └── MenubarSeparator
+```
+
+## Examples
+
+### Desktop Menubar
+
+```tsx
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarTrigger,
+} from "@soraui/react";
+
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>New file</MenubarItem>
+      <MenubarItem>Open recent</MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+  <MenubarMenu>
+    <MenubarTrigger>Edit</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>Undo</MenubarItem>
+      <MenubarItem>Redo</MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+### Icons and separator
+
+```tsx
+import { FilePlus, Folder, Save } from "lucide-react";
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarTrigger,
+} from "@soraui/react";
+
+export default function MenubarIconsExample() {
+  return (
+    <Menubar>
+      <MenubarMenu>
+        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>
+            <FilePlus size={16} /> New file
+          </MenubarItem>
+          <MenubarItem>
+            <Folder size={16} /> Open folder
+          </MenubarItem>
+          <MenubarSeparator />
+          <MenubarItem>
+            <Save size={16} /> Save
+          </MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  );
+}
+```
+
+### Disabled item
+
+```tsx
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarTrigger,
+} from "@soraui/react";
+
+export default function MenubarDisabledExample() {
+  return (
+    <Menubar>
+      <MenubarMenu>
+        <MenubarTrigger>Edit</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>Undo</MenubarItem>
+          <MenubarItem disabled>Redo</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  );
+}
+```
+
+## API reference
+
+### MenubarItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disabled` | `boolean` | None | Prevents interaction and dims the element. |

@@ -121,7 +121,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
               type="button"
               className={`docs-codeblock-copy${copied ? " ok" : ""}`}
               onClick={copy}
-              title={copied ? "Copied!" : "Copy code"}
+              title={copied ? "Copied" : "Copy code"}
               aria-label={copied ? "Copied" : "Copy"}
             >
               {copied ? <Check size={13} /> : <Copy size={13} />}

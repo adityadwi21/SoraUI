@@ -26,4 +26,15 @@ describe("RadioGroup Component & A11y", () => {
     expect(opt1).not.toBeChecked();
     expect(handleChange).toHaveBeenCalledWith("opt2");
   });
+
+  it("puts style on the visible item, like className", () => {
+    render(
+      <RadioGroup aria-label="Plan">
+        <RadioGroupItem value="a" className="card" style={{ padding: "1px" }}>
+          A
+        </RadioGroupItem>
+      </RadioGroup>,
+    );
+    expect(document.querySelector(".card")).toHaveStyle({ padding: "1px" });
+  });
 });

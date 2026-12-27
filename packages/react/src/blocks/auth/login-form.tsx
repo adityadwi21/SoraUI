@@ -124,7 +124,6 @@ export function LoginForm({
                 style={{
                   fontSize: "var(--sora-text-xs, 0.75rem)",
                   color: "var(--ui-muted-foreground, #71717a)",
-                  textTransform: "uppercase",
                 }}
               >
                 or continue with email

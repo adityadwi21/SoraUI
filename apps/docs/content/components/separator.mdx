@@ -1,18 +1,141 @@
+---
+title: "Separator"
+description: "Visual horizontal or vertical divider, semantic or decorative."
+---
+
 # Separator
 
-Visual divider between elements, horizontal or vertical.
+Visual horizontal or vertical divider, semantic or decorative.
 
-## Import
-```tsx
-import { Separator } from '@soraui/react';
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add separator
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
+
 ```tsx
-<Separator orientation="horizontal" />
-<Separator orientation="vertical" />
+import { Separator } from "@soraui/react";
+
+<div>
+  <p>Kemayoran station</p>
+  <Separator />
+  <p>Reports every 10 minutes</p>
+</div>
 ```
 
-## Props
-- `orientation`: `'horizontal' | 'vertical'` (default: `'horizontal'`)
-- `decorative`: `boolean` (default: `true`)
+## Examples
+
+### Horizontal and Vertical Separators
+
+```tsx
+import { Separator, Typography } from "@soraui/react";
+
+<div style={{ width: "100%", maxWidth: "320px" }}>
+  <Typography variant="body">Kemayoran station</Typography>
+  <Typography variant="muted">Reports every 10 minutes</Typography>
+  <Separator style={{ margin: "1rem 0" }} />
+  <div
+    style={{
+      display: "flex",
+      alignItems: "center",
+      gap: "0.75rem",
+      height: "20px",
+      fontSize: "0.875rem",
+    }}
+  >
+    <span>Readings</span>
+    <Separator orientation="vertical" />
+    <span>Alerts</span>
+    <Separator orientation="vertical" />
+    <span>Settings</span>
+  </div>
+</div>
+```
+
+### Menu
+
+Vertical separators between short descriptions.
+
+```tsx
+import { Separator, Typography } from "@soraui/react";
+
+export default function SeparatorMenuExample() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        gap: "1rem",
+        height: "2.75rem",
+        fontSize: "0.875rem",
+      }}
+    >
+      <div>
+        <div style={{ fontWeight: 500 }}>Account</div>
+        <Typography variant="muted">Name, email</Typography>
+      </div>
+      <Separator orientation="vertical" />
+      <div>
+        <div style={{ fontWeight: 500 }}>Security</div>
+        <Typography variant="muted">Password, 2FA</Typography>
+      </div>
+    </div>
+  );
+}
+```
+
+### List
+
+```tsx
+import { Separator } from "@soraui/react";
+
+export default function SeparatorListExample() {
+  return (
+    <dl
+      style={{
+        display: "grid",
+        gap: "0.5rem",
+        margin: 0,
+        width: "100%",
+        maxWidth: "320px",
+        fontSize: "0.875rem",
+      }}
+    >
+      <div style={{ display: "flex", justifyContent: "space-between" }}>
+        <dt>Subtotal</dt>
+        <dd style={{ margin: 0 }}>Rp240.000</dd>
+      </div>
+      <Separator />
+      <div style={{ display: "flex", justifyContent: "space-between" }}>
+        <dt>Shipping</dt>
+        <dd style={{ margin: 0 }}>Rp18.000</dd>
+      </div>
+      <Separator />
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          fontWeight: 500,
+        }}
+      >
+        <dt>Total</dt>
+        <dd style={{ margin: 0 }}>Rp258.000</dd>
+      </div>
+    </dl>
+  );
+}
+```
+
+## API reference
+
+### Separator
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"vertical" \| "horizontal"` | `"horizontal"` | Direction it is laid out in. |
+| `decorative` | `boolean` | `true` | Hides the line from screen readers. Turn it off when the line separates meaning. |

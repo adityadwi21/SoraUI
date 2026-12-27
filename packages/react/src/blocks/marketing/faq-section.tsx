@@ -15,7 +15,7 @@ export interface FAQSectionProps {
 
 export function FAQSection({
   title = "Frequently asked questions",
-  description = "Everything you need to know about SoraUI components and tokens.",
+  description,
   items,
   className,
 }: FAQSectionProps) {
@@ -32,7 +32,7 @@ export function FAQSection({
         <h2
           style={{
             fontSize: "clamp(1.75rem, 3vw, 2.25rem)",
-            fontWeight: 700,
+            fontWeight: 600,
             color: "var(--ui-foreground, #0c1a2b)",
             margin: "0 0 0.75rem 0",
           }}

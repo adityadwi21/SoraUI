@@ -1,6 +1,143 @@
 ---
-title: Hover Card
-description: Floating card popup on hover.
+title: "Hover Card"
+description: "For sighted users to preview rich content available behind an anchor or handle."
 ---
+
 # Hover Card
-Preview card on hover with configurable delays.
+
+For sighted users to preview rich content available behind an anchor or handle.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add hover-card
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import {
+  HoverCard,
+  HoverCardTrigger,
+  HoverCardContent,
+} from "@soraui/react";
+
+<HoverCard>
+  <HoverCardTrigger>@soraui/react</HoverCardTrigger>
+  <HoverCardContent>47 React components styled with CSS variables.</HoverCardContent>
+</HoverCard>
+```
+
+## Composition
+
+```text
+HoverCard
+├── HoverCardTrigger
+└── HoverCardContent
+```
+
+## Examples
+
+### User Card Preview
+
+```tsx
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@soraui/react";
+
+<HoverCard>
+  <HoverCardTrigger>
+    <span style={{ color: "var(--ui-primary)", cursor: "pointer" }}>
+      @soraui/react
+    </span>
+  </HoverCardTrigger>
+  <HoverCardContent style={{ padding: "1rem", width: "280px" }}>
+    <div style={{ fontWeight: 500, marginBottom: "0.25rem" }}>@soraui/react</div>
+    <p
+      style={{
+        margin: 0,
+        fontSize: "0.875rem",
+        color: "var(--ui-muted-foreground)",
+      }}
+    >
+      47 React components styled with CSS variables. MIT licensed.
+    </p>
+  </HoverCardContent>
+</HoverCard>
+```
+
+### Profile
+
+```tsx
+import {
+  Avatar,
+  AvatarFallback,
+  Button,
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+  Typography,
+} from "@soraui/react";
+
+export default function HoverCardProfileExample() {
+  return (
+    <HoverCard>
+      <HoverCardTrigger>
+        <Button variant="link">@rina</Button>
+      </HoverCardTrigger>
+      <HoverCardContent style={{ padding: "1rem", width: "280px" }}>
+        <div style={{ display: "flex", gap: "0.75rem" }}>
+          <Avatar>
+            <AvatarFallback>RW</AvatarFallback>
+          </Avatar>
+          <div>
+            <div style={{ fontWeight: 500, fontSize: "0.875rem" }}>
+              Rina Wulandari
+            </div>
+            <Typography variant="muted">
+              Roasts coffee in Bandung. Joined in May 2024.
+            </Typography>
+          </div>
+        </div>
+      </HoverCardContent>
+    </HoverCard>
+  );
+}
+```
+
+### Delays
+
+`openDelay` and `closeDelay` are in milliseconds.
+
+```tsx
+import {
+  Button,
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@soraui/react";
+
+export default function HoverCardDelayExample() {
+  return (
+    <HoverCard openDelay={0} closeDelay={100}>
+      <HoverCardTrigger>
+        <Button variant="outline">Opens at once</Button>
+      </HoverCardTrigger>
+      <HoverCardContent style={{ padding: "1rem" }}>
+        No waiting.
+      </HoverCardContent>
+    </HoverCard>
+  );
+}
+```
+
+## API reference
+
+### HoverCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `openDelay` | `number` | `200` | Milliseconds before it opens. |
+| `closeDelay` | `number` | `300` | Milliseconds before it closes. |

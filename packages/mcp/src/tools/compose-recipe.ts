@@ -18,8 +18,8 @@ export function handleComposeRecipe(params: {
       return {
         recipeVersion: "1.0",
         pattern: "auth_flow",
-        theme: theme ?? "sky",
-        mode: mode ?? "light",
+        theme,
+        mode,
         requiredComponents: [
           "card",
           "input",
@@ -32,24 +32,24 @@ export function handleComposeRecipe(params: {
         generatedCode: `'use client';
 
 import React from 'react';
-import { ThemeProvider, ThemeScope, LoginForm, Card, CardContent } from '@soraui/react';
+import { ThemeProvider, LoginForm } from '@soraui/react';
 import '@soraui/react/styles';
+import '@soraui/core/theme/presets/${theme}.css';
 
 export default function AuthPage() {
-  const handleLogin = async (data: { email: string; password?: string }) => {
-    // Consumer implementation: Call authentication API / OAuth provider
-    console.log('Login submitted:', data);
+  const handleLogin = async (data: { email: string; password: string; rememberMe: boolean }) => {
+    // Call your authentication API here.
+    console.log('Login submitted:', data.email);
   };
 
   return (
-    <ThemeProvider defaultTheme="${theme ?? "sky"}" defaultMode="${mode ?? "light"}">
-      <main className="sora-auth-container" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
-        <ThemeScope theme="${theme ?? "sky"}">
-          <LoginForm
-            onSubmit={handleLogin}
-            onForgotPassword={() => console.log('Navigate to forgot password')}
-          />
-        </ThemeScope>
+    <ThemeProvider defaultTheme="${theme}" defaultMode="${mode}">
+      <main style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
+        <LoginForm
+          onSubmit={handleLogin}
+          forgotPasswordHref="/forgot-password"
+          registerHref="/register"
+        />
       </main>
     </ThemeProvider>
   );
@@ -61,8 +61,8 @@ export default function AuthPage() {
       return {
         recipeVersion: "1.0",
         pattern: "dashboard",
-        theme: theme ?? "sky",
-        mode: mode ?? "light",
+        theme,
+        mode,
         requiredComponents: [
           "button",
           "avatar",
@@ -82,25 +82,44 @@ import {
   DashboardShell,
   MetricGrid,
   DataTableBlock,
+  type MetricItem,
 } from '@soraui/react';
 import '@soraui/react/styles';
+import '@soraui/core/theme/presets/${theme}.css';
 
 export default function DashboardPage() {
-  const metrics = [
-    { title: 'Total Revenue', value: '$45,231.89', trend: { value: '+20.1%', isPositive: true } },
-    { title: 'Subscriptions', value: '+2,350', trend: { value: '+180.1%', isPositive: true } },
-    { title: 'Active Now', value: '+573', trend: { value: '+19%', isPositive: true } },
+  // Replace these examples with your own data.
+  const metrics: MetricItem[] = [
+    { label: 'Orders', value: 128, trend: { value: '12%', direction: 'up' }, comparison: 'vs last week' },
+    { label: 'Returns', value: 6, trend: { value: '3%', direction: 'down' }, comparison: 'vs last week' },
+  ];
+  const orders = [
+    { id: '1042', customer: 'Rina Sari', status: 'Paid' },
+    { id: '1043', customer: 'Bayu Pratama', status: 'Waiting for payment' },
   ];
 
   return (
-    <ThemeProvider defaultTheme="${theme ?? "sky"}" defaultMode="${mode ?? "light"}">
+    <ThemeProvider defaultTheme="${theme}" defaultMode="${mode}">
       <DashboardShell
-        user={{ name: 'Alex Rivera', email: 'alex@example.com', role: 'Administrator' }}
+        brand="Shop"
+        navigation={[
+          { id: 'orders', label: 'Orders', active: true },
+          { id: 'settings', label: 'Settings' },
+        ]}
+        user={{ name: 'Rina Sari', email: 'rina@example.com' }}
         onLogout={() => console.log('User logged out')}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          <MetricGrid metrics={metrics} />
-          <DataTableBlock />
+          <MetricGrid items={metrics} columns={2} />
+          <DataTableBlock
+            title="Orders"
+            columns={[
+              { accessorKey: 'id', header: 'Number' },
+              { accessorKey: 'customer', header: 'Customer' },
+              { accessorKey: 'status', header: 'Status' },
+            ]}
+            data={orders}
+          />
         </div>
       </DashboardShell>
     </ThemeProvider>
@@ -113,8 +132,8 @@ export default function DashboardPage() {
       return {
         recipeVersion: "1.0",
         pattern: "saas_landing",
-        theme: theme ?? "sky",
-        mode: mode ?? "light",
+        theme,
+        mode,
         requiredComponents: [
           "button",
           "badge",
@@ -143,23 +162,45 @@ import {
   FooterSection,
 } from '@soraui/react';
 import '@soraui/react/styles';
+import '@soraui/core/theme/presets/${theme}.css';
 
 export default function LandingPage() {
   return (
-    <ThemeProvider defaultTheme="${theme ?? "sky"}" defaultMode="${mode ?? "light"}">
-      <div className="sora-landing-wrapper">
-        <HeroSection
-          badgeText="✨ SoraUI v1.0 Released"
-          title="Build Next-Gen Web Experiences"
-          description="A lightweight, token-driven, accessible UI component library built for developer speed."
-          primaryCtaText="Get Started"
-          onPrimaryCta={() => console.log('Primary CTA clicked')}
-        />
-        <FeatureGrid />
-        <PricingTable onSelectPlan={(plan) => console.log('Selected plan:', plan)} />
-        <FAQSection />
-        <FooterSection />
-      </div>
+    <ThemeProvider defaultTheme="${theme}" defaultMode="${mode}">
+      {/* Replace the texts and prices with your own. */}
+      <HeroSection
+        title="Say what your product does"
+        description="Add one sentence on who it is for and what changes for them."
+        primaryCta={{ label: 'Create an account', href: '/register' }}
+        secondaryCta={{ label: 'See the prices', href: '#pricing' }}
+      />
+      <FeatureGrid
+        title="What it does"
+        features={[
+          { id: 'first', title: 'First feature', description: 'What it lets people do.' },
+          { id: 'second', title: 'Second feature', description: 'What it lets people do.' },
+          { id: 'third', title: 'Third feature', description: 'What it lets people do.' },
+        ]}
+      />
+      <PricingTable
+        plans={[
+          { id: 'free', name: 'Free', price: '$0', features: ['1 project'] },
+          { id: 'team', name: 'Team', price: '$12', period: 'month', features: ['Unlimited projects'] },
+        ]}
+        onSelectPlan={(plan) => console.log('Selected plan:', plan.id)}
+      />
+      <FAQSection
+        items={[
+          { id: 'cancel', question: 'Can I cancel at any time?', answer: 'Describe your own terms here.' },
+        ]}
+      />
+      <FooterSection
+        brand="Your brand"
+        copyright="© Your brand"
+        columns={[
+          { title: 'Product', links: [{ label: 'Prices', href: '#pricing' }] },
+        ]}
+      />
     </ThemeProvider>
   );
 }
@@ -170,8 +211,8 @@ export default function LandingPage() {
       return {
         recipeVersion: "1.0",
         pattern: "settings_tabs",
-        theme: theme ?? "sky",
-        mode: mode ?? "light",
+        theme,
+        mode,
         requiredComponents: [
           "button",
           "avatar",
@@ -192,18 +233,23 @@ import {
   SettingsForm,
 } from '@soraui/react';
 import '@soraui/react/styles';
+import '@soraui/core/theme/presets/${theme}.css';
 
 export default function SettingsPage() {
-  const handleSave = (updatedProfile: any) => {
-    console.log('Saved profile:', updatedProfile);
-  };
-
   return (
-    <ThemeProvider defaultTheme="${theme ?? "sky"}" defaultMode="${mode ?? "light"}">
+    <ThemeProvider defaultTheme="${theme}" defaultMode="${mode}">
       <DashboardShell
-        user={{ name: 'Alex Rivera', email: 'alex@example.com' }}
+        brand="Shop"
+        navigation={[
+          { id: 'orders', label: 'Orders' },
+          { id: 'settings', label: 'Settings', active: true },
+        ]}
+        user={{ name: 'Rina Sari', email: 'rina@example.com' }}
       >
-        <SettingsForm onSave={handleSave} />
+        <SettingsForm
+          initialData={{ name: 'Rina Sari', email: 'rina@example.com' }}
+          onSave={(data) => console.log('Saved settings:', data)}
+        />
       </DashboardShell>
     </ThemeProvider>
   );

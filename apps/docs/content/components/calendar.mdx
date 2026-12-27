@@ -1,32 +1,189 @@
 ---
-title: Calendar
-description: An accessible date field component that allows users to enter or select a date.
+title: "Calendar"
+description: "Monthly calendar with date range selection and keyboard arrow navigation."
 ---
 
 # Calendar
 
-Monthly calendar date picker.
+Monthly calendar with date range selection and keyboard arrow navigation.
 
 ## Installation
 
 ```bash
+# Copy the source into your project
 npx @soraui/cli add calendar
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
 
 ```tsx
-import { Calendar } from '@soraui/react';
-import { useState } from 'react';
+import { useState } from "react";
+import { Calendar } from "@soraui/react";
 
-export default function Example() {
-  const [date, setDate] = useState<Date | null>(new Date());
+const [date, setDate] = useState<Date | undefined>(new Date());
 
+<Calendar mode="single" selected={date} onSelect={setDate} />
+```
+
+## Examples
+
+### Calendar Month View
+
+```tsx
+import { Calendar } from "@soraui/react";
+
+<Calendar />
+```
+
+### Range
+
+```tsx
+import { Calendar } from "@soraui/react";
+
+export default function CalendarRangeExample() {
   return (
     <Calendar
-      value={date}
-      onValueChange={(newDate) => setDate(newDate)}
+      mode="range"
+      defaultMonth={new Date(2027, 0, 1)}
+      defaultSelected={{
+        from: new Date(2027, 0, 12),
+        to: new Date(2027, 0, 16),
+      }}
     />
   );
 }
 ```
+
+### Month and year selector
+
+Useful for dates far away, such as a birthday.
+
+```tsx
+import { Calendar } from "@soraui/react";
+
+export default function CalendarMonthYearExample() {
+  return <Calendar captionLayout="dropdown" fromYear={1950} toYear={2030} />;
+}
+```
+
+### Booked dates
+
+`disabled` takes a date, a list or a function.
+
+```tsx
+import { Calendar } from "@soraui/react";
+
+export default function CalendarBooked() {
+  const booked = [6, 7, 8, 20, 21].map((day) => new Date(2027, 0, day));
+
+  return (
+    <Calendar
+      mode="single"
+      defaultMonth={new Date(2027, 0, 1)}
+      disabled={booked}
+    />
+  );
+}
+```
+
+### Presets
+
+```tsx
+import { useState } from "react";
+import { Button, Calendar } from "@soraui/react";
+
+export default function CalendarPresets() {
+  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [month, setMonth] = useState(new Date());
+
+  function pick(days: number) {
+    const next = new Date();
+    next.setDate(next.getDate() + days);
+    setDate(next);
+    setMonth(next);
+  }
+
+  return (
+    <div style={{ display: "grid", gap: "0.75rem", justifyItems: "center" }}>
+      <Calendar
+        mode="single"
+        selected={date}
+        onSelect={setDate}
+        month={month}
+        onMonthChange={setMonth}
+      />
+      <div style={{ display: "flex", gap: "0.5rem" }}>
+        <Button variant="outline" size="sm" onClick={() => pick(0)}>
+          Today
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => pick(1)}>
+          Tomorrow
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => pick(7)}>
+          In a week
+        </Button>
+      </div>
+    </div>
+  );
+}
+```
+
+### Week numbers
+
+Weeks start on Monday here.
+
+```tsx
+import { Calendar } from "@soraui/react";
+
+export default function CalendarWeekNumbersExample() {
+  return <Calendar showWeekNumber weekStartsOn={1} />;
+}
+```
+
+### Persian calendar
+
+```tsx
+import { Calendar } from "@soraui/react";
+
+export default function CalendarPersianExample() {
+  return <Calendar calendarSystem="persian" locale="fa" dir="rtl" />;
+}
+```
+
+## API reference
+
+### Calendar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `"multiple" \| "single" \| "range"` | `"single"` | Selection mode: 'single' (default), 'range', or 'multiple' |
+| `selected` | `Date \| Date[] \| DateRange \| null` | None | The selected date/range/array in controlled mode |
+| `defaultSelected` | `Date \| Date[] \| DateRange \| null` | None | The default selected date/range/array in uncontrolled mode |
+| `onSelect` | `((date: Date \| undefined) => void) \| ((dates: Date[] \| undefined) => void) \| ((range: DateRange \| undefined) => void) \| ((value: any) => void)` | None | Callback fired when selection changes |
+| `value` | `Date \| null` | None | Backward-compatibility alias for selected in single mode |
+| `defaultValue` | `Date \| null` | None | Backward-compatibility alias for defaultSelected in single mode |
+| `onValueChange` | `(date: Date) => void` | None | Backward-compatibility alias for onSelect in single mode |
+| `locale` | `string \| { code?: string }` | None | Locale string (e.g. 'fa-IR', 'ar-SA', 'en-US') or object with code |
+| `calendarSystem` | `"gregory" \| "persian" \| "islamic" \| "islamic-umalqura" \| "islamic-tbla" \| "islamic-civil" \| "hebrew" \| "buddhist" \| "japanese"` | None | Calendar system for localization (e.g. 'persian', 'islamic-umalqura', 'gregory') |
+| `formatters` | `CalendarFormatters` | None | Custom formatters for dates and labels |
+| `minDate` | `Date` | None | Minimum selectable date |
+| `maxDate` | `Date` | None | Maximum selectable date |
+| `isDateDisabled` | `(date: Date) => boolean` | None | Custom function to determine if a date is disabled |
+| `disabled` | `Matcher \| Matcher[]` | None | Date matcher(s) to disable |
+| `numberOfMonths` | `number` | `1` | Number of months to show side-by-side |
+| `showOutsideDays` | `boolean` | `true` | Whether to show days from adjacent months |
+| `showWeekNumber` | `boolean` | `false` | Whether to show ISO week numbers column |
+| `timeZone` | `string` | None | Custom IANA TimeZone identifier (e.g. 'UTC', 'America/New_York') |
+| `fixedWeeks` | `boolean` | `false` | Whether to always render 6 calendar weeks/rows |
+| `weekStartsOn` | `(0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6)` | `0` | First day of week: 0 (Sunday) to 6 (Saturday) |
+| `captionLayout` | `"label" \| "dropdown" \| "dropdown-buttons"` | `"label"` | Caption layout type: 'label' (default), 'dropdown', or 'dropdown-buttons' |
+| `fromYear` | `number` | None | Earliest year for dropdown |
+| `toYear` | `number` | None | Latest year for dropdown |
+| `fromDate` | `Date` | None | Earliest date for navigation |
+| `toDate` | `Date` | None | Latest date for navigation |
+| `month` | `Date` | None | Controlled month view |
+| `defaultMonth` | `Date` | None | Default month view |
+| `onMonthChange` | `(month: Date) => void` | None | Callback when viewed month changes |

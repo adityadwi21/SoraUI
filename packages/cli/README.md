@@ -4,7 +4,7 @@
 
 ---
 
-## ⚡ Quick Start
+## Quick Start
 
 ### Initialize SoraUI in your project
 
@@ -21,7 +21,7 @@ npx @soraui/cli init --theme midnight
 
 ---
 
-## 🧩 Adding Components & Blocks
+## Adding Components & Blocks
 
 ### Add UI Primitives
 
@@ -59,7 +59,7 @@ The code uses `@soraui/react` and `@soraui/core` for styles and themes, and some
 
 ---
 
-## 🔍 Discovery Commands
+## Discovery Commands
 
 ### List all available items
 
@@ -76,7 +76,7 @@ npx @soraui/cli search modal
 
 ---
 
-## 🎨 Options & Flags
+## Options & Flags
 
 | Command | Flag                 | Description                                                |
 | ------- | -------------------- | ---------------------------------------------------------- |
@@ -87,6 +87,6 @@ npx @soraui/cli search modal
 
 ---
 
-## 📄 License
+## License
 
 MIT © 2026 SoraUI Contributors

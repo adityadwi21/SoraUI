@@ -24,9 +24,9 @@ export interface OTPVerificationProps {
 
 export function OTPVerification({
   title = "Two-Factor Authentication",
-  description = "Enter the 6-digit code sent to your device",
-  recipient,
   length = 6,
+  description = `Enter the ${length}-digit code sent to your device`,
+  recipient,
   loading = false,
   error,
   onVerify,

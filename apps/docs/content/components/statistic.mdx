@@ -1,6 +1,118 @@
 ---
-title: Statistic
-description: Metric KPI display.
+title: "Statistic"
+description: "Display statistics or metrics with trend indicators."
 ---
+
 # Statistic
-Metric card with prefix, suffix, and trend indicators.
+
+Display statistics or metrics with trend indicators.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add statistic
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { Statistic } from "@soraui/react";
+
+<Statistic
+  title="Orders this week"
+  value="1,284"
+  trend="up"
+  trendValue="8.2% vs last week"
+/>
+```
+
+## Examples
+
+### Statistic Metric
+
+```tsx
+import { Statistic } from "@soraui/react";
+
+<div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+  <Statistic
+    title="Orders this week"
+    value="1,284"
+    trend="up"
+    trendValue="8.2% vs last week"
+  />
+  <Statistic
+    title="Average delivery"
+    value="2.4"
+    suffix=" days"
+    trend="down"
+    trendValue="0.3 days vs last week"
+  />
+</div>
+```
+
+### Prefix and suffix
+
+```tsx
+import { Statistic } from "@soraui/react";
+
+export default function StatisticAffixesExample() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+      <Statistic title="Sales today" prefix="Rp" value="4.250.000" />
+      <Statistic title="On-time deliveries" value="96" suffix="%" />
+    </div>
+  );
+}
+```
+
+### Cards in a grid
+
+Each statistic is its own card, so a grid is enough.
+
+```tsx
+import { Statistic } from "@soraui/react";
+
+export default function StatisticCardExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+        gap: "1rem",
+        width: "100%",
+      }}
+    >
+      <Statistic
+        title="Visitors"
+        value="8,412"
+        trend="up"
+        trendValue="6% vs May"
+      />
+      <Statistic title="Orders" value="391" trend="up" trendValue="2% vs May" />
+      <Statistic
+        title="Returns"
+        value="14"
+        trend="down"
+        trendValue="5 fewer than May"
+      />
+    </div>
+  );
+}
+```
+
+## API reference
+
+### Statistic
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` (required) | `ReactNode` | None | Name of the metric. |
+| `value` (required) | `ReactNode` | None | Value of the metric. |
+| `prefix` | `ReactNode` | None | Shown before the value, like a currency sign. |
+| `suffix` | `ReactNode` | None | Shown after the value, like a unit. |
+| `trend` | `"up" \| "down"` | None | Direction of the change. |
+| `trendValue` | `string` | None | The change, and what it compares to. |

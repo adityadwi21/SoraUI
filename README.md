@@ -1,35 +1,31 @@
 # SoraUI
 
-> **Build fast. Ship less. Own your UI.**
-
-SoraUI is an open-source, lightweight UI construction system for modern JavaScript and TypeScript applications. It provides accessible, responsive, token-driven components and blocks that can either be installed as an NPM SDK or copied directly into your project via CLI, backed by a canonical registry and official Model Context Protocol (MCP) server for AI coding agents.
+React components styled with CSS variables. Install them as a package, or copy their source into your project with the CLI and change anything. An MCP server lets coding assistants look up components, props and tokens.
 
 ---
 
 ## Features
 
-- **47 Accessible Primitives**: Level 1 zero-runtime CSS components up to Level 3 interactive primitives (WAI-ARIA, keyboard navigation, focus management).
-- **14 Production Blocks & 4 Page Templates**: UI-only compound blocks and layouts for Authentication, Dashboards, Marketing, and Settings.
-- **Universal `lucide-react` Iconography**: Clean, lightweight icons integrated across all components, blocks, and templates.
-- **3-Layer Design Token Engine**: Primitive (`--sora-*`) -> Semantic (`--ui-*`) -> Component (`--sora-<comp>-*`) with zero hardcoded colors.
-- **9 Space-Themed Presets & ThemeScope**: Pure CSS cascading themes (`Sky`, `Cloud`, `Horizon`, `Aurora`, `Twilight`, `Midnight`, `Nebula`, `Eclipse`, `Starlight`) with isolated `<ThemeScope>` subtrees.
-- **AI-Native MCP Server (`@soraui/mcp`)**: 11 structured JSON-Schema-driven tools, static composition analysis, resources, and prompt templates for Claude Desktop, Cursor, Gemini, and Copilot.
-- **Zero-FOUC & SSR Ready**: Seamless Next.js App/Pages Router, Vite SPA, Laravel Inertia, React Router v7, and Astro support.
-- **Ultra-Lightweight & Tree-Shakeable**: Core < 8 KB, Hooks < 9 KB, Consolidated CSS < 42 KB.
+- **47 components** with keyboard navigation, focus handling and ARIA attributes.
+- **14 blocks and 4 page templates** for sign-in, dashboards, settings and marketing pages.
+- **9 themes**, each in light and dark. `<ThemeScope>` sets a theme for one part of a page.
+- **CSS variables** for every color, radius and type size. The styles are one static CSS file.
+- **Server rendering** in Next.js, Vite, Laravel Inertia, React Router and Astro.
+- **An MCP server** (`@soraui/mcp`) with 11 tools for Claude Desktop, Cursor, Gemini and Copilot.
 
 ---
 
-| Theme         | Base Palette | Dual-Mode Support | Description                                            |
-| ------------- | ------------ | ----------------- | ------------------------------------------------------ |
-| **Sky**       | Azure Cyan   | Light & Dark Mode | Clean daylight azure sky (default theme)               |
-| **Cloud**     | Neutral Zinc | Light & Dark Mode | Minimalist monochrome slate & zinc tones               |
-| **Horizon**   | Dawn Amber   | Light & Dark Mode | Warm sunrise transition colors on cream cards          |
-| **Midnight**  | Deep Space   | Dark & Light Mode | Minimal deep space with indigo highlights              |
-| **Aurora**    | Emerald Teal | Dark & Light Mode | Vibrant teal & emerald borealis on dark moss backdrops |
-| **Twilight**  | Dusk Violet  | Dark & Light Mode | Deep dusk indigo & violet on obsidian cards            |
-| **Nebula**    | Cosmic Pink  | Dark & Light Mode | Cosmic magenta & fuchsia neon for AI interfaces        |
-| **Eclipse**   | Solar Flare  | Dark & Light Mode | High-contrast obsidian black with golden accents      |
-| **Starlight** | Star Amber   | Dark & Light Mode | Charcoal dark with radiant starlight amber accents     |
+| Theme | Starts in | Colors |
+| --- | --- | --- |
+| **Sky** | Light | Clear blue on white. The default theme. |
+| **Cloud** | Light | Black, white and gray, with no accent color. |
+| **Horizon** | Light | Burnt orange on warm white. |
+| **Midnight** | Dark | Indigo on near black. |
+| **Aurora** | Dark | Teal on deep green. |
+| **Twilight** | Dark | Light blue on dark navy. |
+| **Nebula** | Dark | Light purple on deep violet. |
+| **Eclipse** | Dark | Yellow on pure black. |
+| **Starlight** | Dark | Amber on warm charcoal. |
 
 ---
 
@@ -59,17 +55,18 @@ npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ```tsx
-import React from "react";
-import { ThemeProvider, ThemeScope, Button, Card } from "@soraui/react";
-import "@soraui/react/styles.css";
+import { ThemeProvider, Button, Card, CardContent } from "@soraui/react";
+import "@soraui/react/styles";
+import "@soraui/core/theme/presets/midnight.css";
 
 export default function App() {
   return (
     <ThemeProvider defaultTheme="midnight" defaultMode="dark">
       <main style={{ padding: "2rem" }}>
         <Card>
-          <h1>Hello SoraUI!</h1>
-          <Button variant="primary">Click Me</Button>
+          <CardContent>
+            <Button>Save changes</Button>
+          </CardContent>
         </Card>
       </main>
     </ThemeProvider>

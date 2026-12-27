@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useEscapeKey } from "@soraui/hooks";
 import { Button } from "../../components/button/button";
 import {
@@ -93,7 +94,7 @@ export function DashboardShell({
           {sidebarOpen ? (
             <div
               style={{
-                fontWeight: 700,
+                fontWeight: 600,
                 fontSize: "1.125rem",
                 color: "var(--ui-primary, #0ea5e9)",
               }}
@@ -103,7 +104,7 @@ export function DashboardShell({
           ) : (
             <div
               style={{
-                fontWeight: 700,
+                fontWeight: 600,
                 fontSize: "1.25rem",
                 color: "var(--ui-primary, #0ea5e9)",
               }}
@@ -118,7 +119,11 @@ export function DashboardShell({
             aria-label={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
             style={{ display: "inline-flex" }}
           >
-            {sidebarOpen ? "◀" : "▶"}
+            {sidebarOpen ? (
+              <PanelLeftClose size={16} />
+            ) : (
+              <PanelLeftOpen size={16} />
+            )}
           </Button>
         </div>
 
@@ -260,7 +265,7 @@ export function DashboardShell({
               aria-expanded={mobileMenuOpen}
               style={{ display: "none" }}
             >
-              ☰
+              <Menu size={18} />
             </Button>
             {breadcrumbs}
           </div>
@@ -303,7 +308,7 @@ export function DashboardShell({
                   </div>
                 </DropdownLabel>
                 <DropdownSeparator />
-                <DropdownItem>Profile Settings</DropdownItem>
+                <DropdownItem>Profile settings</DropdownItem>
                 <DropdownItem>Team</DropdownItem>
                 <DropdownItem>Billing</DropdownItem>
                 <DropdownSeparator />

@@ -1,6 +1,177 @@
 ---
-title: Avatar
-description: User avatar with fallback initials.
+title: "Avatar"
+description: "An image element with a graceful fallback for representing the user."
 ---
+
 # Avatar
-Avatar profile image with automatic text fallback.
+
+An image element with a graceful fallback for representing the user.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add avatar
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import {
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+} from "@soraui/react";
+
+<Avatar>
+  <AvatarImage src="/images/rina.jpg" alt="Rina Sari" />
+  <AvatarFallback>RS</AvatarFallback>
+</Avatar>
+```
+
+## Composition
+
+```text
+Avatar
+├── AvatarImage
+└── AvatarFallback
+```
+
+## Examples
+
+### Avatar with Fallback
+
+```tsx
+import { Avatar, AvatarFallback } from "@soraui/react";
+
+<div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
+  <Avatar size="sm">
+    <AvatarFallback>AL</AvatarFallback>
+  </Avatar>
+  <Avatar>
+    <AvatarFallback>JD</AvatarFallback>
+  </Avatar>
+  <Avatar size="lg">
+    <AvatarFallback>RS</AvatarFallback>
+  </Avatar>
+</div>
+```
+
+### Badge
+
+```tsx
+import { Avatar, AvatarBadge, AvatarFallback } from "@soraui/react";
+
+export default function AvatarBadgeExample() {
+  return (
+    <div style={{ display: "flex", gap: "1rem" }}>
+      <Avatar>
+        <AvatarFallback>RW</AvatarFallback>
+        <AvatarBadge status="online" />
+      </Avatar>
+      <Avatar>
+        <AvatarFallback>BP</AvatarFallback>
+        <AvatarBadge status="busy" />
+      </Avatar>
+      <Avatar>
+        <AvatarFallback>MA</AvatarFallback>
+        <AvatarBadge status="offline" />
+      </Avatar>
+    </div>
+  );
+}
+```
+
+### Group
+
+`max` folds the rest into a count.
+
+```tsx
+import { Avatar, AvatarFallback, AvatarGroup } from "@soraui/react";
+
+export default function AvatarGroupExample() {
+  return (
+    <AvatarGroup max={3}>
+      <Avatar>
+        <AvatarFallback>RW</AvatarFallback>
+      </Avatar>
+      <Avatar>
+        <AvatarFallback>BP</AvatarFallback>
+      </Avatar>
+      <Avatar>
+        <AvatarFallback>MA</AvatarFallback>
+      </Avatar>
+      <Avatar>
+        <AvatarFallback>DS</AvatarFallback>
+      </Avatar>
+      <Avatar>
+        <AvatarFallback>LN</AvatarFallback>
+      </Avatar>
+    </AvatarGroup>
+  );
+}
+```
+
+### Shape
+
+```tsx
+import { Avatar, AvatarFallback } from "@soraui/react";
+
+export default function AvatarShapeExample() {
+  return (
+    <div style={{ display: "flex", gap: "0.75rem" }}>
+      <Avatar>
+        <AvatarFallback>C</AvatarFallback>
+      </Avatar>
+      <Avatar shape="rounded">
+        <AvatarFallback>R</AvatarFallback>
+      </Avatar>
+      <Avatar shape="square">
+        <AvatarFallback>S</AvatarFallback>
+      </Avatar>
+    </div>
+  );
+}
+```
+
+## API reference
+
+### Avatar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg" \| "xs" \| "xl" \| "2xl"` | None | Diameter of the avatar. |
+| `shape` | `"rounded" \| "square" \| "circle"` | `"circle"` | Outline of the avatar. |
+| `bordered` | `boolean` | `false` | Adds a ring around the avatar. |
+
+### AvatarImage
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `onLoadingStatusChange` | `(status: "idle" \| "loading" \| "loaded" \| "error") => void` | None | Called when the image starts loading, loads or fails. |
+
+### AvatarFallback
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `delayMs` | `number` | None | Milliseconds to wait before showing the fallback, to avoid a flash. |
+
+### AvatarBadge
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `status` | `"custom" \| "online" \| "offline" \| "busy" \| "away" \| "verified"` | `"online"` | Status the dot stands for. |
+| `position` | `"top-right" \| "top-left" \| "bottom-right" \| "bottom-left"` | `"bottom-right"` | Corner the badge sits in. |
+| `pulse` | `boolean` | `false` | Animates the badge. |
+
+### AvatarGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `max` | `number` | None | Avatars to show before the rest become a count. |
+| `spacing` | `"tight" \| "normal" \| "loose"` | `"normal"` | How far the avatars overlap. |
+| `size` | `"sm" \| "md" \| "lg" \| "xs" \| "xl" \| "2xl"` | `"md"` | Size of every avatar in the group. |
+| `dir` | `"ltr" \| "rtl"` | None | Text direction. |

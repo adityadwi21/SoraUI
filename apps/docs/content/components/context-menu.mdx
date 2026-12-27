@@ -1,6 +1,128 @@
 ---
-title: Context Menu
-description: Right-click contextual action menu.
+title: "Context Menu"
+description: "Displays a custom menu located at the pointer position when right-clicked."
 ---
+
 # Context Menu
-Custom right-click menu.
+
+Displays a custom menu located at the pointer position when right-clicked.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add context-menu
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuTrigger,
+  ContextMenuContent,
+  ContextMenuItem,
+} from "@soraui/react";
+
+<ContextMenu>
+  <ContextMenuTrigger
+    style={{
+      padding: "2rem",
+      border: "1px dashed var(--ui-border)",
+      borderRadius: "var(--ui-radius)",
+    }}
+  >
+    Right-click here
+  </ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>Copy link</ContextMenuItem>
+    <ContextMenuItem>Rename</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+## Composition
+
+```text
+ContextMenu
+├── ContextMenuTrigger
+└── ContextMenuContent
+    └── ContextMenuItem
+```
+
+## Examples
+
+### Right-Click Context Area
+
+```tsx
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from "@soraui/react";
+
+<ContextMenu>
+  <ContextMenuTrigger style={{ display: 'flex', height: '100px', width: '280px', alignItems: 'center', justifyContent: 'center', border: '1px dashed var(--ui-border)', borderRadius: 'var(--ui-radius)' }}>
+    Right-click here
+  </ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>Copy Link</ContextMenuItem>
+    <ContextMenuItem>Inspect</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+### Icons and disabled item
+
+```tsx
+import { Copy, Download, Trash2 } from "lucide-react";
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from "@soraui/react";
+
+export default function ContextMenuIconsExample() {
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger
+        style={{
+          display: "grid",
+          placeItems: "center",
+          width: "280px",
+          height: "120px",
+          border: "1px dashed var(--ui-border)",
+          borderRadius: "var(--ui-radius)",
+          fontSize: "0.875rem",
+        }}
+      >
+        Right-click this photo
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem>
+          <Copy size={16} /> Copy
+        </ContextMenuItem>
+        <ContextMenuItem>
+          <Download size={16} /> Download
+        </ContextMenuItem>
+        <ContextMenuItem disabled>
+          <Trash2 size={16} /> Delete
+        </ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  );
+}
+```
+
+## API reference
+
+### ContextMenuItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disabled` | `boolean` | None | Prevents interaction and dims the element. |

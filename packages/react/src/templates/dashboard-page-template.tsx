@@ -26,7 +26,7 @@ export function DashboardPageTemplate<TData extends Record<string, any>>({
   metricsProps,
   tableProps,
   headerTitle = "Overview",
-  headerDescription = "Welcome back! Here is a summary of your workspace performance.",
+  headerDescription,
   extraContent,
 }: DashboardPageTemplateProps<TData>) {
   return (
@@ -36,22 +36,24 @@ export function DashboardPageTemplate<TData extends Record<string, any>>({
           <h1
             style={{
               fontSize: "1.75rem",
-              fontWeight: 700,
+              fontWeight: 600,
               margin: "0 0 0.25rem 0",
               color: "var(--ui-foreground, #0c1a2b)",
             }}
           >
             {headerTitle}
           </h1>
-          <p
-            style={{
-              color: "var(--ui-muted-foreground, #71717a)",
-              margin: 0,
-              fontSize: "var(--sora-text-sm, 0.875rem)",
-            }}
-          >
-            {headerDescription}
-          </p>
+          {headerDescription && (
+            <p
+              style={{
+                color: "var(--ui-muted-foreground, #71717a)",
+                margin: 0,
+                fontSize: "var(--sora-text-sm, 0.875rem)",
+              }}
+            >
+              {headerDescription}
+            </p>
+          )}
         </div>
 
         <MetricGrid {...metricsProps} />
