@@ -7,7 +7,7 @@ import {
   type ChangeEvent,
   type KeyboardEvent,
 } from "react";
-import { UploadCloud, X } from "lucide-react";
+import { UploadCloud, X } from "../../utils/icons";
 import type { FileUploaderProps, UploadedFile } from "./file-uploader.types";
 
 function formatFileSize(bytes: number): string {

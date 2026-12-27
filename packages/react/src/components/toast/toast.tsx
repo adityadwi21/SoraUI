@@ -6,7 +6,7 @@ import {
   useEffect,
   forwardRef,
 } from "react";
-import { X } from "lucide-react";
+import { X } from "../../utils/icons";
 import { Portal } from "@soraui/hooks";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import type {

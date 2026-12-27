@@ -55,7 +55,7 @@ npx @soraui/cli add template login-page
 
 Files that already exist are kept unless you pass `--overwrite`, which also replaces your own changes to them.
 
-The code uses `@soraui/react` and `@soraui/core` for styles and themes, and some components use `@soraui/hooks` or `lucide-react`. When one is missing, `add` prints the command that installs it.
+The code uses `@soraui/react` and `@soraui/core` for styles and themes, and some components use `@soraui/hooks`. The icons of a component are copied with it, to `utils/icons.tsx`. When one is missing, `add` prints the command that installs it.
 
 ---
 

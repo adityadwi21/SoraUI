@@ -5,7 +5,7 @@ import {
   type FocusEvent,
   type KeyboardEvent,
 } from "react";
-import { ChevronUp, ChevronDown } from "lucide-react";
+import { ChevronUp, ChevronDown } from "../../utils/icons";
 import { roundToPrecisionOf } from "../../utils/number";
 import type { NumberInputProps } from "./number-input.types";
 

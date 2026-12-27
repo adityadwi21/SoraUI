@@ -11,7 +11,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { Check, ChevronsUpDown, Loader2, X } from "lucide-react";
+import { Check, ChevronsUpDown, Loader2, X } from "../../utils/icons";
 import { Portal, useDismissableLayer, usePositioning } from "@soraui/hooks";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import type {

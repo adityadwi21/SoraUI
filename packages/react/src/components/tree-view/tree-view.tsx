@@ -5,7 +5,7 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from "react";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronRight } from "../../utils/icons";
 import { useDirection } from "@soraui/hooks";
 import { chain } from "../../utils/events";
 import type { TreeViewProps, TreeItemData } from "./tree-view.types";

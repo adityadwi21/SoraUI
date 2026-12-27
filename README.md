@@ -50,8 +50,8 @@ npx @soraui/cli add template dashboard-page
 ### 2. Via NPM SDK
 
 ```bash
-# Install core package, primitives, hooks, and Lucide icons
-npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+# Install core package, primitives, and hooks
+npm install @soraui/react @soraui/core @soraui/hooks
 ```
 
 ```tsx
