@@ -283,13 +283,13 @@ export const LaravelPage: React.FC<LaravelPageProps> = ({ onNavigate }) => {
           <pre className="docs-tabbed-codeblock-pre">
             <code>
               {tab2 === "pnpm" &&
-                "pnpm add @soraui/react @soraui/core lucide-react clsx"}
+                "pnpm add @soraui/react @soraui/core clsx"}
               {tab2 === "npm" &&
-                "npm install @soraui/react @soraui/core lucide-react clsx"}
+                "npm install @soraui/react @soraui/core clsx"}
               {tab2 === "yarn" &&
-                "yarn add @soraui/react @soraui/core lucide-react clsx"}
+                "yarn add @soraui/react @soraui/core clsx"}
               {tab2 === "bun" &&
-                "bun add @soraui/react @soraui/core lucide-react clsx"}
+                "bun add @soraui/react @soraui/core clsx"}
             </code>
           </pre>
         </div>

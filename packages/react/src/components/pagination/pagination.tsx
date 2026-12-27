@@ -1,5 +1,5 @@
 import { forwardRef, type HTMLAttributes } from "react";
-import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
+import { ChevronLeft, ChevronRight, MoreHorizontal } from "../../utils/icons";
 import type {
   PaginationProps,
   PaginationContentProps,

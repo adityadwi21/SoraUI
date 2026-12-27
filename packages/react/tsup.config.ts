@@ -70,7 +70,7 @@ export default defineConfig({
     entry: "src/index.ts",
   },
   clean: true,
-  sourcemap: true,
+  sourcemap: false,
   treeshake: true,
   splitting: true,
   external: ["react", "react-dom", "@soraui/core", "@soraui/hooks"],

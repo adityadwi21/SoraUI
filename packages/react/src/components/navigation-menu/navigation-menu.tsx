@@ -12,7 +12,7 @@ import {
   useDismissableLayer,
   useEscapeKey,
 } from "@soraui/hooks";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "../../utils/icons";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import { chain } from "../../utils/events";
 import { getTabbable, handleEdgeTab, returnFocus } from "../../utils/focus";

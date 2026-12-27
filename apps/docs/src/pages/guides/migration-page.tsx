@@ -158,8 +158,8 @@ https://github.com/adityadwi21/SoraUI`;
                 </td>
                 <td>Coupled to styling engine packages</td>
                 <td>
-                  No primitives package. Uses <code>@soraui/hooks</code> and{" "}
-                  <code>lucide-react</code>
+                  No primitives package. Uses <code>@soraui/hooks</code>; icons are
+                  built in
                 </td>
               </tr>
               <tr>

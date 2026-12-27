@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Component styles no longer use `!important`, except to respect reduced motion and in `DashboardShell`'s menu button. They look the same, but your own CSS can now override the calendar's selected days, the small `AlertDialog`, the destructive `AlertDialogAction` and avatar badges with icons.
 - `Skeleton` and the previous and next links of `Pagination` take their default height and layout from the stylesheet instead of inline styles, so a class can change them.
+- `lucide-react` (37.6 MB) is no longer installed with `@soraui/react`. The Lucide icons that the components use are part of the package and look the same. If your own code imports `lucide-react`, add it to your project: `npm install lucide-react`. `LucideProvider` no longer affects the icons inside SoraUI components.
+- `soraui add` copies those icons to `utils/icons.tsx` next to your components instead of asking you to install `lucide-react`.
+- The npm packages no longer contain source maps, which were more than half of `@soraui/react`.
 
 ## [0.2.0] - 2026-12-27
 

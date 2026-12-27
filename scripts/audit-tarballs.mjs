@@ -58,8 +58,16 @@ for (const pkg of packages) {
     if (!hasReadme) throw new Error(`Missing README.md in ${pkg.name} tarball`);
     if (!hasLicense) throw new Error(`Missing LICENSE in ${pkg.name} tarball`);
 
+    // @soraui/react contains Lucide icons, whose licence has to come along
+    if (pkg.name === '@soraui/react' && !files.includes('package/THIRD-PARTY-NOTICES.md')) {
+      throw new Error(`Missing THIRD-PARTY-NOTICES.md in ${pkg.name} tarball`);
+    }
+
     // Verify forbidden files
     for (const f of files) {
+      if (f.endsWith('.map')) {
+        throw new Error(`Source map included in ${pkg.name}: ${f}`);
+      }
       if (f.startsWith('package/src/')) {
         throw new Error(`Forbidden file included in ${pkg.name}: ${f} (src/ must not be packaged)`);
       }
