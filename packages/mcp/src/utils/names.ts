@@ -21,7 +21,5 @@ export function toExportName(name: string): string {
 const OPTIONAL_ENTRIES = new Set(["chart", "form", "data-grid"]);
 
 export function toImportPath(name: string): string {
-  return OPTIONAL_ENTRIES.has(name)
-    ? `@soraui/react/${name}`
-    : "@soraui/react";
+  return OPTIONAL_ENTRIES.has(name) ? `@soraui/react/${name}` : "@soraui/react";
 }

@@ -31,9 +31,9 @@
   min-width: 0;
 }
 .sora-trace__line--error {
-  color: var(--ui-destructive);
+  color: color-mix(in srgb, var(--ui-destructive) 85%, var(--ui-foreground));
 }
-.sora-trace__line--pending {
+.sora-trace__line--pending .sora-trace__icon {
   opacity: 0.6;
 }
 .sora-trace__icon {
@@ -52,7 +52,6 @@
 }
 .sora-trace__description {
   flex-shrink: 0;
-  opacity: 0.75;
 }
 .sora-trace__chevron {
   flex-shrink: 0;

@@ -31,7 +31,10 @@ export default function ChartDonutExample() {
         <ChartTooltip
           content={<ChartTooltipContent nameKey="size" hideLabel />}
         />
-        <ChartLegend content={<ChartLegendContent nameKey="size" />} />
+        <ChartLegend
+          itemSorter={null}
+          content={<ChartLegendContent nameKey="size" />}
+        />
         <Pie
           data={data}
           dataKey="cups"

@@ -70,5 +70,5 @@
   outline: none;
 }
 .sora-context-menu__item--destructive {
-  color: var(--ui-destructive);
+  color: color-mix(in srgb, var(--ui-destructive) 85%, var(--ui-foreground));
 }

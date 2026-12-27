@@ -74,7 +74,8 @@
   gap: 0;
   width: 18rem;
   max-width: 85vw;
-  height: auto;
+  /* A height for wide screens does not shorten the sheet */
+  min-height: 100%;
   max-height: none;
   padding: 0;
 }
@@ -175,8 +176,8 @@
 .sora-sidebar__menu-sub-button > * {
   flex: none;
 }
-.sora-sidebar__menu-button > span,
-.sora-sidebar__menu-sub-button > span {
+.sora-sidebar__menu-button > span:last-of-type,
+.sora-sidebar__menu-sub-button > span:last-of-type {
   flex: 1;
   min-width: 0;
   overflow: hidden;

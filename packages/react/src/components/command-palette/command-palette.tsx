@@ -52,7 +52,7 @@ export function CommandPalette({
     };
     window.addEventListener("keydown", handleGlobalKeyDown);
     return () => window.removeEventListener("keydown", handleGlobalKeyDown);
-  }, [isOpen]);
+  });
 
   if (!isOpen) return null;
 
@@ -131,8 +131,7 @@ export function Command({
     );
 
   // Items can be wrapped in any markup, so they are matched on rendered text.
-  // Runs after every render because the children may have changed.
-  useLayoutEffect(() => {
+  const syncItems = () => {
     const needle = query.trim().toLowerCase();
     const items = getItems();
     for (const item of items) {
@@ -151,7 +150,9 @@ export function Command({
       item.setAttribute("aria-selected", String(item === active));
     }
     setActiveId(active?.id);
-  });
+  };
+  // Runs after every render because the children may have changed
+  useLayoutEffect(syncItems);
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.nativeEvent.isComposing) return;

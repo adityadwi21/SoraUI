@@ -15,17 +15,17 @@ React components styled with CSS variables. Install them as a package, or copy t
 
 ---
 
-| Theme | Starts in | Colors |
-| --- | --- | --- |
-| **Sky** | Light | Clear blue on white. The default theme. |
-| **Cloud** | Light | Black, white and gray, with no accent color. |
-| **Horizon** | Light | Burnt orange on warm white. |
-| **Midnight** | Dark | Indigo on near black. |
-| **Aurora** | Dark | Teal on deep green. |
-| **Twilight** | Dark | Light blue on dark navy. |
-| **Nebula** | Dark | Light purple on deep violet. |
-| **Eclipse** | Dark | Yellow on pure black. |
-| **Starlight** | Dark | Amber on warm charcoal. |
+| Theme         | Starts in | Colors                                       |
+| ------------- | --------- | -------------------------------------------- |
+| **Sky**       | Light     | Clear blue on white. The default theme.      |
+| **Cloud**     | Light     | Black, white and gray, with no accent color. |
+| **Horizon**   | Light     | Burnt orange on warm white.                  |
+| **Midnight**  | Dark      | Indigo on near black.                        |
+| **Aurora**    | Dark      | Teal on deep green.                          |
+| **Twilight**  | Dark      | Light blue on dark navy.                     |
+| **Nebula**    | Dark      | Light purple on deep violet.                 |
+| **Eclipse**   | Dark      | Yellow on pure black.                        |
+| **Starlight** | Dark      | Amber on warm charcoal.                      |
 
 ---
 

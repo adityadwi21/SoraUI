@@ -3,7 +3,6 @@ import {
   isSameDay,
   isSameMonth,
   getDaysInMonth,
-  getFirstDayOfWeek,
   startOfMonth,
   endOfMonth,
   addMonths,

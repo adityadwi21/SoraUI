@@ -89,7 +89,7 @@
 }
 .sora-questionnaire__error {
   margin: 0.75rem 0 0;
-  color: var(--ui-destructive);
+  color: color-mix(in srgb, var(--ui-destructive) 85%, var(--ui-foreground));
 }
 .sora-questionnaire__actions {
   display: flex;

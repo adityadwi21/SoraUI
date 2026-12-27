@@ -62,6 +62,8 @@ function cx(...c: (string | undefined | false | null)[]): string {
   return c.filter(Boolean).join(" ");
 }
 
+const NONE: string[] = [];
+
 export function Accordion(props: AccordionProps) {
   const { className, children, onKeyDown, ...restProps } = props;
 
@@ -76,7 +78,7 @@ export function Accordion(props: AccordionProps) {
   const [uncontrolledMultiple, setUncontrolledMultiple] = useState<string[]>(
     !isSingle ? (props.defaultValue ?? []) : [],
   );
-  const multipleValue = !isSingle ? (props.value ?? uncontrolledMultiple) : [];
+  const multipleValue = !isSingle ? (props.value ?? uncontrolledMultiple) : NONE;
 
   const isItemOpen = useCallback(
     (itemValue: string) => {

@@ -339,11 +339,11 @@ gap: 0.45rem;
 }
 .sora-badge--destructive { background-color: var(--ui-destructive); color: var(--ui-destructive-foreground, #ffffff); border-color: var(--ui-destructive);
 }
-.sora-badge--success { background-color: rgba(16, 185, 129, 0.12); color: #10b981; border-color: rgba(16, 185, 129, 0.25);
+.sora-badge--success { background-color: rgba(16, 185, 129, 0.12); color: color-mix(in srgb, #10b981 55%, var(--ui-foreground)); border-color: rgba(16, 185, 129, 0.25);
 }
-.sora-badge--warning { background-color: rgba(245, 158, 11, 0.12); color: #f59e0b; border-color: rgba(245, 158, 11, 0.25);
+.sora-badge--warning { background-color: rgba(245, 158, 11, 0.12); color: color-mix(in srgb, #f59e0b 55%, var(--ui-foreground)); border-color: rgba(245, 158, 11, 0.25);
 }
-.sora-badge--info { background-color: rgba(14, 165, 233, 0.12); color: #0ea5e9; border-color: rgba(14, 165, 233, 0.25);
+.sora-badge--info { background-color: rgba(14, 165, 233, 0.12); color: color-mix(in srgb, #0ea5e9 55%, var(--ui-foreground)); border-color: rgba(14, 165, 233, 0.25);
 }
 .sora-badge--ghost { background-color: transparent; color: var(--ui-muted-foreground); border-color: transparent;
 }
@@ -899,7 +899,7 @@ margin-inline-start: 0.5rem;
 position: fixed;
 z-index: 9999;
 min-width: var(--trigger-width, 11rem);
-max-height: 16rem;
+max-height: min(16rem, var(--sora-available-height, 16rem));
 overflow-y: auto; background-color: var(--ui-popover, var(--ui-card, #ffffff)); color: var(--ui-popover-foreground, var(--ui-foreground, #09090b));
 border: 1px solid var(--ui-border);
 border-radius: var(--ui-radius, 0.5rem);
@@ -1291,7 +1291,7 @@ border: none; box-shadow: none;
 .sora-combobox__icon { color: var(--ui-muted-foreground); pointer-events: none; flex-shrink: 0; }
 .sora-combobox__spinner { color: var(--ui-muted-foreground); animation: sora-spin 600ms linear infinite; flex-shrink: 0; }
 .sora-combobox__content {
-  min-width: 12rem; max-height: 18rem; overflow-y: auto; z-index: 50;
+  min-width: 12rem; max-height: min(18rem, var(--sora-available-height, 18rem)); overflow-y: auto; z-index: 50;
   background-color: var(--ui-popover, var(--ui-card, var(--ui-background)));
   color: var(--ui-popover-foreground, var(--ui-foreground));
   border: 1px solid var(--ui-border); border-radius: var(--ui-radius, 0.5rem); padding: 0.25rem;
@@ -2528,9 +2528,9 @@ flex-shrink: 0;
 }
 .sora-alert--destructive > svg { color: var(--ui-destructive);
 }
-.sora-alert--destructive .sora-alert__title { color: var(--ui-destructive);
+.sora-alert--destructive .sora-alert__title { color: color-mix(in srgb, var(--ui-destructive) 75%, var(--ui-foreground));
 }
-.sora-alert--destructive .sora-alert__description { color: var(--ui-destructive); opacity: 0.88;
+.sora-alert--destructive .sora-alert__description { color: color-mix(in srgb, var(--ui-destructive) 75%, var(--ui-foreground));
 }
 .sora-alert__title {
 margin: 0 0 0.25rem 0;
@@ -3184,7 +3184,7 @@ max-width: calc(100vw - 1rem);
 .sora-nav-menu__content {
 box-sizing: border-box;
 max-width: calc(100vw - 1rem);
-max-height: calc(100vh - 1rem);
+max-height: var(--sora-available-height, calc(100vh - 1rem));
 overflow-y: auto;
 }
 /* Rows of controls wrap, shrink or scroll instead of overflowing */

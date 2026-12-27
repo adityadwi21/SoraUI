@@ -136,7 +136,7 @@ const STEPS = [
           }
         });
 
-        proc.stderr.on('data', (d) => {
+        proc.stderr.on('data', () => {
           // stdio server logs to stderr
         });
 

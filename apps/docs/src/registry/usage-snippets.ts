@@ -6,7 +6,7 @@ const dedent = (text: string, spaces: number) =>
 /** The first example of a component, as imports and as the code inside. */
 function splitExample({ id, examples }: ComponentDoc) {
   const match = examples[0]?.code.match(
-    /^((?:import [\s\S]*?;\n)+)([\s\S]*?)export default function \w+\(\) \{\n([\s\S]*?)  return (?:\(\n([\s\S]*?)\n  \)|(<[\s\S]*?));\n\}$/,
+    /^((?:import [\s\S]*?;\n)+)([\s\S]*?)export default function \w+\(\) \{\n([\s\S]*?)[ ]{2}return (?:\(\n([\s\S]*?)\n[ ]{2}\)|(<[\s\S]*?));\n\}$/,
   );
   if (!match) throw new Error(`The first example of ${id} has another shape`);
   const [, imports = "", top = "", hooks = "", block = "", line = ""] = match;

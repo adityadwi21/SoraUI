@@ -63,6 +63,7 @@ packages/react/src/components/{name}/
 ```bash
 pnpm test           # All unit tests
 pnpm typecheck      # TypeScript check
+pnpm lint           # ESLint, including the rules for React hooks
 pnpm test:browser   # Playwright: Chromium, Firefox, WebKit and touch screens
 ```
 
@@ -73,6 +74,29 @@ add a scenario there when you change how a component behaves.
 WebKit is the engine of Safari, not Safari itself. Before a release, check on a
 real iPhone: long press on `ContextMenu`, an SMS code in `InputOTP`, scrolling
 behind an open `Dialog`, and VoiceOver.
+
+---
+
+## Changesets and Releases
+
+Run `pnpm changeset` when a change matters to users of the packages, and commit
+the file it creates. Pick the bump and write one or two sentences for the
+changelog:
+
+- `patch` lands under "Fixed", `minor` under "Added". Start the text with a
+  heading such as `### Changed` to choose another section.
+- All packages share one version, so it does not matter which one you pick.
+
+To release:
+
+1. Run `pnpm version-packages`. It bumps every package, the registry and the
+   docs, and moves the changesets into `CHANGELOG.md`.
+2. Add the release to `apps/docs/src/pages/guides/changelog-page.tsx`, run
+   `pnpm build` and the checks above, and merge the pull request.
+3. Create the `vX.Y.Z` tag on that commit. The release workflow stages the
+   packages on npm, where a maintainer approves them.
+
+Never run `changeset publish`: it would skip the staging step.
 
 ---
 
@@ -89,7 +113,7 @@ Before submitting a PR:
 - [ ] ARIA attributes correct
 - [ ] Icons come from `utils/icons.tsx`
 - [ ] Added entry to registry metadata
-- [ ] Updated CHANGELOG.md
+- [ ] Added a changeset (`pnpm changeset`)
 
 ---
 

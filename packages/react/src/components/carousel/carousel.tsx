@@ -50,6 +50,16 @@ export function useCarousel(): CarouselApi {
 const prefersReducedMotion = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
+/** Distance of a slide from the start of the visible area. */
+function offsetOf(content: Element, slide: Element, isHorizontal: boolean) {
+  const box = content.getBoundingClientRect();
+  const rect = slide.getBoundingClientRect();
+  if (!isHorizontal) return rect.top - box.top;
+  return getComputedStyle(content).direction === "rtl"
+    ? box.right - rect.right
+    : rect.left - box.left;
+}
+
 export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
   (
     {
@@ -79,20 +89,13 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
     });
     const [isPaused, setIsPaused] = useState(false);
 
-    /** Distance of a slide from the start of the visible area. */
-    const offsetOf = (slide: Element) => {
-      const content = contentRef.current!;
-      const box = content.getBoundingClientRect();
-      const rect = slide.getBoundingClientRect();
-      if (!isHorizontal) return rect.top - box.top;
-      return isRtl(content) ? box.right - rect.right : rect.left - box.left;
-    };
-
     const measure = useCallback(() => {
       const content = contentRef.current;
       if (!content) return;
       const slides = [...content.children];
-      const distances = slides.map((slide) => Math.abs(offsetOf(slide)));
+      const distances = slides.map((slide) =>
+        Math.abs(offsetOf(content, slide, isHorizontal)),
+      );
       const index = Math.max(0, distances.indexOf(Math.min(...distances)));
       const position = Math.abs(
         isHorizontal ? content.scrollLeft : content.scrollTop,
@@ -139,7 +142,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       const content = contentRef.current;
       const slide = content?.children[target];
       if (!content || !slide) return;
-      const distance = offsetOf(slide);
+      const distance = offsetOf(content, slide, isHorizontal);
       content.scrollBy?.({
         [isHorizontal ? "left" : "top"]:
           isHorizontal && isRtl(content) ? -distance : distance,

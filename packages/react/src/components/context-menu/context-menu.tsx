@@ -172,7 +172,7 @@ export const ContextMenuContent = forwardRef<
   const menuRef = useRef<HTMLDivElement | null>(null);
   const { x, y } = ctx.position;
 
-  // Keep the menu inside the viewport when it opens near an edge
+  // Near the bottom the menu opens upwards; it always stays in the viewport
   const placeMenu = useCallback(
     (el: HTMLDivElement | null) => {
       if (!el) return;
@@ -182,7 +182,8 @@ export const ContextMenuContent = forwardRef<
         el.style.left = `${Math.max(8, clientWidth - width - 8)}px`;
       }
       if (y + height > clientHeight - 8 && clientHeight > 0) {
-        el.style.top = `${Math.max(8, clientHeight - height - 8)}px`;
+        const top = y - height >= 8 ? y - height : clientHeight - height - 8;
+        el.style.top = `${Math.max(8, top)}px`;
       }
     },
     [x, y],

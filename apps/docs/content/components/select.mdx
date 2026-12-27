@@ -73,7 +73,7 @@ import {
 } from "@soraui/react";
 
 <Select defaultValue="apple">
-  <SelectTrigger style={{ maxWidth: '280px', width: '100%' }}>
+  <SelectTrigger aria-label="Fruit" style={{ maxWidth: '280px', width: '100%' }}>
     <SelectValue placeholder="Select a fruit" />
   </SelectTrigger>
   <SelectContent>
@@ -133,7 +133,7 @@ import {
 } from "@soraui/react";
 
 <Select defaultValue="tokyo">
-  <SelectTrigger style={{ maxWidth: '320px', width: '100%' }}>
+  <SelectTrigger aria-label="City" style={{ maxWidth: '320px', width: '100%' }}>
     <SelectValue placeholder="Select a city" />
   </SelectTrigger>
   <SelectContent>
@@ -176,7 +176,7 @@ import {
 
 <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
   <Select disabled>
-    <SelectTrigger style={{ width: '220px' }}>
+    <SelectTrigger aria-label="Disabled" style={{ width: '220px' }}>
       <SelectValue placeholder="Disabled Select" />
     </SelectTrigger>
     <SelectContent>
@@ -185,7 +185,7 @@ import {
   </Select>
 
   <Select defaultValue="enabled-1">
-    <SelectTrigger style={{ width: '220px' }}>
+    <SelectTrigger aria-label="Stock" style={{ width: '220px' }}>
       <SelectValue placeholder="With Disabled Items" />
     </SelectTrigger>
     <SelectContent>

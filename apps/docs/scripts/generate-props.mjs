@@ -138,7 +138,11 @@ function readProps({ id, source, types }) {
     for (const variant of variants) {
       for (const symbol of checker.getPropertiesOfType(variant)) {
         const declaration = symbol.declarations?.[0];
-        if (!files.has(path.normalize(declaration?.getSourceFile().fileName ?? "")))
+        if (
+          !files.has(
+            path.normalize(declaration?.getSourceFile().fileName ?? ""),
+          )
+        )
           continue;
         if (SKIPPED.has(symbol.name)) continue;
         const printed = printType(symbol, declaration);

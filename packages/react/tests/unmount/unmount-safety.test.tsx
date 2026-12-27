@@ -6,8 +6,8 @@
  *
  * Target: All 15 high-risk interactive components.
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, act, waitFor } from "@testing-library/react";
+import { describe, it, expect, vi } from "vitest";
+import { render, act } from "@testing-library/react";
 import React from "react";
 
 // High-risk interactive components

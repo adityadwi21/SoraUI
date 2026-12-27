@@ -64,6 +64,11 @@ function useQuestion() {
   return { ...context, question };
 }
 
+const getFieldset = (form: HTMLFormElement | null, question?: string) =>
+  [...(form?.querySelectorAll("fieldset") ?? [])].find(
+    (el) => el.dataset.question === question,
+  );
+
 /**
  * A form that shows one question at a time. The answers stay in the form, so
  * `new FormData(event.currentTarget)` has all of them in `onSubmit`.
@@ -97,22 +102,19 @@ export const Questionnaire = forwardRef<HTMLFormElement, QuestionnaireProps>(
       items.findIndex((item) => item.name === name),
     );
 
+    const current = items[index]?.name;
+
     // The first render leaves the focus where it is on the page
     const focusNext = useRef(false);
     useEffect(() => {
       if (!focusNext.current) return;
       focusNext.current = false;
-      const fieldset = getFieldset(items[index]!.name);
+      const fieldset = getFieldset(formRef.current, current);
       const control =
         fieldset?.querySelector<HTMLElement>("input:checked") ??
         fieldset?.querySelector<HTMLElement>("input");
       control?.focus();
-    }, [index]);
-
-    const getFieldset = (question: string) =>
-      [...(formRef.current?.querySelectorAll("fieldset") ?? [])].find(
-        (el) => el.dataset.question === question,
-      );
+    }, [current]);
 
     const goTo = (next: number) => {
       const target = items[next];
@@ -153,7 +155,7 @@ export const Questionnaire = forwardRef<HTMLFormElement, QuestionnaireProps>(
     };
 
     const skip = () => {
-      const fieldset = getFieldset(items[index]!.name);
+      const fieldset = getFieldset(formRef.current, current);
       fieldset?.querySelectorAll("input").forEach((input) => {
         if (input.type === "text") input.value = "";
         else input.checked = false;
@@ -170,7 +172,8 @@ export const Questionnaire = forwardRef<HTMLFormElement, QuestionnaireProps>(
       );
       if (!shortcuts || isTyping || e.ctrlKey || e.metaKey || e.altKey) return;
       const choice = getFieldset(
-        items[index]!.name,
+        formRef.current,
+        current,
       )?.querySelector<HTMLInputElement>(
         `[data-shortcut="${CSS.escape(e.key.toUpperCase())}"]`,
       );

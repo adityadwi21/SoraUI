@@ -71,7 +71,7 @@
 }
 .sora-field--invalid .sora-field__label,
 .sora-field--invalid .sora-field__title {
-  color: var(--ui-destructive);
+  color: color-mix(in srgb, var(--ui-destructive) 85%, var(--ui-foreground));
 }
 .sora-field--disabled .sora-field__label,
 .sora-field--disabled .sora-field__title,
@@ -86,7 +86,8 @@
   border-radius: var(--ui-radius, 0.5rem);
   cursor: pointer;
 }
-.sora-field__label:has(> .sora-field):has(:checked, [aria-checked="true"]) {
+.sora-field__label:has(> .sora-field):has(:checked),
+.sora-field__label:has(> .sora-field):has([aria-checked="true"]) {
   border-color: var(--ui-primary);
   background-color: color-mix(in srgb, var(--ui-primary) 6%, transparent);
 }
@@ -102,7 +103,7 @@
   text-underline-offset: 4px;
 }
 .sora-field__error {
-  color: var(--ui-destructive);
+  color: color-mix(in srgb, var(--ui-destructive) 85%, var(--ui-foreground));
   font-size: 0.875rem;
 }
 .sora-field__error ul {

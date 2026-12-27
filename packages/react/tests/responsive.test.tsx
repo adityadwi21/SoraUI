@@ -94,7 +94,7 @@ describe("ContextMenu near the viewport edge", () => {
     });
     expect(await screen.findByRole("menu")).toHaveStyle({
       left: "167px",
-      top: "592px",
+      top: "590px",
     });
   });
 });

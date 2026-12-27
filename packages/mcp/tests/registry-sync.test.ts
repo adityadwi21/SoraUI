@@ -1,3 +1,4 @@
+import packageJson from "../package.json";
 import { describe, it, expect } from "vitest";
 import { loadCanonicalRegistry, listItems } from "../src/index";
 
@@ -5,7 +6,7 @@ describe("Phase 11 — MCP Canonical Registry Sync & Parity", () => {
   it("loads canonical registry with exact 74 primitives, 14 blocks, 4 templates, and 9 themes", () => {
     const registry = loadCanonicalRegistry();
 
-    expect(registry.registryVersion).toBe("0.2.0");
+    expect(registry.registryVersion).toBe(packageJson.version);
     expect(registry.components.length).toBe(74);
     expect(registry.blocks.length).toBe(14);
     expect(registry.templates.length).toBe(4);

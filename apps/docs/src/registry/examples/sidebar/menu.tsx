@@ -57,7 +57,9 @@ export default function SidebarMenuExample() {
                   <MoreHorizontal size={16} />
                 </SidebarMenuAction>
               </SidebarMenuItem>
-              <SidebarMenuSkeleton showIcon />
+              <SidebarMenuItem>
+                <SidebarMenuSkeleton showIcon />
+              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroup>
         </SidebarContent>
