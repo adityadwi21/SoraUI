@@ -66,7 +66,7 @@ export function MultiStepWizard({
         </Stepper>
       </CardHeader>
 
-      <CardContent style={{ minHeight: "200px", padding: "1.5rem 0" }}>
+      <CardContent style={{ minHeight: "200px", padding: "1.5rem" }}>
         {currentStepData?.description && (
           <p
             style={{

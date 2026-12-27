@@ -10,7 +10,7 @@ import {
   type MouseEvent,
 } from "react";
 import { Portal, useFocusTrap, useEscapeKey } from "@soraui/hooks";
-import { useScopedTheme } from "../../theme/theme-scope";
+import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import { cloneAsChild } from "../../utils/as-child";
 import type {
   AlertDialogProps,
@@ -123,7 +123,7 @@ export const AlertDialogContent = forwardRef<
   const ctx = useContext(AlertContext);
   if (!ctx) throw new Error("AlertDialogContent must be inside AlertDialog");
 
-  const scopedTheme = useScopedTheme();
+  const themeAttributes = useScopedThemeAttributes();
   const contentRef = useFocusTrap(ctx.open, { initialFocusRef: ctx.cancelRef });
   useEscapeKey(() => ctx.setOpen(false), ctx.open);
 
@@ -143,7 +143,7 @@ export const AlertDialogContent = forwardRef<
     <Portal>
       <div
         className="sora-alert-dialog__backdrop"
-        data-theme={scopedTheme || undefined}
+        {...themeAttributes}
       >
         <div
           ref={(el) => {

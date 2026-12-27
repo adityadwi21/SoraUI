@@ -621,6 +621,7 @@ padding: 0; color: var(--ui-muted-foreground);
 }
 /* Tabs */
 .sora-tabs {
+min-width: 0;
 display: flex;
 flex-direction: column;
 gap: 0.75rem;
@@ -753,6 +754,7 @@ outline: none;
 animation: sora-scale-in 150ms ease-out;
 }
 .sora-dialog__header {
+padding-inline-end: 1.5rem;
 display: flex;
 flex-direction: column;
 gap: 0.375rem;
@@ -809,8 +811,16 @@ outline: none;
 text-align: start;
 user-select: none;
 }
+/* Highlighted menu row. Accent, because muted equals the popover color in dark themes. */
 .sora-dropdown__item:hover,
-.sora-dropdown__item:focus { background-color: var(--ui-muted);
+.sora-dropdown__item:focus,
+.sora-select__item:hover,
+.sora-select__item:focus-visible,
+.sora-menubar__item:hover:not(.sora-menubar__item--disabled),
+.sora-context-menu__item:hover:not(.sora-context-menu__item--disabled),
+.sora-context-menu__item:focus-visible,
+.sora-command-palette__item:hover,
+.sora-command-palette__item[aria-selected="true"] { background-color: var(--ui-accent, var(--ui-muted)); color: var(--ui-accent-foreground, var(--ui-foreground));
 }
 .sora-dropdown__item--destructive { color: var(--ui-destructive);
 }
@@ -899,9 +909,6 @@ outline: none;
 user-select: none;
 text-align: start;
 transition: background-color 120ms ease, color 120ms ease;
-}
-.sora-select__item:hover,
-.sora-select__item:focus-visible { background-color: var(--ui-muted); color: var(--ui-foreground);
 }
 .sora-select__item--selected {
 font-weight: 600; color: var(--ui-primary); background-color: var(--ui-accent, var(--ui-muted));
@@ -1014,6 +1021,11 @@ to { opacity: 1; transform: translateY(0);
 .sora-dropdown__content,
 .sora-select__content,
 .sora-toast,
+.sora-alert-dialog__backdrop,
+.sora-alert-dialog__content,
+.sora-combobox__content,
+.sora-collapsible__content,
+.sora-accordion__content,
 .sora-accordion__chevron {
 animation: none !important;
 transition: none !important;
@@ -1025,7 +1037,7 @@ background: none;
 }
 /* Calendar */
 .sora-calendar {
---calendar-cell-size: var(--cell-size, 2.125rem);
+--calendar-cell-size: var(--cell-size, min(2.125rem, (100vw - 7.5rem) / 7));
 display: inline-flex;
 flex-direction: column;
 padding: 0.75rem; background-color: var(--ui-card, var(--ui-background)); color: var(--ui-foreground);
@@ -1459,6 +1471,7 @@ padding: 2rem 1rem;
 text-align: center; color: var(--ui-muted-foreground);
 }
 .sora-data-table__pagination {
+gap: 0.5rem;
 display: flex;
 align-items: center;
 justify-content: space-between;
@@ -1499,7 +1512,9 @@ height: 0;
 .sora-checkbox__box {
 width: 1.125rem;
 height: 1.125rem;
-border-radius: var(--ui-radius, 0.375rem);
+/* Capped: larger theme radii would make it look like a radio button */
+border-radius: min(var(--ui-radius, 0.25rem), 0.25rem);
+flex-shrink: 0;
 border: 1px solid var(--ui-border); background-color: var(--ui-background); color: var(--ui-primary-foreground);
 display: inline-flex;
 align-items: center;
@@ -1564,6 +1579,7 @@ font-size: 0.875rem; color: var(--ui-foreground);
 }
 /* Switch */
 .sora-switch {
+flex-shrink: 0;
 width: 2.75rem;
 height: 1.5rem;
 border-radius: 9999px; background-color: var(--ui-muted);
@@ -1629,6 +1645,7 @@ transition: box-shadow 150ms ease;
 }
 /* Input OTP */
 .sora-input-otp {
+max-width: 100%;
 display: flex;
 gap: 0.5rem;
 }
@@ -1823,8 +1840,6 @@ border-radius: var(--ui-radius, 0.25rem); color: var(--ui-foreground);
 cursor: pointer;
 user-select: none;
 }
-.sora-menubar__item:hover:not(.sora-menubar__item--disabled) { background-color: var(--ui-muted);
-}
 .sora-menubar__item--disabled { opacity: 0.5;
 cursor: not-allowed;
 }
@@ -1876,6 +1891,7 @@ gap: 0.75rem; opacity: 0.6;
 .sora-stepper__item--completed { opacity: 1;
 }
 .sora-stepper__indicator {
+flex-shrink: 0;
 width: 2rem;
 height: 2rem;
 border-radius: 50%;
@@ -1940,7 +1956,8 @@ cursor: pointer;
 user-select: none;
 transition: background-color 100ms ease;
 }
-.sora-command-palette__item:hover { background-color: var(--ui-muted);
+.sora-command-palette__item[hidden] {
+display: none;
 }
 .sora-command-palette__item--disabled { opacity: 0.5;
 cursor: not-allowed;
@@ -1986,7 +2003,6 @@ font-size: 0.875rem; color: var(--ui-muted-foreground);
   width: 100%;
   max-width: 480px;
   outline: none;
-  overflow: hidden;
   animation: sora-scale-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
   box-sizing: border-box;
 }
@@ -2242,6 +2258,7 @@ backdrop-filter: blur(4px);
 z-index: 60;
 }
 .sora-drawer__content {
+overflow-y: auto;
 position: fixed; background-color: var(--ui-card, var(--ui-background)); color: var(--ui-card-foreground, var(--ui-foreground));
 border: 1px solid var(--ui-border); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 padding: 1.5rem;
@@ -2300,8 +2317,6 @@ font-size: 0.875rem;
 border-radius: var(--ui-radius, 0.25rem); color: var(--ui-foreground);
 cursor: pointer;
 text-align: start;
-}
-.sora-context-menu__item:hover:not(.sora-context-menu__item--disabled) { background-color: var(--ui-muted);
 }
 .sora-context-menu__item--disabled { opacity: 0.5;
 cursor: not-allowed;
@@ -3163,4 +3178,163 @@ border-end-end-radius: 0;
 .sora-button-group > .sora-button:last-child:not(:first-child) {
 border-start-start-radius: 0;
 border-end-start-radius: 0;
+}
+/* Responsive & touch behavior. Kept last so it wins over the component rules. */
+
+/* Full-width boxes with padding must not depend on a CSS reset in the host app */
+.sora-button,
+.sora-input,
+.sora-textarea,
+.sora-alert,
+.sora-tabs__list,
+.sora-select__content,
+.sora-tooltip__content,
+.sora-combobox__trigger,
+.sora-combobox__content,
+.sora-dialog__content,
+.sora-drawer__content,
+.sora-command-palette__dialog,
+.sora-command-palette__input,
+.sora-data-table__search,
+.sora-input-otp__slot,
+.sora-number-input__input {
+box-sizing: border-box;
+}
+/* Form controls do not inherit the page font by default */
+.sora-dropdown__item,
+.sora-tabs__trigger,
+.sora-menubar__trigger,
+.sora-nav-menu__trigger,
+.sora-alert-dialog__action,
+.sora-alert-dialog__cancel,
+.sora-drawer__close,
+.sora-command-palette__input,
+.sora-data-table__page-btn,
+.sora-input-otp__slot,
+.sora-number-input__input,
+.sora-calendar button {
+font-family: var(--sora-font-sans, inherit);
+}
+/* Overlays stay inside the viewport and scroll when their content is taller */
+.sora-dialog__content,
+.sora-alert-dialog__content {
+max-height: calc(100vh - 2rem);
+max-height: calc(100dvh - 2rem);
+overflow-y: auto;
+}
+.sora-dialog__footer,
+.sora-alert-dialog__footer {
+flex-wrap: wrap;
+}
+.sora-dialog__close,
+.sora-toast__close {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-width: 1.5rem;
+min-height: 1.5rem;
+}
+.sora-drawer__content--left,
+.sora-drawer__content--right {
+max-width: min(400px, calc(100vw - 3rem));
+}
+.sora-drawer__content--top,
+.sora-drawer__content--bottom {
+max-height: calc(100vh - 3rem);
+}
+.sora-command-palette__backdrop {
+padding-inline: 1rem;
+}
+.sora-command-palette__list {
+max-height: min(300px, 50vh);
+}
+.sora-toast__viewport {
+width: calc(100% - 2rem);
+}
+.sora-toast__body {
+min-width: 0;
+overflow-wrap: anywhere;
+}
+.sora-select__content,
+.sora-combobox__content,
+.sora-tooltip__content {
+max-width: calc(100vw - 1rem);
+}
+.sora-popover__content,
+.sora-hover-card__content,
+.sora-dropdown__content,
+.sora-context-menu__content,
+.sora-menubar__content,
+.sora-nav-menu__content {
+box-sizing: border-box;
+max-width: calc(100vw - 1rem);
+max-height: calc(100vh - 1rem);
+overflow-y: auto;
+}
+/* Rows of controls wrap, shrink or scroll instead of overflowing */
+.sora-tabs__list {
+max-width: 100%;
+overflow-x: auto;
+scrollbar-width: none;
+}
+.sora-tabs--vertical .sora-tabs__list {
+flex-direction: column;
+align-items: stretch;
+align-self: flex-start;
+flex-shrink: 0;
+}
+.sora-tabs--vertical .sora-tabs__content {
+flex: 1;
+min-width: 0;
+}
+.sora-tabs__trigger {
+flex-shrink: 0;
+white-space: nowrap;
+}
+.sora-stepper--horizontal {
+flex-wrap: wrap;
+gap: 0.75rem 1.5rem;
+}
+.sora-pagination__content,
+.sora-nav-menu__list,
+.sora-menubar,
+.sora-radio-group--horizontal,
+.sora-data-table__pagination {
+flex-wrap: wrap;
+}
+.sora-input-otp__slot {
+flex: 0 1 2.75rem;
+min-width: 0;
+padding: 0;
+}
+.sora-attachment-group--grid {
+grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+@media (max-width: 639px) {
+/* One column: the brand panel shrinks to a header so the form stays in view */
+.sora-login-template {
+grid-template-rows: auto 1fr;
+}
+.sora-login-template__pitch,
+.sora-login-template__legal {
+display: none;
+}
+}
+@media (pointer: coarse) {
+/* iOS Safari zooms the page when a focused field is smaller than 16px */
+.sora-input,
+.sora-textarea,
+.sora-combobox__input,
+.sora-data-table__search,
+.sora-number-input__input {
+font-size: 1rem;
+}
+/* Two stacked stepper buttons of at least 24px each */
+.sora-number-input__input {
+height: 3.25rem;
+padding-inline-end: 2.5rem;
+}
+.sora-number-input__steppers {
+width: 2.25rem;
+}
 }

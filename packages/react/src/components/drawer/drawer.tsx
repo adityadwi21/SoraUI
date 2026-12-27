@@ -9,6 +9,7 @@ import {
   type MouseEvent,
 } from "react";
 import { Portal, useFocusTrap, useEscapeKey } from "@soraui/hooks";
+import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import { cloneAsChild } from "../../utils/as-child";
 import type {
   DrawerProps,
@@ -101,6 +102,7 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
     const ctx = useContext(DrawerContext);
     if (!ctx) throw new Error("DrawerContent must be within Drawer");
 
+    const themeAttributes = useScopedThemeAttributes();
     const contentRef = useFocusTrap(ctx.open);
     useEscapeKey(() => ctx.setOpen(false), ctx.open);
 
@@ -119,6 +121,7 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
     return (
       <Portal>
         <div
+          {...themeAttributes}
           className="sora-drawer__backdrop"
           onClick={() => ctx.setOpen(false)}
         >

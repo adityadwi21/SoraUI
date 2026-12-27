@@ -18,6 +18,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `Popover`, `Combobox`, `DatePicker`, `Drawer`, `HoverCard`, `Menubar`, `NavigationMenu`, `ContextMenu`, `CommandPalette`, `Tooltip` and `Toast` keep the theme of the `ThemeScope` they are used in. `Dialog` and `AlertDialog` also keep its dark or light mode.
+- `CommandPalette`: typing filters the items, arrow keys and Enter select one, and focus stays inside.
+- `Select` shows the label of the selected item instead of its value before the list is opened, and follows a controlled `value`.
+- `ContextMenu` and all floating content stay inside the viewport. A floating panel that mounts late is no longer left in the wrong place.
+- `Dialog`, `AlertDialog` and `Drawer` scroll when their content is taller than the screen; `Drawer` leaves part of the page visible on phones; `Toast` and `CommandPalette` keep a margin.
+- `Tabs`, `Stepper`, `Pagination`, `InputOTP`, `Menubar` and `NavigationMenu` no longer overflow narrow screens; vertical `Tabs` stack their triggers.
+- `MetricGrid`, `FeatureGrid`, `PricingTable`, `FooterSection` and `LoginPageTemplate` use fewer columns when space is short. The "Most Popular" badge of `PricingTable` is no longer cut off.
+- Text fields use a 16px font on touch devices, so iOS does not zoom the page on focus. Menus and tabs use the theme font.
+- `Checkbox` looks square in themes with a large radius, and highlighted menu rows are visible in dark themes.
+- Component widths no longer depend on a `box-sizing` reset in the host app.
 - `Combobox`: opening the list no longer re-renders forever. `options` are filtered by label, the selected label is shown, and keyboard order matches the visible order.
 - `@soraui/mcp`: the server starts when run through `npx` (it exited silently because of the `.bin` symlink), and reports correct import names for multi-word components.
 - `Dialog`, `AlertDialog`, `Drawer`, `Popover`: focus moves into the content and stays there. Escape closes only the topmost layer.

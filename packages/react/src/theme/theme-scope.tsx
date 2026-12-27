@@ -8,12 +8,26 @@ export interface ThemeScopeProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const ScopedThemeContext = createContext<string | null>(null);
+const ScopedModeContext = createContext<"light" | "dark" | null>(null);
 
 /**
  * Hook to retrieve the nearest active ThemeScope theme name, if any.
  */
 export function useScopedTheme(): string | null {
   return useContext(ScopedThemeContext);
+}
+
+/**
+ * Theme attributes for content rendered through a Portal. The portal leaves the
+ * ThemeScope element, so the content has to repeat its theme and mode.
+ */
+export function useScopedThemeAttributes(): {
+  "data-theme"?: string;
+  "data-mode"?: "light" | "dark";
+} {
+  const theme = useContext(ScopedThemeContext);
+  const mode = useContext(ScopedModeContext);
+  return theme && mode ? { "data-theme": theme, "data-mode": mode } : {};
 }
 
 const DARK_PRESETS = new Set([
@@ -37,15 +51,17 @@ export const ThemeScope = forwardRef<HTMLDivElement, ThemeScopeProps>(
 
     return (
       <ScopedThemeContext.Provider value={theme}>
-        <div
-          ref={ref}
-          data-theme={theme}
-          data-mode={resolvedMode}
-          className={cx("sora-theme-scope", className)}
-          {...props}
-        >
-          {children}
-        </div>
+        <ScopedModeContext.Provider value={resolvedMode}>
+          <div
+            ref={ref}
+            data-theme={theme}
+            data-mode={resolvedMode}
+            className={cx("sora-theme-scope", className)}
+            {...props}
+          >
+            {children}
+          </div>
+        </ScopedModeContext.Provider>
       </ScopedThemeContext.Provider>
     );
   },

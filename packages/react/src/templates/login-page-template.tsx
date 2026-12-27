@@ -26,18 +26,20 @@ export function LoginPageTemplate({
 }: LoginPageTemplateProps) {
   return (
     <div
+      className="sora-login-template"
       style={{
         display: "grid",
         minHeight: "100vh",
-        gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
         backgroundColor: "var(--ui-background, #ffffff)",
       }}
     >
       {/* Left Brand Panel (Desktop) */}
       <div
+        className="sora-login-template__brand"
         style={{
           backgroundColor: "var(--ui-muted, #f4f4f5)",
-          padding: "3rem",
+          padding: "clamp(1.5rem, 6vw, 3rem)",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -57,10 +59,13 @@ export function LoginPageTemplate({
         </div>
 
         {sidePanelContent || (
-          <div style={{ maxWidth: "420px", margin: "auto 0" }}>
+          <div
+            className="sora-login-template__pitch"
+            style={{ maxWidth: "420px", margin: "auto 0" }}
+          >
             <h2
               style={{
-                fontSize: "2rem",
+                fontSize: "clamp(1.5rem, 6vw, 2rem)",
                 fontWeight: 700,
                 color: "var(--ui-foreground, #0c1a2b)",
                 lineHeight: 1.2,
@@ -104,6 +109,7 @@ export function LoginPageTemplate({
         )}
 
         <div
+          className="sora-login-template__legal"
           style={{
             fontSize: "var(--sora-text-xs, 0.75rem)",
             color: "var(--ui-muted-foreground, #71717a)",

@@ -5,6 +5,7 @@ import {
   useClickOutside,
   useEscapeKey,
 } from "@soraui/hooks";
+import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import type {
   NavigationMenuProps,
   NavigationMenuListProps,
@@ -103,6 +104,7 @@ export const NavigationMenuContent = forwardRef<
   if (!ctx)
     throw new Error("NavigationMenuContent must be within NavigationMenuItem");
 
+  const themeAttributes = useScopedThemeAttributes();
   const contentRef = useRef<HTMLDivElement | null>(null);
 
   const { style } = usePositioning(ctx.triggerRef, contentRef, {
@@ -123,6 +125,7 @@ export const NavigationMenuContent = forwardRef<
   return (
     <Portal>
       <div
+        {...themeAttributes}
         ref={(el) => {
           contentRef.current = el;
           if (typeof ref === "function") ref(el);

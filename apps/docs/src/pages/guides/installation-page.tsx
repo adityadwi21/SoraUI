@@ -304,7 +304,7 @@ export const InstallationPage: React.FC<InstallationPageProps> = ({
               icon: (
                 <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
                   <path
-                    d="M29.6 4.8L16.8 28.5c-.3.6-1.2.6-1.5 0L2.4 4.8c-.4-.7.1-1.6 1-.1.6L16 6.5l12.6-1.8c.8-.1 1.4.7 1 1.4z"
+                    d="M29.6 4.8L16.8 28.5c-.3.6-1.2.6-1.5 0L2.4 4.8c-.4-.7.2-1.5 1-1.4L16 6.5l12.6-1.8c.8-.1 1.4.7 1 1.4z"
                     fill="#bd34fe"
                   />
                   <path

@@ -5,6 +5,7 @@ import {
   CardContent,
 } from "../../components/card/card";
 import { Badge } from "../../components/badge/badge";
+import { responsiveColumns } from "../../utils/grid";
 import type { FeatureItem } from "../types";
 
 export interface FeatureGridProps {
@@ -24,10 +25,6 @@ export function FeatureGrid({
   columns = 3,
   className,
 }: FeatureGridProps) {
-  const getGridTemplateColumns = () => {
-    return `repeat(${columns}, minmax(0, 1fr))`;
-  };
-
   return (
     <section
       className={className}
@@ -71,7 +68,7 @@ export function FeatureGrid({
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: getGridTemplateColumns(),
+          gridTemplateColumns: responsiveColumns(columns, "15rem", "1.5rem"),
           gap: "1.5rem",
         }}
       >

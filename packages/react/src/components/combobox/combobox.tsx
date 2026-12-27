@@ -13,6 +13,7 @@ import React, {
 } from "react";
 import { Check, ChevronsUpDown, Loader2, X } from "lucide-react";
 import { Portal, useClickOutside, usePositioning } from "@soraui/hooks";
+import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import type {
   ComboboxChipDeleteProps,
   ComboboxChipProps,
@@ -1169,6 +1170,7 @@ export const ComboboxTrigger = forwardRef<
 
 export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
   function ComboboxContent(props, forwardedRef) {
+    const themeAttributes = useScopedThemeAttributes();
     const { children, className, style, ...rest } = props;
     const { open, setOpen, dir, triggerRef, listboxRef } =
       useComboboxContext();
@@ -1195,6 +1197,7 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
     return (
       <Portal>
         <div
+          {...themeAttributes}
           ref={(el) => {
             (listboxRef as any).current = el;
             if (typeof forwardedRef === "function") forwardedRef(el);
