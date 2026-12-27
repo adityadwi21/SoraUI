@@ -1,9 +1,10 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
+import { shadcnRegistry } from "./registry/shadcn";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), shadcnRegistry()],
   resolve: {
     alias: {
       "@soraui/react/styles": path.resolve(

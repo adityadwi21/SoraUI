@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { CodeBlock } from "../../components/code-block";
 import { PackageManagerBlock } from "../../components/package-manager-block";
 import { Badge } from "@soraui/react";
 import { Check, Copy, ChevronLeft, ChevronRight } from "lucide-react";
@@ -218,6 +219,50 @@ export const CLIReferencePage: React.FC<CLIReferencePageProps> = ({
           }}
           style={{ marginTop: "0.5rem" }}
         />
+      </section>
+
+      <section className="sora-doc-section">
+        <h2 id="shadcn-cli" className="sora-doc-h2">
+          <span>
+            With the <code>shadcn</code> CLI
+          </span>
+          <a href="#shadcn-cli" className="sora-doc-anchor">
+            #
+          </a>
+        </h2>
+        <p className="sora-subtext">
+          Does your project already use shadcn/ui? Add SoraUI to{" "}
+          <code>components.json</code> and install from both with one CLI.
+        </p>
+        <CodeBlock
+          filename="components.json"
+          language="json"
+          code={`{
+  "registries": {
+    "@soraui": "https://sora.agustinusaditya.my.id/r/{name}.json"
+  }
+}`}
+        />
+        <PackageManagerBlock
+          commands={{
+            pnpm: "pnpm dlx shadcn@latest add @soraui/button @soraui/login-form",
+            npm: "npx shadcn@latest add @soraui/button @soraui/login-form",
+            yarn: "yarn dlx shadcn@latest add @soraui/button @soraui/login-form",
+            bun: "bunx --bun shadcn@latest add @soraui/button @soraui/login-form",
+          }}
+          style={{ marginTop: "0.5rem" }}
+        />
+        <p className="sora-subtext" style={{ marginTop: "1rem" }}>
+          The files go to <code>components/soraui</code>, so they do not replace
+          the shadcn/ui components you have. The CLI installs the packages and
+          adds the styles to your CSS file, where Tailwind classes win over
+          them. Blocks and templates have the names from this site, and a theme
+          is called <code>@soraui/theme-midnight</code>.
+        </p>
+        <p className="sora-subtext">
+          Without Tailwind CSS, use <code>@soraui/cli</code> above. The shadcn
+          CLI needs a project that is set up for Tailwind.
+        </p>
       </section>
     </div>
   );

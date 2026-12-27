@@ -29,5 +29,5 @@
       "@soraui/hooks/*": ["../../packages/hooks/src/*"]
     }
   },
-  "include": ["src", "tests"]
+  "include": ["src", "tests", "registry"]
 }
