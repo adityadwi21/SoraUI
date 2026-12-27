@@ -2770,6 +2770,14 @@ p.home-muted {
   padding-bottom: 0;
 }
 
+.docs-changelog-entry ul {
+  padding-inline-start: 1.25rem;
+}
+
+.docs-changelog-entry h3 {
+  margin-block: 1.25rem 0.5rem;
+}
+
 .docs-changelog-meta {
   display: flex;
   align-items: center;

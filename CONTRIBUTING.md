@@ -85,13 +85,15 @@ changelog:
 
 - `patch` lands under "Fixed", `minor` under "Added". Start the text with a
   heading such as `### Changed` to choose another section.
+- The docs changelog page lists it as unreleased right away, so there is no need
+  to edit `CHANGELOG.md` or the page yourself.
 - All packages share one version, so it does not matter which one you pick.
 
 To release:
 
 1. Run `pnpm version-packages`. It bumps every package, the registry and the
    docs, and moves the changesets into `CHANGELOG.md`.
-2. Add the release to `apps/docs/src/pages/guides/changelog-page.tsx`, run
+2. Summarise the release in `apps/docs/src/pages/guides/changelog-page.tsx`, run
    `pnpm build` and the checks above, and merge the pull request.
 3. Create the `vX.Y.Z` tag on that commit. The release workflow stages the
    packages on npm, where a maintainer approves them.
