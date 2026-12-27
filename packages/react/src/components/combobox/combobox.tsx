@@ -255,10 +255,6 @@ export const Combobox = forwardRef<HTMLDivElement, ComboboxProps<any>>(
     // Toggle multi-select item
     const toggleItem = useCallback(
       (itemVal: any) => {
-        if (!multiple) {
-          selectItem(itemVal);
-          return;
-        }
         const exists = isItemSelected(itemVal);
         let newValues: any[];
         if (exists) {
@@ -286,7 +282,7 @@ export const Combobox = forwardRef<HTMLDivElement, ComboboxProps<any>>(
         setSearchQuery("");
         inputRef.current?.focus();
       },
-      [multiple, isItemSelected, selectedValues, isControlled, onValueChange]
+      [isItemSelected, selectedValues, isControlled, onValueChange]
     );
 
     // Remove single chip
@@ -1238,7 +1234,7 @@ export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps<any>>(
         {...rest}
       >
         {typeof children === "function"
-          ? filteredItems.map((item) => (children as Function)(item))
+          ? filteredItems.map((item) => (children as (item: any) => React.ReactNode)(item))
           : children}
       </div>
     );

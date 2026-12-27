@@ -33,6 +33,19 @@ describe("CommandPalette Component & A11y", () => {
     expect(handleOpenChange).toHaveBeenCalledWith(true);
   });
 
+  it("calls the latest onOpenChange from the keyboard shortcut", () => {
+    const first = vi.fn();
+    const latest = vi.fn();
+    const { rerender } = render(
+      <CommandPalette open={false} onOpenChange={first} />,
+    );
+    rerender(<CommandPalette open={false} onOpenChange={latest} />);
+
+    fireEvent.keyDown(window, { key: "k", metaKey: true });
+    expect(first).not.toHaveBeenCalled();
+    expect(latest).toHaveBeenCalledWith(true);
+  });
+
   it("closes on Escape key press", () => {
     const handleOpenChange = vi.fn();
     render(

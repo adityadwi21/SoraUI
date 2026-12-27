@@ -11,7 +11,6 @@ import {
   spacing,
   radius,
   cx,
-  THEME_CONTRACT_KEYS,
   validateTheme,
   exportThemeToCSS,
   exportThemeToJSON,

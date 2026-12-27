@@ -454,7 +454,7 @@ async function benchmarkCliFlow() {
     console.log(`     ✓ CLI Dry-Run Output verified (${cliOut.slice(0, 60)}...)`);
 
     console.log(`  2. Running: npx @soraui/cli@rc add block login-form --dry-run...`);
-    const blockOut = execSync('npx @soraui/cli@rc add block login-form --dry-run', { cwd: projectDir, encoding: 'utf8' });
+    execSync('npx @soraui/cli@rc add block login-form --dry-run', { cwd: projectDir, encoding: 'utf8' });
     console.log(`     ✓ Block Dry-Run Output verified`);
 
     result.durationMs = Date.now() - tStart;

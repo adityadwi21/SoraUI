@@ -13,10 +13,9 @@
  * Note: Benchmarks run via Vitest (JSDOM). For more precise timings
  * production measurements should use Playwright with real browser rendering.
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, act, waitFor } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import React, { useState } from "react";
+import { describe, it, expect, vi } from "vitest";
+import { render } from "@testing-library/react";
+import React from "react";
 
 import {
   DataTable,
@@ -27,7 +26,7 @@ import {
   type TreeItemData,
 } from "../../src/components/tree-view/tree-view";
 
-import { useClickOutside, useEscapeKey, useFocusTrap } from "@soraui/hooks";
+import { useClickOutside, useEscapeKey } from "@soraui/hooks";
 
 // ──────────────────────────────────────────────────────────────────────────────
 // 12D-1: DataTable render & interaction performance

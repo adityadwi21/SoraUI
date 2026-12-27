@@ -1,4 +1,4 @@
-import { useEffect, type KeyboardEvent } from "react";
+import { useEffect, useRef, type KeyboardEvent } from "react";
 
 const TABBABLE = [
   "button:not([disabled])",
@@ -20,8 +20,9 @@ export function getTabbable(container: HTMLElement | null): HTMLElement[] {
  * content exists, which is a render later than the effects of the parent.
  */
 export function OnMount({ run }: { run: () => void }) {
+  const onMount = useRef(run);
   useEffect(() => {
-    run();
+    onMount.current();
   }, []);
   return null;
 }

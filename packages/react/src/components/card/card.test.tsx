@@ -38,7 +38,7 @@ describe("Card", () => {
   });
 
   it("supports size='sm' and elevated props", () => {
-    const { container } = render(
+    render(
       <Card size="sm" elevated data-testid="card-sm">
         <CardContent>Small Card</CardContent>
       </Card>,

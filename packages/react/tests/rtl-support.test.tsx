@@ -16,7 +16,6 @@ import {
   AttachmentName,
   Avatar,
   AvatarFallback,
-  AvatarImage,
   AvatarGroup,
   Badge,
   Button,
