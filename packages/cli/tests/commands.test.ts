@@ -1,11 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { existsSync } from "fs";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "fs/promises";
 import { tmpdir } from "os";
-import { join } from "path";
+import { dirname, join } from "path";
 import { runAdd } from "../src/commands/add";
 import { runInit } from "../src/commands/init";
 import { getConfig } from "../src/utils/config";
+import {
+  ALL_BLOCKS,
+  ALL_COMPONENTS,
+  ALL_TEMPLATES,
+} from "../src/utils/registry";
+import { VERSION } from "../src/utils/version";
 
 describe("CLI commands", () => {
   let cwd: string;
@@ -48,18 +54,117 @@ describe("CLI commands", () => {
       "utf8",
     );
     expect(code).toContain("export function DashboardPage");
-    expect(code).toContain("from '../blocks/dashboard-shell'");
+    expect(code).toContain('from "../blocks/dashboard-shell"');
     expect(has("components/blocks/dashboard-shell.tsx")).toBe(true);
     expect(has("components/ui/avatar.tsx")).toBe(true);
+  });
+
+  it("add writes the real component source, not a placeholder", async () => {
+    expect(await runAdd(["button"], {}, cwd)).toBe(true);
+    const code = await readFile(join(cwd, "components/ui/button.tsx"), "utf8");
+    expect(code.startsWith('"use client";')).toBe(true);
+    expect(code).toContain("<button");
+    expect(code).toContain('"sora-button--" + variant');
+    expect(has("components/ui/button.types.ts")).toBe(true);
+  });
+
+  it("add installs the components that a component is built on", async () => {
+    await runAdd(["date-picker"], {}, cwd);
+    expect(has("components/ui/calendar.tsx")).toBe(true);
+    expect(has("components/ui/popover.tsx")).toBe(true);
+    expect(has("components/ui/utils/as-child.ts")).toBe(true);
+  });
+
+  it("add keeps an edited component, and replaces it with --overwrite", async () => {
+    const file = join(cwd, "components/ui/button.tsx");
+    await mkdir(join(cwd, "components/ui"), { recursive: true });
+    await writeFile(file, "// MINE");
+    await runAdd(["button"], {}, cwd);
+    expect(await readFile(file, "utf8")).toBe("// MINE");
+    await runAdd(["button"], { overwrite: true }, cwd);
+    expect(await readFile(file, "utf8")).toContain("<button");
+  });
+
+  it.each(["components/ui", "src/ui", "."])(
+    "every registry item is installed with working imports in %s",
+    async (componentsPath) => {
+      await writeFile(
+        join(cwd, "soraui.config.json"),
+        JSON.stringify({ componentsPath }),
+      );
+      const ids = (items: { id: string }[]) => items.map((item) => item.id);
+      expect(
+        await runAdd(
+          ALL_COMPONENTS.map((c) => c.name),
+          {},
+          cwd,
+        ),
+      ).toBe(true);
+      expect(await runAdd(["block", ...ids(ALL_BLOCKS)], {}, cwd)).toBe(true);
+      expect(await runAdd(["template", ...ids(ALL_TEMPLATES)], {}, cwd)).toBe(
+        true,
+      );
+
+      const files = (await readdir(cwd, { recursive: true })).filter((f) =>
+        /\.tsx?$/.test(f),
+      );
+      expect(files.length).toBeGreaterThan(100);
+      const packages = new Set<string>();
+      for (const file of files) {
+        const code = await readFile(join(cwd, file), "utf8");
+        for (const [, spec] of code.matchAll(/from "([^"]+)"/g)) {
+          if (!spec!.startsWith(".")) {
+            packages.add(spec!);
+            continue;
+          }
+          const target = join(cwd, dirname(file), spec!);
+          expect(
+            existsSync(`${target}.tsx`) || existsSync(`${target}.ts`),
+            `${file} imports ${spec}`,
+          ).toBe(true);
+        }
+      }
+      expect([...packages].sort()).toEqual([
+        "@soraui/hooks",
+        "@soraui/react",
+        "lucide-react",
+        "react",
+      ]);
+    },
+  );
+
+  it("add names the npm packages that are missing or too old", async () => {
+    const install = async (name: string, version: string) => {
+      const dir = join(cwd, "node_modules", name);
+      await mkdir(dir, { recursive: true });
+      await writeFile(join(dir, "package.json"), JSON.stringify({ version }));
+    };
+    const output = () => log.mock.calls.flat().join("\n");
+
+    await writeFile(join(cwd, "pnpm-lock.yaml"), "");
+    await install("@soraui/core", VERSION);
+    await install("@soraui/react", "0.0.9");
+    await runAdd(["combobox"], {}, cwd);
+    expect(output()).toContain(
+      "pnpm add @soraui/hooks@latest @soraui/react@latest lucide-react",
+    );
+
+    log.mockClear();
+    await install("@soraui/react", VERSION);
+    await install("@soraui/hooks", VERSION);
+    await install("lucide-react", "1.0.0");
+    await install("react", "19.0.0");
+    await runAdd(["combobox"], { overwrite: true }, cwd);
+    expect(output()).not.toContain("pnpm add");
   });
 
   it("reports failure for unknown names and writes nothing on --dry-run", async () => {
     expect(await runAdd(["nope"], {}, cwd)).toBe(false);
     expect(await runAdd(["block", "nope"], {}, cwd)).toBe(false);
     expect(await runAdd(["theme", "nope"], {}, cwd)).toBe(false);
-    expect(await runAdd(["template", "login-page"], { dryRun: true }, cwd)).toBe(
-      true,
-    );
+    expect(
+      await runAdd(["template", "login-page"], { dryRun: true }, cwd),
+    ).toBe(true);
     expect(has("components")).toBe(false);
   });
 
@@ -67,9 +172,9 @@ describe("CLI commands", () => {
     expect(await runInit({ theme: "../../evil" }, cwd)).toBe(false);
     expect(has("soraui.config.json")).toBe(false);
     expect(await runInit({ theme: "midnight" }, cwd)).toBe(true);
-    expect(await readFile(join(cwd, "styles/sora-theme.css"), "utf8")).toContain(
-      "presets/midnight.css",
-    );
+    expect(
+      await readFile(join(cwd, "styles/sora-theme.css"), "utf8"),
+    ).toContain("presets/midnight.css");
   });
 
   it("refuses output directories outside the project", async () => {

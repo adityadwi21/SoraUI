@@ -134,8 +134,9 @@ export const CLIReferencePage: React.FC<CLIReferencePageProps> = ({
           </a>
         </h2>
         <p className="sora-subtext">
-          Downloads and writes primitive component source code directly into
-          your configured components directory.
+          Copies the component source code, and the components it is built on,
+          into your configured components directory. Existing files are kept
+          unless you pass <code>--overwrite</code>.
         </p>
         <PackageManagerBlock
           commands={{

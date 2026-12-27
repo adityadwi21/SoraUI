@@ -94,7 +94,7 @@ export const DropdownTrigger = forwardRef<HTMLElement, DropdownTriggerProps>(
     };
 
     if (asChild && isValidElement(children)) {
-      const child = children as ReactElement;
+      const child = children as ReactElement<any>;
       return cloneElement(child, {
         ref: (node: HTMLElement | null) => {
           mergedRef(node);

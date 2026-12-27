@@ -15,9 +15,8 @@ npx @soraui/cli init
 # Or using pnpm dlx
 pnpm dlx @soraui/cli init
 
-# Or scaffold a new project with preconfigured template
-pnpm dlx @soraui/cli init -t next
-pnpm dlx @soraui/cli init -t vite
+# Or start with another theme preset
+npx @soraui/cli init --theme midnight
 ```
 
 ---
@@ -43,8 +42,20 @@ npx @soraui/cli add block dashboard-shell
 
 ```bash
 npx @soraui/cli add template dashboard-page
-npx @soraui/cli add template auth-page
+npx @soraui/cli add template login-page
 ```
+
+### What gets written
+
+`add` copies the real source code, so you can edit it freely:
+
+- Components go to `components/ui` (or the `componentsPath` in `soraui.config.json`), next to their `.types.ts` file. Shared helpers go to its `utils` folder.
+- Blocks go to `components/blocks` and templates to `components/templates`.
+- Components that an item is built on are added too. For example, `date-picker` also adds `calendar` and `popover`.
+
+Files that already exist are kept unless you pass `--overwrite`, which also replaces your own changes to them.
+
+The code uses `@soraui/react` and `@soraui/core` for styles and themes, and some components use `@soraui/hooks` or `lucide-react`. When one is missing, `add` prints the command that installs it.
 
 ---
 
@@ -67,12 +78,12 @@ npx @soraui/cli search modal
 
 ## 🎨 Options & Flags
 
-| Flag                    | Description                                                                          |
-| ----------------------- | ------------------------------------------------------------------------------------ |
-| `-t, --template <name>` | Scaffold a preconfigured template (`next`, `vite`, `start`, `react-router`, `astro`) |
-| `-o, --overwrite`       | Overwrite existing files without prompt                                              |
-| `-y, --yes`             | Skip confirmation prompts and use default settings                                   |
-| `--path <dir>`          | Custom output directory for components                                               |
+| Command | Flag                 | Description                                                |
+| ------- | -------------------- | ---------------------------------------------------------- |
+| `init`  | `-t, --theme <name>` | Theme preset to use (default: `sky`)                       |
+| `init`  | `-p, --path <dir>`   | Output directory for components (default: `components/ui`) |
+| `add`   | `-o, --overwrite`    | Replace files that already exist                           |
+| `add`   | `-d, --dry-run`      | Show what would be written without writing it              |
 
 ---
 

@@ -60,7 +60,7 @@ export const BreadcrumbLink = forwardRef<
   const linkClass = cx("sora-breadcrumb__link", className);
 
   if (asChild && isValidElement(children)) {
-    const child = children as ReactElement;
+    const child = children as ReactElement<any>;
     return cloneElement(child, {
       ref,
       className: cx(linkClass, (child.props as { className?: string })?.className),

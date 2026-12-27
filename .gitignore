@@ -64,3 +64,6 @@ temp/
 ROADMAP.md
 DECISION_LOG.md
 ARCHITECTURE.md
+
+# Generated from packages/react/src by packages/cli/scripts/embed-registry.mjs
+packages/cli/src/utils/component-sources.json

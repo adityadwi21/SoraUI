@@ -53,7 +53,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     if (asChild && isValidElement(children)) {
-      const child = children as ReactElement;
+      const child = children as ReactElement<any>;
       return cloneElement(child, {
         ...props,
         ref,

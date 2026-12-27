@@ -5,6 +5,7 @@ import {
   useId,
   useCallback,
   forwardRef,
+  version,
 } from "react";
 import { ChevronDown } from "lucide-react";
 import type {
@@ -13,6 +14,10 @@ import type {
   AccordionTriggerProps,
   AccordionContentProps,
 } from "./accordion.types";
+
+// React 19 made `inert` a boolean prop and ignores the empty string, while
+// React 18 passes the empty string through and drops `true`.
+const INERT = (parseInt(version, 10) >= 19 ? true : "") as boolean;
 
 interface AccordionContextValue {
   isItemOpen: (value: string) => boolean;
@@ -242,7 +247,7 @@ export const AccordionContent = forwardRef<
       aria-labelledby={triggerId}
       aria-hidden={!isOpen}
       data-state={isOpen ? "open" : "closed"}
-      {...(!isOpen ? { inert: "" } : {})}
+      {...(!isOpen ? { inert: INERT } : {})}
       className={cx("sora-accordion__content", className)}
       {...props}
     >
