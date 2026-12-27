@@ -77,7 +77,7 @@ export function Tabs({
 }
 
 export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
-  ({ className, children, onKeyDown, ...props }, ref) => {
+  ({ variant = "default", className, children, onKeyDown, ...props }, ref) => {
     const { orientation } = useTabsContext();
     const { resolveArrowKey } = useDirection();
     const listRef = useRef<HTMLDivElement | null>(null);
@@ -133,7 +133,11 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
         role="tablist"
         aria-orientation={orientation}
         onKeyDown={chain(onKeyDown, handleKeyDown)}
-        className={cx("sora-tabs__list", className)}
+        className={cx(
+          "sora-tabs__list",
+          variant === "line" && "sora-tabs__list--line",
+          className,
+        )}
         {...props}
       >
         {children}

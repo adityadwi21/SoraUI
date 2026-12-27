@@ -1,0 +1,26 @@
+.sora-slider__track {
+  position: relative;
+}
+.sora-slider__range {
+  position: absolute;
+  inset-block: 0;
+}
+.sora-slider--vertical {
+  flex-direction: column;
+  width: 1.5rem;
+  height: 10rem;
+  touch-action: pan-x;
+}
+.sora-slider--vertical .sora-slider__track {
+  width: 0.375rem;
+  height: 100%;
+}
+.sora-slider--vertical .sora-slider__range {
+  inset: auto 0;
+}
+.sora-slider--vertical .sora-slider__thumb {
+  top: auto;
+  left: 50%;
+  margin: 0 0 -0.5625rem;
+  transform: translateX(-50%);
+}

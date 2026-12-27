@@ -1,12 +1,31 @@
 import type { ReactNode, HTMLAttributes, ButtonHTMLAttributes } from "react";
 
-export type ToastVariant = "default" | "success" | "destructive";
+export type ToastVariant =
+  "default" | "success" | "info" | "warning" | "destructive" | "loading";
+
+export type ToastPosition =
+  | "top-start"
+  | "top-center"
+  | "top-end"
+  | "bottom-start"
+  | "bottom-center"
+  | "bottom-end";
+
+/** What a toast says while a promise runs and after it. */
+export interface ToastPromiseMessages<T> {
+  loading: ReactNode;
+  success: ReactNode | ((value: T) => ReactNode);
+  error: ReactNode | ((error: unknown) => ReactNode);
+}
 
 export interface ToastData {
   id: string;
   title?: ReactNode;
   description?: ReactNode;
+  /** Shown before the text. */
+  icon?: ReactNode;
   variant?: ToastVariant;
+  /** Milliseconds until it closes. `Infinity` keeps it open. */
   duration?: number;
   action?: ReactNode;
 }
@@ -14,6 +33,8 @@ export interface ToastData {
 export interface ToastProviderProps {
   /** Maximum number of toasts visible simultaneously */
   maxToasts?: number;
+  /** The corner or edge of the page that the toasts appear at. */
+  position?: ToastPosition;
   children?: ReactNode;
 }
 

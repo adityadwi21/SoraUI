@@ -1,0 +1,235 @@
+---
+title: "Bubble"
+description: "The bubble around a message in a conversation."
+---
+
+# Bubble
+
+The bubble around a message in a conversation.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add bubble
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks
+```
+
+## Usage
+
+```tsx
+import { Bubble, BubbleContent, BubbleGroup } from "@soraui/react";
+
+<BubbleGroup style={{ width: "100%", maxWidth: "26rem" }}>
+  <Bubble variant="muted">
+    <BubbleContent>Is the shop open tomorrow?</BubbleContent>
+  </Bubble>
+  <Bubble align="end">
+    <BubbleContent>Yes, from 8 to 5.</BubbleContent>
+  </Bubble>
+</BubbleGroup>
+```
+
+## Composition
+
+```text
+BubbleGroup
+└── Bubble
+    ├── BubbleContent
+    └── BubbleReactions
+```
+
+## Examples
+
+### Default
+
+```tsx
+import { Bubble, BubbleContent, BubbleGroup } from "@soraui/react";
+
+export default function BubbleBasicExample() {
+  return (
+    <BubbleGroup style={{ width: "100%", maxWidth: "26rem" }}>
+      <Bubble variant="muted">
+        <BubbleContent>Is the shop open tomorrow?</BubbleContent>
+      </Bubble>
+      <Bubble align="end">
+        <BubbleContent>Yes, from 8 to 5.</BubbleContent>
+      </Bubble>
+    </BubbleGroup>
+  );
+}
+```
+
+### Variant
+
+```tsx
+import { Bubble, BubbleContent, BubbleGroup } from "@soraui/react";
+
+export default function BubbleVariantExample() {
+  return (
+    <BubbleGroup style={{ width: "100%", maxWidth: "26rem" }}>
+      {(
+        [
+          "default",
+          "secondary",
+          "muted",
+          "tinted",
+          "outline",
+          "ghost",
+          "destructive",
+        ] as const
+      ).map((variant) => (
+        <Bubble key={variant} variant={variant}>
+          <BubbleContent>The {variant} variant.</BubbleContent>
+        </Bubble>
+      ))}
+    </BubbleGroup>
+  );
+}
+```
+
+### Align
+
+`align="end"` is the side of the current user.
+
+```tsx
+import { Bubble, BubbleContent, BubbleGroup } from "@soraui/react";
+
+export default function BubbleAlignExample() {
+  return (
+    <BubbleGroup style={{ width: "100%", maxWidth: "26rem" }}>
+      <Bubble variant="secondary">
+        <BubbleContent>On the start side.</BubbleContent>
+      </Bubble>
+      <Bubble align="end">
+        <BubbleContent>On the end side.</BubbleContent>
+      </Bubble>
+    </BubbleGroup>
+  );
+}
+```
+
+### Reactions
+
+```tsx
+import { Bubble, BubbleContent, BubbleReactions } from "@soraui/react";
+
+export default function BubbleReactionsExample() {
+  return (
+    <Bubble variant="muted" style={{ marginBottom: "1rem" }}>
+      <BubbleContent>The order arrived, thank you!</BubbleContent>
+      <BubbleReactions align="end">
+        <span role="img" aria-label="Thumbs up">
+          👍
+        </span>
+        <span role="img" aria-label="Party">
+          🎉
+        </span>
+      </BubbleReactions>
+    </Bubble>
+  );
+}
+```
+
+### Link and button
+
+`asChild` makes the whole bubble clickable.
+
+```tsx
+import { Bubble, BubbleContent, BubbleGroup } from "@soraui/react";
+
+export default function BubbleButtonExample() {
+  return (
+    <BubbleGroup style={{ width: "100%", maxWidth: "26rem" }}>
+      <Bubble variant="outline">
+        <BubbleContent asChild>
+          <button type="button">Where is my order?</button>
+        </BubbleContent>
+      </Bubble>
+      <Bubble variant="outline">
+        <BubbleContent asChild>
+          <a href="#hours">See our opening hours</a>
+        </BubbleContent>
+      </Bubble>
+    </BubbleGroup>
+  );
+}
+```
+
+### Tooltip
+
+```tsx
+import {
+  Bubble,
+  BubbleContent,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@soraui/react";
+
+export default function BubbleTooltipExample() {
+  return (
+    <Tooltip>
+      <TooltipTrigger>
+        <Bubble variant="muted">
+          <BubbleContent>See you at nine.</BubbleContent>
+        </Bubble>
+      </TooltipTrigger>
+      <TooltipContent>Sent today at 16.20</TooltipContent>
+    </Tooltip>
+  );
+}
+```
+
+### Long message
+
+```tsx
+import { useState } from "react";
+import { Bubble, BubbleContent, Button } from "@soraui/react";
+
+export default function BubbleCollapsibleExample() {
+  const [open, setOpen] = useState(false);
+  const text =
+    "Heat the water to 93 degrees. Rinse the filter. Add 15 grams of coffee and pour in 30 grams of water. Wait for 30 seconds, then pour the rest slowly in circles.";
+
+  return (
+    <Bubble variant="muted" style={{ maxWidth: "24rem" }}>
+      <BubbleContent>
+        {open ? text : `${text.slice(0, 60)}...`}{" "}
+        <Button
+          variant="link"
+          size="sm"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Show less" : "Show more"}
+        </Button>
+      </BubbleContent>
+    </Bubble>
+  );
+}
+```
+
+## API reference
+
+### Bubble
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"secondary" \| "outline" \| "ghost" \| "destructive" \| "default" \| "muted" \| "tinted"` | None | Color of the bubble. |
+| `align` | `"start" \| "end"` | None | The side of the conversation the bubble sits on. |
+
+### BubbleContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | None | Render the child element, such as a link or a button, as the bubble. |
+
+### BubbleReactions
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "bottom"` | None | The edge of the bubble the reactions overlap. |
+| `align` | `"start" \| "end"` | None | The bottom corner of the bubble that the reactions sit on. |

@@ -1,0 +1,3 @@
+.sora-select__trigger[aria-invalid="true"] {
+  border-color: var(--ui-destructive);
+}

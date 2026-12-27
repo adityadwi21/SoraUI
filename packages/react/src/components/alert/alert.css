@@ -1,0 +1,8 @@
+.sora-alert:has(> .sora-alert__action) {
+  padding-inline-end: 6rem;
+}
+.sora-alert__action {
+  position: absolute;
+  top: 0.75rem;
+  inset-inline-end: 0.75rem;
+}

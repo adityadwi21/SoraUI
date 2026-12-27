@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Copy, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { COMPONENT_DOCS } from "../../registry/components";
+import { FILE_COMPONENT_DOCS } from "../../registry/file-components";
 
 export interface ComponentsIndexPageProps {
   onNavigate: (path: string) => void;
@@ -23,16 +24,8 @@ export const ComponentsIndexPage: React.FC<ComponentsIndexPageProps> = ({
     a.name.localeCompare(b.name),
   );
 
-  // Identify new components (e.g. recently added blocks/primitives)
-  const newComponents = sortedComponents.filter(
-    (c) =>
-      c.id === "alert" ||
-      c.id === "aspect-ratio" ||
-      c.id === "attachment" ||
-      c.id === "data-table" ||
-      c.id === "date-picker" ||
-      c.id === "command-palette" ||
-      c.id === "file-uploader",
+  const newComponents = sortedComponents.filter(({ id }) =>
+    FILE_COMPONENT_DOCS.some((doc) => doc.id === id),
   );
 
   return (

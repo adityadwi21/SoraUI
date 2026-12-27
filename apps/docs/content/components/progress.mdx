@@ -32,7 +32,7 @@ import { Progress } from "@soraui/react";
 ```tsx
 import { Progress } from "@soraui/react";
 
-<Progress value={65} style={{ maxWidth: '320px' }} />
+<Progress aria-label="Upload" value={65} style={{ maxWidth: '320px' }} />
 ```
 
 ### With label
@@ -86,6 +86,23 @@ export default function ProgressControlled() {
         onValueChange={setValue}
       />
     </div>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import { DirectionProvider, Field, FieldTitle, Progress } from "@soraui/react";
+
+export default function ProgressRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Field style={{ maxWidth: "20rem" }}>
+        <FieldTitle>جارٍ الرفع، 56%</FieldTitle>
+        <Progress value={56} aria-label="تقدم الرفع" />
+      </Field>
+    </DirectionProvider>
   );
 }
 ```

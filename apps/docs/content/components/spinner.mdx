@@ -1,0 +1,211 @@
+---
+title: "Spinner"
+description: "A turning icon that shows something is loading."
+---
+
+# Spinner
+
+A turning icon that shows something is loading.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add spinner
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks
+```
+
+## Usage
+
+```tsx
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemMedia,
+  ItemTitle,
+  Spinner,
+} from "@soraui/react";
+
+<Item variant="muted" style={{ maxWidth: "20rem" }}>
+  <ItemMedia>
+    <Spinner />
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>Processing payment...</ItemTitle>
+  </ItemContent>
+  <ItemActions>Rp 150.000</ItemActions>
+</Item>
+```
+
+## Examples
+
+### Default
+
+```tsx
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemMedia,
+  ItemTitle,
+  Spinner,
+} from "@soraui/react";
+
+export default function SpinnerBasicExample() {
+  return (
+    <Item variant="muted" style={{ maxWidth: "20rem" }}>
+      <ItemMedia>
+        <Spinner />
+      </ItemMedia>
+      <ItemContent>
+        <ItemTitle>Processing payment...</ItemTitle>
+      </ItemContent>
+      <ItemActions>Rp 150.000</ItemActions>
+    </Item>
+  );
+}
+```
+
+### Size
+
+`size` is a number of pixels or any CSS length.
+
+```tsx
+import { Spinner } from "@soraui/react";
+
+export default function SpinnerSizeExample() {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
+      <Spinner size={12} />
+      <Spinner size={16} />
+      <Spinner size={24} />
+      <Spinner size={32} />
+    </div>
+  );
+}
+```
+
+### Color
+
+It takes the text color around it.
+
+```tsx
+import { Spinner } from "@soraui/react";
+
+export default function SpinnerColorExample() {
+  return (
+    <div style={{ display: "flex", gap: "1.5rem" }}>
+      <Spinner size={24} style={{ color: "var(--ui-primary)" }} />
+      <Spinner size={24} style={{ color: "var(--ui-destructive)" }} />
+      <Spinner size={24} style={{ color: "var(--ui-muted-foreground)" }} />
+    </div>
+  );
+}
+```
+
+### Button
+
+```tsx
+import { Button, Spinner } from "@soraui/react";
+
+export default function SpinnerButtonExample() {
+  return (
+    <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+      <Button disabled>
+        <Spinner aria-hidden="true" /> Saving
+      </Button>
+      <Button variant="outline" disabled>
+        Syncing <Spinner aria-hidden="true" />
+      </Button>
+    </div>
+  );
+}
+```
+
+### Badge
+
+```tsx
+import { Badge, Spinner } from "@soraui/react";
+
+export default function SpinnerBadgeExample() {
+  return (
+    <div style={{ display: "flex", gap: "0.75rem" }}>
+      <Badge>
+        <Spinner size={12} /> Syncing
+      </Badge>
+      <Badge variant="outline">
+        <Spinner size={12} /> Updating
+      </Badge>
+    </div>
+  );
+}
+```
+
+### Input group
+
+```tsx
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  Spinner,
+} from "@soraui/react";
+
+export default function SpinnerInputGroupExample() {
+  return (
+    <InputGroup style={{ maxWidth: "20rem" }}>
+      <InputGroupInput aria-label="Search" placeholder="Search..." />
+      <InputGroupAddon align="inline-end">
+        <Spinner />
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+### Empty state
+
+```tsx
+import {
+  Button,
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+  Spinner,
+} from "@soraui/react";
+
+export default function SpinnerEmptyExample() {
+  return (
+    <Empty variant="outline">
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <Spinner />
+        </EmptyMedia>
+        <EmptyTitle>Importing your files</EmptyTitle>
+        <EmptyDescription>
+          This takes about a minute. You can leave this page open.
+        </EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button variant="outline" size="sm">
+          Cancel
+        </Button>
+      </EmptyContent>
+    </Empty>
+  );
+}
+```
+
+## API reference
+
+### Spinner
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `number \| string` | `16` | Width and height, as a number of pixels or a CSS length. |

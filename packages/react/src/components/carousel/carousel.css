@@ -1,0 +1,73 @@
+.sora-carousel {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.sora-carousel--horizontal {
+  padding-inline: 3rem;
+  box-sizing: border-box;
+}
+.sora-carousel--vertical {
+  padding-block: 3rem;
+}
+.sora-carousel__content {
+  --carousel-gap: 1rem;
+  display: flex;
+  gap: var(--carousel-gap);
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  outline: none;
+}
+.sora-carousel__content::-webkit-scrollbar {
+  display: none;
+}
+.sora-carousel__content:focus-visible {
+  border-radius: var(--ui-radius, 0.5rem);
+  box-shadow: 0 0 0 2px var(--ui-ring);
+}
+.sora-carousel--vertical > .sora-carousel__content {
+  flex-direction: column;
+  scroll-snap-type: y mandatory;
+}
+/* Set --carousel-items on the content to show several slides at once */
+.sora-carousel__item {
+  flex: 0 0
+    calc(
+      (100% - (var(--carousel-items, 1) - 1) * var(--carousel-gap)) /
+        var(--carousel-items, 1)
+    );
+  min-width: 0;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+}
+.sora-carousel__button.sora-button {
+  position: absolute;
+  width: 2rem;
+  height: 2rem;
+}
+.sora-carousel--horizontal > .sora-carousel__button {
+  top: calc(50% - 1rem);
+}
+.sora-carousel--horizontal > .sora-carousel__previous {
+  inset-inline-start: 0.25rem;
+}
+.sora-carousel--horizontal > .sora-carousel__next {
+  inset-inline-end: 0.25rem;
+}
+[dir="rtl"] .sora-carousel--horizontal > .sora-carousel__button svg {
+  scale: -1 1;
+}
+.sora-carousel--vertical > .sora-carousel__button {
+  inset-inline-start: calc(50% - 1rem);
+}
+.sora-carousel--vertical > .sora-carousel__button svg {
+  rotate: 90deg;
+}
+.sora-carousel--vertical > .sora-carousel__previous {
+  top: 0.25rem;
+}
+.sora-carousel--vertical > .sora-carousel__next {
+  bottom: 0.25rem;
+}

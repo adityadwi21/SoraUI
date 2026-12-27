@@ -88,7 +88,7 @@ describe("12I — Contract: Registry ↔ MCP (bidirectional)", () => {
     }
   });
 
-  it("soraui_list components returns exactly 47 entries (no MCP extras or missing)", () => {
+  it("soraui_list components returns exactly 74 entries (no MCP extras or missing)", () => {
     const listed = listItems("components");
     expect(listed.length).toBe(registry.components.length);
 
@@ -221,8 +221,8 @@ describe("12I — Contract: soraui_compose_recipe determinism", () => {
 // ──────────────────────────────────────────────────────────────────────────────
 
 describe("12I — Contract: Registry count integrity", () => {
-  it("registry.json contains exactly 47 components, 14 blocks, 4 templates, 9 themes", () => {
-    expect(registryJson.components.length).toBe(47);
+  it("registry.json contains exactly 74 components, 14 blocks, 4 templates, 9 themes", () => {
+    expect(registryJson.components.length).toBe(74);
     expect(registryJson.blocks.length).toBe(14);
     expect(registryJson.templates.length).toBe(4);
     expect(registryJson.themes.length).toBe(9);

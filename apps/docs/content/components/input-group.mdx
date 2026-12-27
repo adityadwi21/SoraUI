@@ -1,0 +1,337 @@
+---
+title: "Input Group"
+description: "A field with icons, text or buttons inside its border."
+---
+
+# Input Group
+
+A field with icons, text or buttons inside its border.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add input-group
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks
+
+# Icons used in the examples below
+npm install lucide-react
+```
+
+## Usage
+
+```tsx
+import { Search } from "lucide-react";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@soraui/react";
+
+<InputGroup style={{ maxWidth: "20rem" }}>
+  <InputGroupInput aria-label="Search" placeholder="Search..." />
+  <InputGroupAddon>
+    <Search size={16} />
+  </InputGroupAddon>
+  <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
+</InputGroup>
+```
+
+## Composition
+
+```text
+InputGroup
+├── InputGroupAddon
+│   ├── InputGroupText
+│   └── InputGroupButton
+└── InputGroupInput or InputGroupTextarea
+```
+
+## Examples
+
+### Default
+
+```tsx
+import { Search } from "lucide-react";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@soraui/react";
+
+export default function InputGroupBasicExample() {
+  return (
+    <InputGroup style={{ maxWidth: "20rem" }}>
+      <InputGroupInput aria-label="Search" placeholder="Search..." />
+      <InputGroupAddon>
+        <Search size={16} />
+      </InputGroupAddon>
+      <InputGroupAddon align="inline-end">12 results</InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+### Align
+
+Addons go beside the control, or above and below a textarea.
+
+```tsx
+import { CreditCard, Mail } from "lucide-react";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+} from "@soraui/react";
+
+export default function InputGroupAlignExample() {
+  return (
+    <div
+      style={{ display: "grid", gap: "1rem", width: "100%", maxWidth: "22rem" }}
+    >
+      <InputGroup>
+        <InputGroupInput
+          aria-label="Email"
+          type="email"
+          placeholder="you@kopi.example"
+        />
+        <InputGroupAddon>
+          <Mail size={16} />
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput aria-label="Card number" placeholder="Card number" />
+        <InputGroupAddon align="inline-end">
+          <CreditCard size={16} />
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup>
+        <InputGroupTextarea aria-label="Note" placeholder="Write a note..." />
+        <InputGroupAddon align="block-start">
+          <InputGroupText>note.md</InputGroupText>
+        </InputGroupAddon>
+        <InputGroupAddon align="block-end">
+          <InputGroupText>0/280</InputGroupText>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  );
+}
+```
+
+### Text
+
+```tsx
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "@soraui/react";
+
+export default function InputGroupTextExample() {
+  return (
+    <div
+      style={{ display: "grid", gap: "1rem", width: "100%", maxWidth: "22rem" }}
+    >
+      <InputGroup>
+        <InputGroupAddon>
+          <InputGroupText>Rp</InputGroupText>
+        </InputGroupAddon>
+        <InputGroupInput
+          aria-label="Amount"
+          inputMode="numeric"
+          placeholder="0"
+        />
+      </InputGroup>
+      <InputGroup>
+        <InputGroupInput aria-label="Shop name" placeholder="my-shop" />
+        <InputGroupAddon align="inline-end">
+          <InputGroupText>.kopi.example</InputGroupText>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
+  );
+}
+```
+
+### Button
+
+```tsx
+import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@soraui/react";
+
+export default function InputGroupButtonExample() {
+  const [visible, setVisible] = useState(false);
+
+  return (
+    <InputGroup style={{ maxWidth: "20rem" }}>
+      <InputGroupInput
+        aria-label="Password"
+        type={visible ? "text" : "password"}
+        defaultValue="kopi-susu"
+      />
+      <InputGroupAddon align="inline-end">
+        <InputGroupButton
+          size="icon-xs"
+          aria-label={visible ? "Hide password" : "Show password"}
+          onClick={() => setVisible(!visible)}
+        >
+          {visible ? <EyeOff size={14} /> : <Eye size={14} />}
+        </InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+### Dropdown
+
+```tsx
+import { ChevronDown } from "lucide-react";
+import {
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownTrigger,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@soraui/react";
+
+export default function InputGroupDropdownExample() {
+  return (
+    <InputGroup style={{ maxWidth: "22rem" }}>
+      <InputGroupInput aria-label="File name" placeholder="File name" />
+      <InputGroupAddon align="inline-end">
+        <Dropdown>
+          <DropdownTrigger asChild>
+            <InputGroupButton aria-label="File type">
+              .pdf <ChevronDown size={14} />
+            </InputGroupButton>
+          </DropdownTrigger>
+          <DropdownContent align="end">
+            <DropdownItem>.pdf</DropdownItem>
+            <DropdownItem>.csv</DropdownItem>
+          </DropdownContent>
+        </Dropdown>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+### Textarea
+
+```tsx
+import { ArrowUp, Plus } from "lucide-react";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupText,
+  InputGroupTextarea,
+} from "@soraui/react";
+
+export default function InputGroupTextareaExample() {
+  return (
+    <InputGroup style={{ maxWidth: "26rem" }}>
+      <InputGroupTextarea
+        aria-label="Message"
+        placeholder="Ask, search or chat..."
+      />
+      <InputGroupAddon align="block-end">
+        <InputGroupButton
+          size="icon-xs"
+          variant="outline"
+          aria-label="Add a file"
+        >
+          <Plus size={14} />
+        </InputGroupButton>
+        <InputGroupText style={{ marginInlineStart: "auto" }}>
+          52% used
+        </InputGroupText>
+        <InputGroupButton size="icon-xs" variant="primary" aria-label="Send">
+          <ArrowUp size={14} />
+        </InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+### Tooltip
+
+```tsx
+import { Info } from "lucide-react";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@soraui/react";
+
+export default function InputGroupTooltipExample() {
+  return (
+    <InputGroup style={{ maxWidth: "20rem" }}>
+      <InputGroupInput aria-label="API key" placeholder="API key" />
+      <InputGroupAddon align="inline-end">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <InputGroupButton size="icon-xs" aria-label="Where to find it">
+              <Info size={14} />
+            </InputGroupButton>
+          </TooltipTrigger>
+          <TooltipContent>It is on the settings page.</TooltipContent>
+        </Tooltip>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import { Search } from "lucide-react";
+import {
+  DirectionProvider,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@soraui/react";
+
+export default function InputGroupRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <InputGroup style={{ maxWidth: "20rem" }}>
+        <InputGroupAddon>
+          <Search size={16} />
+        </InputGroupAddon>
+        <InputGroupInput aria-label="بحث" placeholder="ابحث..." />
+        <InputGroupAddon align="inline-end">12 نتيجة</InputGroupAddon>
+      </InputGroup>
+    </DirectionProvider>
+  );
+}
+```
+
+## API reference
+
+### InputGroupAddon
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `align` | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` | Beside the control (`inline-*`) or above and below it (`block-*`). |
+
+### InputGroupButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "xs" \| "icon-xs" \| "icon-sm"` | `"xs"` | The `icon-*` sizes are square. |

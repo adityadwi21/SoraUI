@@ -12,9 +12,15 @@ export interface DrawerProps {
 export interface DrawerTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   asChild?: boolean | undefined;
 }
-export interface DrawerContentProps extends HTMLAttributes<HTMLDivElement> {}
+export interface DrawerContentProps extends HTMLAttributes<HTMLDivElement> {
+  /** The edge it slides in from. Replaces the `side` of the Drawer. */
+  side?: DrawerSide | undefined;
+}
 export interface DrawerHeaderProps extends HTMLAttributes<HTMLDivElement> {}
 export interface DrawerTitleProps extends HTMLAttributes<HTMLHeadingElement> {}
 export interface DrawerDescriptionProps extends HTMLAttributes<HTMLParagraphElement> {}
 export interface DrawerFooterProps extends HTMLAttributes<HTMLDivElement> {}
-export interface DrawerCloseProps extends HTMLAttributes<HTMLButtonElement> {}
+export interface DrawerCloseProps extends HTMLAttributes<HTMLButtonElement> {
+  asChild?: boolean | undefined;
+}
+export interface DrawerHandleProps extends HTMLAttributes<HTMLDivElement> {}

@@ -171,6 +171,104 @@ export default function CheckboxGroup() {
 }
 ```
 
+### Invalid
+
+```tsx
+import { Checkbox, Field, FieldError, FieldLabel } from "@soraui/react";
+
+export default function CheckboxInvalidExample() {
+  return (
+    <Field invalid style={{ maxWidth: "22rem" }}>
+      <Field orientation="horizontal">
+        <Checkbox
+          id="terms-invalid"
+          aria-invalid="true"
+          aria-describedby="terms-error"
+        />
+        <FieldLabel htmlFor="terms-invalid">Accept the terms</FieldLabel>
+      </Field>
+      <FieldError id="terms-error">Accept the terms to continue.</FieldError>
+    </Field>
+  );
+}
+```
+
+### Table
+
+```tsx
+import { useState } from "react";
+import {
+  Checkbox,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@soraui/react";
+
+const people = ["Rina Wulandari", "Budi Santoso", "Sari Lestari"];
+
+export default function CheckboxTableExample() {
+  const [selected, setSelected] = useState<string[]>([]);
+  const all = selected.length === people.length;
+
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead style={{ width: "2rem" }}>
+            <Checkbox
+              aria-label="Select everyone"
+              checked={all || (selected.length > 0 && "indeterminate")}
+              onCheckedChange={() => setSelected(all ? [] : people)}
+            />
+          </TableHead>
+          <TableHead>Name</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {people.map((name) => (
+          <TableRow key={name} selected={selected.includes(name)}>
+            <TableCell>
+              <Checkbox
+                aria-label={`Select ${name}`}
+                checked={selected.includes(name)}
+                onCheckedChange={(checked) =>
+                  setSelected(
+                    checked
+                      ? [...selected, name]
+                      : selected.filter((other) => other !== name),
+                  )
+                }
+              />
+            </TableCell>
+            <TableCell>{name}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import { Checkbox, DirectionProvider, Field, FieldLabel } from "@soraui/react";
+
+export default function CheckboxRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Field orientation="horizontal">
+        <Checkbox id="rtl-terms" />
+        <FieldLabel htmlFor="rtl-terms">أوافق على الشروط</FieldLabel>
+      </Field>
+    </DirectionProvider>
+  );
+}
+```
+
 ## API reference
 
 ### Checkbox

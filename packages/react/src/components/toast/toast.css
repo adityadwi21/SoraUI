@@ -1,0 +1,33 @@
+.sora-toast--info {
+  border-color: color-mix(in srgb, #257de0 45%, var(--ui-border));
+  background-color: color-mix(in srgb, #257de0 8%, var(--ui-background));
+}
+.sora-toast--warning {
+  border-color: color-mix(in srgb, #f2a600 55%, var(--ui-border));
+  background-color: color-mix(in srgb, #f2a600 10%, var(--ui-background));
+}
+.sora-toast__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 1.25rem;
+}
+.sora-toast__icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+.sora-toast__viewport--top-start,
+.sora-toast__viewport--top-center,
+.sora-toast__viewport--top-end {
+  top: 1rem;
+  bottom: auto;
+}
+.sora-toast__viewport--top-start,
+.sora-toast__viewport--bottom-start {
+  inset-inline: 1rem auto;
+}
+.sora-toast__viewport--top-center,
+.sora-toast__viewport--bottom-center {
+  inset-inline: 0;
+  margin-inline: auto;
+}

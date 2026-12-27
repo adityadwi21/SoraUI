@@ -1,0 +1,147 @@
+---
+title: "Direction"
+description: "Sets the reading direction, also for menus and dialogs that render at the end of the page."
+---
+
+# Direction
+
+Sets the reading direction, also for menus and dialogs that render at the end of the page.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add direction
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks
+
+# Icons used in the examples below
+npm install lucide-react
+```
+
+## Usage
+
+```tsx
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  DirectionProvider,
+  Field,
+  FieldLabel,
+  Input,
+} from "@soraui/react";
+
+<DirectionProvider dir="rtl">
+  <Card style={{ width: "100%", maxWidth: "24rem" }}>
+    <CardHeader>
+      <CardTitle>تسجيل الدخول</CardTitle>
+      <CardDescription>أدخل بريدك الإلكتروني للمتابعة</CardDescription>
+    </CardHeader>
+    <CardContent>
+      <Field>
+        <FieldLabel htmlFor="rtl-email">البريد الإلكتروني</FieldLabel>
+        <Input id="rtl-email" type="email" />
+      </Field>
+    </CardContent>
+    <CardFooter>
+      <Button>متابعة</Button>
+    </CardFooter>
+  </Card>
+</DirectionProvider>
+```
+
+## Examples
+
+### Right to left
+
+```tsx
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  DirectionProvider,
+  Field,
+  FieldLabel,
+  Input,
+} from "@soraui/react";
+
+export default function DirectionBasicExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Card style={{ width: "100%", maxWidth: "24rem" }}>
+        <CardHeader>
+          <CardTitle>تسجيل الدخول</CardTitle>
+          <CardDescription>أدخل بريدك الإلكتروني للمتابعة</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Field>
+            <FieldLabel htmlFor="rtl-email">البريد الإلكتروني</FieldLabel>
+            <Input id="rtl-email" type="email" />
+          </Field>
+        </CardContent>
+        <CardFooter>
+          <Button>متابعة</Button>
+        </CardFooter>
+      </Card>
+    </DirectionProvider>
+  );
+}
+```
+
+### Menus and dialogs
+
+Content that renders at the end of the page follows the direction too.
+
+```tsx
+import { ChevronDown, Settings, User } from "lucide-react";
+import {
+  Button,
+  DirectionProvider,
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownShortcut,
+  DropdownTrigger,
+} from "@soraui/react";
+
+export default function DirectionPortalExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Dropdown>
+        <DropdownTrigger asChild>
+          <Button variant="outline">
+            الحساب <ChevronDown size={16} />
+          </Button>
+        </DropdownTrigger>
+        <DropdownContent>
+          <DropdownItem>
+            <User size={16} /> الملف الشخصي
+          </DropdownItem>
+          <DropdownItem>
+            <Settings size={16} /> الإعدادات{" "}
+            <DropdownShortcut>⌘S</DropdownShortcut>
+          </DropdownItem>
+        </DropdownContent>
+      </Dropdown>
+    </DirectionProvider>
+  );
+}
+```
+
+## API reference
+
+### DirectionProvider
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `dir` (required) | `"ltr" \| "rtl"` | None | The reading direction. |

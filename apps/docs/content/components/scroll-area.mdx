@@ -1,0 +1,135 @@
+---
+title: "Scroll Area"
+description: "A box with thin scrollbars that match the theme. The browser still does the scrolling."
+---
+
+# Scroll Area
+
+A box with thin scrollbars that match the theme. The browser still does the scrolling.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add scroll-area
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks
+```
+
+## Usage
+
+```tsx
+import { ScrollArea } from "@soraui/react";
+
+<ScrollArea
+  style={{
+    height: "12rem",
+    width: "12rem",
+    border: "1px solid var(--ui-border)",
+    borderRadius: "var(--ui-radius)",
+  }}
+  aria-label="Versions"
+>
+  <div style={{ padding: "1rem", fontSize: "0.875rem" }}>
+    {Array.from({ length: 30 }, (_, index) => (
+      <div
+        key={index}
+        style={{
+          paddingBlock: "0.5rem",
+          borderBottom: "1px solid var(--ui-border)",
+        }}
+      >
+        Version 1.{30 - index}.0
+      </div>
+    ))}
+  </div>
+</ScrollArea>
+```
+
+## Examples
+
+### Default
+
+```tsx
+import { ScrollArea } from "@soraui/react";
+
+export default function ScrollAreaBasicExample() {
+  return (
+    <ScrollArea
+      style={{
+        height: "12rem",
+        width: "12rem",
+        border: "1px solid var(--ui-border)",
+        borderRadius: "var(--ui-radius)",
+      }}
+      aria-label="Versions"
+    >
+      <div style={{ padding: "1rem", fontSize: "0.875rem" }}>
+        {Array.from({ length: 30 }, (_, index) => (
+          <div
+            key={index}
+            style={{
+              paddingBlock: "0.5rem",
+              borderBottom: "1px solid var(--ui-border)",
+            }}
+          >
+            Version 1.{30 - index}.0
+          </div>
+        ))}
+      </div>
+    </ScrollArea>
+  );
+}
+```
+
+### Horizontal
+
+```tsx
+import { ScrollArea } from "@soraui/react";
+
+export default function ScrollAreaHorizontalExample() {
+  return (
+    <ScrollArea
+      orientation="horizontal"
+      aria-label="Swatches"
+      style={{ width: "100%", maxWidth: "24rem" }}
+    >
+      <div
+        style={{
+          display: "flex",
+          gap: "0.75rem",
+          width: "max-content",
+          padding: "0.75rem",
+        }}
+      >
+        {["Sky", "Rose", "Mint", "Sand", "Ocean", "Plum", "Clay"].map(
+          (name) => (
+            <div
+              key={name}
+              style={{
+                display: "grid",
+                placeItems: "center",
+                width: "7rem",
+                height: "5rem",
+                borderRadius: "var(--ui-radius)",
+                background: "var(--ui-muted)",
+              }}
+            >
+              {name}
+            </div>
+          ),
+        )}
+      </div>
+    </ScrollArea>
+  );
+}
+```
+
+## API reference
+
+### ScrollArea
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"vertical" \| "horizontal" \| "both"` | None | The direction the content scrolls in. |

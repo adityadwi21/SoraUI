@@ -1,14 +1,14 @@
 /**
  * @soraui/react — Main entry point
- * Exports all 22 SoraUI React components (Level 1, Level 2, Level 3).
+ * Exports the SoraUI React components (Level 1, Level 2, Level 3).
+ * Chart, Form and DataGrid need extra packages, so they have their own entries.
  * Each component is independently tree-shakeable.
  */
 
 // Level 1 — Zero/Minimal Runtime Components
-export { Button, ButtonGroup } from "./components/button/button";
+export { Button } from "./components/button/button";
 export type {
   ButtonProps,
-  ButtonGroupProps,
   ButtonVariant,
   ButtonSize,
 } from "./components/button/button.types";
@@ -144,6 +144,14 @@ export {
   DropdownItem,
   DropdownSeparator,
   DropdownLabel,
+  DropdownCheckboxItem,
+  DropdownGroup,
+  DropdownRadioGroup,
+  DropdownRadioItem,
+  DropdownShortcut,
+  DropdownSub,
+  DropdownSubContent,
+  DropdownSubTrigger,
 } from "./components/dropdown/dropdown";
 export type {
   DropdownProps,
@@ -152,6 +160,14 @@ export type {
   DropdownItemProps,
   DropdownSeparatorProps,
   DropdownLabelProps,
+  DropdownCheckboxItemProps,
+  DropdownGroupProps,
+  DropdownRadioGroupProps,
+  DropdownRadioItemProps,
+  DropdownShortcutProps,
+  DropdownSubProps,
+  DropdownSubContentProps,
+  DropdownSubTriggerProps,
 } from "./components/dropdown/dropdown.types";
 
 export {
@@ -193,6 +209,8 @@ export type {
   ToastCloseProps,
   ToastActionProps,
   ToastVariant,
+  ToastPosition,
+  ToastPromiseMessages,
 } from "./components/toast/toast.types";
 
 // Level 3 — Advanced Components
@@ -324,6 +342,14 @@ export {
   MenubarContent,
   MenubarItem,
   MenubarSeparator,
+  MenubarCheckboxItem,
+  MenubarGroup,
+  MenubarRadioGroup,
+  MenubarRadioItem,
+  MenubarShortcut,
+  MenubarSub,
+  MenubarSubContent,
+  MenubarSubTrigger,
 } from "./components/menubar/menubar";
 export type {
   MenubarProps,
@@ -331,6 +357,14 @@ export type {
   MenubarTriggerProps,
   MenubarContentProps,
   MenubarItemProps,
+  MenubarCheckboxItemProps,
+  MenubarGroupProps,
+  MenubarRadioGroupProps,
+  MenubarRadioItemProps,
+  MenubarShortcutProps,
+  MenubarSubProps,
+  MenubarSubContentProps,
+  MenubarSubTriggerProps,
 } from "./components/menubar/menubar.types";
 
 export {
@@ -358,10 +392,18 @@ export type {
 export {
   CommandPalette,
   CommandItem,
+  Command,
+  CommandGroup,
+  CommandSeparator,
+  CommandShortcut,
 } from "./components/command-palette/command-palette";
 export type {
   CommandPaletteProps,
   CommandItemProps,
+  CommandProps,
+  CommandGroupProps,
+  CommandSeparatorProps,
+  CommandShortcutProps,
 } from "./components/command-palette/command-palette.types";
 
 export {
@@ -400,6 +442,7 @@ export {
   DrawerDescription,
   DrawerFooter,
   DrawerClose,
+  DrawerHandle,
 } from "./components/drawer/drawer";
 export type {
   DrawerProps,
@@ -410,6 +453,7 @@ export type {
   DrawerDescriptionProps,
   DrawerFooterProps,
   DrawerCloseProps,
+  DrawerHandleProps,
   DrawerSide,
 } from "./components/drawer/drawer.types";
 
@@ -429,12 +473,32 @@ export {
   ContextMenuTrigger,
   ContextMenuContent,
   ContextMenuItem,
+  ContextMenuCheckboxItem,
+  ContextMenuGroup,
+  ContextMenuRadioGroup,
+  ContextMenuRadioItem,
+  ContextMenuShortcut,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
+  ContextMenuLabel,
+  ContextMenuSeparator,
 } from "./components/context-menu/context-menu";
 export type {
   ContextMenuProps,
   ContextMenuTriggerProps,
   ContextMenuContentProps,
   ContextMenuItemProps,
+  ContextMenuCheckboxItemProps,
+  ContextMenuGroupProps,
+  ContextMenuRadioGroupProps,
+  ContextMenuRadioItemProps,
+  ContextMenuShortcutProps,
+  ContextMenuSubProps,
+  ContextMenuSubContentProps,
+  ContextMenuSubTriggerProps,
+  ContextMenuLabelProps,
+  ContextMenuSeparatorProps,
 } from "./components/context-menu/context-menu.types";
 
 export { Progress } from "./components/progress/progress";
@@ -486,12 +550,18 @@ export type {
 } from "./components/tree-view/tree-view.types";
 
 // Expansion Components — Alert, AspectRatio, Attachment
-export { Alert, AlertTitle, AlertDescription } from "./components/alert/alert";
+export {
+  Alert,
+  AlertTitle,
+  AlertDescription,
+  AlertAction,
+} from "./components/alert/alert";
 export type {
   AlertProps,
   AlertTitleProps,
   AlertDescriptionProps,
   AlertVariant,
+  AlertActionProps,
 } from "./components/alert/alert.types";
 
 export { AspectRatio } from "./components/aspect-ratio/aspect-ratio";
@@ -528,7 +598,11 @@ export type {
 export { ThemeProvider } from "./theme/theme-provider";
 export type { ThemeProviderProps } from "./theme/theme-provider";
 
-export { ThemeScope, useScopedThemeAttributes } from "./theme/theme-scope";
+export {
+  DirectionContext,
+  ThemeScope,
+  useScopedThemeAttributes,
+} from "./theme/theme-scope";
 export type { ThemeScopeProps } from "./theme/theme-scope";
 
 export { useTheme } from "./theme/use-theme";
@@ -608,3 +682,392 @@ export type { SaaSLandingPageTemplateProps } from "./templates/saas-landing-page
 
 export { SettingsPageTemplate } from "./templates/settings-page-template";
 export type { SettingsPageTemplateProps } from "./templates/settings-page-template";
+
+// Components added for parity with the shadcn/ui catalog
+export { Spinner } from "./components/spinner/spinner";
+export type { SpinnerProps } from "./components/spinner/spinner.types";
+
+export { Kbd, KbdGroup } from "./components/kbd/kbd";
+export type { KbdProps, KbdGroupProps } from "./components/kbd/kbd.types";
+
+export {
+  Empty,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+  EmptyDescription,
+  EmptyContent,
+} from "./components/empty/empty";
+export type {
+  EmptyProps,
+  EmptyHeaderProps,
+  EmptyMediaProps,
+  EmptyTitleProps,
+  EmptyDescriptionProps,
+  EmptyContentProps,
+} from "./components/empty/empty.types";
+
+export {
+  Item,
+  ItemGroup,
+  ItemSeparator,
+  ItemMedia,
+  ItemContent,
+  ItemTitle,
+  ItemDescription,
+  ItemActions,
+  ItemHeader,
+  ItemFooter,
+} from "./components/item/item";
+export type {
+  ItemProps,
+  ItemGroupProps,
+  ItemSeparatorProps,
+  ItemMediaProps,
+  ItemContentProps,
+  ItemTitleProps,
+  ItemDescriptionProps,
+  ItemActionsProps,
+  ItemHeaderProps,
+  ItemFooterProps,
+} from "./components/item/item.types";
+
+export {
+  NativeSelect,
+  NativeSelectOption,
+  NativeSelectOptGroup,
+} from "./components/native-select/native-select";
+export type {
+  NativeSelectProps,
+  NativeSelectOptionProps,
+  NativeSelectOptGroupProps,
+} from "./components/native-select/native-select.types";
+
+export {
+  Table,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableCaption,
+} from "./components/table/table";
+export type {
+  TableProps,
+  TableHeaderProps,
+  TableBodyProps,
+  TableFooterProps,
+  TableRowProps,
+  TableHeadProps,
+  TableCellProps,
+  TableCaptionProps,
+} from "./components/table/table.types";
+
+export { Toggle } from "./components/toggle/toggle";
+export type {
+  ToggleVariant,
+  ToggleSize,
+  ToggleProps,
+} from "./components/toggle/toggle.types";
+
+export {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "./components/toggle-group/toggle-group";
+export type {
+  ToggleGroupProps,
+  ToggleGroupItemProps,
+} from "./components/toggle-group/toggle-group.types";
+
+export {
+  ButtonGroup,
+  ButtonGroupText,
+  ButtonGroupSeparator,
+} from "./components/button-group/button-group";
+export type {
+  ButtonGroupProps,
+  ButtonGroupTextProps,
+  ButtonGroupSeparatorProps,
+} from "./components/button-group/button-group.types";
+
+export {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupText,
+  InputGroupInput,
+  InputGroupTextarea,
+} from "./components/input-group/input-group";
+export type {
+  InputGroupProps,
+  InputGroupAddonProps,
+  InputGroupButtonProps,
+  InputGroupTextProps,
+  InputGroupInputProps,
+  InputGroupTextareaProps,
+} from "./components/input-group/input-group.types";
+
+export {
+  Field,
+  FieldSet,
+  FieldLegend,
+  FieldGroup,
+  FieldContent,
+  FieldLabel,
+  FieldTitle,
+  FieldDescription,
+  FieldSeparator,
+  FieldError,
+} from "./components/field/field";
+export type {
+  FieldProps,
+  FieldSetProps,
+  FieldLegendProps,
+  FieldGroupProps,
+  FieldContentProps,
+  FieldLabelProps,
+  FieldTitleProps,
+  FieldDescriptionProps,
+  FieldSeparatorProps,
+  FieldErrorProps,
+} from "./components/field/field.types";
+
+export { ScrollArea } from "./components/scroll-area/scroll-area";
+export type { ScrollAreaProps } from "./components/scroll-area/scroll-area.types";
+
+export {
+  ResizablePanelGroup,
+  ResizablePanel,
+  ResizableHandle,
+} from "./components/resizable/resizable";
+export type {
+  ResizablePanelGroupProps,
+  ResizablePanelProps,
+  ResizableHandleProps,
+} from "./components/resizable/resizable.types";
+
+export {
+  useCarousel,
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from "./components/carousel/carousel";
+export type {
+  CarouselProps,
+  CarouselContentProps,
+  CarouselItemProps,
+  CarouselPreviousProps,
+  CarouselNextProps,
+} from "./components/carousel/carousel.types";
+
+export {
+  CodeBlock,
+  CodeBlockHeader,
+  CodeBlockTitle,
+  CodeBlockActions,
+  CodeBlockFooter,
+  CodeBlockLine,
+  CodeBlockCopyButton,
+  CodeBlockContent,
+  highlightCode,
+} from "./components/code-block/code-block";
+export type {
+  CodeBlockProps,
+  CodeBlockHeaderProps,
+  CodeBlockTitleProps,
+  CodeBlockActionsProps,
+  CodeBlockFooterProps,
+  CodeBlockCopyButtonProps,
+  CodeBlockContentProps,
+  CodeBlockLineProps,
+} from "./components/code-block/code-block.types";
+
+export {
+  Bubble,
+  BubbleContent,
+  BubbleReactions,
+  BubbleGroup,
+} from "./components/bubble/bubble";
+export type {
+  BubbleProps,
+  BubbleContentProps,
+  BubbleReactionsProps,
+  BubbleGroupProps,
+} from "./components/bubble/bubble.types";
+
+export { Marker, MarkerIcon, MarkerContent } from "./components/marker/marker";
+export type {
+  MarkerProps,
+  MarkerIconProps,
+  MarkerContentProps,
+} from "./components/marker/marker.types";
+
+export {
+  Message,
+  MessageGroup,
+  MessageAvatar,
+  MessageContent,
+  MessageHeader,
+  MessageFooter,
+} from "./components/message/message";
+export type {
+  MessageProps,
+  MessageGroupProps,
+  MessageAvatarProps,
+  MessageContentProps,
+  MessageHeaderProps,
+  MessageFooterProps,
+} from "./components/message/message.types";
+
+export {
+  Trace,
+  TraceLine,
+  TraceIcon,
+  TraceTitle,
+  TraceDescription,
+  TraceCollapsible,
+  TraceCollapsibleTrigger,
+  TraceCollapsibleContent,
+} from "./components/trace/trace";
+export type {
+  TraceProps,
+  TraceLineProps,
+  TraceIconProps,
+  TraceTitleProps,
+  TraceDescriptionProps,
+  TraceCollapsibleProps,
+  TraceCollapsibleTriggerProps,
+  TraceCollapsibleContentProps,
+} from "./components/trace/trace.types";
+
+export {
+  useMessageScroller,
+  MessageScrollerProvider,
+  MessageScroller,
+  MessageScrollerViewport,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerButton,
+} from "./components/message-scroller/message-scroller";
+export type {
+  MessageScrollerProviderProps,
+  MessageScrollerProps,
+  MessageScrollerViewportProps,
+  MessageScrollerContentProps,
+  MessageScrollerItemProps,
+  MessageScrollerButtonProps,
+} from "./components/message-scroller/message-scroller.types";
+
+export {
+  Questionnaire,
+  QuestionnaireItem,
+  QuestionnaireTitle,
+  QuestionnaireDescription,
+  QuestionnaireChoices,
+  QuestionnaireActions,
+  QuestionnaireChoice,
+  QuestionnaireInput,
+  QuestionnaireError,
+  QuestionnaireProgress,
+  QuestionnairePrevious,
+  QuestionnaireSkip,
+  QuestionnaireNext,
+  QuestionnaireSubmit,
+} from "./components/questionnaire/questionnaire";
+export type {
+  QuestionnaireQuestion,
+  QuestionnaireProps,
+  QuestionnaireItemProps,
+  QuestionnaireTitleProps,
+  QuestionnaireDescriptionProps,
+  QuestionnaireChoicesProps,
+  QuestionnaireChoiceProps,
+  QuestionnaireInputProps,
+  QuestionnaireErrorProps,
+  QuestionnaireProgressProps,
+  QuestionnaireActionsProps,
+  QuestionnairePreviousProps,
+  QuestionnaireSkipProps,
+  QuestionnaireNextProps,
+  QuestionnaireSubmitProps,
+} from "./components/questionnaire/questionnaire.types";
+
+export {
+  DirectionProvider,
+  useReadingDirection,
+} from "./components/direction/direction";
+export type { DirectionProviderProps } from "./components/direction/direction.types";
+
+export {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetFooter,
+  SheetClose,
+} from "./components/sheet/sheet";
+export type {
+  SheetProps,
+  SheetTriggerProps,
+  SheetContentProps,
+  SheetHeaderProps,
+  SheetTitleProps,
+  SheetDescriptionProps,
+  SheetFooterProps,
+  SheetCloseProps,
+} from "./components/sheet/sheet.types";
+
+export {
+  useSidebar,
+  SidebarProvider,
+  Sidebar,
+  SidebarTrigger,
+  SidebarRail,
+  SidebarInset,
+  SidebarHeader,
+  SidebarContent,
+  SidebarFooter,
+  SidebarSeparator,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarGroupAction,
+  SidebarGroupContent,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarMenuAction,
+  SidebarMenuBadge,
+  SidebarMenuSkeleton,
+  SidebarMenuSub,
+  SidebarMenuSubItem,
+  SidebarMenuSubButton,
+} from "./components/sidebar/sidebar";
+export type {
+  SidebarProviderProps,
+  SidebarProps,
+  SidebarTriggerProps,
+  SidebarRailProps,
+  SidebarInsetProps,
+  SidebarHeaderProps,
+  SidebarContentProps,
+  SidebarFooterProps,
+  SidebarSeparatorProps,
+  SidebarGroupProps,
+  SidebarGroupLabelProps,
+  SidebarGroupActionProps,
+  SidebarGroupContentProps,
+  SidebarMenuProps,
+  SidebarMenuItemProps,
+  SidebarMenuButtonProps,
+  SidebarMenuActionProps,
+  SidebarMenuBadgeProps,
+  SidebarMenuSkeletonProps,
+  SidebarMenuSubProps,
+  SidebarMenuSubItemProps,
+  SidebarMenuSubButtonProps,
+} from "./components/sidebar/sidebar.types";

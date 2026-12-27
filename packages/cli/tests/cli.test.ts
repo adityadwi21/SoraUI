@@ -46,15 +46,15 @@ describe("CLI Config Management", () => {
 
 describe("CLI Registry & Dependency Resolution", () => {
   it("contains registered components, blocks, templates, and themes", () => {
-    expect(ALL_COMPONENTS.length).toBe(47);
+    expect(ALL_COMPONENTS.length).toBe(74);
     expect(ALL_BLOCKS.length).toBe(14);
     expect(ALL_TEMPLATES.length).toBe(4);
     expect(ALL_THEMES.length).toBe(9);
   });
 
-  it("contains complete metadata for all 47 components", () => {
+  it("contains complete metadata for all 74 components", () => {
     const names = ALL_COMPONENTS.map((c) => c.name);
-    expect(names).toHaveLength(47);
+    expect(names).toHaveLength(74);
     expect(names).toContain("button");
     expect(names).toContain("dialog");
     expect(names).toContain("data-table");

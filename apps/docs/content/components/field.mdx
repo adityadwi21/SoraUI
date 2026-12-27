@@ -1,0 +1,552 @@
+---
+title: "Field"
+description: "Arranges a control with its label, help text and error message."
+---
+
+# Field
+
+Arranges a control with its label, help text and error message.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add field
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks
+```
+
+## Usage
+
+```tsx
+import {
+  Button,
+  Checkbox,
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  Input,
+} from "@soraui/react";
+
+<form style={{ width: "100%", maxWidth: "26rem" }}>
+  <FieldGroup>
+    <FieldSet>
+      <FieldLegend>Payment</FieldLegend>
+      <FieldDescription>
+        Your card is charged when the order ships.
+      </FieldDescription>
+      <FieldGroup>
+        <Field>
+          <FieldLabel htmlFor="card-name">Name on card</FieldLabel>
+          <Input id="card-name" autoComplete="cc-name" />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="card-number">Card number</FieldLabel>
+          <Input
+            id="card-number"
+            inputMode="numeric"
+            autoComplete="cc-number"
+          />
+          <FieldDescription>The 16 digits on the front.</FieldDescription>
+        </Field>
+      </FieldGroup>
+    </FieldSet>
+    <FieldSeparator />
+    <Field orientation="horizontal">
+      <Checkbox id="same-address" defaultChecked />
+      <FieldLabel htmlFor="same-address">
+        Send it to my billing address
+      </FieldLabel>
+    </Field>
+    <Field orientation="horizontal">
+      <Button type="submit">Pay</Button>
+      <Button type="button" variant="outline">
+        Cancel
+      </Button>
+    </Field>
+  </FieldGroup>
+</form>
+```
+
+## Composition
+
+```text
+FieldSet
+├── FieldLegend
+├── FieldDescription
+└── FieldGroup
+    ├── Field
+    │   ├── FieldLabel
+    │   ├── Input
+    │   ├── FieldDescription
+    │   └── FieldError
+    └── FieldSeparator
+```
+
+## Examples
+
+### Default
+
+```tsx
+import {
+  Button,
+  Checkbox,
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  Input,
+} from "@soraui/react";
+
+export default function FieldBasicExample() {
+  return (
+    <form style={{ width: "100%", maxWidth: "26rem" }}>
+      <FieldGroup>
+        <FieldSet>
+          <FieldLegend>Payment</FieldLegend>
+          <FieldDescription>
+            Your card is charged when the order ships.
+          </FieldDescription>
+          <FieldGroup>
+            <Field>
+              <FieldLabel htmlFor="card-name">Name on card</FieldLabel>
+              <Input id="card-name" autoComplete="cc-name" />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="card-number">Card number</FieldLabel>
+              <Input
+                id="card-number"
+                inputMode="numeric"
+                autoComplete="cc-number"
+              />
+              <FieldDescription>The 16 digits on the front.</FieldDescription>
+            </Field>
+          </FieldGroup>
+        </FieldSet>
+        <FieldSeparator />
+        <Field orientation="horizontal">
+          <Checkbox id="same-address" defaultChecked />
+          <FieldLabel htmlFor="same-address">
+            Send it to my billing address
+          </FieldLabel>
+        </Field>
+        <Field orientation="horizontal">
+          <Button type="submit">Pay</Button>
+          <Button type="button" variant="outline">
+            Cancel
+          </Button>
+        </Field>
+      </FieldGroup>
+    </form>
+  );
+}
+```
+
+### Input
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  Input,
+} from "@soraui/react";
+
+export default function FieldInputExample() {
+  return (
+    <FieldGroup style={{ maxWidth: "22rem" }}>
+      <Field>
+        <FieldLabel htmlFor="username">Username</FieldLabel>
+        <Input id="username" placeholder="rina" />
+        <FieldDescription>Other people can see this name.</FieldDescription>
+      </Field>
+      <Field invalid>
+        <FieldLabel htmlFor="new-password">Password</FieldLabel>
+        <Input
+          id="new-password"
+          type="password"
+          aria-invalid="true"
+          aria-describedby="new-password-error"
+          defaultValue="kopi"
+        />
+        <FieldError id="new-password-error">
+          Use at least 8 characters.
+        </FieldError>
+      </Field>
+    </FieldGroup>
+  );
+}
+```
+
+### Textarea
+
+```tsx
+import { Field, FieldDescription, FieldLabel, Textarea } from "@soraui/react";
+
+export default function FieldTextareaExample() {
+  return (
+    <Field style={{ maxWidth: "22rem" }}>
+      <FieldLabel htmlFor="feedback">Feedback</FieldLabel>
+      <Textarea id="feedback" rows={4} />
+      <FieldDescription>Tell us what we could do better.</FieldDescription>
+    </Field>
+  );
+}
+```
+
+### Select
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@soraui/react";
+
+export default function FieldSelectExample() {
+  return (
+    <Field style={{ maxWidth: "22rem" }}>
+      <FieldLabel htmlFor="department">Department</FieldLabel>
+      <Select placeholder="Choose a department">
+        <SelectTrigger id="department">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="design">Design</SelectItem>
+          <SelectItem value="sales">Sales</SelectItem>
+          <SelectItem value="support">Support</SelectItem>
+        </SelectContent>
+      </Select>
+      <FieldDescription>It decides who gets your request.</FieldDescription>
+    </Field>
+  );
+}
+```
+
+### Slider
+
+```tsx
+import { useState } from "react";
+import { Field, FieldDescription, FieldTitle, Slider } from "@soraui/react";
+
+export default function FieldSliderExample() {
+  const [range, setRange] = useState([100, 400]);
+
+  return (
+    <Field style={{ maxWidth: "22rem" }}>
+      <FieldTitle id="price-title">Price</FieldTitle>
+      <FieldDescription>
+        From Rp {range[0]}.000 to Rp {range[1]}.000
+      </FieldDescription>
+      <Slider
+        value={range}
+        onValueChange={setRange}
+        max={500}
+        step={10}
+        thumbLabels={["Lowest price", "Highest price"]}
+      />
+    </Field>
+  );
+}
+```
+
+### Fieldset
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+  Input,
+} from "@soraui/react";
+
+export default function FieldFieldsetExample() {
+  return (
+    <FieldSet style={{ maxWidth: "26rem" }}>
+      <FieldLegend>Address</FieldLegend>
+      <FieldDescription>Where should we send the order?</FieldDescription>
+      <FieldGroup>
+        <Field>
+          <FieldLabel htmlFor="street">Street</FieldLabel>
+          <Input id="street" autoComplete="street-address" />
+        </Field>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "1rem",
+          }}
+        >
+          <Field>
+            <FieldLabel htmlFor="city">City</FieldLabel>
+            <Input id="city" />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="postcode">Postcode</FieldLabel>
+            <Input id="postcode" inputMode="numeric" />
+          </Field>
+        </div>
+      </FieldGroup>
+    </FieldSet>
+  );
+}
+```
+
+### Checkbox
+
+```tsx
+import {
+  Checkbox,
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from "@soraui/react";
+
+export default function FieldCheckboxExample() {
+  return (
+    <FieldSet style={{ maxWidth: "22rem" }}>
+      <FieldLegend variant="label">Show on the desktop</FieldLegend>
+      <FieldDescription>Choose what you want to see.</FieldDescription>
+      <FieldGroup style={{ gap: "0.75rem" }}>
+        <Field orientation="horizontal">
+          <Checkbox id="disks" defaultChecked />
+          <FieldLabel htmlFor="disks">Hard disks</FieldLabel>
+        </Field>
+        <Field orientation="horizontal">
+          <Checkbox id="drives" />
+          <FieldLabel htmlFor="drives">External drives</FieldLabel>
+        </Field>
+      </FieldGroup>
+    </FieldSet>
+  );
+}
+```
+
+### Radio
+
+```tsx
+import {
+  FieldLegend,
+  FieldSet,
+  RadioGroup,
+  RadioGroupItem,
+} from "@soraui/react";
+
+export default function FieldRadioExample() {
+  return (
+    <FieldSet style={{ maxWidth: "22rem" }}>
+      <FieldLegend variant="label">Plan</FieldLegend>
+      <RadioGroup defaultValue="monthly">
+        <RadioGroupItem value="monthly">Monthly, Rp 99.000</RadioGroupItem>
+        <RadioGroupItem value="yearly">Yearly, Rp 990.000</RadioGroupItem>
+      </RadioGroup>
+    </FieldSet>
+  );
+}
+```
+
+### Switch
+
+```tsx
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldLabel,
+  Switch,
+} from "@soraui/react";
+
+export default function FieldSwitchExample() {
+  return (
+    <Field orientation="horizontal" style={{ maxWidth: "24rem" }}>
+      <FieldContent>
+        <FieldLabel htmlFor="two-factor">Two-step sign-in</FieldLabel>
+        <FieldDescription>Asks for a code from your phone.</FieldDescription>
+      </FieldContent>
+      <Switch id="two-factor" />
+    </Field>
+  );
+}
+```
+
+### Choice card
+
+A `FieldLabel` around the field makes the whole card clickable.
+
+```tsx
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldLabel,
+  FieldTitle,
+  RadioGroup,
+  RadioGroupItem,
+} from "@soraui/react";
+
+export default function FieldChoiceCardExample() {
+  return (
+    <RadioGroup defaultValue="cloud" style={{ maxWidth: "24rem" }}>
+      <FieldLabel htmlFor="choice-cloud">
+        <Field orientation="horizontal">
+          <FieldContent>
+            <FieldTitle>Cloud</FieldTitle>
+            <FieldDescription>We run it for you.</FieldDescription>
+          </FieldContent>
+          <RadioGroupItem id="choice-cloud" value="cloud" aria-label="Cloud" />
+        </Field>
+      </FieldLabel>
+      <FieldLabel htmlFor="choice-own">
+        <Field orientation="horizontal">
+          <FieldContent>
+            <FieldTitle>Your own server</FieldTitle>
+            <FieldDescription>You install and update it.</FieldDescription>
+          </FieldContent>
+          <RadioGroupItem
+            id="choice-own"
+            value="own"
+            aria-label="Your own server"
+          />
+        </Field>
+      </FieldLabel>
+    </RadioGroup>
+  );
+}
+```
+
+### Responsive
+
+The label moves beside the control when there is room.
+
+```tsx
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldSeparator,
+  Input,
+  Textarea,
+} from "@soraui/react";
+
+export default function FieldResponsiveExample() {
+  return (
+    <FieldGroup>
+      <Field orientation="responsive">
+        <FieldContent>
+          <FieldLabel htmlFor="full-name">Name</FieldLabel>
+          <FieldDescription>As on your ID card.</FieldDescription>
+        </FieldContent>
+        <Input id="full-name" />
+      </Field>
+      <FieldSeparator />
+      <Field orientation="responsive">
+        <FieldContent>
+          <FieldLabel htmlFor="about">About you</FieldLabel>
+          <FieldDescription>Up to 200 characters.</FieldDescription>
+        </FieldContent>
+        <Textarea id="about" />
+      </Field>
+    </FieldGroup>
+  );
+}
+```
+
+### Error list
+
+`errors` takes the messages of a validation library.
+
+```tsx
+import { Field, FieldError, FieldLabel, Input } from "@soraui/react";
+
+export default function FieldErrorsExample() {
+  return (
+    <Field invalid style={{ maxWidth: "22rem" }}>
+      <FieldLabel htmlFor="code">Shop code</FieldLabel>
+      <Input id="code" aria-invalid="true" defaultValue="k" />
+      <FieldError
+        errors={[
+          { message: "Use at least 3 characters." },
+          { message: "Add at least one number." },
+        ]}
+      />
+    </Field>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import {
+  DirectionProvider,
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  Input,
+  Switch,
+} from "@soraui/react";
+
+export default function FieldRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <FieldGroup style={{ maxWidth: "22rem" }}>
+        <Field>
+          <FieldLabel htmlFor="field-rtl">الاسم</FieldLabel>
+          <Input id="field-rtl" />
+          <FieldDescription>كما يظهر في الهوية.</FieldDescription>
+        </Field>
+        <Field orientation="horizontal">
+          <Switch id="field-rtl-switch" />
+          <FieldLabel htmlFor="field-rtl-switch">أرسل لي الأخبار</FieldLabel>
+        </Field>
+      </FieldGroup>
+    </DirectionProvider>
+  );
+}
+```
+
+## API reference
+
+### Field
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"vertical" \| "horizontal" \| "responsive"` | None | `responsive` is horizontal once the FieldGroup around it is wide enough. |
+| `invalid` | `boolean` | None | Shows the label in the error color. Set `aria-invalid` on the control too. |
+| `disabled` | `boolean` | None | Dims the label and the description. |
+
+### FieldLegend
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"label" \| "legend"` | None | `label` gives the legend the size of a field label. |
+
+### FieldError
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `errors` | `({ message?: string \| undefined } \| undefined)[]` | None | Messages to list, for example from a validation library. |

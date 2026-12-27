@@ -56,7 +56,7 @@ export function createMcpServer(): McpServer {
   // Tool 2: soraui_search
   server.tool(
     "soraui_search",
-    "Search across 47 components, 14 blocks, 4 templates, and 9 themes with deterministic scoring and match reasoning.",
+    "Search across 74 components, 14 blocks, 4 templates, and 9 themes with deterministic scoring and match reasoning.",
     {
       query: z
         .string()

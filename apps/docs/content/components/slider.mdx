@@ -32,7 +32,7 @@ import { Slider } from "@soraui/react";
 ```tsx
 import { Slider } from "@soraui/react";
 
-<Slider defaultValue={50} style={{ maxWidth: '300px' }} />
+<Slider aria-label="Volume" defaultValue={50} style={{ maxWidth: '300px' }} />
 ```
 
 ### Controlled
@@ -113,16 +113,86 @@ export default function SliderDisabledExample() {
 }
 ```
 
+### Range
+
+An array gives each number its own thumb.
+
+```tsx
+import { Slider } from "@soraui/react";
+
+export default function SliderRangeExample() {
+  return (
+    <Slider
+      defaultValue={[25, 60]}
+      thumbLabels={["Minimum", "Maximum"]}
+      style={{ maxWidth: "20rem" }}
+    />
+  );
+}
+```
+
+### Several thumbs
+
+```tsx
+import { Slider } from "@soraui/react";
+
+export default function SliderMultipleExample() {
+  return (
+    <Slider
+      defaultValue={[10, 40, 80]}
+      step={5}
+      thumbLabels={["Low", "Medium", "High"]}
+      style={{ maxWidth: "20rem" }}
+    />
+  );
+}
+```
+
+### Vertical
+
+```tsx
+import { Slider } from "@soraui/react";
+
+export default function SliderVerticalExample() {
+  return (
+    <div style={{ display: "flex", gap: "2rem" }}>
+      <Slider orientation="vertical" defaultValue={50} aria-label="Bass" />
+      <Slider orientation="vertical" defaultValue={25} aria-label="Treble" />
+    </div>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import { DirectionProvider, Slider } from "@soraui/react";
+
+export default function SliderRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Slider
+        defaultValue={40}
+        aria-label="مستوى الصوت"
+        style={{ maxWidth: "20rem" }}
+      />
+    </DirectionProvider>
+  );
+}
+```
+
 ## API reference
 
 ### Slider
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `number` | None | The current value. Set it together with onValueChange to control it yourself. |
-| `defaultValue` | `number` | `0` | The value it starts with. |
-| `min` | `number` | `0` | Lowest value allowed. |
-| `max` | `number` | `100` | Highest value allowed. |
-| `step` | `number` | `1` | Amount the value changes by at a time. |
-| `onValueChange` | `(val: number) => void` | None | Called with the new value when it changes. |
-| `disabled` | `boolean` | `false` | Prevents interaction and dims the element. |
+| `value` | `Value` | None | The current value. Set it together with onValueChange to control it yourself. |
+| `defaultValue` | `Value` | None | The value it starts with. |
+| `min` | `number` | None | Lowest value allowed. |
+| `max` | `number` | None | Highest value allowed. |
+| `step` | `number` | None | Amount the value changes by at a time. |
+| `onValueChange` | `(value: Value extends number[] ? number[] : number) => void` | None | Called with the new value when it changes. |
+| `orientation` | `"vertical" \| "horizontal"` | None | Direction it is laid out in. |
+| `thumbLabels` | `string[]` | None | Names each thumb for screen readers, such as "Minimum" and "Maximum". |
+| `disabled` | `boolean` | None | Prevents interaction and dims the element. |

@@ -1,5 +1,23 @@
 import type { ComponentDoc } from "./types";
 
+const dedent = (text: string, spaces: number) =>
+  text.replace(new RegExp(`^ {${spaces}}`, "gm"), "").trim();
+
+/** The first example of a component, as imports and as the code inside. */
+function splitExample({ id, examples }: ComponentDoc) {
+  const match = examples[0]?.code.match(
+    /^((?:import [\s\S]*?;\n)+)([\s\S]*?)export default function \w+\(\) \{\n([\s\S]*?)[ ]{2}return (?:\(\n([\s\S]*?)\n[ ]{2}\)|(<[\s\S]*?));\n\}$/,
+  );
+  if (!match) throw new Error(`The first example of ${id} has another shape`);
+  const [, imports = "", top = "", hooks = "", block = "", line = ""] = match;
+  return {
+    imports: imports.trim(),
+    usage: [top.trim(), dedent(hooks, 2), dedent(block, 4) || line]
+      .filter(Boolean)
+      .join("\n\n"),
+  };
+}
+
 export function getImportSnippet(doc: ComponentDoc): string {
   switch (doc.id) {
     case "accordion":
@@ -155,10 +173,8 @@ import { InputOTP } from "@soraui/react";`;
       return `import { TreeView } from "@soraui/react";`;
     case "typography":
       return `import { Typography } from "@soraui/react";`;
-    default: {
-      const cleanName = doc.name.replace(/\s+/g, "");
-      return `import { ${cleanName} } from "@soraui/react";`;
-    }
+    default:
+      return splitExample(doc).imports;
   }
 }
 
@@ -356,7 +372,7 @@ export function getMinimalUsageSnippet(doc: ComponentDoc): string {
     case "hover-card":
       return `<HoverCard>
   <HoverCardTrigger>@soraui/react</HoverCardTrigger>
-  <HoverCardContent>47 React components styled with CSS variables.</HoverCardContent>
+  <HoverCardContent>74 React components styled with CSS variables.</HoverCardContent>
 </HoverCard>`;
     case "input":
       return `<Input type="email" aria-label="Email" placeholder="name@example.com" />`;
@@ -475,10 +491,8 @@ export function getMinimalUsageSnippet(doc: ComponentDoc): string {
 />`;
     case "typography":
       return `<Typography variant="h1">Release notes</Typography>`;
-    default: {
-      const cleanTag = doc.name.replace(/\s+/g, "");
-      return `<${cleanTag} />`;
-    }
+    default:
+      return splitExample(doc).usage;
   }
 }
 

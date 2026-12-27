@@ -1,6 +1,6 @@
 # @soraui/react
 
-> 47 React components, 14 blocks and 4 page templates, styled with CSS variables.
+> 74 React components, 14 blocks and 4 page templates, styled with CSS variables.
 
 [![npm version](https://img.shields.io/npm/v/@soraui/react.svg)](https://www.npmjs.com/package/@soraui/react)
 [![license](https://img.shields.io/npm/l/@soraui/react.svg)](https://github.com/adityadwi21/SoraUI/blob/main/LICENSE)
@@ -34,6 +34,14 @@ Import the styles and one theme in your root layout (`app/layout.tsx` or `src/ma
 ```tsx
 import "@soraui/react/styles";
 import "@soraui/core/theme/presets/sky.css";
+```
+
+`@soraui/react/styles` holds the styles of every component. To load only the styles you use, import them one by one:
+
+```tsx
+import "@soraui/react/styles/base.css";
+import "@soraui/react/styles/button.css";
+import "@soraui/react/styles/dialog.css";
 ```
 
 ---
@@ -72,7 +80,15 @@ export function App() {
 
 ## What is in it
 
-- 47 components with keyboard navigation, focus handling and ARIA attributes.
+- 74 components with keyboard navigation, focus handling and ARIA attributes.
+- `Chart`, `Form` and `DataGrid` have an entry point of their own, because each needs one more package. You only install it when you use the component:
+
+  | Import                    | Package                 |
+  | ------------------------- | ----------------------- |
+  | `@soraui/react/chart`     | `recharts`              |
+  | `@soraui/react/form`      | `react-hook-form`       |
+  | `@soraui/react/data-grid` | `@tanstack/react-table` |
+
 - 14 blocks for sign-in, dashboards, settings and marketing pages.
 - 4 page templates: login, dashboard, landing page and settings.
 - `ThemeProvider` and `ThemeScope`, for the nine themes in `@soraui/core`.

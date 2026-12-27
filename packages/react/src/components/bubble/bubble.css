@@ -1,0 +1,115 @@
+.sora-bubble {
+  position: relative;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 80%;
+  font-family: var(--sora-font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.sora-bubble--end {
+  align-self: flex-end;
+}
+.sora-bubble--ghost {
+  max-width: 100%;
+}
+.sora-bubble-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+}
+.sora-bubble__content {
+  padding: 0.5rem 0.875rem;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: min(calc(var(--ui-radius, 0.5rem) + 0.5rem), 1.125rem);
+  background-color: var(--ui-primary);
+  color: var(--ui-primary-foreground);
+  font: inherit;
+  overflow-wrap: anywhere;
+  text-align: start;
+  text-decoration: none;
+  outline: none;
+}
+.sora-bubble__content > p {
+  margin: 0;
+}
+.sora-bubble__content > p + p {
+  margin-top: 0.5rem;
+}
+a.sora-bubble__content,
+button.sora-bubble__content {
+  display: block;
+  cursor: pointer;
+}
+a.sora-bubble__content:hover,
+button.sora-bubble__content:hover {
+  filter: brightness(0.95);
+}
+.sora-bubble__content:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--ui-background),
+    0 0 0 4px var(--ui-ring);
+}
+.sora-bubble--secondary > .sora-bubble__content {
+  background-color: var(--ui-secondary);
+  color: var(--ui-secondary-foreground);
+}
+.sora-bubble--muted > .sora-bubble__content {
+  background-color: var(--ui-muted);
+  color: var(--ui-foreground);
+}
+.sora-bubble--tinted > .sora-bubble__content {
+  background-color: color-mix(
+    in srgb,
+    var(--ui-primary) 14%,
+    var(--ui-background)
+  );
+  color: var(--ui-foreground);
+}
+.sora-bubble--outline > .sora-bubble__content {
+  border-color: var(--ui-border);
+  background-color: var(--ui-background);
+  color: var(--ui-foreground);
+}
+.sora-bubble--ghost > .sora-bubble__content {
+  padding-inline: 0;
+  background-color: transparent;
+  color: var(--ui-foreground);
+}
+.sora-bubble--destructive > .sora-bubble__content {
+  border-color: color-mix(in srgb, var(--ui-destructive) 40%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--ui-destructive) 10%,
+    var(--ui-background)
+  );
+  color: var(--ui-foreground);
+}
+.sora-bubble__reactions {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.0625rem 0.3125rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 9999px;
+  background-color: var(--ui-background);
+  color: var(--ui-foreground);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.sora-bubble__reactions--top {
+  bottom: calc(100% - 0.625rem);
+}
+.sora-bubble__reactions--bottom {
+  top: calc(100% - 0.625rem);
+}
+.sora-bubble__reactions--start {
+  inset-inline-start: 0.625rem;
+}
+.sora-bubble__reactions--end {
+  inset-inline-end: 0.625rem;
+}

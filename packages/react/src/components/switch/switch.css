@@ -1,0 +1,18 @@
+.sora-switch--sm {
+  width: 2rem;
+  height: 1.125rem;
+  padding: 1px;
+}
+.sora-switch--sm .sora-switch__thumb {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.sora-switch--sm.sora-switch--checked .sora-switch__thumb {
+  transform: translateX(0.875rem);
+}
+[dir="rtl"] .sora-switch--sm.sora-switch--checked .sora-switch__thumb {
+  transform: translateX(-0.875rem);
+}
+.sora-switch[aria-invalid="true"] {
+  border-color: var(--ui-destructive);
+}
