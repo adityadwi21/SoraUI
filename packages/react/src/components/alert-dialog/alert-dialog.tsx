@@ -6,12 +6,12 @@ import {
   createContext,
   useContext,
   forwardRef,
-  cloneElement,
   isValidElement,
   type MouseEvent,
 } from "react";
 import { Portal, useFocusTrap, useEscapeKey } from "@soraui/hooks";
 import { useScopedTheme } from "../../theme/theme-scope";
+import { cloneAsChild } from "../../utils/as-child";
 import type {
   AlertDialogProps,
   AlertDialogTriggerProps,
@@ -84,23 +84,19 @@ export const AlertDialogTrigger = forwardRef<
     };
 
     if (render && isValidElement(render)) {
-      return cloneElement(render as any, {
+      return cloneAsChild(render, {
         ref,
-        onClick: (e: MouseEvent<HTMLButtonElement>) => {
-          (render.props as any)?.onClick?.(e);
-          ctx.setOpen(true);
-        },
+        onClick: handleClick,
+        className,
         ...props,
       });
     }
 
     if (asChild && isValidElement(children)) {
-      return cloneElement(children as any, {
+      return cloneAsChild(children, {
         ref,
-        onClick: (e: MouseEvent<HTMLButtonElement>) => {
-          (children.props as any)?.onClick?.(e);
-          ctx.setOpen(true);
-        },
+        onClick: handleClick,
+        className,
         ...props,
       });
     }

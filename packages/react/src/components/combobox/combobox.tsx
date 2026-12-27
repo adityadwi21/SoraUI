@@ -160,6 +160,8 @@ export const Combobox = forwardRef<HTMLDivElement, ComboboxProps<any>>(
       (item: any): string => {
         if (customItemToString) return customItemToString(item);
         if (item === null || item === undefined) return "";
+        const option = options?.find((o) => o.value === item);
+        if (option) return option.label;
         if (typeof item === "string") return item;
         if (typeof item === "object") {
           if ("label" in item && typeof item.label === "string") return item.label;
@@ -168,7 +170,7 @@ export const Combobox = forwardRef<HTMLDivElement, ComboboxProps<any>>(
         }
         return String(item);
       },
-      [customItemToString]
+      [customItemToString, options]
     );
 
     // Default filterItem
@@ -184,11 +186,16 @@ export const Combobox = forwardRef<HTMLDivElement, ComboboxProps<any>>(
     );
 
     // Filtered items computation
+    const visibleOptions = useMemo(
+      () => options?.filter((opt) => filterItem(opt.value, searchQuery)) ?? [],
+      [options, searchQuery, filterItem]
+    );
+
     const filteredItems = useMemo(() => {
-      if (!items) return [];
+      if (!items) return visibleOptions.map((opt) => opt.value);
       if (!searchQuery.trim()) return items;
       return items.filter((item) => filterItem(item, searchQuery));
-    }, [items, searchQuery, filterItem]);
+    }, [items, visibleOptions, searchQuery, filterItem]);
 
     // Item selection check (handles objects and primitives)
     const isItemSelected = useCallback(
@@ -227,7 +234,16 @@ export const Combobox = forwardRef<HTMLDivElement, ComboboxProps<any>>(
     const registerItem = useCallback((item: RegisteredComboboxItem<any>) => {
       setRegisteredItems((prev) => {
         if (prev.some((i) => i.id === item.id)) return prev;
-        return [...prev, item];
+        // Keep DOM order: an item that reappears after filtering registers last
+        return [...prev, item].sort((a, b) => {
+          const elA = document.getElementById(a.id);
+          const elB = document.getElementById(b.id);
+          if (!elA || !elB) return 0;
+          return elA.compareDocumentPosition(elB) &
+            Node.DOCUMENT_POSITION_FOLLOWING
+            ? -1
+            : 1;
+        });
       });
     }, []);
 
@@ -448,7 +464,7 @@ export const Combobox = forwardRef<HTMLDivElement, ComboboxProps<any>>(
               <ComboboxContent>
                 <ComboboxEmpty>{emptyText}</ComboboxEmpty>
                 <ComboboxList>
-                  {options.map((opt) => (
+                  {visibleOptions.map((opt) => (
                     <ComboboxItem
                       key={opt.value}
                       value={opt.value}
@@ -498,7 +514,7 @@ export const Combobox = forwardRef<HTMLDivElement, ComboboxProps<any>>(
             <ComboboxContent>
               <ComboboxEmpty>{emptyText}</ComboboxEmpty>
               <ComboboxList>
-                {options.map((opt) => (
+                {visibleOptions.map((opt) => (
                   <ComboboxItem
                     key={opt.value}
                     value={opt.value}
@@ -673,6 +689,12 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
       ? selectedValues.length > 0
       : selectedValue !== undefined && selectedValue !== null;
 
+    // While closed, the input shows the selected label; while open, the query
+    const closedLabel =
+      !multiple && !open && searchQuery === "" && hasSelection
+        ? itemToStringValue(selectedValue)
+        : "";
+
     const isInvalid = rest["aria-invalid"] === true || rest["aria-invalid"] === "true";
 
     return (
@@ -680,7 +702,9 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
         ref={triggerRef as any}
         onClick={(e) => {
           if (!isDisabled) {
-            setOpen((prev) => !prev);
+            // Clicking the text field must not close the list being searched
+            if (e.target === inputRef.current) setOpen(true);
+            else setOpen((prev) => !prev);
             inputRef.current?.focus();
           }
           onClick?.(e as any);
@@ -710,9 +734,15 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
           disabled={isDisabled}
           dir={dir}
           placeholder={displayPlaceholder}
-          value={searchQuery}
+          value={closedLabel || searchQuery}
           onChange={(e) => {
-            setSearchQuery(e.target.value);
+            const text = e.target.value;
+            // Typing after the selected label starts a new search
+            setSearchQuery(
+              closedLabel && text.startsWith(closedLabel)
+                ? text.slice(closedLabel.length)
+                : text
+            );
             if (!open) setOpen(true);
             onChange?.(e);
           }}
@@ -1189,13 +1219,14 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
 export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps<any>>(
   function ComboboxList(props, forwardedRef) {
     const { children, className, style, ...rest } = props;
-    const { listboxId, filteredItems, multiple } = useComboboxContext();
+    const { listboxId, filteredItems, multiple, dir } = useComboboxContext();
 
     return (
       <div
         ref={forwardedRef}
         role="listbox"
         id={listboxId}
+        dir={dir}
         aria-multiselectable={multiple ? "true" : undefined}
         tabIndex={-1}
         className={`sora-combobox__list ${className || ""}`.trim()}
@@ -1238,24 +1269,23 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps<any>>(
       itemToStringValue,
     } = useComboboxContext();
 
-    const itemId = `${listboxId}-opt-${registeredItems.length}`;
+    const itemId = `${listboxId}-opt-${useId()}`;
     const itemRef = useRef<HTMLDivElement | null>(null);
 
-    // Register item
+    // One record per mounted item, updated in place. Registering again whenever
+    // value or children change identity would re-render forever.
+    const record = useRef({ id: itemId, value, label: "", disabled }).current;
     useEffect(() => {
-      const label =
+      record.value = value;
+      record.disabled = disabled;
+      record.label =
         typeof children === "string" ? children : itemToStringValue(value);
-      registerItem({ id: itemId, value, label, disabled });
-      return () => unregisterItem(itemId);
-    }, [
-      itemId,
-      value,
-      children,
-      disabled,
-      registerItem,
-      unregisterItem,
-      itemToStringValue,
-    ]);
+    });
+
+    useEffect(() => {
+      registerItem(record);
+      return () => unregisterItem(record.id);
+    }, [record, registerItem, unregisterItem]);
 
     const itemIndex = registeredItems.findIndex((i) => i.id === itemId);
     const isHighlighted = highlightedIndex === itemIndex;
@@ -1323,9 +1353,9 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps<any>>(
 export const ComboboxEmpty = forwardRef<HTMLDivElement, ComboboxEmptyProps>(
   function ComboboxEmpty(props, forwardedRef) {
     const { children, className, style, ...rest } = props;
-    const { filteredItems } = useComboboxContext();
+    const { filteredItems, registeredItems } = useComboboxContext();
 
-    if (filteredItems.length > 0) return null;
+    if (filteredItems.length > 0 || registeredItems.length > 0) return null;
 
     return (
       <div

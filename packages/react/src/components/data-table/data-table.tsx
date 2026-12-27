@@ -1,4 +1,4 @@
-import { useState, useMemo, forwardRef, type ChangeEvent } from "react";
+import { useState, useMemo, type ChangeEvent, type KeyboardEvent } from "react";
 import { ArrowUp, ArrowDown, ArrowUpDown } from "lucide-react";
 import type { DataTableProps, DataTableColumn } from "./data-table.types";
 
@@ -11,7 +11,7 @@ function cx(...c: (string | undefined | false | null)[]): string {
 export function DataTable<T extends Record<string, any>>({
   data = [],
   columns = [],
-  pageSize: initialPageSize = 10,
+  pageSize: pageSizeProp = 10,
   searchable = true,
   searchPlaceholder = "Filter records...",
   selectable = false,
@@ -26,10 +26,17 @@ export function DataTable<T extends Record<string, any>>({
   const [sortColumn, setSortColumn] = useState<keyof T | null>(null);
   const [sortDirection, setSortDirection] = useState<SortDirection>(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(initialPageSize);
-  const [selectedIndices, setSelectedIndices] = useState<Set<number>>(
-    new Set(),
+  const pageSize = Math.max(1, pageSizeProp);
+
+  // Selection follows the row itself (its id, or the object when no getRowId
+  // is given), so it survives paging, sorting and filtering.
+  const [selectedKeys, setSelectedKeys] = useState<Set<unknown>>(new Set());
+  const rowIndex = useMemo(
+    () => new Map(data.map((row, index) => [row, index] as const)),
+    [data],
   );
+  const keyOf = (row: T): unknown =>
+    getRowId ? getRowId(row, rowIndex.get(row) ?? -1) : row;
 
   // 1. Filter
   const filteredData = useMemo(() => {
@@ -56,10 +63,12 @@ export function DataTable<T extends Record<string, any>>({
 
   // 3. Paginate
   const totalPages = Math.max(1, Math.ceil(sortedData.length / pageSize));
+  // The stored page can be past the end after the data shrinks
+  const page = Math.min(currentPage, totalPages);
   const paginatedData = useMemo(() => {
-    const start = (currentPage - 1) * pageSize;
+    const start = (page - 1) * pageSize;
     return sortedData.slice(start, start + pageSize);
-  }, [sortedData, currentPage, pageSize]);
+  }, [sortedData, page, pageSize]);
 
   const handleSort = (colKey: keyof T | undefined) => {
     if (!colKey) return;
@@ -74,30 +83,26 @@ export function DataTable<T extends Record<string, any>>({
     }
   };
 
-  const handleSelectAll = (e: ChangeEvent<HTMLInputElement>) => {
-    if (e.target.checked) {
-      const all = new Set<number>(paginatedData.map((_, i) => i));
-      setSelectedIndices(all);
-      const items: T[] = [];
-      paginatedData.forEach((item) => items.push(item));
-      onSelectionChange?.(items);
-    } else {
-      setSelectedIndices(new Set());
-      onSelectionChange?.([]);
-    }
+  const updateSelection = (next: Set<unknown>) => {
+    setSelectedKeys(next);
+    onSelectionChange?.(data.filter((row) => next.has(keyOf(row))));
   };
 
-  const handleSelectRow = (index: number) => {
-    const next = new Set(selectedIndices);
-    if (next.has(index)) next.delete(index);
-    else next.add(index);
-    setSelectedIndices(next);
-    const selectedRows: T[] = [];
-    next.forEach((i) => {
-      const item = paginatedData[i];
-      if (item) selectedRows.push(item);
+  const handleSelectAll = (e: ChangeEvent<HTMLInputElement>) => {
+    const next = new Set(selectedKeys);
+    paginatedData.forEach((row) => {
+      if (e.target.checked) next.add(keyOf(row));
+      else next.delete(keyOf(row));
     });
-    onSelectionChange?.(selectedRows);
+    updateSelection(next);
+  };
+
+  const handleSelectRow = (row: T) => {
+    const key = keyOf(row);
+    const next = new Set(selectedKeys);
+    if (next.has(key)) next.delete(key);
+    else next.add(key);
+    updateSelection(next);
   };
 
   return (
@@ -132,7 +137,7 @@ export function DataTable<T extends Record<string, any>>({
                     aria-label="Select all rows on page"
                     checked={
                       paginatedData.length > 0 &&
-                      selectedIndices.size === paginatedData.length
+                      paginatedData.every((row) => selectedKeys.has(keyOf(row)))
                     }
                     onChange={handleSelectAll}
                   />
@@ -156,7 +161,15 @@ export function DataTable<T extends Record<string, any>>({
                       "sora-data-table__th",
                       col.sortable && "sora-data-table__th--sortable",
                     )}
+                    tabIndex={col.sortable ? 0 : undefined}
                     onClick={() => col.sortable && handleSort(col.accessorKey)}
+                    onKeyDown={(e: KeyboardEvent<HTMLTableCellElement>) => {
+                      if (!col.sortable || e.target !== e.currentTarget) return;
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleSort(col.accessorKey);
+                      }
+                    }}
                   >
                     <div className="sora-data-table__th-content">
                       <span>{col.header}</span>
@@ -198,8 +211,10 @@ export function DataTable<T extends Record<string, any>>({
               </tr>
             ) : (
               paginatedData.map((row, rowIdx) => {
-                const isSelected = selectedIndices.has(rowIdx);
-                const rowKey = getRowId ? getRowId(row, rowIdx) : rowIdx;
+                const isSelected = selectedKeys.has(keyOf(row));
+                const rowKey = getRowId
+                  ? getRowId(row, rowIndex.get(row) ?? rowIdx)
+                  : rowIdx;
                 return (
                   <tr
                     key={rowKey}
@@ -214,7 +229,7 @@ export function DataTable<T extends Record<string, any>>({
                           type="checkbox"
                           aria-label={`Select row ${rowIdx + 1}`}
                           checked={isSelected}
-                          onChange={() => handleSelectRow(rowIdx)}
+                          onChange={() => handleSelectRow(row)}
                         />
                       </td>
                     )}
@@ -241,21 +256,21 @@ export function DataTable<T extends Record<string, any>>({
       {totalPages > 1 && (
         <div className="sora-data-table__pagination">
           <span className="sora-data-table__page-info">
-            Page {currentPage} of {totalPages} ({sortedData.length} records)
+            Page {page} of {totalPages} ({sortedData.length} records)
           </span>
           <div className="sora-data-table__pagination-buttons">
             <button
               type="button"
-              disabled={currentPage === 1}
-              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              disabled={page === 1}
+              onClick={() => setCurrentPage(Math.max(1, page - 1))}
               className="sora-data-table__page-btn"
             >
               Previous
             </button>
             <button
               type="button"
-              disabled={currentPage === totalPages}
-              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              disabled={page === totalPages}
+              onClick={() => setCurrentPage(Math.min(totalPages, page + 1))}
               className="sora-data-table__page-btn"
             >
               Next

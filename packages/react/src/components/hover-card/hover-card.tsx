@@ -1,4 +1,11 @@
-import { createContext, useContext, useState, useRef, forwardRef } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useRef,
+  useEffect,
+  forwardRef,
+} from "react";
 import { usePositioning, Portal } from "@soraui/hooks";
 import type {
   HoverCardProps,
@@ -12,10 +19,8 @@ function cx(...c: (string | undefined | false | null)[]): string {
 
 interface HoverCardContextValue {
   open: boolean;
-  setOpen: (v: boolean) => void;
+  scheduleOpen: (v: boolean) => void;
   triggerRef: React.RefObject<HTMLSpanElement>;
-  openDelay: number;
-  closeDelay: number;
 }
 
 const HoverCardContext = createContext<HoverCardContextValue | null>(null);
@@ -27,15 +32,24 @@ export function HoverCard({
 }: HoverCardProps) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLSpanElement | null>(null);
+  // Shared by trigger and content, so moving between them cancels the close
+  const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
+
+  useEffect(() => () => clearTimeout(timeoutRef.current), []);
+
+  const scheduleOpen = (next: boolean) => {
+    clearTimeout(timeoutRef.current);
+    const delay = next ? openDelay : closeDelay;
+    if (delay <= 0) setOpen(next);
+    else timeoutRef.current = setTimeout(() => setOpen(next), delay);
+  };
 
   return (
     <HoverCardContext.Provider
       value={{
         open,
-        setOpen,
+        scheduleOpen,
         triggerRef: triggerRef as any,
-        openDelay,
-        closeDelay,
       }}
     >
       {children}
@@ -50,25 +64,13 @@ export const HoverCardTrigger = forwardRef<
   const ctx = useContext(HoverCardContext);
   if (!ctx) throw new Error("HoverCardTrigger must be inside HoverCard");
 
-  const timeoutRef = useRef<any>(null);
-
   const handleMouseEnter = (e: React.MouseEvent<HTMLSpanElement>) => {
-    clearTimeout(timeoutRef.current);
-    if (ctx.openDelay <= 0) {
-      ctx.setOpen(true);
-    } else {
-      timeoutRef.current = setTimeout(() => ctx.setOpen(true), ctx.openDelay);
-    }
+    ctx.scheduleOpen(true);
     onMouseEnter?.(e);
   };
 
   const handleMouseLeave = (e: React.MouseEvent<HTMLSpanElement>) => {
-    clearTimeout(timeoutRef.current);
-    if (ctx.closeDelay <= 0) {
-      ctx.setOpen(false);
-    } else {
-      timeoutRef.current = setTimeout(() => ctx.setOpen(false), ctx.closeDelay);
-    }
+    ctx.scheduleOpen(false);
     onMouseLeave?.(e);
   };
 
@@ -92,33 +94,46 @@ HoverCardTrigger.displayName = "HoverCardTrigger";
 export const HoverCardContent = forwardRef<
   HTMLDivElement,
   HoverCardContentProps
->(({ className, ...props }, ref) => {
-  const ctx = useContext(HoverCardContext);
-  if (!ctx) throw new Error("HoverCardContent must be inside HoverCard");
+>(
+  (
+    { className, style: propStyle, onMouseEnter, onMouseLeave, ...props },
+    ref,
+  ) => {
+    const ctx = useContext(HoverCardContext);
+    if (!ctx) throw new Error("HoverCardContent must be inside HoverCard");
 
-  const contentRef = useRef<HTMLDivElement | null>(null);
+    const contentRef = useRef<HTMLDivElement | null>(null);
 
-  const { style } = usePositioning(ctx.triggerRef, contentRef, {
-    placement: "bottom-start",
-    offset: 8,
-    enabled: ctx.open,
-  });
+    const { style } = usePositioning(ctx.triggerRef, contentRef, {
+      placement: "bottom-start",
+      offset: 8,
+      enabled: ctx.open,
+    });
 
-  if (!ctx.open) return null;
+    if (!ctx.open) return null;
 
-  return (
-    <Portal>
-      <div
-        ref={(el) => {
-          contentRef.current = el;
-          if (typeof ref === "function") ref(el);
-          else if (ref) (ref as any).current = el;
-        }}
-        style={{ ...style, ...props.style }}
-        className={cx("sora-hover-card__content", className)}
-        {...props}
-      />
-    </Portal>
-  );
-});
+    return (
+      <Portal>
+        <div
+          ref={(el) => {
+            contentRef.current = el;
+            if (typeof ref === "function") ref(el);
+            else if (ref) (ref as any).current = el;
+          }}
+          onMouseEnter={(e) => {
+            ctx.scheduleOpen(true);
+            onMouseEnter?.(e);
+          }}
+          onMouseLeave={(e) => {
+            ctx.scheduleOpen(false);
+            onMouseLeave?.(e);
+          }}
+          style={{ ...style, ...propStyle }}
+          className={cx("sora-hover-card__content", className)}
+          {...props}
+        />
+      </Portal>
+    );
+  },
+);
 HoverCardContent.displayName = "HoverCardContent";

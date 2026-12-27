@@ -33,11 +33,13 @@ export function useFocusTrap(
         document.activeElement as HTMLElement | null;
     }
 
-    const container = containerRef.current;
-    if (!container) return;
-
+    // Read the container when it is needed, not now: content inside a Portal
+    // mounts one render after this effect has run.
     // Focus initial element or first focusable
     const focusTimer = setTimeout(() => {
+      const container = containerRef.current;
+      // Leave focus alone when something inside already has it (e.g. autoFocus)
+      if (!container || container.contains(document.activeElement)) return;
       if (options.initialFocusRef?.current) {
         options.initialFocusRef.current.focus();
       } else {
@@ -49,6 +51,7 @@ export function useFocusTrap(
     }, 10);
 
     function handleKeyDown(e: KeyboardEvent) {
+      const container = containerRef.current;
       if (e.key !== "Tab" || !container) return;
 
       const focusable = Array.from(

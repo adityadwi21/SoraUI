@@ -43,7 +43,7 @@
   "dependencies": [],
   "devDependencies": [],
   "installation": {
-    "cli": "npx soraui add button",
+    "cli": "npx @soraui/cli add button",
     "npm": "import { Button } from '@soraui/react'"
   },
   "examples": [

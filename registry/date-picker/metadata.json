@@ -21,7 +21,7 @@
   "files": [{ "path": "components/ui/date-picker.tsx", "type": "registry:ui" }],
   "dependencies": ["@soraui/hooks"],
   "installation": {
-    "cli": "npx soraui add date-picker",
+    "cli": "npx @soraui/cli add date-picker",
     "npm": "import { DatePicker } from '@soraui/react'"
   }
 }

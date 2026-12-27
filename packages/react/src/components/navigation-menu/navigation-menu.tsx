@@ -98,7 +98,7 @@ NavigationMenuTrigger.displayName = "NavigationMenuTrigger";
 export const NavigationMenuContent = forwardRef<
   HTMLDivElement,
   NavigationMenuContentProps
->(({ className, ...props }, ref) => {
+>(({ className, style: propStyle, ...props }, ref) => {
   const ctx = useContext(NavItemContext);
   if (!ctx)
     throw new Error("NavigationMenuContent must be within NavigationMenuItem");
@@ -128,7 +128,7 @@ export const NavigationMenuContent = forwardRef<
           if (typeof ref === "function") ref(el);
           else if (ref) (ref as any).current = el;
         }}
-        style={style}
+        style={{ ...style, ...propStyle }}
         className={cx("sora-nav-menu__content", className)}
         {...props}
       />

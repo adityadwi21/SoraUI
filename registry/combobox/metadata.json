@@ -28,7 +28,7 @@
   "files": [{ "path": "components/ui/combobox.tsx", "type": "registry:ui" }],
   "dependencies": ["@soraui/hooks"],
   "installation": {
-    "cli": "npx soraui add combobox",
+    "cli": "npx @soraui/cli add combobox",
     "npm": "import { Combobox } from '@soraui/react'"
   }
 }

@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   bundle-size:
     name: Bundle Size Check
@@ -15,17 +18,9 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - name: Check bundle sizes vs budget
         run: pnpm --filter @soraui/react test tests/bundle-size.test.ts
-      - name: Comment PR with bundle size
-        if: github.event_name == 'pull_request'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const fs = require('fs');
-            // Bundle size comment logic
-            console.log('Bundle size check completed');

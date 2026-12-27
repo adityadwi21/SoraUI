@@ -6,7 +6,6 @@ import {
   useContext,
   Children,
   isValidElement,
-  type ReactNode,
 } from "react";
 import type {
   AvatarProps,

@@ -27,7 +27,7 @@
   "files": [{ "path": "components/ui/dropdown.tsx", "type": "registry:ui" }],
   "dependencies": ["@soraui/hooks"],
   "installation": {
-    "cli": "npx soraui add dropdown",
+    "cli": "npx @soraui/cli add dropdown",
     "npm": "import { Dropdown, DropdownTrigger, DropdownContent, DropdownItem, DropdownSeparator, DropdownLabel } from '@soraui/react'"
   }
 }

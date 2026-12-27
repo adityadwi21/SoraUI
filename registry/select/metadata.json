@@ -27,7 +27,7 @@
   "files": [{ "path": "components/ui/select.tsx", "type": "registry:ui" }],
   "dependencies": ["@soraui/hooks"],
   "installation": {
-    "cli": "npx soraui add select",
+    "cli": "npx @soraui/cli add select",
     "npm": "import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem, SelectGroup, SelectLabel, SelectSeparator } from '@soraui/react'"
   }
 }

@@ -1,6 +1,3 @@
-import fs from "fs";
-import path from "path";
-import { fileURLToPath } from "url";
 import embeddedRegistry from "./canonical-registry.json";
 import type {
   CanonicalRegistry,

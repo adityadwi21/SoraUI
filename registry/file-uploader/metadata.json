@@ -25,7 +25,7 @@
   ],
   "dependencies": [],
   "installation": {
-    "cli": "npx soraui add file-uploader",
+    "cli": "npx @soraui/cli add file-uploader",
     "npm": "import { FileUploader } from '@soraui/react'"
   }
 }

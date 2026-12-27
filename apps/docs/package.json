@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:contract": "vitest run tests/contract-regression.test.ts"
   },
   "dependencies": {
     "@soraui/core": "workspace:*",
@@ -23,7 +24,7 @@
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",
     "typescript": "^5.7.3",
-    "vite": "^5.4.14",
-    "vitest": "^2.1.8"
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
   }
 }

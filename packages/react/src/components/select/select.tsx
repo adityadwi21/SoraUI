@@ -196,7 +196,14 @@ SelectValue.displayName = "SelectValue";
 
 export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
   (
-    { placement = "bottom-start", offset = 4, className, children, ...props },
+    {
+      placement = "bottom-start",
+      offset = 4,
+      className,
+      style: propStyle,
+      children,
+      ...props
+    },
     ref,
   ) => {
     const { open, setOpen, triggerRef, contentId } = useSelectContext();
@@ -283,7 +290,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
           data-theme={scopedTheme}
           data-mode={scopedMode}
           data-docs-theme={scopedMode}
-          style={{ ...style, ...props.style }}
+          style={{ ...style, ...propStyle }}
           className={cx(
             "sora-select__content",
             "sora-select__content--" + actualPlacement,

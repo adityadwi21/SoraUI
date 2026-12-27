@@ -19,6 +19,16 @@ describe("Phase 10.5D — Granular Bundle Size & Tree-Shaking Budget Contract", 
     expect(fs.existsSync(cssFile), "dist css must exist").toBe(true);
   });
 
+  it("keeps the \"use client\" directive that React Server Components need", () => {
+    for (const file of [
+      path.join(reactDist, "index.js"),
+      path.join(reactDist, "index.cjs"),
+      path.join(hooksDist, "index.js"),
+    ]) {
+      expect(fs.readFileSync(file, "utf8")).toMatch(/^["']use client["'];/);
+    }
+  });
+
   it("@soraui/core ESM satisfies budget (< 15 KB)", () => {
     const coreJs = path.join(coreDist, "index.js");
     if (fs.existsSync(coreJs)) {

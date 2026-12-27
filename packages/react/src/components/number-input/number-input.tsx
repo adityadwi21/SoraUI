@@ -2,9 +2,11 @@ import {
   forwardRef,
   useState,
   type ChangeEvent,
+  type FocusEvent,
   type KeyboardEvent,
 } from "react";
 import { ChevronUp, ChevronDown } from "lucide-react";
+import { roundToPrecisionOf } from "../../utils/number";
 import type { NumberInputProps } from "./number-input.types";
 
 function cx(...c: (string | undefined | false | null)[]): string {
@@ -22,6 +24,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       onValueChange,
       disabled = false,
       className,
+      onBlur,
+      onKeyDown,
       ...props
     },
     ref,
@@ -30,26 +34,44 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     const isControlled = controlledValue !== undefined;
     const value = isControlled ? controlledValue : uncontrolledValue;
 
+    // Raw text while the user is typing. Clamping every keystroke would make
+    // "55" impossible to type when min is 10.
+    const [draft, setDraft] = useState<string | null>(null);
+
     const update = (newVal: number) => {
       const clamped = Math.min(max, Math.max(min, newVal));
+      setDraft(null);
       if (!isControlled) setUncontrolledValue(clamped);
       onValueChange?.(clamped);
     };
 
     const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
       const parsed = parseFloat(e.target.value);
-      if (!isNaN(parsed)) update(parsed);
-      else if (e.target.value === "") update(0);
+      if (parsed >= min && parsed <= max) update(parsed);
+      setDraft(e.target.value);
     };
+
+    const handleBlur = (e: FocusEvent<HTMLInputElement>) => {
+      if (draft !== null) {
+        const parsed = parseFloat(draft);
+        if (parsed < min || parsed > max) update(parsed);
+        else setDraft(null);
+      }
+      onBlur?.(e);
+    };
+
+    const stepBy = (delta: number) =>
+      update(roundToPrecisionOf(value + delta, value, delta));
 
     const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
       if (e.key === "ArrowUp") {
         e.preventDefault();
-        update(value + step);
+        stepBy(step);
       } else if (e.key === "ArrowDown") {
         e.preventDefault();
-        update(value - step);
+        stepBy(-step);
       }
+      onKeyDown?.(e);
     };
 
     return (
@@ -63,13 +85,14 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         <input
           ref={ref}
           type="number"
-          value={value}
-          min={min}
-          max={max}
+          value={draft ?? value}
+          min={Number.isFinite(min) ? min : undefined}
+          max={Number.isFinite(max) ? max : undefined}
           step={step}
           disabled={disabled}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
+          onBlur={handleBlur}
           className="sora-number-input__input"
           {...props}
         />
@@ -78,7 +101,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             type="button"
             disabled={disabled || value >= max}
             aria-label="Increment value"
-            onClick={() => update(value + step)}
+            onClick={() => stepBy(step)}
             className="sora-number-input__btn"
           >
             <ChevronUp size={11} aria-hidden="true" />
@@ -87,7 +110,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             type="button"
             disabled={disabled || value <= min}
             aria-label="Decrement value"
-            onClick={() => update(value - step)}
+            onClick={() => stepBy(-step)}
             className="sora-number-input__btn"
           >
             <ChevronDown size={11} aria-hidden="true" />

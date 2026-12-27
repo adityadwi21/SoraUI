@@ -22,8 +22,8 @@ export const searchCommand = new Command("search")
     }
 
     results.forEach((c) => {
-      const levelBadge =
-        c.level === 1 ? pc.green("[Level 1]") : pc.cyan("[Level 2]");
+      const color = c.level === 1 ? pc.green : pc.cyan;
+      const levelBadge = color(`[Level ${c.level}]`);
       console.log(
         `  ${levelBadge} ${pc.bold(c.name.padEnd(14))} ${pc.dim(c.description)}`,
       );

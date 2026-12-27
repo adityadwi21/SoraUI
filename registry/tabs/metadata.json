@@ -33,7 +33,7 @@
   "files": [{ "path": "components/ui/tabs.tsx", "type": "registry:ui" }],
   "dependencies": [],
   "installation": {
-    "cli": "npx soraui add tabs",
+    "cli": "npx @soraui/cli add tabs",
     "npm": "import { Tabs, TabsList, TabsTrigger, TabsContent } from '@soraui/react'"
   }
 }

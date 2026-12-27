@@ -6,7 +6,7 @@
   "files": [{ "path": "components/ui/textarea.tsx", "type": "registry:ui" }],
   "dependencies": [],
   "installation": {
-    "cli": "npx soraui add textarea",
+    "cli": "npx @soraui/cli add textarea",
     "npm": "import { Textarea } from '@soraui/react'"
   }
 }

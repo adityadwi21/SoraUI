@@ -1,4 +1,4 @@
-import React, { type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Button } from "../../components/button/button";
 import { Badge } from "../../components/badge/badge";
 

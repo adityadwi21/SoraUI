@@ -1,4 +1,5 @@
 import { getTemplate } from "../registry/adapter";
+import { toExportName } from "../utils/names";
 
 export function handleInspectTemplate(params: { id: string }) {
   const template = getTemplate(params.id);
@@ -8,7 +9,7 @@ export function handleInspectTemplate(params: { id: string }) {
     );
   }
 
-  const compName = template.name.replace(/\s+/g, "");
+  const compName = toExportName(template.name);
 
   return {
     id: template.id,

@@ -5,6 +5,39 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- Updated dependencies with known vulnerabilities (Vite 6, Vitest 4, jsdom 27, MCP SDK 1.32 and transitive packages); `pnpm audit` reports none.
+- `getThemeInitScript()` escapes its options, so a value can no longer break out of the inline `<script>`.
+- Install instructions use `npx @soraui/cli`. The `soraui` name they used before is not registered on npm, so anyone could have claimed it.
+- The CLI refuses output directories outside the project and unknown theme names.
+- `FileUploader` applies `accept` to dropped files. This is a convenience check; servers must still validate uploads.
+- GitHub workflows run with read-only repository permissions.
+
+### Fixed
+
+- `Combobox`: opening the list no longer re-renders forever. `options` are filtered by label, the selected label is shown, and keyboard order matches the visible order.
+- `@soraui/mcp`: the server starts when run through `npx` (it exited silently because of the `.bin` symlink), and reports correct import names for multi-word components.
+- `Dialog`, `AlertDialog`, `Drawer`, `Popover`: focus moves into the content and stays there. Escape closes only the topmost layer.
+- `asChild` triggers and close buttons keep the child's own `onClick`, `ref`, `className` and `style`.
+- `Popover`, `Select`, `Tooltip`, `HoverCard`, `Menubar`, `NavigationMenu`, `ContextMenu`: a custom `style` no longer removes the position.
+- `HoverCard` stays open while the pointer is over its content; `Tooltip` timers are cleared on unmount.
+- `DataTable`: selection follows the row across pages, sorting and filters; the page stays valid when data shrinks; `pageSize` changes apply; headers sort from the keyboard.
+- `NumberInput` clamps on blur instead of on every keystroke; clearing the field no longer reports `0`. `NumberInput` and `Slider` avoid floating point drift, and `Slider` steps start at `min`.
+- `Calendar`: weekdays stay aligned with `showOutsideDays={false}`.
+- `Toast`: a new toast no longer restarts the timers of earlier ones.
+- `@soraui/react` and `@soraui/hooks` ship the `"use client"` directive, so they can be imported from React Server Components.
+- `DashboardShell`: the mobile menu button opens and closes the sidebar.
+- CLI: `add template` works, `add block` accepts several ids and keeps edited files unless `--overwrite` is given, `list` includes level 3 components, unknown names exit with code 1, and an invalid `soraui.config.json` is reported.
+
+### Changed
+
+- `dist/styles.css` is minified, and stale chunks are removed before each build.
+- Developing the repository requires Node.js 20.19 or later.
+- The release workflow publishes the five public packages instead of the private root, and `test:a11y` now runs the accessibility tests.
+
 ## [0.1.1] - 2026-08-24
 
 ### Component Expansion & Release Candidate Stabilization (47 Components)

@@ -26,7 +26,7 @@
   "files": [{ "path": "components/ui/calendar.tsx", "type": "registry:ui" }],
   "dependencies": [],
   "installation": {
-    "cli": "npx soraui add calendar",
+    "cli": "npx @soraui/cli add calendar",
     "npm": "import { Calendar } from '@soraui/react'"
   }
 }

@@ -25,7 +25,7 @@
   "files": [{ "path": "components/ui/data-table.tsx", "type": "registry:ui" }],
   "dependencies": [],
   "installation": {
-    "cli": "npx soraui add data-table",
+    "cli": "npx @soraui/cli add data-table",
     "npm": "import { DataTable } from '@soraui/react'"
   }
 }

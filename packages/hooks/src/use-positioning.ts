@@ -210,7 +210,15 @@ export function usePositioning(
 
     // Run immediately and in the next frame to catch post-mount ref assignment
     updatePosition();
-    const raf1 = requestAnimationFrame(updatePosition);
+    let ro: ResizeObserver | null = null;
+    const raf1 = requestAnimationFrame(() => {
+      updatePosition();
+      // Portal content only exists from this frame on
+      if (typeof ResizeObserver !== "undefined" && floatingRef.current) {
+        ro = new ResizeObserver(() => updatePosition());
+        ro.observe(floatingRef.current);
+      }
+    });
     const raf2 = requestAnimationFrame(() => {
       requestAnimationFrame(updatePosition);
     });
@@ -224,14 +232,6 @@ export function usePositioning(
       passive: true,
       capture: true,
     });
-
-    let ro: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== "undefined" && floatingRef.current) {
-      ro = new ResizeObserver(() => {
-        updatePosition();
-      });
-      ro.observe(floatingRef.current);
-    }
 
     return () => {
       cancelAnimationFrame(raf1);

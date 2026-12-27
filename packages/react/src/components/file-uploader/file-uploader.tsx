@@ -16,6 +16,24 @@ function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+/** Same rules as the native `accept` attribute, which drag & drop bypasses. */
+function matchesAccept(file: File, accept: string | undefined): boolean {
+  const rules = (accept ?? "")
+    .split(",")
+    .map((rule) => rule.trim().toLowerCase())
+    .filter(Boolean);
+  if (rules.length === 0) return true;
+
+  const name = file.name.toLowerCase();
+  const type = file.type.toLowerCase();
+  return rules.some((rule) => {
+    if (rule === "*/*") return true;
+    if (rule.startsWith(".")) return name.endsWith(rule);
+    if (rule.endsWith("/*")) return type.startsWith(rule.slice(0, -1));
+    return type === rule;
+  });
+}
+
 function cx(...c: (string | undefined | false | null)[]): string {
   return c.filter(Boolean).join(" ");
 }
@@ -51,6 +69,13 @@ export const FileUploader = forwardRef<HTMLDivElement, FileUploaderProps>(
           const file = incoming.item(i);
           if (!file) continue;
 
+          if (!matchesAccept(file, accept)) {
+            setErrorMessage(
+              `File "${file.name}" is not an accepted file type (${accept}).`,
+            );
+            continue;
+          }
+
           if (maxSize && file.size > maxSize) {
             setErrorMessage(
               `File "${file.name}" exceeds maximum allowed size (${formatFileSize(maxSize)}).`,
@@ -74,7 +99,7 @@ export const FileUploader = forwardRef<HTMLDivElement, FileUploaderProps>(
         setFiles(updated);
         onFilesChange?.(updated.map((f) => f.file));
       },
-      [files, maxSize, multiple, onFilesChange],
+      [accept, files, maxSize, multiple, onFilesChange],
     );
 
     const handleRemoveFile = (id: string) => {

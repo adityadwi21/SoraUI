@@ -25,7 +25,7 @@
   "files": [{ "path": "components/ui/accordion.tsx", "type": "registry:ui" }],
   "dependencies": [],
   "installation": {
-    "cli": "npx soraui add accordion",
+    "cli": "npx @soraui/cli add accordion",
     "npm": "import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@soraui/react'"
   }
 }

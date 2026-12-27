@@ -244,3 +244,31 @@ describe("@soraui/core — Token & Theme Engine", () => {
     });
   });
 });
+
+describe("getThemeInitScript escaping", () => {
+  it("cannot be broken out of by option values", () => {
+    const payload = `x');globalThis.__pwned=1;('</script><script>alert(1)</script>\n\\`;
+    const script = getThemeInitScript({
+      storageKey: payload,
+      modeStorageKey: payload,
+      defaultTheme: payload,
+      defaultMode: payload as "dark",
+    });
+    expect(script).not.toContain("<");
+
+    const seen: string[] = [];
+    const attrs: Record<string, string> = {};
+    new Function("localStorage", "document", "window", script)(
+      { getItem: (k: string) => (seen.push(k), null) },
+      {
+        documentElement: {
+          setAttribute: (k: string, v: string) => void (attrs[k] = v),
+        },
+      },
+      {},
+    );
+    expect(seen).toEqual([payload, payload]);
+    expect(attrs["data-theme"]).toBe(payload);
+    expect((globalThis as Record<string, unknown>).__pwned).toBeUndefined();
+  });
+});

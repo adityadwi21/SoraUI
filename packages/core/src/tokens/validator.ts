@@ -1,4 +1,4 @@
-import { THEME_CONTRACT_KEYS, type ThemeContractKey } from "./index";
+import { THEME_CONTRACT_KEYS } from "./index";
 
 export interface ThemeValidationError {
   type:
@@ -41,7 +41,7 @@ function extractReferences(value: string): string[] {
  */
 export function validateTheme(
   themeTokens: Record<string, string>,
-  options: { strict?: boolean } = {},
+  _options: { strict?: boolean } = {},
 ): ValidationResult {
   const errors: ThemeValidationError[] = [];
   const warnings: ThemeValidationWarning[] = [];
@@ -58,7 +58,6 @@ export function validateTheme(
   }
 
   // 2. Check for unknown optional tokens (warning)
-  const knownKeys = new Set<string>(THEME_CONTRACT_KEYS);
   for (const key of Object.keys(themeTokens)) {
     if (!key.startsWith("--ui-") && !key.startsWith("--sora-")) {
       warnings.push({

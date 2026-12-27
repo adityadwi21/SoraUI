@@ -5,6 +5,7 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from "react";
+import { roundToPrecisionOf } from "../../utils/number";
 import type { SliderProps } from "./slider.types";
 
 function cx(...c: (string | undefined | false | null)[]): string {
@@ -33,9 +34,10 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
     const trackRef = useRef<HTMLDivElement | null>(null);
 
     const updateValue = (newVal: number) => {
+      const snapped = min + Math.round((newVal - min) / step) * step;
       const clamped = Math.min(
         max,
-        Math.max(min, Math.round(newVal / step) * step),
+        Math.max(min, roundToPrecisionOf(snapped, min, step)),
       );
       if (!isControlled) setUncontrolledValue(clamped);
       onValueChange?.(clamped);

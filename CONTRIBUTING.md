@@ -22,7 +22,7 @@ Before contributing, please understand our core principles:
 
 ### Prerequisites
 
-- Node.js >= 18
+- Node.js >= 20.19
 - pnpm >= 9
 
 ### Install
