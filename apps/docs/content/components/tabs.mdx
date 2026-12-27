@@ -146,6 +146,56 @@ export default function TabsIconsExample() {
 }
 ```
 
+### Line
+
+`variant="line"` underlines the active tab.
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@soraui/react";
+
+export default function TabsLineExample() {
+  return (
+    <Tabs defaultValue="overview" style={{ width: "100%", maxWidth: "26rem" }}>
+      <TabsList variant="line">
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="orders">Orders</TabsTrigger>
+        <TabsTrigger value="reports">Reports</TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview">Sales went up this week.</TabsContent>
+      <TabsContent value="orders">You have 12 open orders.</TabsContent>
+      <TabsContent value="reports">No reports yet.</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import {
+  DirectionProvider,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@soraui/react";
+
+export default function TabsRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Tabs defaultValue="account" style={{ width: "100%", maxWidth: "24rem" }}>
+        <TabsList>
+          <TabsTrigger value="account">الحساب</TabsTrigger>
+          <TabsTrigger value="password">كلمة المرور</TabsTrigger>
+        </TabsList>
+        <TabsContent value="account">غيّر بيانات حسابك هنا.</TabsContent>
+        <TabsContent value="password">اختر كلمة مرور جديدة.</TabsContent>
+      </Tabs>
+    </DirectionProvider>
+  );
+}
+```
+
 ## API reference
 
 ### Tabs
@@ -156,6 +206,12 @@ export default function TabsIconsExample() {
 | `defaultValue` | `string` | `""` | The default active tab value (uncontrolled) |
 | `onValueChange` | `(value: string) => void` | None | Callback fired when the active tab changes |
 | `orientation` | `"vertical" \| "horizontal"` | `"horizontal"` | Orientation of the tablist |
+
+### TabsList
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "line"` | `"default"` | `line` underlines the active tab instead of filling it. |
 
 ### TabsTrigger
 

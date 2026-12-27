@@ -8,7 +8,17 @@ export default defineConfig({
     alias: {
       "@soraui/react/styles": path.resolve(
         __dirname,
-        "../../packages/react/src/styles.css",
+        "../../packages/react/src/all.css",
+      ),
+      // Entries that need an optional package
+      ...Object.fromEntries(
+        ["chart", "form", "data-grid"].map((name) => [
+          `@soraui/react/${name}`,
+          path.resolve(
+            __dirname,
+            `../../packages/react/src/components/${name}/${name}.tsx`,
+          ),
+        ]),
       ),
       "@soraui/react": path.resolve(
         __dirname,

@@ -107,12 +107,92 @@ export default function SwitchDisabledExample() {
 }
 ```
 
+### Size
+
+```tsx
+import { Switch } from "@soraui/react";
+
+export default function SwitchSizeExample() {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
+      <Switch size="sm" aria-label="Small" defaultChecked />
+      <Switch aria-label="Default" defaultChecked />
+    </div>
+  );
+}
+```
+
+### Choice card
+
+```tsx
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldLabel,
+  FieldTitle,
+  Switch,
+} from "@soraui/react";
+
+export default function SwitchChoiceCardExample() {
+  return (
+    <FieldLabel htmlFor="share-switch" style={{ maxWidth: "24rem" }}>
+      <Field orientation="horizontal">
+        <FieldContent>
+          <FieldTitle>Share across devices</FieldTitle>
+          <FieldDescription>
+            Your list shows up on every device you use.
+          </FieldDescription>
+        </FieldContent>
+        <Switch id="share-switch" />
+      </Field>
+    </FieldLabel>
+  );
+}
+```
+
+### Invalid
+
+```tsx
+import { Field, FieldError, FieldLabel, Switch } from "@soraui/react";
+
+export default function SwitchInvalidExample() {
+  return (
+    <Field invalid style={{ maxWidth: "24rem" }}>
+      <Field orientation="horizontal">
+        <Switch id="invalid-switch" aria-invalid="true" />
+        <FieldLabel htmlFor="invalid-switch">Accept the house rules</FieldLabel>
+      </Field>
+      <FieldError>Turn this on to continue.</FieldError>
+    </Field>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import { DirectionProvider, Field, FieldLabel, Switch } from "@soraui/react";
+
+export default function SwitchRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Field orientation="horizontal">
+        <Switch id="rtl-switch" defaultChecked />
+        <FieldLabel htmlFor="rtl-switch">وضع الطيران</FieldLabel>
+      </Field>
+    </DirectionProvider>
+  );
+}
+```
+
 ## API reference
 
 ### Switch
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `size` | `"sm" \| "md"` | `"md"` | Size of the switch. |
 | `checked` | `boolean` | None | Whether it is on. Set it together with onCheckedChange to control it yourself. |
 | `defaultChecked` | `boolean` | `false` | The state it starts in. |
 | `onCheckedChange` | `(checked: boolean) => void` | None | Called with the new state. |

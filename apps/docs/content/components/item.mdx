@@ -1,0 +1,410 @@
+---
+title: "Item"
+description: "A row with a picture or icon, a title, a description and actions."
+---
+
+# Item
+
+A row with a picture or icon, a title, a description and actions.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add item
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { ShieldAlert } from "lucide-react";
+import {
+  Button,
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@soraui/react";
+
+<Item variant="outline" style={{ maxWidth: "28rem" }}>
+  <ItemMedia variant="icon">
+    <ShieldAlert size={18} />
+  </ItemMedia>
+  <ItemContent>
+    <ItemTitle>New sign-in</ItemTitle>
+    <ItemDescription>
+      Someone signed in from a device you have not used before.
+    </ItemDescription>
+  </ItemContent>
+  <ItemActions>
+    <Button size="sm" variant="outline">
+      Review
+    </Button>
+  </ItemActions>
+</Item>
+```
+
+## Composition
+
+```text
+ItemGroup
+├── Item
+│   ├── ItemHeader
+│   ├── ItemMedia
+│   ├── ItemContent
+│   │   ├── ItemTitle
+│   │   └── ItemDescription
+│   ├── ItemActions
+│   └── ItemFooter
+└── ItemSeparator
+```
+
+## Examples
+
+### Default
+
+```tsx
+import { ShieldAlert } from "lucide-react";
+import {
+  Button,
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@soraui/react";
+
+export default function ItemBasicExample() {
+  return (
+    <Item variant="outline" style={{ maxWidth: "28rem" }}>
+      <ItemMedia variant="icon">
+        <ShieldAlert size={18} />
+      </ItemMedia>
+      <ItemContent>
+        <ItemTitle>New sign-in</ItemTitle>
+        <ItemDescription>
+          Someone signed in from a device you have not used before.
+        </ItemDescription>
+      </ItemContent>
+      <ItemActions>
+        <Button size="sm" variant="outline">
+          Review
+        </Button>
+      </ItemActions>
+    </Item>
+  );
+}
+```
+
+### Variant
+
+```tsx
+import { Item, ItemContent, ItemDescription, ItemTitle } from "@soraui/react";
+
+export default function ItemVariantExample() {
+  return (
+    <div
+      style={{ display: "grid", gap: "1rem", width: "100%", maxWidth: "28rem" }}
+    >
+      <Item>
+        <ItemContent>
+          <ItemTitle>Default</ItemTitle>
+          <ItemDescription>No border or background.</ItemDescription>
+        </ItemContent>
+      </Item>
+      <Item variant="outline">
+        <ItemContent>
+          <ItemTitle>Outline</ItemTitle>
+          <ItemDescription>With a border.</ItemDescription>
+        </ItemContent>
+      </Item>
+      <Item variant="muted">
+        <ItemContent>
+          <ItemTitle>Muted</ItemTitle>
+          <ItemDescription>With a background.</ItemDescription>
+        </ItemContent>
+      </Item>
+    </div>
+  );
+}
+```
+
+### Size
+
+```tsx
+import { Inbox } from "lucide-react";
+import { Item, ItemContent, ItemMedia, ItemTitle } from "@soraui/react";
+
+export default function ItemSizeExample() {
+  return (
+    <div
+      style={{ display: "grid", gap: "1rem", width: "100%", maxWidth: "28rem" }}
+    >
+      <Item variant="outline">
+        <ItemMedia variant="icon">
+          <Inbox size={18} />
+        </ItemMedia>
+        <ItemContent>
+          <ItemTitle>Default</ItemTitle>
+        </ItemContent>
+      </Item>
+      <Item variant="outline" size="sm">
+        <ItemMedia variant="icon">
+          <Inbox size={18} />
+        </ItemMedia>
+        <ItemContent>
+          <ItemTitle>Small</ItemTitle>
+        </ItemContent>
+      </Item>
+      <Item variant="outline" size="xs">
+        <ItemMedia variant="icon">
+          <Inbox size={16} />
+        </ItemMedia>
+        <ItemContent>
+          <ItemTitle>Extra small</ItemTitle>
+        </ItemContent>
+      </Item>
+    </div>
+  );
+}
+```
+
+### Group
+
+`ItemGroup` with separators makes a list.
+
+```tsx
+import { Fragment } from "react";
+import { Plus } from "lucide-react";
+import {
+  Avatar,
+  AvatarFallback,
+  Button,
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemSeparator,
+  ItemTitle,
+} from "@soraui/react";
+
+const people = [
+  { name: "Rina Wulandari", email: "rina@kopi.example", initials: "RW" },
+  { name: "Budi Santoso", email: "budi@kopi.example", initials: "BS" },
+  { name: "Sari Lestari", email: "sari@kopi.example", initials: "SL" },
+];
+
+export default function ItemGroupExample() {
+  return (
+    <ItemGroup style={{ maxWidth: "28rem" }}>
+      {people.map((person, index) => (
+        <Fragment key={person.email}>
+          {index > 0 && <ItemSeparator />}
+          <Item>
+            <ItemMedia>
+              <Avatar>
+                <AvatarFallback>{person.initials}</AvatarFallback>
+              </Avatar>
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>{person.name}</ItemTitle>
+              <ItemDescription>{person.email}</ItemDescription>
+            </ItemContent>
+            <ItemActions>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={`Invite ${person.name}`}
+              >
+                <Plus size={16} />
+              </Button>
+            </ItemActions>
+          </Item>
+        </Fragment>
+      ))}
+    </ItemGroup>
+  );
+}
+```
+
+### Link
+
+`asChild` turns the whole row into a link.
+
+```tsx
+import { ChevronRight } from "lucide-react";
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemTitle,
+} from "@soraui/react";
+
+export default function ItemLinkExample() {
+  return (
+    <Item asChild variant="outline" style={{ maxWidth: "28rem" }}>
+      <a href="#docs">
+        <ItemContent>
+          <ItemTitle>Read the documentation</ItemTitle>
+          <ItemDescription>
+            Guides and examples for every component.
+          </ItemDescription>
+        </ItemContent>
+        <ItemActions>
+          <ChevronRight size={16} />
+        </ItemActions>
+      </a>
+    </Item>
+  );
+}
+```
+
+### Header
+
+`ItemHeader` sits above the content, for example for a picture.
+
+```tsx
+import {
+  Button,
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemHeader,
+  ItemTitle,
+} from "@soraui/react";
+
+export default function ItemHeaderExample() {
+  return (
+    <Item variant="outline" style={{ maxWidth: "16rem" }}>
+      <ItemHeader>
+        <div
+          style={{
+            width: "100%",
+            aspectRatio: "16 / 9",
+            borderRadius: "var(--ui-radius)",
+            background:
+              "linear-gradient(135deg, var(--ui-primary), var(--ui-accent))",
+          }}
+        />
+      </ItemHeader>
+      <ItemContent>
+        <ItemTitle>Morning blend</ItemTitle>
+        <ItemDescription>Light roast, 250 g</ItemDescription>
+      </ItemContent>
+      <ItemActions>
+        <Button size="sm">Add</Button>
+      </ItemActions>
+    </Item>
+  );
+}
+```
+
+### Dropdown
+
+```tsx
+import { ChevronDown } from "lucide-react";
+import {
+  Avatar,
+  AvatarFallback,
+  Button,
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownTrigger,
+  Item,
+  ItemContent,
+  ItemMedia,
+  ItemTitle,
+} from "@soraui/react";
+
+export default function ItemDropdownExample() {
+  return (
+    <Dropdown>
+      <DropdownTrigger asChild>
+        <Button variant="outline">
+          Choose a person <ChevronDown size={16} />
+        </Button>
+      </DropdownTrigger>
+      <DropdownContent style={{ minWidth: "16rem" }}>
+        {["Rina Wulandari", "Budi Santoso", "Sari Lestari"].map((name) => (
+          <DropdownItem key={name}>
+            <Item size="xs" style={{ padding: 0 }}>
+              <ItemMedia>
+                <Avatar size="sm">
+                  <AvatarFallback>{name[0]}</AvatarFallback>
+                </Avatar>
+              </ItemMedia>
+              <ItemContent>
+                <ItemTitle>{name}</ItemTitle>
+              </ItemContent>
+            </Item>
+          </DropdownItem>
+        ))}
+      </DropdownContent>
+    </Dropdown>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import { ShieldAlert } from "lucide-react";
+import {
+  Button,
+  DirectionProvider,
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@soraui/react";
+
+export default function ItemRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Item variant="outline" style={{ maxWidth: "26rem" }}>
+        <ItemMedia variant="icon">
+          <ShieldAlert size={18} />
+        </ItemMedia>
+        <ItemContent>
+          <ItemTitle>تسجيل دخول جديد</ItemTitle>
+          <ItemDescription>من جهاز لم تستخدمه من قبل.</ItemDescription>
+        </ItemContent>
+        <ItemActions>
+          <Button size="sm" variant="outline">
+            مراجعة
+          </Button>
+        </ItemActions>
+      </Item>
+    </DirectionProvider>
+  );
+}
+```
+
+## API reference
+
+### Item
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"outline" \| "default" \| "muted"` | None | Border and background. |
+| `size` | `"sm" \| "default" \| "xs"` | None | Height and padding. |
+| `asChild` | `boolean` | None | Render the child element, such as a link, as the item. |
+
+### ItemMedia
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"icon" \| "default" \| "image"` | None | `icon` frames an icon, `image` crops a picture to a square. |

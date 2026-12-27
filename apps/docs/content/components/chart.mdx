@@ -1,0 +1,401 @@
+---
+title: "Chart"
+description: "Gives Recharts the colors, tooltip and legend of your theme. Needs the recharts package."
+---
+
+# Chart
+
+Gives Recharts the colors, tooltip and legend of your theme. Needs the recharts package.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add chart
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react recharts
+```
+
+## Usage
+
+```tsx
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@soraui/react/chart";
+
+const data = [
+  { month: "Jan", online: 186, shop: 80 },
+  { month: "Feb", online: 305, shop: 200 },
+  { month: "Mar", online: 237, shop: 120 },
+  { month: "Apr", online: 173, shop: 190 },
+  { month: "May", online: 209, shop: 130 },
+  { month: "Jun", online: 214, shop: 140 },
+];
+const config = {
+  online: { label: "Online" },
+  shop: { label: "In the shop" },
+} satisfies ChartConfig;
+
+<ChartContainer
+  config={config}
+  style={{ maxWidth: "36rem" }}
+  role="group"
+  aria-label="Orders per month, online and in the shop"
+>
+  <BarChart data={data} barGap={2}>
+    <CartesianGrid vertical={false} />
+    <XAxis
+      dataKey="month"
+      tickLine={false}
+      axisLine={false}
+      tickMargin={8}
+    />
+    <ChartTooltip content={<ChartTooltipContent />} />
+    <ChartLegend content={<ChartLegendContent />} />
+    <Bar
+      dataKey="online"
+      fill="var(--color-online)"
+      radius={[4, 4, 0, 0]}
+      maxBarSize={24}
+    />
+    <Bar
+      dataKey="shop"
+      fill="var(--color-shop)"
+      radius={[4, 4, 0, 0]}
+      maxBarSize={24}
+    />
+  </BarChart>
+</ChartContainer>
+```
+
+## Composition
+
+```text
+ChartContainer
+└── BarChart (Recharts)
+    ├── ChartTooltip
+    │   └── ChartTooltipContent
+    └── ChartLegend
+        └── ChartLegendContent
+```
+
+## Examples
+
+### Bar chart
+
+```tsx
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@soraui/react/chart";
+
+const data = [
+  { month: "Jan", online: 186, shop: 80 },
+  { month: "Feb", online: 305, shop: 200 },
+  { month: "Mar", online: 237, shop: 120 },
+  { month: "Apr", online: 173, shop: 190 },
+  { month: "May", online: 209, shop: 130 },
+  { month: "Jun", online: 214, shop: 140 },
+];
+const config = {
+  online: { label: "Online" },
+  shop: { label: "In the shop" },
+} satisfies ChartConfig;
+
+export default function ChartBasicExample() {
+  return (
+    <ChartContainer
+      config={config}
+      style={{ maxWidth: "36rem" }}
+      role="group"
+      aria-label="Orders per month, online and in the shop"
+    >
+      <BarChart data={data} barGap={2}>
+        <CartesianGrid vertical={false} />
+        <XAxis
+          dataKey="month"
+          tickLine={false}
+          axisLine={false}
+          tickMargin={8}
+        />
+        <ChartTooltip content={<ChartTooltipContent />} />
+        <ChartLegend content={<ChartLegendContent />} />
+        <Bar
+          dataKey="online"
+          fill="var(--color-online)"
+          radius={[4, 4, 0, 0]}
+          maxBarSize={24}
+        />
+        <Bar
+          dataKey="shop"
+          fill="var(--color-shop)"
+          radius={[4, 4, 0, 0]}
+          maxBarSize={24}
+        />
+      </BarChart>
+    </ChartContainer>
+  );
+}
+```
+
+### Line chart
+
+```tsx
+import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@soraui/react/chart";
+
+const data = [
+  { day: "Mon", visitors: 220 },
+  { day: "Tue", visitors: 260 },
+  { day: "Wed", visitors: 240 },
+  { day: "Thu", visitors: 310 },
+  { day: "Fri", visitors: 390 },
+  { day: "Sat", visitors: 520 },
+  { day: "Sun", visitors: 480 },
+];
+const config = { visitors: { label: "Visitors" } } satisfies ChartConfig;
+
+export default function ChartLineExample() {
+  return (
+    <ChartContainer
+      config={config}
+      style={{ maxWidth: "36rem" }}
+      role="group"
+      aria-label="Visitors per day this week"
+    >
+      <LineChart data={data} margin={{ left: 12, right: 12 }}>
+        <CartesianGrid vertical={false} />
+        <XAxis dataKey="day" tickLine={false} axisLine={false} tickMargin={8} />
+        <YAxis width={36} tickLine={false} axisLine={false} />
+        <ChartTooltip content={<ChartTooltipContent indicator="line" />} />
+        <Line
+          dataKey="visitors"
+          type="monotone"
+          stroke="var(--color-visitors)"
+          strokeWidth={2}
+          dot={false}
+          activeDot={{ r: 5 }}
+        />
+      </LineChart>
+    </ChartContainer>
+  );
+}
+```
+
+### Area chart
+
+```tsx
+import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@soraui/react/chart";
+
+const data = [
+  { month: "Jan", coffee: 120, tea: 60 },
+  { month: "Feb", coffee: 150, tea: 70 },
+  { month: "Mar", coffee: 140, tea: 90 },
+  { month: "Apr", coffee: 180, tea: 80 },
+  { month: "May", coffee: 210, tea: 110 },
+];
+const config = {
+  coffee: { label: "Coffee" },
+  tea: { label: "Tea" },
+} satisfies ChartConfig;
+
+export default function ChartAreaExample() {
+  return (
+    <ChartContainer
+      config={config}
+      style={{ maxWidth: "36rem" }}
+      role="group"
+      aria-label="Kilograms sold per month"
+    >
+      <AreaChart data={data} margin={{ left: 12, right: 12 }}>
+        <CartesianGrid vertical={false} />
+        <XAxis
+          dataKey="month"
+          tickLine={false}
+          axisLine={false}
+          tickMargin={8}
+        />
+        <ChartTooltip
+          content={
+            <ChartTooltipContent valueFormatter={(value) => `${value} kg`} />
+          }
+        />
+        <ChartLegend content={<ChartLegendContent />} />
+        <Area
+          dataKey="coffee"
+          stackId="sold"
+          type="monotone"
+          stroke="var(--color-coffee)"
+          fill="var(--color-coffee)"
+          fillOpacity={0.25}
+          strokeWidth={2}
+        />
+        <Area
+          dataKey="tea"
+          stackId="sold"
+          type="monotone"
+          stroke="var(--color-tea)"
+          fill="var(--color-tea)"
+          fillOpacity={0.25}
+          strokeWidth={2}
+        />
+      </AreaChart>
+    </ChartContainer>
+  );
+}
+```
+
+### Donut chart
+
+`nameKey` tells the tooltip and the legend which field names each slice.
+
+```tsx
+import { Pie, PieChart } from "recharts";
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@soraui/react/chart";
+
+const data = [
+  { size: "small", cups: 275 },
+  { size: "medium", cups: 420 },
+  { size: "large", cups: 187 },
+].map((row) => ({ ...row, fill: `var(--color-${row.size})` }));
+const config = {
+  small: { label: "Small" },
+  medium: { label: "Medium" },
+  large: { label: "Large" },
+} satisfies ChartConfig;
+
+export default function ChartDonutExample() {
+  return (
+    <ChartContainer
+      config={config}
+      style={{ maxWidth: "20rem", aspectRatio: "1" }}
+      role="group"
+      aria-label="Cups sold by size"
+    >
+      <PieChart>
+        <ChartTooltip
+          content={<ChartTooltipContent nameKey="size" hideLabel />}
+        />
+        <ChartLegend content={<ChartLegendContent nameKey="size" />} />
+        <Pie
+          data={data}
+          dataKey="cups"
+          nameKey="size"
+          innerRadius="60%"
+          stroke="var(--ui-background)"
+          strokeWidth={2}
+        />
+      </PieChart>
+    </ChartContainer>
+  );
+}
+```
+
+### Your own colors
+
+Give a series any CSS color, or change `--ui-chart-1` to `--ui-chart-5` for all charts.
+
+```tsx
+import { Bar, BarChart, XAxis } from "recharts";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@soraui/react/chart";
+
+const data = [
+  { quarter: "Q1", sales: 40 },
+  { quarter: "Q2", sales: 55 },
+  { quarter: "Q3", sales: 48 },
+  { quarter: "Q4", sales: 70 },
+];
+const config = {
+  sales: { label: "Sales", color: "var(--ui-primary)" },
+} satisfies ChartConfig;
+
+export default function ChartColorsExample() {
+  return (
+    <ChartContainer
+      config={config}
+      style={{ maxWidth: "28rem" }}
+      role="group"
+      aria-label="Sales per quarter"
+    >
+      <BarChart data={data}>
+        <XAxis
+          dataKey="quarter"
+          tickLine={false}
+          axisLine={false}
+          tickMargin={8}
+        />
+        <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+        <Bar
+          dataKey="sales"
+          fill="var(--color-sales)"
+          radius={[4, 4, 0, 0]}
+          maxBarSize={24}
+        />
+      </BarChart>
+    </ChartContainer>
+  );
+}
+```
+
+## API reference
+
+### ChartContainer
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `config` (required) | `ChartConfig` | None | The label, color and icon of each series, by its data key. |
+
+### ChartTooltipContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `indicator` | `"line" \| "dot" \| "dashed"` | `"dot"` | The shape beside each name. |
+| `hideLabel` | `boolean` | `false` | Hides the line above the values. |
+| `hideIndicator` | `boolean` | `false` | Hides the color marks. |
+| `labelFormatter` | `(label: string \| number \| undefined) => ReactNode` | None | Turns the label into what people read. |
+| `valueFormatter` | `(value: number \| string, key: string) => ReactNode` | None | Turns a value into what people read, such as a price. |
+| `nameKey` | `string` | None | The field that names each entry, for charts where every slice is a row. |
+
+### ChartLegendContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `hideIcon` | `boolean` | `false` | Shows the color mark even when the config has an icon. |
+| `nameKey` | `string` | None | The field of the data that holds the config key, for pie charts. |

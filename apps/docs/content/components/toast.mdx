@@ -171,6 +171,75 @@ export default function ToastAction() {
 }
 ```
 
+### Promise
+
+`promise` shows a spinner, and then the result.
+
+```tsx
+import { Button, ToastProvider, useToast } from "@soraui/react";
+
+function SaveButton() {
+  const { promise } = useToast();
+  const save = () =>
+    new Promise<string>((resolve) =>
+      setTimeout(() => resolve("Morning blend"), 2000),
+    );
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        promise(save(), {
+          loading: "Saving...",
+          success: (name) => `${name} was saved`,
+          error: "Could not save. Try again.",
+        })
+      }
+    >
+      Save
+    </Button>
+  );
+}
+
+export default function ToastPromiseExample() {
+  return (
+    <ToastProvider>
+      <SaveButton />
+    </ToastProvider>
+  );
+}
+```
+
+### Position
+
+`position` on the provider sets the corner.
+
+```tsx
+import { Bell } from "lucide-react";
+import { Button, ToastProvider, useToast } from "@soraui/react";
+
+function ShowButton() {
+  const { toast } = useToast();
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        toast({ title: "Order received", icon: <Bell size={16} /> })
+      }
+    >
+      Show at the top
+    </Button>
+  );
+}
+
+export default function ToastPositionExample() {
+  return (
+    <ToastProvider position="top-center">
+      <ShowButton />
+    </ToastProvider>
+  );
+}
+```
+
 ## API reference
 
 ### ToastProvider
@@ -178,10 +247,11 @@ export default function ToastAction() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `maxToasts` | `number` | `5` | Maximum number of toasts visible simultaneously |
+| `position` | `"top-start" \| "top-end" \| "bottom-start" \| "bottom-end" \| "top-center" \| "bottom-center"` | `"bottom-end"` | The corner or edge of the page that the toasts appear at. |
 
 ### Toast
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `id` (required) | `string` | None | Unique id, used to dismiss the toast. |
-| `variant` | `"destructive" \| "default" \| "success"` | `"default"` | Visual style. |
+| `variant` | `"destructive" \| "default" \| "success" \| "warning" \| "info" \| "loading"` | `"default"` | Visual style. |

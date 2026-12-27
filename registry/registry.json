@@ -8,7 +8,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "Interactive button with multiple variants and sizes.",
-      "files": ["components/ui/button.tsx"],
+      "files": [
+        "components/ui/button.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -16,7 +18,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "Text input field with error state and size variants.",
-      "files": ["components/ui/input.tsx"],
+      "files": [
+        "components/ui/input.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -24,7 +28,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "Form label with required indicator and disabled state.",
-      "files": ["components/ui/label.tsx"],
+      "files": [
+        "components/ui/label.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -32,7 +38,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "Composable card container with header, content, and footer.",
-      "files": ["components/ui/card.tsx"],
+      "files": [
+        "components/ui/card.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -40,7 +48,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "Status indicator pill badge with multiple variants.",
-      "files": ["components/ui/badge.tsx"],
+      "files": [
+        "components/ui/badge.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -48,7 +58,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "Multi-line text input with error state and resize control.",
-      "files": ["components/ui/textarea.tsx"],
+      "files": [
+        "components/ui/textarea.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -56,7 +68,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "Visual divider, horizontal or vertical. Decorative or semantic.",
-      "files": ["components/ui/separator.tsx"],
+      "files": [
+        "components/ui/separator.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -64,7 +78,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "Loading placeholder with shimmer animation. Respects prefers-reduced-motion.",
-      "files": ["components/ui/skeleton.tsx"],
+      "files": [
+        "components/ui/skeleton.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -72,7 +88,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "Semantic typography component with heading and body variants.",
-      "files": ["components/ui/typography.tsx"],
+      "files": [
+        "components/ui/typography.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -80,23 +98,33 @@
       "type": "registry:ui",
       "level": 2,
       "description": "Floating tooltip with hover/focus triggers, placement, and keyboard support.",
-      "files": ["components/ui/tooltip.tsx"],
-      "dependencies": ["@soraui/hooks"]
+      "files": [
+        "components/ui/tooltip.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
     },
     {
       "name": "popover",
       "type": "registry:ui",
       "level": 2,
       "description": "Floating overlay panel anchored to a trigger with click-outside and Escape dismiss.",
-      "files": ["components/ui/popover.tsx"],
-      "dependencies": ["@soraui/hooks"]
+      "files": [
+        "components/ui/popover.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
     },
     {
       "name": "tabs",
       "type": "registry:ui",
       "level": 2,
       "description": "Tabbed content navigation with roving tabindex and full keyboard navigation.",
-      "files": ["components/ui/tabs.tsx"],
+      "files": [
+        "components/ui/tabs.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -104,7 +132,9 @@
       "type": "registry:ui",
       "level": 2,
       "description": "Collapsible panels with single and multiple selection modes.",
-      "files": ["components/ui/accordion.tsx"],
+      "files": [
+        "components/ui/accordion.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -112,39 +142,57 @@
       "type": "registry:ui",
       "level": 2,
       "description": "Modal dialog with focus trap, backdrop blur, Escape dismiss, and scroll lock.",
-      "files": ["components/ui/dialog.tsx"],
-      "dependencies": ["@soraui/hooks"]
+      "files": [
+        "components/ui/dialog.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
     },
     {
       "name": "dropdown",
       "type": "registry:ui",
       "level": 2,
       "description": "Contextual action menu with keyboard roving navigation and items.",
-      "files": ["components/ui/dropdown.tsx"],
-      "dependencies": ["@soraui/hooks"]
+      "files": [
+        "components/ui/dropdown.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
     },
     {
       "name": "select",
       "type": "registry:ui",
       "level": 2,
       "description": "Custom select dropdown with listbox semantics, keyboard search, and groups.",
-      "files": ["components/ui/select.tsx"],
-      "dependencies": ["@soraui/hooks"]
+      "files": [
+        "components/ui/select.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
     },
     {
       "name": "toast",
       "type": "registry:ui",
       "level": 2,
       "description": "Temporary notifications with queue management and auto-dismiss.",
-      "files": ["components/ui/toast.tsx"],
-      "dependencies": ["@soraui/hooks"]
+      "files": [
+        "components/ui/toast.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
     },
     {
       "name": "calendar",
       "type": "registry:ui",
       "level": 3,
       "description": "Monthly calendar with date range limits and keyboard grid navigation.",
-      "files": ["components/ui/calendar.tsx"],
+      "files": [
+        "components/ui/calendar.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -152,23 +200,33 @@
       "type": "registry:ui",
       "level": 3,
       "description": "Date picker input with calendar popover overlay.",
-      "files": ["components/ui/date-picker.tsx"],
-      "dependencies": ["@soraui/hooks"]
+      "files": [
+        "components/ui/date-picker.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
     },
     {
       "name": "combobox",
       "type": "registry:ui",
       "level": 3,
       "description": "Autocomplete search input with real-time filtering and listbox popup.",
-      "files": ["components/ui/combobox.tsx"],
-      "dependencies": ["@soraui/hooks"]
+      "files": [
+        "components/ui/combobox.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
     },
     {
       "name": "file-uploader",
       "type": "registry:ui",
       "level": 3,
       "description": "Drag-and-drop file upload zone with file queue and size validation.",
-      "files": ["components/ui/file-uploader.tsx"],
+      "files": [
+        "components/ui/file-uploader.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -176,7 +234,9 @@
       "type": "registry:ui",
       "level": 3,
       "description": "Lightweight sortable, filterable, and paginated data table with row selection.",
-      "files": ["components/ui/data-table.tsx"],
+      "files": [
+        "components/ui/data-table.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -184,7 +244,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "A control that allows the user to toggle between checked and not checked.",
-      "files": ["components/ui/checkbox.tsx"],
+      "files": [
+        "components/ui/checkbox.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -192,7 +254,9 @@
       "type": "registry:ui",
       "level": 2,
       "description": "A set of checkable buttons where no more than one can be checked at a time.",
-      "files": ["components/ui/radio-group.tsx"],
+      "files": [
+        "components/ui/radio-group.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -200,7 +264,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "A control that allows the user to toggle between on and off states.",
-      "files": ["components/ui/switch.tsx"],
+      "files": [
+        "components/ui/switch.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -208,7 +274,9 @@
       "type": "registry:ui",
       "level": 2,
       "description": "An input where the user selects a value from within a given range.",
-      "files": ["components/ui/slider.tsx"],
+      "files": [
+        "components/ui/slider.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -216,7 +284,9 @@
       "type": "registry:ui",
       "level": 2,
       "description": "A one-time password component with digit auto-advance and clipboard support.",
-      "files": ["components/ui/input-otp.tsx"],
+      "files": [
+        "components/ui/input-otp.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -224,7 +294,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "A numeric stepper input with bounds and step control.",
-      "files": ["components/ui/number-input.tsx"],
+      "files": [
+        "components/ui/number-input.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -232,7 +304,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "Displays the path to the current resource using a hierarchy of links.",
-      "files": ["components/ui/breadcrumb.tsx"],
+      "files": [
+        "components/ui/breadcrumb.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -240,23 +314,33 @@
       "type": "registry:ui",
       "level": 2,
       "description": "A collection of links for navigating websites with dropdown content panels.",
-      "files": ["components/ui/navigation-menu.tsx"],
-      "dependencies": ["@soraui/hooks"]
+      "files": [
+        "components/ui/navigation-menu.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
     },
     {
       "name": "menubar",
       "type": "registry:ui",
       "level": 2,
       "description": "Horizontal menu bar with dropdown menus, like the one in desktop apps.",
-      "files": ["components/ui/menubar.tsx"],
-      "dependencies": ["@soraui/hooks"]
+      "files": [
+        "components/ui/menubar.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
     },
     {
       "name": "pagination",
       "type": "registry:ui",
       "level": 1,
       "description": "Pagination with page navigation, previous/next, and ellipsis.",
-      "files": ["components/ui/pagination.tsx"],
+      "files": [
+        "components/ui/pagination.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -264,7 +348,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "Sequential progress tracker showing completed, active, and pending steps.",
-      "files": ["components/ui/stepper.tsx"],
+      "files": [
+        "components/ui/stepper.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -272,47 +358,69 @@
       "type": "registry:ui",
       "level": 2,
       "description": "Fast, composable, unstyled command menu for React.",
-      "files": ["components/ui/command-palette.tsx"],
-      "dependencies": ["@soraui/hooks"]
+      "files": [
+        "components/ui/command-palette.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
     },
     {
       "name": "alert-dialog",
       "type": "registry:ui",
       "level": 2,
       "description": "A modal dialog that interrupts the user with important content and expects a response.",
-      "files": ["components/ui/alert-dialog.tsx"],
-      "dependencies": ["@soraui/hooks"]
+      "files": [
+        "components/ui/alert-dialog.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
     },
     {
       "name": "drawer",
       "type": "registry:ui",
       "level": 2,
       "description": "A panel that slides in from the edge of the screen.",
-      "files": ["components/ui/drawer.tsx"],
-      "dependencies": ["@soraui/hooks"]
+      "files": [
+        "components/ui/drawer.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
     },
     {
       "name": "hover-card",
       "type": "registry:ui",
       "level": 2,
       "description": "For sighted users to preview content available behind a link.",
-      "files": ["components/ui/hover-card.tsx"],
-      "dependencies": ["@soraui/hooks"]
+      "files": [
+        "components/ui/hover-card.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
     },
     {
       "name": "context-menu",
       "type": "registry:ui",
       "level": 2,
       "description": "Displays a menu located at the pointer when right-clicked.",
-      "files": ["components/ui/context-menu.tsx"],
-      "dependencies": ["@soraui/hooks"]
+      "files": [
+        "components/ui/context-menu.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
     },
     {
       "name": "progress",
       "type": "registry:ui",
       "level": 1,
       "description": "Displays an indicator showing the completion progress of a task.",
-      "files": ["components/ui/progress.tsx"],
+      "files": [
+        "components/ui/progress.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -320,7 +428,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "An image element with a fallback for representing the user.",
-      "files": ["components/ui/avatar.tsx"],
+      "files": [
+        "components/ui/avatar.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -328,7 +438,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "An interactive component which can be expanded or collapsed.",
-      "files": ["components/ui/collapsible.tsx"],
+      "files": [
+        "components/ui/collapsible.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -336,7 +448,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "A vertical chronological list of events.",
-      "files": ["components/ui/timeline.tsx"],
+      "files": [
+        "components/ui/timeline.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -344,7 +458,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "Display statistics or metrics with trend indicators.",
-      "files": ["components/ui/statistic.tsx"],
+      "files": [
+        "components/ui/statistic.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -352,7 +468,9 @@
       "type": "registry:ui",
       "level": 2,
       "description": "A hierarchical list of items with expand and collapse interactions.",
-      "files": ["components/ui/tree-view.tsx"],
+      "files": [
+        "components/ui/tree-view.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -360,7 +478,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "Displays a callout for user attention with semantic variants.",
-      "files": ["components/ui/alert.tsx"],
+      "files": [
+        "components/ui/alert.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -368,7 +488,9 @@
       "type": "registry:ui",
       "level": 1,
       "description": "Displays content within a desired aspect ratio with zero cumulative layout shift.",
-      "files": ["components/ui/aspect-ratio.tsx"],
+      "files": [
+        "components/ui/aspect-ratio.tsx"
+      ],
       "dependencies": []
     },
     {
@@ -376,8 +498,296 @@
       "type": "registry:ui",
       "level": 2,
       "description": "Displays uploaded file cards, upload progress, file icons, and actions.",
-      "files": ["components/ui/attachment.tsx"],
+      "files": [
+        "components/ui/attachment.tsx"
+      ],
       "dependencies": []
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "level": 1,
+      "description": "A turning icon that shows something is loading.",
+      "files": [
+        "components/ui/spinner.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "level": 1,
+      "description": "Shows a key or a keyboard shortcut.",
+      "files": [
+        "components/ui/kbd.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "level": 1,
+      "description": "Says that there is nothing here yet, and what to do next.",
+      "files": [
+        "components/ui/empty.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "level": 1,
+      "description": "A row with a picture or icon, a title, a description and actions.",
+      "files": [
+        "components/ui/item.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "level": 1,
+      "description": "The select of the browser itself, in the style of the other fields. Phones show their own picker.",
+      "files": [
+        "components/ui/native-select.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "level": 1,
+      "description": "The parts of an HTML table. It scrolls sideways in its own box when it is too wide.",
+      "files": [
+        "components/ui/table.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "level": 1,
+      "description": "A button that stays on or off.",
+      "files": [
+        "components/ui/toggle.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "level": 2,
+      "description": "A set of toggles where one or several can be on.",
+      "files": [
+        "components/ui/toggle-group.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "level": 1,
+      "description": "Joins related buttons and fields into one control.",
+      "files": [
+        "components/ui/button-group.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "level": 1,
+      "description": "A field with icons, text or buttons inside its border.",
+      "files": [
+        "components/ui/input-group.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "level": 1,
+      "description": "Arranges a control with its label, help text and error message.",
+      "files": [
+        "components/ui/field.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "level": 1,
+      "description": "A box with thin scrollbars that match the theme. The browser still does the scrolling.",
+      "files": [
+        "components/ui/scroll-area.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "level": 2,
+      "description": "Panels that people can resize with a pointer or the keyboard.",
+      "files": [
+        "components/ui/resizable.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "level": 2,
+      "description": "Slides that people swipe through. It uses the scrolling of the browser, without a library.",
+      "files": [
+        "components/ui/carousel.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "level": 2,
+      "description": "Shows code with colors, line numbers and a copy button. The highlighter is built in.",
+      "files": [
+        "components/ui/code-block.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "level": 1,
+      "description": "The bubble around a message in a conversation.",
+      "files": [
+        "components/ui/bubble.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "level": 1,
+      "description": "Places a message with its avatar, name and actions in a conversation.",
+      "files": [
+        "components/ui/message.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "level": 3,
+      "description": "Keeps a conversation in the right place while messages are added or written.",
+      "files": [
+        "components/ui/message-scroller.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "level": 1,
+      "description": "A small line in a conversation, such as a date or a status.",
+      "files": [
+        "components/ui/marker.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "trace",
+      "type": "registry:ui",
+      "level": 2,
+      "description": "Lists the steps of a task and shows which one is running.",
+      "files": [
+        "components/ui/trace.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "level": 3,
+      "description": "A form that asks one question at a time.",
+      "files": [
+        "components/ui/questionnaire.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "direction",
+      "type": "registry:ui",
+      "level": 1,
+      "description": "Sets the reading direction, also for menus and dialogs that render at the end of the page.",
+      "files": [
+        "components/ui/direction.tsx"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "level": 2,
+      "description": "A panel that slides in from an edge, with room for a form or details.",
+      "files": [
+        "components/ui/sheet.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "level": 3,
+      "description": "A navigation column that can shrink to icons or slide away. On a phone it opens as a sheet.",
+      "files": [
+        "components/ui/sidebar.tsx"
+      ],
+      "dependencies": [
+        "@soraui/hooks"
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "level": 3,
+      "description": "Gives Recharts the colors, tooltip and legend of your theme. Needs the recharts package.",
+      "files": [
+        "components/ui/chart.tsx"
+      ],
+      "dependencies": [
+        "recharts"
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "level": 3,
+      "description": "Connects fields to React Hook Form, with labels and error messages in place. Needs the react-hook-form package.",
+      "files": [
+        "components/ui/form.tsx"
+      ],
+      "dependencies": [
+        "react-hook-form"
+      ]
+    },
+    {
+      "name": "data-grid",
+      "type": "registry:ui",
+      "level": 3,
+      "description": "A table with sorting, a filter, hidden columns, selection and pages. Needs the @tanstack/react-table package.",
+      "files": [
+        "components/ui/data-grid.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table"
+      ]
     }
   ],
   "blocks": [
@@ -394,8 +804,16 @@
         "checkbox",
         "separator"
       ],
-      "tags": ["auth", "login", "form", "card"],
-      "preview": { "desktop": true, "mobile": true }
+      "tags": [
+        "auth",
+        "login",
+        "form",
+        "card"
+      ],
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "register-form",
@@ -411,107 +829,244 @@
         "separator",
         "progress"
       ],
-      "tags": ["auth", "register", "signup", "form"],
-      "preview": { "desktop": true, "mobile": true }
+      "tags": [
+        "auth",
+        "register",
+        "signup",
+        "form"
+      ],
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "forgot-password-form",
       "name": "Forgot Password Form",
       "category": "auth",
       "description": "Password reset request card with success notification and back link.",
-      "dependencies": ["card", "input", "label", "button"],
-      "tags": ["auth", "password", "reset", "form"],
-      "preview": { "desktop": true, "mobile": true }
+      "dependencies": [
+        "card",
+        "input",
+        "label",
+        "button"
+      ],
+      "tags": [
+        "auth",
+        "password",
+        "reset",
+        "form"
+      ],
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "otp-verification",
       "name": "OTP Verification",
       "category": "auth",
       "description": "Two-factor authentication PIN code entry card with auto-advance and resend action.",
-      "dependencies": ["card", "input-otp", "button"],
-      "tags": ["auth", "otp", "2fa", "security"],
-      "preview": { "desktop": true, "mobile": true }
+      "dependencies": [
+        "card",
+        "input-otp",
+        "button"
+      ],
+      "tags": [
+        "auth",
+        "otp",
+        "2fa",
+        "security"
+      ],
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "dashboard-shell",
       "name": "Dashboard Shell",
       "category": "dashboard",
       "description": "Responsive dashboard shell with collapsible sidebar, topbar, and user profile menu.",
-      "dependencies": ["button", "avatar", "dropdown"],
-      "tags": ["dashboard", "shell", "sidebar", "layout"],
-      "preview": { "desktop": true, "mobile": true }
+      "dependencies": [
+        "button",
+        "avatar",
+        "dropdown"
+      ],
+      "tags": [
+        "dashboard",
+        "shell",
+        "sidebar",
+        "layout"
+      ],
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "metric-grid",
       "name": "Metric Grid",
       "category": "dashboard",
       "description": "Responsive KPI statistic grid with trend direction indicators and comparison periods.",
-      "dependencies": ["card", "statistic"],
-      "tags": ["dashboard", "metrics", "stats", "kpi"],
-      "preview": { "desktop": true, "mobile": true }
+      "dependencies": [
+        "card",
+        "statistic"
+      ],
+      "tags": [
+        "dashboard",
+        "metrics",
+        "stats",
+        "kpi"
+      ],
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "data-table-block",
       "name": "Data Table Block",
       "category": "dashboard",
       "description": "Interactive data table shell with search filtering, selection, bulk actions, and pagination.",
-      "dependencies": ["card", "input", "button", "data-table", "pagination"],
-      "tags": ["dashboard", "table", "crud", "pagination", "search"],
-      "preview": { "desktop": true, "mobile": true }
+      "dependencies": [
+        "card",
+        "input",
+        "button",
+        "data-table",
+        "pagination"
+      ],
+      "tags": [
+        "dashboard",
+        "table",
+        "crud",
+        "pagination",
+        "search"
+      ],
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "hero-section",
       "name": "Hero Section",
       "category": "marketing",
       "description": "Headline, supporting text and up to two actions, with room for a screenshot.",
-      "dependencies": ["button", "badge"],
-      "tags": ["marketing", "hero", "landing", "cta"],
-      "preview": { "desktop": true, "mobile": true }
+      "dependencies": [
+        "button",
+        "badge"
+      ],
+      "tags": [
+        "marketing",
+        "hero",
+        "landing",
+        "cta"
+      ],
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "feature-grid",
       "name": "Feature Grid",
       "category": "marketing",
       "description": "Responsive multi-column feature showcase grid with icon badges.",
-      "dependencies": ["card", "badge"],
-      "tags": ["marketing", "features", "grid"],
-      "preview": { "desktop": true, "mobile": true }
+      "dependencies": [
+        "card",
+        "badge"
+      ],
+      "tags": [
+        "marketing",
+        "features",
+        "grid"
+      ],
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "pricing-table",
       "name": "Pricing Table",
       "category": "marketing",
       "description": "Tiered pricing table with monthly/annual switch toggle and feature checklists.",
-      "dependencies": ["card", "button", "badge", "switch"],
-      "tags": ["marketing", "pricing", "plans", "tier"],
-      "preview": { "desktop": true, "mobile": true }
+      "dependencies": [
+        "card",
+        "button",
+        "badge",
+        "switch"
+      ],
+      "tags": [
+        "marketing",
+        "pricing",
+        "plans",
+        "tier"
+      ],
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "faq-section",
       "name": "FAQ Section",
       "category": "marketing",
       "description": "Frequently asked questions accordion block.",
-      "dependencies": ["accordion"],
-      "tags": ["marketing", "faq", "accordion"],
-      "preview": { "desktop": true, "mobile": true }
+      "dependencies": [
+        "accordion"
+      ],
+      "tags": [
+        "marketing",
+        "faq",
+        "accordion"
+      ],
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "footer-section",
       "name": "Footer Section",
       "category": "marketing",
       "description": "Responsive page footer with brand identity, newsletter subscription, and link columns.",
-      "dependencies": ["input", "button", "separator"],
-      "tags": ["marketing", "footer", "newsletter"],
-      "preview": { "desktop": true, "mobile": true }
+      "dependencies": [
+        "input",
+        "button",
+        "separator"
+      ],
+      "tags": [
+        "marketing",
+        "footer",
+        "newsletter"
+      ],
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "multi-step-wizard",
       "name": "Multi-Step Wizard",
       "category": "forms",
       "description": "Multi-step form wizard with progress stepper and back/next navigation.",
-      "dependencies": ["card", "stepper", "button"],
-      "tags": ["forms", "wizard", "stepper", "flow"],
-      "preview": { "desktop": true, "mobile": true }
+      "dependencies": [
+        "card",
+        "stepper",
+        "button"
+      ],
+      "tags": [
+        "forms",
+        "wizard",
+        "stepper",
+        "flow"
+      ],
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "settings-form",
@@ -527,8 +1082,16 @@
         "switch",
         "avatar"
       ],
-      "tags": ["forms", "settings", "profile", "account"],
-      "preview": { "desktop": true, "mobile": true }
+      "tags": [
+        "forms",
+        "settings",
+        "profile",
+        "account"
+      ],
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     }
   ],
   "templates": [
@@ -537,7 +1100,9 @@
       "name": "Login Page Template",
       "category": "auth",
       "description": "Full split-screen authentication page layout with brand quote.",
-      "blocks": ["login-form"],
+      "blocks": [
+        "login-form"
+      ],
       "dependencies": [
         "card",
         "input",
@@ -546,14 +1111,21 @@
         "checkbox",
         "separator"
       ],
-      "preview": { "desktop": true, "mobile": true }
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "dashboard-page",
       "name": "Dashboard Page Template",
       "category": "dashboard",
       "description": "Full dashboard page composing DashboardShell, MetricGrid, and DataTableBlock.",
-      "blocks": ["dashboard-shell", "metric-grid", "data-table-block"],
+      "blocks": [
+        "dashboard-shell",
+        "metric-grid",
+        "data-table-block"
+      ],
       "dependencies": [
         "button",
         "avatar",
@@ -564,7 +1136,10 @@
         "data-table",
         "pagination"
       ],
-      "preview": { "desktop": true, "mobile": true }
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "saas-landing-page",
@@ -587,14 +1162,20 @@
         "input",
         "separator"
       ],
-      "preview": { "desktop": true, "mobile": true }
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     },
     {
       "id": "settings-page",
       "name": "Settings Page Template",
       "category": "settings",
       "description": "Full account and preferences configuration page.",
-      "blocks": ["dashboard-shell", "settings-form"],
+      "blocks": [
+        "dashboard-shell",
+        "settings-form"
+      ],
       "dependencies": [
         "button",
         "avatar",
@@ -605,18 +1186,59 @@
         "label",
         "switch"
       ],
-      "preview": { "desktop": true, "mobile": true }
+      "preview": {
+        "desktop": true,
+        "mobile": true
+      }
     }
   ],
   "themes": [
-    { "id": "sky", "label": "Sky", "mode": "light", "default": true },
-    { "id": "cloud", "label": "Cloud", "mode": "light" },
-    { "id": "horizon", "label": "Horizon", "mode": "light" },
-    { "id": "aurora", "label": "Aurora", "mode": "dark" },
-    { "id": "twilight", "label": "Twilight", "mode": "dark" },
-    { "id": "midnight", "label": "Midnight", "mode": "dark", "default": true },
-    { "id": "nebula", "label": "Nebula", "mode": "dark" },
-    { "id": "eclipse", "label": "Eclipse", "mode": "dark" },
-    { "id": "starlight", "label": "Starlight", "mode": "dark" }
+    {
+      "id": "sky",
+      "label": "Sky",
+      "mode": "light",
+      "default": true
+    },
+    {
+      "id": "cloud",
+      "label": "Cloud",
+      "mode": "light"
+    },
+    {
+      "id": "horizon",
+      "label": "Horizon",
+      "mode": "light"
+    },
+    {
+      "id": "aurora",
+      "label": "Aurora",
+      "mode": "dark"
+    },
+    {
+      "id": "twilight",
+      "label": "Twilight",
+      "mode": "dark"
+    },
+    {
+      "id": "midnight",
+      "label": "Midnight",
+      "mode": "dark",
+      "default": true
+    },
+    {
+      "id": "nebula",
+      "label": "Nebula",
+      "mode": "dark"
+    },
+    {
+      "id": "eclipse",
+      "label": "Eclipse",
+      "mode": "dark"
+    },
+    {
+      "id": "starlight",
+      "label": "Starlight",
+      "mode": "dark"
+    }
   ]
 }

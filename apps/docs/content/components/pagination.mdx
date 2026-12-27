@@ -197,6 +197,72 @@ export default function PaginationRowsPerPageExample() {
 }
 ```
 
+### Only numbers
+
+```tsx
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+} from "@soraui/react";
+
+export default function PaginationSimpleExample() {
+  return (
+    <Pagination>
+      <PaginationContent>
+        {[1, 2, 3, 4, 5].map((page) => (
+          <PaginationItem key={page}>
+            <PaginationLink href={`#page-${page}`} isActive={page === 2}>
+              {page}
+            </PaginationLink>
+          </PaginationItem>
+        ))}
+      </PaginationContent>
+    </Pagination>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import {
+  DirectionProvider,
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@soraui/react";
+
+export default function PaginationRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Pagination>
+        <PaginationContent>
+          <PaginationItem>
+            <PaginationPrevious href="#previous">السابق</PaginationPrevious>
+          </PaginationItem>
+          <PaginationItem>
+            <PaginationLink href="#1">١</PaginationLink>
+          </PaginationItem>
+          <PaginationItem>
+            <PaginationLink href="#2" isActive>
+              ٢
+            </PaginationLink>
+          </PaginationItem>
+          <PaginationItem>
+            <PaginationNext href="#next">التالي</PaginationNext>
+          </PaginationItem>
+        </PaginationContent>
+      </Pagination>
+    </DirectionProvider>
+  );
+}
+```
+
 ## API reference
 
 ### PaginationLink

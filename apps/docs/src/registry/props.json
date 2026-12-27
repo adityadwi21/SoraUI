@@ -375,6 +375,13 @@
       "description": "Orientation of the tablist"
     },
     {
+      "part": "TabsList",
+      "name": "variant",
+      "type": "\"default\" | \"line\"",
+      "default": "\"default\"",
+      "description": "`line` underlines the active tab instead of filling it."
+    },
+    {
       "part": "TabsTrigger",
       "name": "value",
       "type": "string",
@@ -532,6 +539,37 @@
       "name": "destructive",
       "type": "boolean",
       "description": "Marks an action that removes something."
+    },
+    {
+      "part": "DropdownCheckboxItem",
+      "name": "checked",
+      "type": "boolean",
+      "description": "Whether the item is checked. Use with onCheckedChange."
+    },
+    {
+      "part": "DropdownCheckboxItem",
+      "name": "onCheckedChange",
+      "type": "(checked: boolean) => void",
+      "description": "The menu stays open, so that several items can be changed at once."
+    },
+    {
+      "part": "DropdownRadioGroup",
+      "name": "value",
+      "type": "string",
+      "description": "The current value. Set it together with onValueChange to control it yourself."
+    },
+    {
+      "part": "DropdownRadioGroup",
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "description": "Called with the new value when it changes."
+    },
+    {
+      "part": "DropdownRadioItem",
+      "name": "value",
+      "type": "string",
+      "description": "The current value. Set it together with onValueChange to control it yourself.",
+      "required": true
     }
   ],
   "select": [
@@ -635,6 +673,13 @@
       "description": "Maximum number of toasts visible simultaneously"
     },
     {
+      "part": "ToastProvider",
+      "name": "position",
+      "type": "\"top-start\" | \"top-end\" | \"bottom-start\" | \"bottom-end\" | \"top-center\" | \"bottom-center\"",
+      "default": "\"bottom-end\"",
+      "description": "The corner or edge of the page that the toasts appear at."
+    },
+    {
       "part": "Toast",
       "name": "id",
       "type": "string",
@@ -644,7 +689,7 @@
     {
       "part": "Toast",
       "name": "variant",
-      "type": "\"destructive\" | \"default\" | \"success\"",
+      "type": "\"destructive\" | \"default\" | \"success\" | \"warning\" | \"info\" | \"loading\"",
       "default": "\"default\"",
       "description": "Visual style."
     }
@@ -1283,6 +1328,13 @@
   "switch": [
     {
       "part": "Switch",
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "default": "\"md\"",
+      "description": "Size of the switch."
+    },
+    {
+      "part": "Switch",
       "name": "checked",
       "type": "boolean",
       "description": "Whether it is on. Set it together with onCheckedChange to control it yourself."
@@ -1305,52 +1357,71 @@
     {
       "part": "Slider",
       "name": "value",
-      "type": "number",
+      "type": "Value",
       "description": "The current value. Set it together with onValueChange to control it yourself."
     },
     {
       "part": "Slider",
       "name": "defaultValue",
-      "type": "number",
-      "default": "0",
+      "type": "Value",
       "description": "The value it starts with."
     },
     {
       "part": "Slider",
       "name": "min",
       "type": "number",
-      "default": "0",
       "description": "Lowest value allowed."
     },
     {
       "part": "Slider",
       "name": "max",
       "type": "number",
-      "default": "100",
       "description": "Highest value allowed."
     },
     {
       "part": "Slider",
       "name": "step",
       "type": "number",
-      "default": "1",
       "description": "Amount the value changes by at a time."
     },
     {
       "part": "Slider",
       "name": "onValueChange",
-      "type": "(val: number) => void",
+      "type": "(value: Value extends number[] ? number[] : number) => void",
       "description": "Called with the new value when it changes."
+    },
+    {
+      "part": "Slider",
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\"",
+      "description": "Direction it is laid out in."
+    },
+    {
+      "part": "Slider",
+      "name": "thumbLabels",
+      "type": "string[]",
+      "description": "Names each thumb for screen readers, such as \"Minimum\" and \"Maximum\"."
     },
     {
       "part": "Slider",
       "name": "disabled",
       "type": "boolean",
-      "default": "false",
       "description": "Prevents interaction and dims the element."
     }
   ],
   "input-otp": [
+    {
+      "part": "InputOTP",
+      "name": "characters",
+      "type": "\"numeric\" | \"alphanumeric\"",
+      "description": "Drops other characters. `alphanumeric` also shows a letter keyboard."
+    },
+    {
+      "part": "InputOTP",
+      "name": "groupSize",
+      "type": "number",
+      "description": "Shows a dash after every so many slots."
+    },
     {
       "part": "InputOTP",
       "name": "length",
@@ -1450,6 +1521,37 @@
       "name": "disabled",
       "type": "boolean",
       "description": "Prevents interaction and dims the element."
+    },
+    {
+      "part": "MenubarCheckboxItem",
+      "name": "checked",
+      "type": "boolean",
+      "description": "Whether the item is checked. Use with onCheckedChange."
+    },
+    {
+      "part": "MenubarCheckboxItem",
+      "name": "onCheckedChange",
+      "type": "(checked: boolean) => void",
+      "description": "The menu stays open, so that several items can be changed at once."
+    },
+    {
+      "part": "MenubarRadioGroup",
+      "name": "value",
+      "type": "string",
+      "description": "The current value. Set it together with onValueChange to control it yourself."
+    },
+    {
+      "part": "MenubarRadioGroup",
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "description": "Called with the new value when it changes."
+    },
+    {
+      "part": "MenubarRadioItem",
+      "name": "value",
+      "type": "string",
+      "description": "The current value. Set it together with onValueChange to control it yourself.",
+      "required": true
     }
   ],
   "pagination": [
@@ -1528,6 +1630,33 @@
       "type": "boolean",
       "default": "false",
       "description": "Prevents interaction and dims the element."
+    },
+    {
+      "part": "Command",
+      "name": "placeholder",
+      "type": "string",
+      "default": "\"Type a command or search...\"",
+      "description": "Text shown while there is no value."
+    },
+    {
+      "part": "Command",
+      "name": "emptyText",
+      "type": "ReactNode",
+      "default": "\"No results found.\"",
+      "description": "Shown when nothing matches the search."
+    },
+    {
+      "part": "Command",
+      "name": "autoFocus",
+      "type": "boolean",
+      "default": "false",
+      "description": "Focuses the search field when it appears."
+    },
+    {
+      "part": "CommandGroup",
+      "name": "heading",
+      "type": "ReactNode",
+      "description": "Title above the group."
     }
   ],
   "alert-dialog": [
@@ -1618,6 +1747,19 @@
       "type": "boolean",
       "default": "false",
       "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    },
+    {
+      "part": "DrawerContent",
+      "name": "side",
+      "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+      "description": "The edge it slides in from. Replaces the `side` of the Drawer."
+    },
+    {
+      "part": "DrawerClose",
+      "name": "asChild",
+      "type": "boolean",
+      "default": "false",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
     }
   ],
   "hover-card": [
@@ -1634,6 +1776,13 @@
       "type": "number",
       "default": "300",
       "description": "Milliseconds before it closes."
+    },
+    {
+      "part": "HoverCardContent",
+      "name": "placement",
+      "type": "\"top\" | \"top-start\" | \"top-end\" | \"bottom\" | \"bottom-start\" | \"bottom-end\" | \"left\" | \"left-start\" | \"left-end\" | \"right\" | \"right-start\" | \"right-end\"",
+      "default": "\"bottom-start\"",
+      "description": "Where the card opens, relative to its trigger."
     }
   ],
   "context-menu": [
@@ -1642,6 +1791,43 @@
       "name": "disabled",
       "type": "boolean",
       "description": "Prevents interaction and dims the element."
+    },
+    {
+      "part": "ContextMenuItem",
+      "name": "destructive",
+      "type": "boolean",
+      "description": "Shows the item in the error color, for actions such as deleting."
+    },
+    {
+      "part": "ContextMenuCheckboxItem",
+      "name": "checked",
+      "type": "boolean",
+      "description": "Whether the item is checked. Use with onCheckedChange."
+    },
+    {
+      "part": "ContextMenuCheckboxItem",
+      "name": "onCheckedChange",
+      "type": "(checked: boolean) => void",
+      "description": "The menu stays open, so that several items can be changed at once."
+    },
+    {
+      "part": "ContextMenuRadioGroup",
+      "name": "value",
+      "type": "string",
+      "description": "The current value. Set it together with onValueChange to control it yourself."
+    },
+    {
+      "part": "ContextMenuRadioGroup",
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "description": "Called with the new value when it changes."
+    },
+    {
+      "part": "ContextMenuRadioItem",
+      "name": "value",
+      "type": "string",
+      "description": "The current value. Set it together with onValueChange to control it yourself.",
+      "required": true
     }
   ],
   "progress": [
@@ -1948,6 +2134,913 @@
       "type": "string",
       "default": "\"\"",
       "description": "Text alternative of the image."
+    }
+  ],
+  "spinner": [
+    {
+      "part": "Spinner",
+      "name": "size",
+      "type": "number | string",
+      "default": "16",
+      "description": "Width and height, as a number of pixels or a CSS length."
+    }
+  ],
+  "kbd": [],
+  "empty": [
+    {
+      "part": "Empty",
+      "name": "variant",
+      "type": "\"outline\" | \"default\" | \"muted\"",
+      "description": "`outline` draws a dashed border, `muted` fills the background."
+    },
+    {
+      "part": "EmptyMedia",
+      "name": "variant",
+      "type": "\"icon\" | \"default\"",
+      "description": "`icon` puts the icon in a small filled square."
+    }
+  ],
+  "item": [
+    {
+      "part": "Item",
+      "name": "variant",
+      "type": "\"outline\" | \"default\" | \"muted\"",
+      "description": "Border and background."
+    },
+    {
+      "part": "Item",
+      "name": "size",
+      "type": "\"sm\" | \"default\" | \"xs\"",
+      "description": "Height and padding."
+    },
+    {
+      "part": "Item",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Render the child element, such as a link, as the item."
+    },
+    {
+      "part": "ItemMedia",
+      "name": "variant",
+      "type": "\"icon\" | \"default\" | \"image\"",
+      "description": "`icon` frames an icon, `image` crops a picture to a square."
+    }
+  ],
+  "native-select": [
+    {
+      "part": "NativeSelect",
+      "name": "size",
+      "type": "\"sm\" | \"default\"",
+      "default": "\"default\"",
+      "description": "Height of the field."
+    }
+  ],
+  "table": [
+    {
+      "part": "TableRow",
+      "name": "selected",
+      "type": "boolean",
+      "description": "Highlights the row."
+    }
+  ],
+  "toggle": [
+    {
+      "part": "Toggle",
+      "name": "pressed",
+      "type": "boolean",
+      "description": "Whether it is on. Use with onPressedChange."
+    },
+    {
+      "part": "Toggle",
+      "name": "defaultPressed",
+      "type": "boolean",
+      "default": "false",
+      "description": "Whether it starts on."
+    },
+    {
+      "part": "Toggle",
+      "name": "onPressedChange",
+      "type": "(pressed: boolean) => void",
+      "description": "Called with the new state."
+    },
+    {
+      "part": "Toggle",
+      "name": "variant",
+      "type": "\"outline\" | \"default\"",
+      "default": "\"default\"",
+      "description": "Border and background."
+    },
+    {
+      "part": "Toggle",
+      "name": "size",
+      "type": "\"sm\" | \"lg\" | \"default\"",
+      "default": "\"default\"",
+      "description": "Height and padding."
+    }
+  ],
+  "toggle-group": [
+    {
+      "part": "ToggleGroup",
+      "name": "type",
+      "type": "\"single\" | \"multiple\"",
+      "default": "\"single\"",
+      "description": "Whether one item or several can be on."
+    },
+    {
+      "part": "ToggleGroup",
+      "name": "value",
+      "type": "string | string[]",
+      "description": "The items that are on. An empty string means none in a single group."
+    },
+    {
+      "part": "ToggleGroup",
+      "name": "defaultValue",
+      "type": "string | string[]",
+      "description": "The value it starts with."
+    },
+    {
+      "part": "ToggleGroup",
+      "name": "onValueChange",
+      "type": "(value: string) => void | (value: string[]) => void",
+      "description": "Called with the new value when it changes."
+    },
+    {
+      "part": "ToggleGroup",
+      "name": "variant",
+      "type": "\"outline\" | \"default\" | \"outline\" | \"default\"",
+      "default": "\"default\"",
+      "description": "Border and background of every item."
+    },
+    {
+      "part": "ToggleGroup",
+      "name": "size",
+      "type": "\"sm\" | \"lg\" | \"default\" | \"sm\" | \"lg\" | \"default\"",
+      "default": "\"default\"",
+      "description": "Height and padding of every item."
+    },
+    {
+      "part": "ToggleGroup",
+      "name": "spacing",
+      "type": "number",
+      "default": "0",
+      "description": "Space between the items in steps of 0.25rem. At 0 they are joined."
+    },
+    {
+      "part": "ToggleGroup",
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\" | \"vertical\" | \"horizontal\"",
+      "default": "\"horizontal\"",
+      "description": "Direction it is laid out in."
+    },
+    {
+      "part": "ToggleGroup",
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Prevents interaction and dims the element."
+    },
+    {
+      "part": "ToggleGroupItem",
+      "name": "value",
+      "type": "string",
+      "description": "The current value. Set it together with onValueChange to control it yourself.",
+      "required": true
+    }
+  ],
+  "button-group": [
+    {
+      "part": "ButtonGroup",
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\"",
+      "description": "Direction it is laid out in."
+    },
+    {
+      "part": "ButtonGroupText",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Render the child element, such as a label, instead of a div."
+    }
+  ],
+  "input-group": [
+    {
+      "part": "InputGroupAddon",
+      "name": "align",
+      "type": "\"inline-start\" | \"inline-end\" | \"block-start\" | \"block-end\"",
+      "default": "\"inline-start\"",
+      "description": "Beside the control (`inline-*`) or above and below it (`block-*`)."
+    },
+    {
+      "part": "InputGroupButton",
+      "name": "size",
+      "type": "\"sm\" | \"xs\" | \"icon-xs\" | \"icon-sm\"",
+      "default": "\"xs\"",
+      "description": "The `icon-*` sizes are square."
+    }
+  ],
+  "field": [
+    {
+      "part": "Field",
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\" | \"responsive\"",
+      "description": "`responsive` is horizontal once the FieldGroup around it is wide enough."
+    },
+    {
+      "part": "Field",
+      "name": "invalid",
+      "type": "boolean",
+      "description": "Shows the label in the error color. Set `aria-invalid` on the control too."
+    },
+    {
+      "part": "Field",
+      "name": "disabled",
+      "type": "boolean",
+      "description": "Dims the label and the description."
+    },
+    {
+      "part": "FieldLegend",
+      "name": "variant",
+      "type": "\"label\" | \"legend\"",
+      "description": "`label` gives the legend the size of a field label."
+    },
+    {
+      "part": "FieldError",
+      "name": "errors",
+      "type": "({ message?: string | undefined } | undefined)[]",
+      "description": "Messages to list, for example from a validation library."
+    }
+  ],
+  "scroll-area": [
+    {
+      "part": "ScrollArea",
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\" | \"both\"",
+      "description": "The direction the content scrolls in."
+    }
+  ],
+  "resizable": [
+    {
+      "part": "ResizablePanelGroup",
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\"",
+      "default": "\"horizontal\"",
+      "description": "`horizontal` puts the panels side by side."
+    },
+    {
+      "part": "ResizablePanelGroup",
+      "name": "onLayoutChange",
+      "type": "(sizes: number[]) => void",
+      "description": "Called with the size of every panel in percent after a resize."
+    },
+    {
+      "part": "ResizablePanel",
+      "name": "defaultSize",
+      "type": "number",
+      "default": "50",
+      "description": "Size in percent. The sizes in a group add up to 100."
+    },
+    {
+      "part": "ResizablePanel",
+      "name": "minSize",
+      "type": "number",
+      "default": "10",
+      "description": "Smallest size in percent."
+    },
+    {
+      "part": "ResizablePanel",
+      "name": "maxSize",
+      "type": "number",
+      "default": "100",
+      "description": "Largest size in percent."
+    },
+    {
+      "part": "ResizableHandle",
+      "name": "withHandle",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a grip on the line between the panels."
+    },
+    {
+      "part": "ResizableHandle",
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "description": "Prevents interaction and dims the element."
+    }
+  ],
+  "carousel": [
+    {
+      "part": "Carousel",
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\"",
+      "default": "\"horizontal\"",
+      "description": "Direction it is laid out in."
+    },
+    {
+      "part": "Carousel",
+      "name": "loop",
+      "type": "boolean",
+      "default": "false",
+      "description": "Continue from the first slide after the last one, and the reverse."
+    },
+    {
+      "part": "Carousel",
+      "name": "autoPlay",
+      "type": "number",
+      "description": "Milliseconds between slides. Stops on hover, on focus and with reduced motion."
+    },
+    {
+      "part": "Carousel",
+      "name": "onIndexChange",
+      "type": "(index: number) => void",
+      "description": "Called with the index of the slide that comes into view."
+    }
+  ],
+  "code-block": [
+    {
+      "part": "CodeBlock",
+      "name": "variant",
+      "type": "\"destructive\" | \"default\"",
+      "description": "Use destructive for errors and stack traces."
+    },
+    {
+      "part": "CodeBlock",
+      "name": "size",
+      "type": "\"sm\" | \"default\"",
+      "description": "`sm` suits the output of a tool or a command."
+    },
+    {
+      "part": "CodeBlockCopyButton",
+      "name": "value",
+      "type": "string",
+      "description": "The text to copy.",
+      "required": true
+    },
+    {
+      "part": "CodeBlockContent",
+      "name": "language",
+      "type": "\"tsx\" | \"json\" | \"css\" | \"html\" | \"bash\"",
+      "description": "Colors the code, when it is text."
+    },
+    {
+      "part": "CodeBlockContent",
+      "name": "wrap",
+      "type": "boolean",
+      "default": "false",
+      "description": "Wraps long lines instead of scrolling sideways."
+    },
+    {
+      "part": "CodeBlockContent",
+      "name": "lineNumbers",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a number before each line."
+    },
+    {
+      "part": "CodeBlockContent",
+      "name": "startLine",
+      "type": "number",
+      "default": "1",
+      "description": "Number of the first line."
+    },
+    {
+      "part": "CodeBlockLine",
+      "name": "variant",
+      "type": "\"default\" | \"added\" | \"removed\" | \"highlighted\"",
+      "description": "Marks a line as added, removed or highlighted."
+    }
+  ],
+  "bubble": [
+    {
+      "part": "Bubble",
+      "name": "variant",
+      "type": "\"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"default\" | \"muted\" | \"tinted\"",
+      "description": "Color of the bubble."
+    },
+    {
+      "part": "Bubble",
+      "name": "align",
+      "type": "\"start\" | \"end\"",
+      "description": "The side of the conversation the bubble sits on."
+    },
+    {
+      "part": "BubbleContent",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Render the child element, such as a link or a button, as the bubble."
+    },
+    {
+      "part": "BubbleReactions",
+      "name": "side",
+      "type": "\"top\" | \"bottom\"",
+      "description": "The edge of the bubble the reactions overlap."
+    },
+    {
+      "part": "BubbleReactions",
+      "name": "align",
+      "type": "\"start\" | \"end\"",
+      "description": "The bottom corner of the bubble that the reactions sit on."
+    }
+  ],
+  "message": [
+    {
+      "part": "Message",
+      "name": "align",
+      "type": "\"start\" | \"end\"",
+      "description": "`end` puts the message on the side of the current user."
+    }
+  ],
+  "message-scroller": [
+    {
+      "part": "MessageScrollerProvider",
+      "name": "autoScroll",
+      "type": "boolean",
+      "default": "false",
+      "description": "Follow new content while the reader is at the end."
+    },
+    {
+      "part": "MessageScrollerProvider",
+      "name": "defaultScrollPosition",
+      "type": "\"start\" | \"end\" | \"last-anchor\"",
+      "default": "\"end\"",
+      "description": "Where a conversation opens. `last-anchor` is the start of the last turn."
+    },
+    {
+      "part": "MessageScrollerProvider",
+      "name": "scrollPreviousItemPeek",
+      "type": "number",
+      "default": "48",
+      "description": "Pixels of the previous message that stay visible above a new turn."
+    },
+    {
+      "part": "MessageScrollerItem",
+      "name": "messageId",
+      "type": "string",
+      "description": "Name to jump to with `scrollToMessage`."
+    },
+    {
+      "part": "MessageScrollerItem",
+      "name": "scrollAnchor",
+      "type": "boolean",
+      "default": "false",
+      "description": "Starts a turn: when added, the item moves to the top of the view."
+    },
+    {
+      "part": "MessageScrollerButton",
+      "name": "direction",
+      "type": "\"start\" | \"end\"",
+      "default": "\"end\"",
+      "description": "The end of the conversation it goes to."
+    }
+  ],
+  "marker": [
+    {
+      "part": "Marker",
+      "name": "variant",
+      "type": "\"default\" | \"border\" | \"separator\"",
+      "description": "`border` draws a line under the row, `separator` a line on both sides."
+    },
+    {
+      "part": "Marker",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Render the child element, such as a link or a button, as the marker."
+    },
+    {
+      "part": "MarkerContent",
+      "name": "shimmer",
+      "type": "boolean",
+      "description": "Moves a light over the text while something is in progress."
+    }
+  ],
+  "trace": [
+    {
+      "part": "TraceLine",
+      "name": "status",
+      "type": "\"error\" | \"running\" | \"pending\"",
+      "description": "The state of the step. The title shimmers while it is running."
+    },
+    {
+      "part": "TraceCollapsible",
+      "name": "open",
+      "type": "boolean",
+      "description": "Whether it is open. Set it together with onOpenChange to control it yourself."
+    },
+    {
+      "part": "TraceCollapsible",
+      "name": "defaultOpen",
+      "type": "boolean",
+      "description": "Whether it starts open."
+    },
+    {
+      "part": "TraceCollapsible",
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Called when it opens or closes."
+    }
+  ],
+  "questionnaire": [
+    {
+      "part": "Questionnaire",
+      "name": "items",
+      "type": "readonly QuestionnaireQuestion[]",
+      "description": "The questions in order. Extra keys, such as a title, are allowed.",
+      "required": true
+    },
+    {
+      "part": "Questionnaire",
+      "name": "item",
+      "type": "string",
+      "description": "Name of the question that is shown."
+    },
+    {
+      "part": "Questionnaire",
+      "name": "defaultItem",
+      "type": "string",
+      "description": "Name of the question to start with."
+    },
+    {
+      "part": "Questionnaire",
+      "name": "onItemChange",
+      "type": "(name: string) => void",
+      "description": "Called with the name of the question that is now shown."
+    },
+    {
+      "part": "Questionnaire",
+      "name": "shortcuts",
+      "type": "\"letters\" | \"numbers\"",
+      "description": "Lets people pick a choice with a letter or a number key."
+    },
+    {
+      "part": "Questionnaire",
+      "name": "validate",
+      "type": "(name: string, answers: string[]) => string",
+      "description": "Returns a message when the answers to a question are not acceptable."
+    },
+    {
+      "part": "QuestionnaireItem",
+      "name": "name",
+      "type": "string",
+      "description": "The `name` of the question in `items`.",
+      "required": true
+    },
+    {
+      "part": "QuestionnaireChoice",
+      "name": "value",
+      "type": "string",
+      "description": "The current value. Set it together with onValueChange to control it yourself.",
+      "required": true
+    }
+  ],
+  "direction": [
+    {
+      "part": "DirectionProvider",
+      "name": "dir",
+      "type": "\"ltr\" | \"rtl\"",
+      "description": "The reading direction.",
+      "required": true
+    }
+  ],
+  "sheet": [
+    {
+      "part": "Sheet",
+      "name": "open",
+      "type": "boolean",
+      "description": "Whether it is open. Set it together with onOpenChange to control it yourself."
+    },
+    {
+      "part": "Sheet",
+      "name": "defaultOpen",
+      "type": "boolean",
+      "description": "Whether it starts open."
+    },
+    {
+      "part": "Sheet",
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Called when it opens or closes."
+    },
+    {
+      "part": "SheetTrigger",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    },
+    {
+      "part": "SheetContent",
+      "name": "side",
+      "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+      "default": "\"right\"",
+      "description": "The edge it slides in from."
+    },
+    {
+      "part": "SheetContent",
+      "name": "showCloseButton",
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows a close button in the corner."
+    },
+    {
+      "part": "SheetClose",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    }
+  ],
+  "sidebar": [
+    {
+      "part": "SidebarProvider",
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "true",
+      "description": "Whether the sidebar starts open, when `open` is not set."
+    },
+    {
+      "part": "SidebarProvider",
+      "name": "open",
+      "type": "boolean",
+      "description": "Whether it is open. Set it together with onOpenChange to control it yourself."
+    },
+    {
+      "part": "SidebarProvider",
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Called when it opens or closes."
+    },
+    {
+      "part": "Sidebar",
+      "name": "side",
+      "type": "\"left\" | \"right\"",
+      "default": "\"left\"",
+      "description": "The sides swap in right-to-left pages."
+    },
+    {
+      "part": "Sidebar",
+      "name": "variant",
+      "type": "\"sidebar\" | \"floating\" | \"inset\"",
+      "default": "\"sidebar\"",
+      "description": "`floating` and `inset` leave space around the sidebar or the page."
+    },
+    {
+      "part": "Sidebar",
+      "name": "collapsible",
+      "type": "\"icon\" | \"none\" | \"offcanvas\"",
+      "default": "\"offcanvas\"",
+      "description": "What closing does: slide away, shrink to icons, or nothing."
+    },
+    {
+      "part": "SidebarGroupLabel",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    },
+    {
+      "part": "SidebarGroupAction",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    },
+    {
+      "part": "SidebarMenuButton",
+      "name": "asChild",
+      "type": "boolean",
+      "default": "false",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    },
+    {
+      "part": "SidebarMenuButton",
+      "name": "isActive",
+      "type": "boolean",
+      "default": "false",
+      "description": "Marks the page that is open now."
+    },
+    {
+      "part": "SidebarMenuButton",
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "description": "Height and padding."
+    },
+    {
+      "part": "SidebarMenuButton",
+      "name": "tooltip",
+      "type": "ReactNode",
+      "description": "Shown beside the icon while the sidebar is shrunk to icons."
+    },
+    {
+      "part": "SidebarMenuAction",
+      "name": "asChild",
+      "type": "boolean",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    },
+    {
+      "part": "SidebarMenuAction",
+      "name": "showOnHover",
+      "type": "boolean",
+      "description": "Hides the action until its item is hovered or focused."
+    },
+    {
+      "part": "SidebarMenuSkeleton",
+      "name": "showIcon",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a placeholder for the icon too."
+    },
+    {
+      "part": "SidebarMenuSubButton",
+      "name": "asChild",
+      "type": "boolean",
+      "default": "false",
+      "description": "Puts the behavior and styles on the child element instead of rendering an extra one."
+    },
+    {
+      "part": "SidebarMenuSubButton",
+      "name": "isActive",
+      "type": "boolean",
+      "default": "false",
+      "description": "Marks the page that is open."
+    }
+  ],
+  "chart": [
+    {
+      "part": "ChartContainer",
+      "name": "config",
+      "type": "ChartConfig",
+      "description": "The label, color and icon of each series, by its data key.",
+      "required": true
+    },
+    {
+      "part": "ChartTooltipContent",
+      "name": "indicator",
+      "type": "\"line\" | \"dot\" | \"dashed\"",
+      "default": "\"dot\"",
+      "description": "The shape beside each name."
+    },
+    {
+      "part": "ChartTooltipContent",
+      "name": "hideLabel",
+      "type": "boolean",
+      "default": "false",
+      "description": "Hides the line above the values."
+    },
+    {
+      "part": "ChartTooltipContent",
+      "name": "hideIndicator",
+      "type": "boolean",
+      "default": "false",
+      "description": "Hides the color marks."
+    },
+    {
+      "part": "ChartTooltipContent",
+      "name": "labelFormatter",
+      "type": "(label: string | number | undefined) => ReactNode",
+      "description": "Turns the label into what people read."
+    },
+    {
+      "part": "ChartTooltipContent",
+      "name": "valueFormatter",
+      "type": "(value: number | string, key: string) => ReactNode",
+      "description": "Turns a value into what people read, such as a price."
+    },
+    {
+      "part": "ChartTooltipContent",
+      "name": "nameKey",
+      "type": "string",
+      "description": "The field that names each entry, for charts where every slice is a row."
+    },
+    {
+      "part": "ChartLegendContent",
+      "name": "hideIcon",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the color mark even when the config has an icon."
+    },
+    {
+      "part": "ChartLegendContent",
+      "name": "nameKey",
+      "type": "string",
+      "description": "The field of the data that holds the config key, for pie charts."
+    }
+  ],
+  "form": [
+    {
+      "part": "Form",
+      "name": "form",
+      "type": "UseFormReturn<Values, Context, Output>",
+      "description": "What `useForm` returned.",
+      "required": true
+    },
+    {
+      "part": "Form",
+      "name": "onSubmit",
+      "type": "SubmitHandler<Output>",
+      "description": "Called with the values once they are valid.",
+      "required": true
+    },
+    {
+      "part": "Form",
+      "name": "onInvalid",
+      "type": "SubmitErrorHandler<Values>",
+      "description": "Called with the errors when the form is sent with invalid values."
+    },
+    {
+      "part": "FormField",
+      "name": "control",
+      "type": "ControllerProps<Values, Name>[\"control\"]",
+      "description": "`form.control`. It gives `name` and `value` their types."
+    },
+    {
+      "part": "FormField",
+      "name": "label",
+      "type": "ReactNode",
+      "description": "Label of the field."
+    },
+    {
+      "part": "FormField",
+      "name": "description",
+      "type": "ReactNode",
+      "description": "Text under the heading."
+    },
+    {
+      "part": "FormField",
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\" | \"responsive\"",
+      "default": "\"vertical\"",
+      "description": "Direction it is laid out in."
+    }
+  ],
+  "data-grid": [
+    {
+      "part": "DataGrid",
+      "name": "data",
+      "type": "Row[]",
+      "description": "Keep the array itself between renders, for example in state.",
+      "required": true
+    },
+    {
+      "part": "DataGrid",
+      "name": "columns",
+      "type": "DataGridColumn<Row>[]",
+      "description": "Number of columns on wide screens.",
+      "required": true
+    },
+    {
+      "part": "DataGrid",
+      "name": "caption",
+      "type": "ReactNode",
+      "description": "Describes the table to screen readers and shows below it."
+    },
+    {
+      "part": "DataGrid",
+      "name": "filterColumn",
+      "type": "string",
+      "description": "The id of the column that the text field above the table filters."
+    },
+    {
+      "part": "DataGrid",
+      "name": "filterPlaceholder",
+      "type": "string",
+      "default": "\"Filter...\"",
+      "description": "Placeholder of the filter field."
+    },
+    {
+      "part": "DataGrid",
+      "name": "columnMenu",
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows a menu that hides and shows columns."
+    },
+    {
+      "part": "DataGrid",
+      "name": "selectable",
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a checkbox on every row."
+    },
+    {
+      "part": "DataGrid",
+      "name": "onSelectionChange",
+      "type": "(rows: Row[]) => void",
+      "description": "Called with the selected rows."
+    },
+    {
+      "part": "DataGrid",
+      "name": "getRowId",
+      "type": "(row: Row, index: number) => string",
+      "description": "Keeps the selection with its row when `data` changes."
+    },
+    {
+      "part": "DataGrid",
+      "name": "pageSize",
+      "type": "number",
+      "default": "10",
+      "description": "Rows on one page."
+    },
+    {
+      "part": "DataGrid",
+      "name": "emptyText",
+      "type": "ReactNode",
+      "default": "\"No results.\"",
+      "description": "Shown when no row matches."
     }
   ],
   "login-form": [

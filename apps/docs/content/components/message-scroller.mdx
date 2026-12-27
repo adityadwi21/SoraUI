@@ -1,0 +1,332 @@
+---
+title: "Message Scroller"
+description: "Keeps a conversation in the right place while messages are added or written."
+---
+
+# Message Scroller
+
+Keeps a conversation in the right place while messages are added or written.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add message-scroller
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { useState } from "react";
+import {
+  Bubble,
+  BubbleContent,
+  Button,
+  Message,
+  MessageContent,
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@soraui/react";
+
+const [messages, setMessages] = useState([
+  { id: "1", mine: true, text: "How do I make pour-over coffee?" },
+  {
+    id: "2",
+    mine: false,
+    text: "Use 15 grams of coffee and 250 ml of water. Rinse the filter first. Pour slowly, in circles, for about three minutes.",
+  },
+]);
+const send = () =>
+  setMessages((current) => {
+    const id = current.length + 1;
+    return [
+      ...current,
+      { id: `${id}`, mine: true, text: `Question ${Math.ceil(id / 2)}` },
+      {
+        id: `${id + 1}`,
+        mine: false,
+        text: "This is where the answer goes. It can be as long as it needs to be.",
+      },
+    ];
+  });
+
+<div style={{ width: "100%", maxWidth: "28rem" }}>
+  <MessageScrollerProvider autoScroll>
+    <MessageScroller style={{ height: "18rem" }}>
+      <MessageScrollerViewport aria-label="Conversation">
+        <MessageScrollerContent>
+          {messages.map(({ id, mine, text }) => (
+            <MessageScrollerItem
+              key={id}
+              messageId={id}
+              scrollAnchor={mine}
+            >
+              <Message align={mine ? "end" : "start"}>
+                <MessageContent>
+                  <Bubble
+                    variant={mine ? "default" : "ghost"}
+                    align={mine ? "end" : "start"}
+                  >
+                    <BubbleContent>{text}</BubbleContent>
+                  </Bubble>
+                </MessageContent>
+              </Message>
+            </MessageScrollerItem>
+          ))}
+        </MessageScrollerContent>
+      </MessageScrollerViewport>
+      <MessageScrollerButton />
+    </MessageScroller>
+  </MessageScrollerProvider>
+  <Button style={{ marginTop: "0.75rem" }} onClick={send}>
+    Send a message
+  </Button>
+</div>
+```
+
+## Composition
+
+```text
+MessageScrollerProvider
+└── MessageScroller
+    ├── MessageScrollerViewport
+    │   └── MessageScrollerContent
+    │       └── MessageScrollerItem
+    └── MessageScrollerButton
+```
+
+## Examples
+
+### Default
+
+```tsx
+import { useState } from "react";
+import {
+  Bubble,
+  BubbleContent,
+  Button,
+  Message,
+  MessageContent,
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@soraui/react";
+
+export default function MessageScrollerBasicExample() {
+  const [messages, setMessages] = useState([
+    { id: "1", mine: true, text: "How do I make pour-over coffee?" },
+    {
+      id: "2",
+      mine: false,
+      text: "Use 15 grams of coffee and 250 ml of water. Rinse the filter first. Pour slowly, in circles, for about three minutes.",
+    },
+  ]);
+  const send = () =>
+    setMessages((current) => {
+      const id = current.length + 1;
+      return [
+        ...current,
+        { id: `${id}`, mine: true, text: `Question ${Math.ceil(id / 2)}` },
+        {
+          id: `${id + 1}`,
+          mine: false,
+          text: "This is where the answer goes. It can be as long as it needs to be.",
+        },
+      ];
+    });
+
+  return (
+    <div style={{ width: "100%", maxWidth: "28rem" }}>
+      <MessageScrollerProvider autoScroll>
+        <MessageScroller style={{ height: "18rem" }}>
+          <MessageScrollerViewport aria-label="Conversation">
+            <MessageScrollerContent>
+              {messages.map(({ id, mine, text }) => (
+                <MessageScrollerItem
+                  key={id}
+                  messageId={id}
+                  scrollAnchor={mine}
+                >
+                  <Message align={mine ? "end" : "start"}>
+                    <MessageContent>
+                      <Bubble
+                        variant={mine ? "default" : "ghost"}
+                        align={mine ? "end" : "start"}
+                      >
+                        <BubbleContent>{text}</BubbleContent>
+                      </Bubble>
+                    </MessageContent>
+                  </Message>
+                </MessageScrollerItem>
+              ))}
+            </MessageScrollerContent>
+          </MessageScrollerViewport>
+          <MessageScrollerButton />
+        </MessageScroller>
+      </MessageScrollerProvider>
+      <Button style={{ marginTop: "0.75rem" }} onClick={send}>
+        Send a message
+      </Button>
+    </div>
+  );
+}
+```
+
+### Streaming
+
+With `autoScroll` the view follows an answer while it is being written.
+
+```tsx
+import { useEffect, useState } from "react";
+import {
+  Button,
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@soraui/react";
+
+const answer = Array.from(
+  { length: 24 },
+  (_, i) => `Line ${i + 1} of the answer.`,
+);
+
+export default function MessageScrollerStreamingExample() {
+  const [count, setCount] = useState(3);
+  const running = count < answer.length;
+  useEffect(() => {
+    if (!running) return;
+    const timer = setTimeout(() => setCount((c) => c + 1), 250);
+    return () => clearTimeout(timer);
+  }, [count, running]);
+
+  return (
+    <div style={{ width: "100%", maxWidth: "28rem" }}>
+      <MessageScrollerProvider autoScroll>
+        <MessageScroller style={{ height: "14rem" }}>
+          <MessageScrollerViewport aria-label="Answer">
+            <MessageScrollerContent>
+              <MessageScrollerItem>
+                {answer.slice(0, count).map((line) => (
+                  <p key={line} style={{ margin: "0 0 0.5rem" }}>
+                    {line}
+                  </p>
+                ))}
+              </MessageScrollerItem>
+            </MessageScrollerContent>
+          </MessageScrollerViewport>
+          <MessageScrollerButton />
+        </MessageScroller>
+      </MessageScrollerProvider>
+      <Button
+        variant="outline"
+        size="sm"
+        style={{ marginTop: "0.75rem" }}
+        disabled={running}
+        onClick={() => setCount(3)}
+      >
+        Play again
+      </Button>
+    </div>
+  );
+}
+```
+
+### Jump to a message
+
+`useMessageScroller` moves the view from your own buttons.
+
+```tsx
+import {
+  Bubble,
+  BubbleContent,
+  Button,
+  MessageScroller,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+  useMessageScroller,
+} from "@soraui/react";
+
+function Toolbar() {
+  const { scrollToMessage, scrollToEnd, isAtEnd } = useMessageScroller();
+  return (
+    <div style={{ display: "flex", gap: "0.5rem", marginBottom: "0.75rem" }}>
+      <Button
+        size="sm"
+        variant="outline"
+        onClick={() => scrollToMessage("order-5")}
+      >
+        Go to order 5
+      </Button>
+      <Button
+        size="sm"
+        variant="outline"
+        disabled={isAtEnd}
+        onClick={scrollToEnd}
+      >
+        Latest
+      </Button>
+    </div>
+  );
+}
+
+export default function MessageScrollerCommandsExample() {
+  return (
+    <MessageScrollerProvider defaultScrollPosition="end">
+      <div style={{ width: "100%", maxWidth: "26rem" }}>
+        <Toolbar />
+        <MessageScroller style={{ height: "14rem" }}>
+          <MessageScrollerViewport aria-label="Orders">
+            <MessageScrollerContent>
+              {Array.from({ length: 20 }, (_, i) => (
+                <MessageScrollerItem key={i} messageId={`order-${i + 1}`}>
+                  <Bubble variant="muted">
+                    <BubbleContent>Order {i + 1} is ready.</BubbleContent>
+                  </Bubble>
+                </MessageScrollerItem>
+              ))}
+            </MessageScrollerContent>
+          </MessageScrollerViewport>
+        </MessageScroller>
+      </div>
+    </MessageScrollerProvider>
+  );
+}
+```
+
+## API reference
+
+### MessageScrollerProvider
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `autoScroll` | `boolean` | `false` | Follow new content while the reader is at the end. |
+| `defaultScrollPosition` | `"start" \| "end" \| "last-anchor"` | `"end"` | Where a conversation opens. `last-anchor` is the start of the last turn. |
+| `scrollPreviousItemPeek` | `number` | `48` | Pixels of the previous message that stay visible above a new turn. |
+
+### MessageScrollerItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `messageId` | `string` | None | Name to jump to with `scrollToMessage`. |
+| `scrollAnchor` | `boolean` | `false` | Starts a turn: when added, the item moves to the top of the view. |
+
+### MessageScrollerButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `direction` | `"start" \| "end"` | `"end"` | The end of the conversation it goes to. |

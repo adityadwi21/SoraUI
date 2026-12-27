@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ComponentDoc } from "./types";
 import PROPS from "./props.json";
 import { getExamples } from "./examples";
+import { FILE_COMPONENT_DOCS } from "./file-components";
 
 // SoraUI Primitives
 import {
@@ -2776,7 +2777,7 @@ export default function App() {
         color: "var(--ui-muted-foreground)",
       }}
     >
-      47 React components styled with CSS variables. MIT licensed.
+      74 React components styled with CSS variables. MIT licensed.
     </p>
   </HoverCardContent>
 </HoverCard>`,
@@ -2798,7 +2799,7 @@ export default function App() {
                   color: "var(--ui-muted-foreground)",
                 }}
               >
-                47 React components styled with CSS variables. MIT licensed.
+                74 React components styled with CSS variables. MIT licensed.
               </p>
             </HoverCardContent>
           </HoverCard>
@@ -3724,8 +3725,11 @@ export default function App() {
   },
 ];
 
-/** The first example of each component is above; the rest are files. */
-export const COMPONENT_DOCS: ComponentDoc[] = DOCS.map((doc) => ({
+/** The first example of the components above is here; the rest are files. */
+export const COMPONENT_DOCS: ComponentDoc[] = [
+  ...DOCS,
+  ...FILE_COMPONENT_DOCS,
+].map((doc) => ({
   ...doc,
   examples: [...doc.examples, ...getExamples(doc.id)],
 }));

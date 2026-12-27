@@ -118,7 +118,7 @@ export const McpGuidePage: React.FC<McpGuidePageProps> = ({ onNavigate }) => {
           <code>@soraui/mcp</code> is an official, read-only Model Context
           Protocol (MCP) server that runs over standard I/O (stdio). It provides
           AI coding agents with real-time access to the complete SoraUI catalog
-          (47 accessible components, 14 composite blocks, 4 full-page templates,
+          (74 accessible components, 14 composite blocks, 4 full-page templates,
           and 9 theme presets) without hallucinating prop names, CSS classes, or
           accessibility contracts.
         </p>

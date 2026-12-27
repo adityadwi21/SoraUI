@@ -1486,7 +1486,7 @@ export function MidnightHeroCard() {
           </h2>
 
           <p>
-            All 47 SoraUI components are architected from the ground up with{" "}
+            All 74 SoraUI components are architected from the ground up with{" "}
             <strong>CSS Logical Properties</strong> (
             <code>padding-inline-*</code>, <code>margin-inline-*</code>,{" "}
             <code>inset-inline-*</code>, and <code>text-align: start</code>). No

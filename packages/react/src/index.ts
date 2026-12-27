@@ -598,7 +598,7 @@ export type {
 export { ThemeProvider } from "./theme/theme-provider";
 export type { ThemeProviderProps } from "./theme/theme-provider";
 
-export { ThemeScope, useScopedThemeAttributes } from "./theme/theme-scope";
+export { DirectionContext, ThemeScope, useScopedThemeAttributes } from "./theme/theme-scope";
 export type { ThemeScopeProps } from "./theme/theme-scope";
 
 export { useTheme } from "./theme/use-theme";

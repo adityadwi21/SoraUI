@@ -13,6 +13,7 @@ import { useMediaQuery } from "@soraui/hooks";
 import { cloneAsChild } from "../../utils/as-child";
 import { chain } from "../../utils/events";
 import { createPart, cx } from "../../utils/part";
+import { useReadingDirection } from "../direction/direction";
 import { Sheet, SheetContent } from "../sheet/sheet";
 import { Skeleton } from "../skeleton/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip/tooltip";
@@ -126,13 +127,16 @@ export const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(
     ref,
   ) => {
     const { open, isMobile, openMobile, setOpenMobile } = useSidebar();
+    const direction = useReadingDirection();
 
     if (isMobile && collapsible !== "none") {
       return (
         <Sheet open={openMobile} onOpenChange={setOpenMobile}>
           <SheetContent
             ref={ref}
-            side={side}
+            side={
+              direction === "rtl" ? (side === "left" ? "right" : "left") : side
+            }
             aria-label="Sidebar"
             className={cx("sora-sidebar sora-sidebar--mobile", className)}
             {...props}

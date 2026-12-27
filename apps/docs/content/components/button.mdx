@@ -173,6 +173,44 @@ export default function ButtonAsChildExample() {
 }
 ```
 
+### Rounded
+
+```tsx
+import { ArrowUp } from "lucide-react";
+import { Button } from "@soraui/react";
+
+export default function ButtonRoundedExample() {
+  return (
+    <div style={{ display: "flex", gap: "0.75rem" }}>
+      <Button rounded>Get started</Button>
+      <Button rounded size="icon" variant="outline" aria-label="Scroll to top">
+        <ArrowUp size={16} />
+      </Button>
+    </div>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import { Plus } from "lucide-react";
+import { Button, DirectionProvider } from "@soraui/react";
+
+export default function ButtonRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <div style={{ display: "flex", gap: "0.75rem" }}>
+        <Button>
+          <Plus size={16} /> إضافة
+        </Button>
+        <Button variant="outline">إلغاء</Button>
+      </div>
+    </DirectionProvider>
+  );
+}
+```
+
 ## API reference
 
 ### Button

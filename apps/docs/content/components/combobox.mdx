@@ -234,6 +234,52 @@ export default function ComboboxDisabledExample() {
 }
 ```
 
+### Invalid
+
+```tsx
+import { Combobox, Field, FieldError, FieldTitle } from "@soraui/react";
+
+export default function ComboboxInvalidExample() {
+  return (
+    <Field invalid style={{ maxWidth: "20rem" }}>
+      <FieldTitle>City</FieldTitle>
+      <Combobox
+        aria-invalid="true"
+        aria-label="City"
+        placeholder="Choose a city"
+        options={[
+          { value: "bandung", label: "Bandung" },
+          { value: "surabaya", label: "Surabaya" },
+        ]}
+      />
+      <FieldError>Choose a city we deliver to.</FieldError>
+    </Field>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import { Combobox } from "@soraui/react";
+
+export default function ComboboxRtlExample() {
+  return (
+    <Combobox
+      dir="rtl"
+      aria-label="المدينة"
+      placeholder="اختر مدينة"
+      emptyText="لا توجد نتائج"
+      options={[
+        { value: "cairo", label: "القاهرة" },
+        { value: "riyadh", label: "الرياض" },
+      ]}
+      style={{ maxWidth: "20rem" }}
+    />
+  );
+}
+```
+
 ## API reference
 
 ### Combobox

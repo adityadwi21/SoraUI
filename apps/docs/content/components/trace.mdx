@@ -1,0 +1,238 @@
+---
+title: "Trace"
+description: "Lists the steps of a task and shows which one is running."
+---
+
+# Trace
+
+Lists the steps of a task and shows which one is running.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add trace
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { FileText, Pencil, Search } from "lucide-react";
+import {
+  Trace,
+  TraceDescription,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@soraui/react";
+
+<Trace style={{ maxWidth: "30rem" }}>
+  <TraceLine>
+    <TraceIcon>
+      <Search size={14} />
+    </TraceIcon>
+    <TraceTitle>Searched the project</TraceTitle>
+    <TraceDescription>12 results</TraceDescription>
+  </TraceLine>
+  <TraceLine>
+    <TraceIcon>
+      <FileText size={14} />
+    </TraceIcon>
+    <TraceTitle>Read menu.ts</TraceTitle>
+  </TraceLine>
+  <TraceLine status="running">
+    <TraceIcon>
+      <Pencil size={14} />
+    </TraceIcon>
+    <TraceTitle>Editing menu.ts</TraceTitle>
+  </TraceLine>
+</Trace>
+```
+
+## Composition
+
+```text
+TraceCollapsible
+├── TraceCollapsibleTrigger
+└── TraceCollapsibleContent
+    └── Trace
+        └── TraceLine
+            ├── TraceIcon
+            ├── TraceTitle
+            └── TraceDescription
+```
+
+## Examples
+
+### Default
+
+```tsx
+import { FileText, Pencil, Search } from "lucide-react";
+import {
+  Trace,
+  TraceDescription,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@soraui/react";
+
+export default function TraceBasicExample() {
+  return (
+    <Trace style={{ maxWidth: "30rem" }}>
+      <TraceLine>
+        <TraceIcon>
+          <Search size={14} />
+        </TraceIcon>
+        <TraceTitle>Searched the project</TraceTitle>
+        <TraceDescription>12 results</TraceDescription>
+      </TraceLine>
+      <TraceLine>
+        <TraceIcon>
+          <FileText size={14} />
+        </TraceIcon>
+        <TraceTitle>Read menu.ts</TraceTitle>
+      </TraceLine>
+      <TraceLine status="running">
+        <TraceIcon>
+          <Pencil size={14} />
+        </TraceIcon>
+        <TraceTitle>Editing menu.ts</TraceTitle>
+      </TraceLine>
+    </Trace>
+  );
+}
+```
+
+### Status
+
+```tsx
+import { Check, Circle, X } from "lucide-react";
+import {
+  Spinner,
+  Trace,
+  TraceDescription,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@soraui/react";
+
+export default function TraceStatusExample() {
+  return (
+    <Trace style={{ maxWidth: "30rem" }}>
+      <TraceLine>
+        <TraceIcon>
+          <Check size={14} />
+        </TraceIcon>
+        <TraceTitle>Installed packages</TraceTitle>
+      </TraceLine>
+      <TraceLine status="running">
+        <TraceIcon>
+          <Spinner size={14} />
+        </TraceIcon>
+        <TraceTitle>Running tests</TraceTitle>
+      </TraceLine>
+      <TraceLine status="error">
+        <TraceIcon>
+          <X size={14} />
+        </TraceIcon>
+        <TraceTitle>Lint failed</TraceTitle>
+        <TraceDescription>2 errors</TraceDescription>
+      </TraceLine>
+      <TraceLine status="pending">
+        <TraceIcon>
+          <Circle size={14} />
+        </TraceIcon>
+        <TraceTitle>Deploy</TraceTitle>
+      </TraceLine>
+    </Trace>
+  );
+}
+```
+
+### Collapsible
+
+```tsx
+import { Calculator, Globe } from "lucide-react";
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from "@soraui/react";
+
+export default function TraceCollapsibleExample() {
+  return (
+    <TraceCollapsible defaultOpen style={{ width: "100%", maxWidth: "30rem" }}>
+      <TraceCollapsibleTrigger>Worked for 12 seconds</TraceCollapsibleTrigger>
+      <TraceCollapsibleContent>
+        <Trace>
+          <TraceLine>
+            <TraceIcon>
+              <Globe size={14} />
+            </TraceIcon>
+            <TraceTitle>Opened 3 pages</TraceTitle>
+          </TraceLine>
+          <TraceLine>
+            <TraceIcon>
+              <Calculator size={14} />
+            </TraceIcon>
+            <TraceTitle>Compared the prices</TraceTitle>
+          </TraceLine>
+        </Trace>
+      </TraceCollapsibleContent>
+    </TraceCollapsible>
+  );
+}
+```
+
+### With output
+
+```tsx
+import { Terminal } from "lucide-react";
+import {
+  CodeBlock,
+  CodeBlockContent,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+} from "@soraui/react";
+
+export default function TraceOutputExample() {
+  return (
+    <TraceCollapsible style={{ width: "100%", maxWidth: "30rem" }}>
+      <TraceCollapsibleTrigger>
+        <Terminal size={14} /> Ran npm test
+      </TraceCollapsibleTrigger>
+      <TraceCollapsibleContent>
+        <CodeBlock size="sm">
+          <CodeBlockContent>
+            {"Test files  4 passed\nTests      31 passed"}
+          </CodeBlockContent>
+        </CodeBlock>
+      </TraceCollapsibleContent>
+    </TraceCollapsible>
+  );
+}
+```
+
+## API reference
+
+### TraceLine
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `status` | `"error" \| "running" \| "pending"` | None | The state of the step. The title shimmers while it is running. |
+
+### TraceCollapsible
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Whether it is open. Set it together with onOpenChange to control it yourself. |
+| `defaultOpen` | `boolean` | None | Whether it starts open. |
+| `onOpenChange` | `(open: boolean) => void` | None | Called when it opens or closes. |

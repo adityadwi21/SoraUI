@@ -1,0 +1,322 @@
+---
+title: "Button Group"
+description: "Joins related buttons and fields into one control."
+---
+
+# Button Group
+
+Joins related buttons and fields into one control.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add button-group
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { Button, ButtonGroup } from "@soraui/react";
+
+<ButtonGroup aria-label="Message actions">
+  <Button variant="outline">Archive</Button>
+  <Button variant="outline">Report</Button>
+  <Button variant="outline">Snooze</Button>
+</ButtonGroup>
+```
+
+## Composition
+
+```text
+ButtonGroup
+├── Button
+├── ButtonGroupSeparator
+└── ButtonGroupText
+```
+
+## Examples
+
+### Default
+
+```tsx
+import { Button, ButtonGroup } from "@soraui/react";
+
+export default function ButtonGroupBasicExample() {
+  return (
+    <ButtonGroup aria-label="Message actions">
+      <Button variant="outline">Archive</Button>
+      <Button variant="outline">Report</Button>
+      <Button variant="outline">Snooze</Button>
+    </ButtonGroup>
+  );
+}
+```
+
+### Orientation
+
+```tsx
+import { Minus, Plus } from "lucide-react";
+import { Button, ButtonGroup } from "@soraui/react";
+
+export default function ButtonGroupOrientationExample() {
+  return (
+    <ButtonGroup orientation="vertical" aria-label="Zoom">
+      <Button variant="outline" size="icon" aria-label="Zoom in">
+        <Plus size={16} />
+      </Button>
+      <Button variant="outline" size="icon" aria-label="Zoom out">
+        <Minus size={16} />
+      </Button>
+    </ButtonGroup>
+  );
+}
+```
+
+### Size
+
+```tsx
+import { Button, ButtonGroup } from "@soraui/react";
+
+export default function ButtonGroupSizeExample() {
+  return (
+    <div style={{ display: "grid", gap: "1rem", justifyItems: "start" }}>
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <ButtonGroup key={size}>
+          <Button variant="outline" size={size}>
+            Back
+          </Button>
+          <Button variant="outline" size={size}>
+            Next
+          </Button>
+        </ButtonGroup>
+      ))}
+    </div>
+  );
+}
+```
+
+### Nested
+
+Groups inside a group keep some space between them.
+
+```tsx
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Button, ButtonGroup } from "@soraui/react";
+
+export default function ButtonGroupNestedExample() {
+  return (
+    <ButtonGroup>
+      <ButtonGroup>
+        <Button variant="outline" size="sm">
+          1
+        </Button>
+        <Button variant="outline" size="sm">
+          2
+        </Button>
+        <Button variant="outline" size="sm">
+          3
+        </Button>
+      </ButtonGroup>
+      <ButtonGroup>
+        <Button variant="outline" size="sm" aria-label="Previous">
+          <ArrowLeft size={14} />
+        </Button>
+        <Button variant="outline" size="sm" aria-label="Next">
+          <ArrowRight size={14} />
+        </Button>
+      </ButtonGroup>
+    </ButtonGroup>
+  );
+}
+```
+
+### Split
+
+A separator divides buttons that have no border.
+
+```tsx
+import { Clock } from "lucide-react";
+import { Button, ButtonGroup, ButtonGroupSeparator } from "@soraui/react";
+
+export default function ButtonGroupSplitExample() {
+  return (
+    <ButtonGroup>
+      <Button variant="secondary">Publish</Button>
+      <ButtonGroupSeparator />
+      <Button variant="secondary" size="icon" aria-label="Schedule">
+        <Clock size={16} />
+      </Button>
+    </ButtonGroup>
+  );
+}
+```
+
+### Input
+
+```tsx
+import { Search } from "lucide-react";
+import { Button, ButtonGroup, Input } from "@soraui/react";
+
+export default function ButtonGroupInputExample() {
+  return (
+    <ButtonGroup style={{ maxWidth: "20rem" }}>
+      <Input aria-label="Search" placeholder="Search..." />
+      <Button variant="outline" size="icon" aria-label="Search">
+        <Search size={16} />
+      </Button>
+    </ButtonGroup>
+  );
+}
+```
+
+### Text and label
+
+```tsx
+import { ButtonGroup, ButtonGroupText, Input } from "@soraui/react";
+
+export default function ButtonGroupTextExample() {
+  return (
+    <ButtonGroup style={{ maxWidth: "22rem" }}>
+      <ButtonGroupText asChild>
+        <label htmlFor="group-url">https://</label>
+      </ButtonGroupText>
+      <Input id="group-url" placeholder="kopi.example" />
+    </ButtonGroup>
+  );
+}
+```
+
+### Dropdown menu
+
+```tsx
+import { ChevronDown } from "lucide-react";
+import {
+  Button,
+  ButtonGroup,
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownTrigger,
+} from "@soraui/react";
+
+export default function ButtonGroupDropdownExample() {
+  return (
+    <ButtonGroup>
+      <Button variant="outline">Follow</Button>
+      <Dropdown>
+        <DropdownTrigger asChild>
+          <Button variant="outline" size="icon" aria-label="More options">
+            <ChevronDown size={16} />
+          </Button>
+        </DropdownTrigger>
+        <DropdownContent align="end">
+          <DropdownItem>Mute</DropdownItem>
+          <DropdownItem>Share</DropdownItem>
+          <DropdownItem destructive>Block</DropdownItem>
+        </DropdownContent>
+      </Dropdown>
+    </ButtonGroup>
+  );
+}
+```
+
+### Select
+
+```tsx
+import {
+  ButtonGroup,
+  Input,
+  NativeSelect,
+  NativeSelectOption,
+} from "@soraui/react";
+
+export default function ButtonGroupSelectExample() {
+  return (
+    <ButtonGroup style={{ maxWidth: "20rem" }}>
+      <NativeSelect aria-label="Currency" defaultValue="IDR">
+        <NativeSelectOption>IDR</NativeSelectOption>
+        <NativeSelectOption>USD</NativeSelectOption>
+        <NativeSelectOption>EUR</NativeSelectOption>
+      </NativeSelect>
+      <Input aria-label="Amount" inputMode="decimal" placeholder="10.000" />
+    </ButtonGroup>
+  );
+}
+```
+
+### Popover
+
+```tsx
+import { Bot, ChevronDown } from "lucide-react";
+import {
+  Button,
+  ButtonGroup,
+  Field,
+  FieldDescription,
+  FieldLabel,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Textarea,
+} from "@soraui/react";
+
+export default function ButtonGroupPopoverExample() {
+  return (
+    <ButtonGroup>
+      <Button variant="outline">
+        <Bot size={16} /> Assistant
+      </Button>
+      <Popover>
+        <PopoverTrigger asChild>
+          <Button variant="outline" size="icon" aria-label="New task">
+            <ChevronDown size={16} />
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent style={{ width: "18rem" }}>
+          <Field>
+            <FieldLabel htmlFor="task">Task</FieldLabel>
+            <Textarea id="task" placeholder="Describe the task..." />
+            <FieldDescription>It starts in the background.</FieldDescription>
+          </Field>
+        </PopoverContent>
+      </Popover>
+    </ButtonGroup>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import { Button, ButtonGroup, DirectionProvider } from "@soraui/react";
+
+export default function ButtonGroupRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <ButtonGroup>
+        <Button variant="outline">أرشفة</Button>
+        <Button variant="outline">إبلاغ</Button>
+        <Button variant="outline">تأجيل</Button>
+      </ButtonGroup>
+    </DirectionProvider>
+  );
+}
+```
+
+## API reference
+
+### ButtonGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"vertical" \| "horizontal"` | None | Direction it is laid out in. |
+
+### ButtonGroupText
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | None | Render the child element, such as a label, instead of a div. |

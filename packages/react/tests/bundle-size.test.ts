@@ -19,7 +19,7 @@ describe("Phase 10.5D — Granular Bundle Size & Tree-Shaking Budget Contract", 
     expect(fs.existsSync(cssFile), "dist css must exist").toBe(true);
   });
 
-  it("keeps the \"use client\" directive that React Server Components need", () => {
+  it('keeps the "use client" directive that React Server Components need', () => {
     for (const file of [
       path.join(reactDist, "index.js"),
       path.join(reactDist, "index.cjs"),
@@ -52,19 +52,36 @@ describe("Phase 10.5D — Granular Bundle Size & Tree-Shaking Budget Contract", 
     const stats = fs.statSync(jsFile);
     const sizeKB = stats.size / 1024;
 
-    // React package containing 47 primitives, 14 blocks, and 4 templates
+    // React package containing 74 primitives, 14 blocks, and 4 templates
     expect(sizeKB).toBeLessThan(200);
   });
 
-  it("consolidated css stylesheet satisfies size budget (< 80 KB)", () => {
+  it("consolidated css stylesheet satisfies size budget (< 130 KB)", () => {
     const cssFile = fs.existsSync(path.join(reactDist, "styles.css"))
       ? path.join(reactDist, "styles.css")
       : path.join(reactDist, "index.css");
     const stats = fs.statSync(cssFile);
     const sizeKB = stats.size / 1024;
 
-    // Zero-runtime styles for all 47 components, 14 blocks, and 4 templates
-    expect(sizeKB).toBeLessThan(80);
+    // Zero-runtime styles for all 74 components, 14 blocks, and 4 templates.
+    // Projects that want less import the file of each component they use.
+    expect(sizeKB).toBeLessThan(130);
+  });
+
+  it("a page with a few components needs little css (< 15 KB)", () => {
+    const styles = ["base", "button", "input", "card", "dialog"].map((name) =>
+      fs.statSync(path.join(reactDist, `styles/${name}.css`)),
+    );
+    const sizeKB = styles.reduce((sum, { size }) => sum + size, 0) / 1024;
+    expect(sizeKB).toBeLessThan(15);
+  });
+
+  it("the main entry does not load the optional packages", () => {
+    for (const file of ["index.js", "index.cjs"]) {
+      expect(fs.readFileSync(path.join(reactDist, file), "utf8")).not.toMatch(
+        /recharts|react-hook-form|@tanstack/,
+      );
+    }
   });
 
   it("tree-shaking verification: Button entry does NOT bundle heavy components", () => {

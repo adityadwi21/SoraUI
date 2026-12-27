@@ -171,6 +171,89 @@ export default function CollapsibleSettingsExample() {
 }
 ```
 
+### File tree
+
+```tsx
+import { File, Folder } from "lucide-react";
+import {
+  Button,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@soraui/react";
+
+export default function CollapsibleFileTreeExample() {
+  return (
+    <div style={{ width: "100%", maxWidth: "18rem", fontSize: "0.875rem" }}>
+      <Collapsible defaultOpen>
+        <CollapsibleTrigger asChild>
+          <Button variant="ghost" size="sm">
+            <Folder size={16} /> src
+          </Button>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <div
+            style={{
+              display: "grid",
+              justifyItems: "start",
+              paddingInlineStart: "1.25rem",
+            }}
+          >
+            <Collapsible>
+              <CollapsibleTrigger asChild>
+                <Button variant="ghost" size="sm">
+                  <Folder size={16} /> components
+                </Button>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <div style={{ paddingInlineStart: "1.25rem" }}>
+                  <Button variant="ghost" size="sm">
+                    <File size={16} /> button.tsx
+                  </Button>
+                </div>
+              </CollapsibleContent>
+            </Collapsible>
+            <Button variant="ghost" size="sm">
+              <File size={16} /> index.ts
+            </Button>
+          </div>
+        </CollapsibleContent>
+      </Collapsible>
+    </div>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import { ChevronDown } from "lucide-react";
+import {
+  Button,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  DirectionProvider,
+} from "@soraui/react";
+
+export default function CollapsibleRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Collapsible style={{ width: "100%", maxWidth: "20rem" }}>
+        <CollapsibleTrigger asChild>
+          <Button variant="outline">
+            تفاصيل الطلب <ChevronDown size={16} />
+          </Button>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <p>قهوة عربية، كوبان.</p>
+        </CollapsibleContent>
+      </Collapsible>
+    </DirectionProvider>
+  );
+}
+```
+
 ## API reference
 
 ### Collapsible

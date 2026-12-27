@@ -1,0 +1,265 @@
+---
+title: "Toggle Group"
+description: "A set of toggles where one or several can be on."
+---
+
+# Toggle Group
+
+A set of toggles where one or several can be on.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add toggle-group
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { Bold, Italic, Underline } from "lucide-react";
+import { ToggleGroup, ToggleGroupItem } from "@soraui/react";
+
+<ToggleGroup type="multiple" variant="outline" aria-label="Text style">
+  <ToggleGroupItem value="bold" aria-label="Bold">
+    <Bold size={16} />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="italic" aria-label="Italic">
+    <Italic size={16} />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="underline" aria-label="Underline">
+    <Underline size={16} />
+  </ToggleGroupItem>
+</ToggleGroup>
+```
+
+## Composition
+
+```text
+ToggleGroup
+└── ToggleGroupItem
+```
+
+## Examples
+
+### Default
+
+```tsx
+import { Bold, Italic, Underline } from "lucide-react";
+import { ToggleGroup, ToggleGroupItem } from "@soraui/react";
+
+export default function ToggleGroupBasicExample() {
+  return (
+    <ToggleGroup type="multiple" variant="outline" aria-label="Text style">
+      <ToggleGroupItem value="bold" aria-label="Bold">
+        <Bold size={16} />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="italic" aria-label="Italic">
+        <Italic size={16} />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="underline" aria-label="Underline">
+        <Underline size={16} />
+      </ToggleGroupItem>
+    </ToggleGroup>
+  );
+}
+```
+
+### Single
+
+Only one item can be on.
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "@soraui/react";
+
+export default function ToggleGroupSingleExample() {
+  return (
+    <ToggleGroup variant="outline" defaultValue="week" aria-label="Period">
+      <ToggleGroupItem value="day">Day</ToggleGroupItem>
+      <ToggleGroupItem value="week">Week</ToggleGroupItem>
+      <ToggleGroupItem value="month">Month</ToggleGroupItem>
+    </ToggleGroup>
+  );
+}
+```
+
+### Size
+
+```tsx
+import { AlignCenter, AlignLeft, AlignRight } from "lucide-react";
+import { ToggleGroup, ToggleGroupItem } from "@soraui/react";
+
+export default function ToggleGroupSizeExample() {
+  return (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      {(["sm", "default", "lg"] as const).map((size) => (
+        <ToggleGroup
+          key={size}
+          size={size}
+          variant="outline"
+          defaultValue="left"
+          aria-label={`Align, ${size}`}
+        >
+          <ToggleGroupItem value="left" aria-label="Left">
+            <AlignLeft size={16} />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="center" aria-label="Center">
+            <AlignCenter size={16} />
+          </ToggleGroupItem>
+          <ToggleGroupItem value="right" aria-label="Right">
+            <AlignRight size={16} />
+          </ToggleGroupItem>
+        </ToggleGroup>
+      ))}
+    </div>
+  );
+}
+```
+
+### Spacing
+
+`spacing` puts room between the items.
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "@soraui/react";
+
+export default function ToggleGroupSpacingExample() {
+  return (
+    <ToggleGroup
+      type="multiple"
+      variant="outline"
+      size="sm"
+      spacing={2}
+      aria-label="Filters"
+    >
+      <ToggleGroupItem value="starred">Starred</ToggleGroupItem>
+      <ToggleGroupItem value="unread">Unread</ToggleGroupItem>
+      <ToggleGroupItem value="archived">Archived</ToggleGroupItem>
+    </ToggleGroup>
+  );
+}
+```
+
+### Vertical
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "@soraui/react";
+
+export default function ToggleGroupVerticalExample() {
+  return (
+    <ToggleGroup
+      orientation="vertical"
+      variant="outline"
+      defaultValue="list"
+      aria-label="View"
+    >
+      <ToggleGroupItem value="list">List</ToggleGroupItem>
+      <ToggleGroupItem value="grid">Grid</ToggleGroupItem>
+      <ToggleGroupItem value="board">Board</ToggleGroupItem>
+    </ToggleGroup>
+  );
+}
+```
+
+### Controlled
+
+```tsx
+import { useState } from "react";
+import {
+  Field,
+  FieldDescription,
+  FieldTitle,
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@soraui/react";
+
+export default function ToggleGroupControlledExample() {
+  const [weight, setWeight] = useState("400");
+
+  return (
+    <Field style={{ maxWidth: "20rem" }}>
+      <FieldTitle>Font weight</FieldTitle>
+      {/* An empty value means the active item was pressed again */}
+      <ToggleGroup
+        variant="outline"
+        value={weight}
+        onValueChange={(next) => next && setWeight(next)}
+        aria-label="Font weight"
+      >
+        {["300", "400", "500", "700"].map((option) => (
+          <ToggleGroupItem
+            key={option}
+            value={option}
+            style={{ fontWeight: Number(option) }}
+          >
+            {option}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+      <FieldDescription>The text uses weight {weight}.</FieldDescription>
+    </Field>
+  );
+}
+```
+
+### Disabled
+
+```tsx
+import { AlignLeft, AlignRight } from "lucide-react";
+import { ToggleGroup, ToggleGroupItem } from "@soraui/react";
+
+export default function ToggleGroupDisabledExample() {
+  return (
+    <ToggleGroup disabled variant="outline" aria-label="Alignment">
+      <ToggleGroupItem value="left" aria-label="Left">
+        <AlignLeft size={16} />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="right" aria-label="Right">
+        <AlignRight size={16} />
+      </ToggleGroupItem>
+    </ToggleGroup>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import { DirectionProvider, ToggleGroup, ToggleGroupItem } from "@soraui/react";
+
+export default function ToggleGroupRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <ToggleGroup variant="outline" defaultValue="list" aria-label="العرض">
+        <ToggleGroupItem value="list">قائمة</ToggleGroupItem>
+        <ToggleGroupItem value="grid">شبكة</ToggleGroupItem>
+      </ToggleGroup>
+    </DirectionProvider>
+  );
+}
+```
+
+## API reference
+
+### ToggleGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `"single" \| "multiple"` | `"single"` | Whether one item or several can be on. |
+| `value` | `string \| string[]` | None | The items that are on. An empty string means none in a single group. |
+| `defaultValue` | `string \| string[]` | None | The value it starts with. |
+| `onValueChange` | `(value: string) => void \| (value: string[]) => void` | None | Called with the new value when it changes. |
+| `variant` | `"outline" \| "default" \| "outline" \| "default"` | `"default"` | Border and background of every item. |
+| `size` | `"sm" \| "lg" \| "default" \| "sm" \| "lg" \| "default"` | `"default"` | Height and padding of every item. |
+| `spacing` | `number` | `0` | Space between the items in steps of 0.25rem. At 0 they are joined. |
+| `orientation` | `"vertical" \| "horizontal" \| "vertical" \| "horizontal"` | `"horizontal"` | Direction it is laid out in. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the element. |
+
+### ToggleGroupItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` (required) | `string` | None | The current value. Set it together with onValueChange to control it yourself. |

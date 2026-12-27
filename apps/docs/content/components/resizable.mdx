@@ -1,0 +1,249 @@
+---
+title: "Resizable"
+description: "Panels that people can resize with a pointer or the keyboard."
+---
+
+# Resizable
+
+Panels that people can resize with a pointer or the keyboard.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add resizable
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@soraui/react";
+
+<ResizablePanelGroup
+  style={{
+    height: "14rem",
+    maxWidth: "32rem",
+    border: "1px solid var(--ui-border)",
+    borderRadius: "var(--ui-radius)",
+  }}
+>
+  <ResizablePanel defaultSize={35} minSize={20}>
+    <div style={{ padding: "1.5rem" }}>Files</div>
+  </ResizablePanel>
+  <ResizableHandle aria-label="Resize the file list" />
+  <ResizablePanel defaultSize={65}>
+    <div style={{ padding: "1.5rem" }}>Editor</div>
+  </ResizablePanel>
+</ResizablePanelGroup>
+```
+
+## Composition
+
+```text
+ResizablePanelGroup
+├── ResizablePanel
+├── ResizableHandle
+└── ResizablePanel
+```
+
+## Examples
+
+### Default
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@soraui/react";
+
+export default function ResizableBasicExample() {
+  return (
+    <ResizablePanelGroup
+      style={{
+        height: "14rem",
+        maxWidth: "32rem",
+        border: "1px solid var(--ui-border)",
+        borderRadius: "var(--ui-radius)",
+      }}
+    >
+      <ResizablePanel defaultSize={35} minSize={20}>
+        <div style={{ padding: "1.5rem" }}>Files</div>
+      </ResizablePanel>
+      <ResizableHandle aria-label="Resize the file list" />
+      <ResizablePanel defaultSize={65}>
+        <div style={{ padding: "1.5rem" }}>Editor</div>
+      </ResizablePanel>
+    </ResizablePanelGroup>
+  );
+}
+```
+
+### Vertical
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@soraui/react";
+
+export default function ResizableVerticalExample() {
+  return (
+    <ResizablePanelGroup
+      orientation="vertical"
+      style={{
+        height: "14rem",
+        maxWidth: "24rem",
+        border: "1px solid var(--ui-border)",
+        borderRadius: "var(--ui-radius)",
+      }}
+    >
+      <ResizablePanel defaultSize={30}>
+        <div style={{ padding: "1rem" }}>Header</div>
+      </ResizablePanel>
+      <ResizableHandle aria-label="Resize the header" />
+      <ResizablePanel defaultSize={70}>
+        <div style={{ padding: "1rem" }}>Content</div>
+      </ResizablePanel>
+    </ResizablePanelGroup>
+  );
+}
+```
+
+### Handle
+
+`withHandle` shows a grip on the line.
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@soraui/react";
+
+export default function ResizableHandleExample() {
+  return (
+    <ResizablePanelGroup
+      style={{
+        height: "10rem",
+        maxWidth: "28rem",
+        border: "1px solid var(--ui-border)",
+        borderRadius: "var(--ui-radius)",
+      }}
+    >
+      <ResizablePanel defaultSize={50}>
+        <div style={{ padding: "1.5rem" }}>Before</div>
+      </ResizablePanel>
+      <ResizableHandle withHandle aria-label="Resize" />
+      <ResizablePanel defaultSize={50}>
+        <div style={{ padding: "1.5rem" }}>After</div>
+      </ResizablePanel>
+    </ResizablePanelGroup>
+  );
+}
+```
+
+### Nested
+
+```tsx
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@soraui/react";
+
+export default function ResizableNestedExample() {
+  return (
+    <ResizablePanelGroup
+      style={{
+        height: "16rem",
+        maxWidth: "34rem",
+        border: "1px solid var(--ui-border)",
+        borderRadius: "var(--ui-radius)",
+      }}
+    >
+      <ResizablePanel defaultSize={40}>
+        <div style={{ padding: "1.5rem" }}>One</div>
+      </ResizablePanel>
+      <ResizableHandle aria-label="Resize columns" />
+      <ResizablePanel defaultSize={60}>
+        <ResizablePanelGroup orientation="vertical">
+          <ResizablePanel defaultSize={35}>
+            <div style={{ padding: "1.5rem" }}>Two</div>
+          </ResizablePanel>
+          <ResizableHandle aria-label="Resize rows" />
+          <ResizablePanel defaultSize={65}>
+            <div style={{ padding: "1.5rem" }}>Three</div>
+          </ResizablePanel>
+        </ResizablePanelGroup>
+      </ResizablePanel>
+    </ResizablePanelGroup>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import {
+  DirectionProvider,
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@soraui/react";
+
+export default function ResizableRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <ResizablePanelGroup
+        style={{
+          height: "10rem",
+          maxWidth: "28rem",
+          border: "1px solid var(--ui-border)",
+          borderRadius: "var(--ui-radius)",
+        }}
+      >
+        <ResizablePanel defaultSize={35}>
+          <div style={{ padding: "1rem" }}>الملفات</div>
+        </ResizablePanel>
+        <ResizableHandle withHandle aria-label="تغيير الحجم" />
+        <ResizablePanel defaultSize={65}>
+          <div style={{ padding: "1rem" }}>المحتوى</div>
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </DirectionProvider>
+  );
+}
+```
+
+## API reference
+
+### ResizablePanelGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"vertical" \| "horizontal"` | `"horizontal"` | `horizontal` puts the panels side by side. |
+| `onLayoutChange` | `(sizes: number[]) => void` | None | Called with the size of every panel in percent after a resize. |
+
+### ResizablePanel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultSize` | `number` | `50` | Size in percent. The sizes in a group add up to 100. |
+| `minSize` | `number` | `10` | Smallest size in percent. |
+| `maxSize` | `number` | `100` | Largest size in percent. |
+
+### ResizableHandle
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `withHandle` | `boolean` | `false` | Shows a grip on the line between the panels. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the element. |

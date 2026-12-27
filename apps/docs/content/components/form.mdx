@@ -1,0 +1,287 @@
+---
+title: "Form"
+description: "Connects fields to React Hook Form, with labels and error messages in place. Needs the react-hook-form package."
+---
+
+# Form
+
+Connects fields to React Hook Form, with labels and error messages in place. Needs the react-hook-form package.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add form
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react react-hook-form
+```
+
+## Usage
+
+```tsx
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Form, FormField } from "@soraui/react/form";
+import { Button, Checkbox, Input, Textarea } from "@soraui/react";
+
+const schema = z.object({
+  email: z.email("Type a full email address."),
+  message: z.string().min(10, "Use at least 10 characters."),
+  copy: z.boolean(),
+});
+
+const form = useForm({
+  resolver: zodResolver(schema),
+  defaultValues: { email: "", message: "", copy: false },
+});
+const [sent, setSent] = useState("");
+
+<Form
+  form={form}
+  onSubmit={(values) => setSent(values.email)}
+  style={{ maxWidth: "26rem" }}
+>
+  <FormField control={form.control} name="email" label="Email">
+    {(field) => <Input type="email" {...field} />}
+  </FormField>
+  <FormField
+    control={form.control}
+    name="message"
+    label="Message"
+    description="Tell us about your order."
+  >
+    {(field) => <Textarea rows={4} {...field} />}
+  </FormField>
+  <FormField
+    control={form.control}
+    name="copy"
+    label="Send me a copy"
+    orientation="horizontal"
+  >
+    {({ value, onChange, ...field }) => (
+      <Checkbox checked={value} onCheckedChange={onChange} {...field} />
+    )}
+  </FormField>
+  <Button type="submit" loading={form.formState.isSubmitting}>
+    Send
+  </Button>
+  <p role="status" style={{ margin: 0, fontSize: "0.875rem" }}>
+    {sent && `We will answer ${sent}.`}
+  </p>
+</Form>
+```
+
+## Composition
+
+```text
+Form
+└── FormField
+```
+
+## Examples
+
+### Default
+
+Zod checks the values, and each message shows under its field.
+
+```tsx
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Form, FormField } from "@soraui/react/form";
+import { Button, Checkbox, Input, Textarea } from "@soraui/react";
+
+const schema = z.object({
+  email: z.email("Type a full email address."),
+  message: z.string().min(10, "Use at least 10 characters."),
+  copy: z.boolean(),
+});
+
+export default function FormBasicExample() {
+  const form = useForm({
+    resolver: zodResolver(schema),
+    defaultValues: { email: "", message: "", copy: false },
+  });
+  const [sent, setSent] = useState("");
+
+  return (
+    <Form
+      form={form}
+      onSubmit={(values) => setSent(values.email)}
+      style={{ maxWidth: "26rem" }}
+    >
+      <FormField control={form.control} name="email" label="Email">
+        {(field) => <Input type="email" {...field} />}
+      </FormField>
+      <FormField
+        control={form.control}
+        name="message"
+        label="Message"
+        description="Tell us about your order."
+      >
+        {(field) => <Textarea rows={4} {...field} />}
+      </FormField>
+      <FormField
+        control={form.control}
+        name="copy"
+        label="Send me a copy"
+        orientation="horizontal"
+      >
+        {({ value, onChange, ...field }) => (
+          <Checkbox checked={value} onCheckedChange={onChange} {...field} />
+        )}
+      </FormField>
+      <Button type="submit" loading={form.formState.isSubmitting}>
+        Send
+      </Button>
+      <p role="status" style={{ margin: 0, fontSize: "0.875rem" }}>
+        {sent && `We will answer ${sent}.`}
+      </p>
+    </Form>
+  );
+}
+```
+
+### Select, switch and slider
+
+```tsx
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Form, FormField } from "@soraui/react/form";
+import {
+  Button,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Slider,
+  Switch,
+} from "@soraui/react";
+
+const schema = z.object({
+  size: z.string().min(1, "Choose a size."),
+  cups: z.number().max(8, "We can make up to 8 cups at once."),
+  takeaway: z.boolean(),
+});
+
+export default function FormControlsExample() {
+  const form = useForm({
+    resolver: zodResolver(schema),
+    defaultValues: { size: "", cups: 2, takeaway: true },
+  });
+
+  return (
+    <Form
+      form={form}
+      onSubmit={() => form.reset()}
+      style={{ maxWidth: "26rem" }}
+    >
+      <FormField control={form.control} name="size" label="Size">
+        {({ value, onChange, ref, onBlur, name, ...field }) => (
+          <Select
+            name={name}
+            value={value}
+            onValueChange={onChange}
+            placeholder="Choose a size"
+          >
+            <SelectTrigger ref={ref} onBlur={onBlur} {...field}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="small">Small</SelectItem>
+              <SelectItem value="large">Large</SelectItem>
+            </SelectContent>
+          </Select>
+        )}
+      </FormField>
+      <FormField
+        control={form.control}
+        name="cups"
+        label="Cups"
+        description={`${form.watch("cups")} cups`}
+      >
+        {({ value, onChange }) => (
+          <Slider
+            aria-label="Cups"
+            min={1}
+            max={12}
+            value={value}
+            onValueChange={onChange}
+          />
+        )}
+      </FormField>
+      <FormField
+        control={form.control}
+        name="takeaway"
+        label="Take away"
+        orientation="horizontal"
+      >
+        {({ value, onChange, ...field }) => (
+          <Switch checked={value} onCheckedChange={onChange} {...field} />
+        )}
+      </FormField>
+      <Button type="submit">Order</Button>
+    </Form>
+  );
+}
+```
+
+### Without Zod
+
+`rules` checks simple fields without a schema library.
+
+```tsx
+import { useForm } from "react-hook-form";
+import { Form, FormField } from "@soraui/react/form";
+import { Button, Input } from "@soraui/react";
+
+export default function FormWithoutZodExample() {
+  const form = useForm({ defaultValues: { username: "" } });
+
+  return (
+    <Form
+      form={form}
+      onSubmit={() => form.reset()}
+      style={{ maxWidth: "22rem" }}
+    >
+      <FormField
+        control={form.control}
+        name="username"
+        label="Username"
+        rules={{
+          required: "Type a username.",
+          minLength: { value: 3, message: "Use at least 3 characters." },
+        }}
+      >
+        {(field) => <Input {...field} />}
+      </FormField>
+      <Button type="submit">Create account</Button>
+    </Form>
+  );
+}
+```
+
+## API reference
+
+### Form
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `form` (required) | `UseFormReturn<Values, Context, Output>` | None | What `useForm` returned. |
+| `onSubmit` (required) | `SubmitHandler<Output>` | None | Called with the values once they are valid. |
+| `onInvalid` | `SubmitErrorHandler<Values>` | None | Called with the errors when the form is sent with invalid values. |
+
+### FormField
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `control` | `ControllerProps<Values, Name>["control"]` | None | `form.control`. It gives `name` and `value` their types. |
+| `label` | `ReactNode` | None | Label of the field. |
+| `description` | `ReactNode` | None | Text under the heading. |
+| `orientation` | `"vertical" \| "horizontal" \| "responsive"` | `"vertical"` | Direction it is laid out in. |

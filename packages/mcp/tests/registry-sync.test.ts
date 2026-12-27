@@ -2,11 +2,11 @@ import { describe, it, expect } from "vitest";
 import { loadCanonicalRegistry, listItems } from "../src/index";
 
 describe("Phase 11 — MCP Canonical Registry Sync & Parity", () => {
-  it("loads canonical registry with exact 47 primitives, 14 blocks, 4 templates, and 9 themes", () => {
+  it("loads canonical registry with exact 74 primitives, 14 blocks, 4 templates, and 9 themes", () => {
     const registry = loadCanonicalRegistry();
 
     expect(registry.registryVersion).toBe("0.2.0");
-    expect(registry.components.length).toBe(47);
+    expect(registry.components.length).toBe(74);
     expect(registry.blocks.length).toBe(14);
     expect(registry.templates.length).toBe(4);
     expect(registry.themes.length).toBe(9);
@@ -18,7 +18,7 @@ describe("Phase 11 — MCP Canonical Registry Sync & Parity", () => {
     const templates = listItems("templates");
     const themes = listItems("themes");
 
-    expect(comps.length).toBe(47);
+    expect(comps.length).toBe(74);
     expect(blocks.length).toBe(14);
     expect(templates.length).toBe(4);
     expect(themes.length).toBe(9);

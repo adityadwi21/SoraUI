@@ -101,6 +101,142 @@ export default function CommandPaletteShortcut() {
 }
 ```
 
+### Inside the page
+
+`Command` is the same search and list without the dialog.
+
+```tsx
+import {
+  Calculator,
+  CalendarDays,
+  CreditCard,
+  Smile,
+  User,
+} from "lucide-react";
+import {
+  Command,
+  CommandGroup,
+  CommandItem,
+  CommandSeparator,
+  CommandShortcut,
+} from "@soraui/react";
+
+export default function CommandPaletteInlineExample() {
+  return (
+    <Command placeholder="Search settings..." style={{ maxWidth: "26rem" }}>
+      <CommandGroup heading="Suggestions">
+        <CommandItem>
+          <CalendarDays size={16} /> Calendar
+        </CommandItem>
+        <CommandItem>
+          <Smile size={16} /> Emoji
+        </CommandItem>
+        <CommandItem disabled>
+          <Calculator size={16} /> Calculator
+        </CommandItem>
+      </CommandGroup>
+      <CommandSeparator />
+      <CommandGroup heading="Settings">
+        <CommandItem>
+          <User size={16} /> Profile <CommandShortcut>⌘P</CommandShortcut>
+        </CommandItem>
+        <CommandItem>
+          <CreditCard size={16} /> Billing <CommandShortcut>⌘B</CommandShortcut>
+        </CommandItem>
+      </CommandGroup>
+    </Command>
+  );
+}
+```
+
+### Groups
+
+A group hides while none of its items match.
+
+```tsx
+import { useState } from "react";
+import {
+  Button,
+  CommandGroup,
+  CommandItem,
+  CommandPalette,
+} from "@soraui/react";
+
+export default function CommandPaletteGroupsExample() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div>
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        Open commands
+      </Button>
+      <CommandPalette open={open} onOpenChange={setOpen}>
+        <CommandGroup heading="Go to">
+          <CommandItem onSelect={() => setOpen(false)}>Orders</CommandItem>
+          <CommandItem onSelect={() => setOpen(false)}>Customers</CommandItem>
+        </CommandGroup>
+        <CommandGroup heading="Create">
+          <CommandItem onSelect={() => setOpen(false)}>New order</CommandItem>
+        </CommandGroup>
+      </CommandPalette>
+    </div>
+  );
+}
+```
+
+### Scrollable
+
+```tsx
+import { Command, CommandGroup, CommandItem } from "@soraui/react";
+
+export default function CommandPaletteScrollableExample() {
+  return (
+    <Command style={{ maxWidth: "26rem" }}>
+      {["Pages", "Customers", "Reports"].map((group) => (
+        <CommandGroup key={group} heading={group}>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <CommandItem key={n}>
+              {group} {n}
+            </CommandItem>
+          ))}
+        </CommandGroup>
+      ))}
+    </Command>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import {
+  Command,
+  CommandGroup,
+  CommandItem,
+  CommandShortcut,
+  DirectionProvider,
+} from "@soraui/react";
+
+export default function CommandPaletteRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Command
+        placeholder="ابحث..."
+        emptyText="لا توجد نتائج"
+        style={{ maxWidth: "24rem" }}
+      >
+        <CommandGroup heading="الإعدادات">
+          <CommandItem>
+            الملف الشخصي <CommandShortcut>⌘P</CommandShortcut>
+          </CommandItem>
+          <CommandItem>الفواتير</CommandItem>
+        </CommandGroup>
+      </Command>
+    </DirectionProvider>
+  );
+}
+```
+
 ## API reference
 
 ### CommandPalette
@@ -117,3 +253,17 @@ export default function CommandPaletteShortcut() {
 | --- | --- | --- | --- |
 | `onSelect` | `() => void` | None | Called when the item is chosen by click or Enter. |
 | `disabled` | `boolean` | `false` | Prevents interaction and dims the element. |
+
+### Command
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | `"Type a command or search..."` | Text shown while there is no value. |
+| `emptyText` | `ReactNode` | `"No results found."` | Shown when nothing matches the search. |
+| `autoFocus` | `boolean` | `false` | Focuses the search field when it appears. |
+
+### CommandGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `heading` | `ReactNode` | None | Title above the group. |

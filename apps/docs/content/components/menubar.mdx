@@ -146,6 +146,137 @@ export default function MenubarDisabledExample() {
 }
 ```
 
+### Submenu and shortcuts
+
+```tsx
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarSub,
+  MenubarSubContent,
+  MenubarSubTrigger,
+  MenubarTrigger,
+} from "@soraui/react";
+
+export default function MenubarSubmenuExample() {
+  return (
+    <Menubar>
+      <MenubarMenu>
+        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>
+            New tab <MenubarShortcut>⌘T</MenubarShortcut>
+          </MenubarItem>
+          <MenubarSub>
+            <MenubarSubTrigger>Share</MenubarSubTrigger>
+            <MenubarSubContent>
+              <MenubarItem>Email link</MenubarItem>
+              <MenubarItem>Messages</MenubarItem>
+            </MenubarSubContent>
+          </MenubarSub>
+          <MenubarSeparator />
+          <MenubarItem>
+            Print <MenubarShortcut>⌘P</MenubarShortcut>
+          </MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu>
+        <MenubarTrigger>Edit</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>Undo</MenubarItem>
+          <MenubarItem>Redo</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  );
+}
+```
+
+### Checkboxes and radio items
+
+```tsx
+import { useState } from "react";
+import {
+  Menubar,
+  MenubarCheckboxItem,
+  MenubarContent,
+  MenubarMenu,
+  MenubarRadioGroup,
+  MenubarRadioItem,
+  MenubarTrigger,
+} from "@soraui/react";
+
+export default function MenubarCheckboxesExample() {
+  const [ruler, setRuler] = useState(true);
+  const [profile, setProfile] = useState("rina");
+
+  return (
+    <Menubar>
+      <MenubarMenu>
+        <MenubarTrigger>View</MenubarTrigger>
+        <MenubarContent>
+          <MenubarCheckboxItem checked={ruler} onCheckedChange={setRuler}>
+            Ruler
+          </MenubarCheckboxItem>
+          <MenubarCheckboxItem disabled>Full screen</MenubarCheckboxItem>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu>
+        <MenubarTrigger>Profiles</MenubarTrigger>
+        <MenubarContent>
+          <MenubarRadioGroup value={profile} onValueChange={setProfile}>
+            <MenubarRadioItem value="rina">Rina</MenubarRadioItem>
+            <MenubarRadioItem value="budi">Budi</MenubarRadioItem>
+          </MenubarRadioGroup>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import {
+  DirectionProvider,
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarShortcut,
+  MenubarTrigger,
+} from "@soraui/react";
+
+export default function MenubarRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Menubar>
+        <MenubarMenu>
+          <MenubarTrigger>ملف</MenubarTrigger>
+          <MenubarContent>
+            <MenubarItem>
+              جديد <MenubarShortcut>⌘T</MenubarShortcut>
+            </MenubarItem>
+            <MenubarItem>طباعة</MenubarItem>
+          </MenubarContent>
+        </MenubarMenu>
+        <MenubarMenu>
+          <MenubarTrigger>تحرير</MenubarTrigger>
+          <MenubarContent>
+            <MenubarItem>تراجع</MenubarItem>
+          </MenubarContent>
+        </MenubarMenu>
+      </Menubar>
+    </DirectionProvider>
+  );
+}
+```
+
 ## API reference
 
 ### MenubarItem
@@ -153,3 +284,23 @@ export default function MenubarDisabledExample() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `disabled` | `boolean` | None | Prevents interaction and dims the element. |
+
+### MenubarCheckboxItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | None | Whether the item is checked. Use with onCheckedChange. |
+| `onCheckedChange` | `(checked: boolean) => void` | None | The menu stays open, so that several items can be changed at once. |
+
+### MenubarRadioGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | None | The current value. Set it together with onValueChange to control it yourself. |
+| `onValueChange` | `(value: string) => void` | None | Called with the new value when it changes. |
+
+### MenubarRadioItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` (required) | `string` | None | The current value. Set it together with onValueChange to control it yourself. |

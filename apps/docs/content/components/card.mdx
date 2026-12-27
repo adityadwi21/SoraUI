@@ -228,6 +228,91 @@ export default function CardList() {
 }
 ```
 
+### Image
+
+```tsx
+import {
+  Button,
+  Card,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@soraui/react";
+
+export default function CardImageExample() {
+  return (
+    <Card
+      style={{
+        width: "100%",
+        maxWidth: "22rem",
+        overflow: "hidden",
+        paddingTop: 0,
+      }}
+    >
+      <div
+        role="img"
+        aria-label="Sunrise over a coffee field"
+        style={{
+          aspectRatio: "16 / 9",
+          background:
+            "linear-gradient(160deg, var(--ui-primary), var(--ui-accent))",
+        }}
+      />
+      <CardHeader>
+        <CardTitle>Harvest season</CardTitle>
+        <CardDescription>
+          See how the beans get from the field to your cup.
+        </CardDescription>
+      </CardHeader>
+      <CardFooter>
+        <Button style={{ width: "100%" }}>Read more</Button>
+      </CardFooter>
+    </Card>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  DirectionProvider,
+  Field,
+  FieldLabel,
+  Input,
+} from "@soraui/react";
+
+export default function CardRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Card style={{ width: "100%", maxWidth: "22rem" }}>
+        <CardHeader>
+          <CardTitle>إنشاء حساب</CardTitle>
+          <CardDescription>أدخل بياناتك للبدء</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Field>
+            <FieldLabel htmlFor="card-rtl-name">الاسم</FieldLabel>
+            <Input id="card-rtl-name" />
+          </Field>
+        </CardContent>
+        <CardFooter>
+          <Button>متابعة</Button>
+        </CardFooter>
+      </Card>
+    </DirectionProvider>
+  );
+}
+```
+
 ## API reference
 
 ### Card

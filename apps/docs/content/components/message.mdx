@@ -1,0 +1,247 @@
+---
+title: "Message"
+description: "Places a message with its avatar, name and actions in a conversation."
+---
+
+# Message
+
+Places a message with its avatar, name and actions in a conversation.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add message
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import {
+  Avatar,
+  AvatarFallback,
+  Bubble,
+  BubbleContent,
+  Message,
+  MessageAvatar,
+  MessageContent,
+  MessageFooter,
+  MessageGroup,
+  MessageHeader,
+} from "@soraui/react";
+
+<MessageGroup style={{ width: "100%", maxWidth: "30rem" }}>
+  <Message>
+    <MessageAvatar>
+      <Avatar size="sm">
+        <AvatarFallback>BS</AvatarFallback>
+      </Avatar>
+    </MessageAvatar>
+    <MessageContent>
+      <MessageHeader>Budi</MessageHeader>
+      <Bubble variant="muted">
+        <BubbleContent>Can you check the new menu?</BubbleContent>
+      </Bubble>
+    </MessageContent>
+  </Message>
+  <Message align="end">
+    <MessageContent>
+      <Bubble>
+        <BubbleContent>Sure, I will read it now.</BubbleContent>
+      </Bubble>
+      <MessageFooter>Read 16.24</MessageFooter>
+    </MessageContent>
+  </Message>
+</MessageGroup>
+```
+
+## Composition
+
+```text
+MessageGroup
+└── Message
+    ├── MessageAvatar
+    └── MessageContent
+        ├── MessageHeader
+        ├── Bubble
+        └── MessageFooter
+```
+
+## Examples
+
+### Default
+
+```tsx
+import {
+  Avatar,
+  AvatarFallback,
+  Bubble,
+  BubbleContent,
+  Message,
+  MessageAvatar,
+  MessageContent,
+  MessageFooter,
+  MessageGroup,
+  MessageHeader,
+} from "@soraui/react";
+
+export default function MessageBasicExample() {
+  return (
+    <MessageGroup style={{ width: "100%", maxWidth: "30rem" }}>
+      <Message>
+        <MessageAvatar>
+          <Avatar size="sm">
+            <AvatarFallback>BS</AvatarFallback>
+          </Avatar>
+        </MessageAvatar>
+        <MessageContent>
+          <MessageHeader>Budi</MessageHeader>
+          <Bubble variant="muted">
+            <BubbleContent>Can you check the new menu?</BubbleContent>
+          </Bubble>
+        </MessageContent>
+      </Message>
+      <Message align="end">
+        <MessageContent>
+          <Bubble>
+            <BubbleContent>Sure, I will read it now.</BubbleContent>
+          </Bubble>
+          <MessageFooter>Read 16.24</MessageFooter>
+        </MessageContent>
+      </Message>
+    </MessageGroup>
+  );
+}
+```
+
+### Group
+
+Leave the avatar empty to line up the messages of one person.
+
+```tsx
+import {
+  Avatar,
+  AvatarFallback,
+  Bubble,
+  BubbleContent,
+  Message,
+  MessageAvatar,
+  MessageContent,
+  MessageGroup,
+} from "@soraui/react";
+
+export default function MessageGroupExample() {
+  return (
+    <MessageGroup style={{ width: "100%", maxWidth: "30rem" }}>
+      <Message>
+        <MessageAvatar />
+        <MessageContent>
+          <Bubble variant="muted">
+            <BubbleContent>The beans are here.</BubbleContent>
+          </Bubble>
+        </MessageContent>
+      </Message>
+      <Message>
+        <MessageAvatar>
+          <Avatar size="sm">
+            <AvatarFallback>SL</AvatarFallback>
+          </Avatar>
+        </MessageAvatar>
+        <MessageContent>
+          <Bubble variant="muted">
+            <BubbleContent>I put them in the storage room.</BubbleContent>
+          </Bubble>
+        </MessageContent>
+      </Message>
+    </MessageGroup>
+  );
+}
+```
+
+### Actions
+
+```tsx
+import { Copy, RefreshCw, ThumbsUp } from "lucide-react";
+import {
+  Bubble,
+  BubbleContent,
+  Button,
+  Message,
+  MessageContent,
+  MessageFooter,
+} from "@soraui/react";
+
+export default function MessageActionsExample() {
+  return (
+    <Message style={{ maxWidth: "30rem" }}>
+      <MessageContent>
+        <Bubble variant="ghost">
+          <BubbleContent>
+            Use 15 grams of coffee for 250 ml of water.
+          </BubbleContent>
+        </Bubble>
+        <MessageFooter>
+          <Button variant="ghost" size="icon" aria-label="Copy">
+            <Copy size={14} />
+          </Button>
+          <Button variant="ghost" size="icon" aria-label="Good answer">
+            <ThumbsUp size={14} />
+          </Button>
+          <Button variant="ghost" size="icon" aria-label="Try again">
+            <RefreshCw size={14} />
+          </Button>
+        </MessageFooter>
+      </MessageContent>
+    </Message>
+  );
+}
+```
+
+### Attachment
+
+```tsx
+import { FileText } from "lucide-react";
+import {
+  Bubble,
+  BubbleContent,
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+  Message,
+  MessageContent,
+} from "@soraui/react";
+
+export default function MessageAttachmentExample() {
+  return (
+    <Message align="end" style={{ maxWidth: "30rem" }}>
+      <MessageContent>
+        <Item variant="outline" size="sm">
+          <ItemMedia variant="icon">
+            <FileText size={18} />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>menu.pdf</ItemTitle>
+            <ItemDescription>240 KB</ItemDescription>
+          </ItemContent>
+        </Item>
+        <Bubble>
+          <BubbleContent>Here is the final version.</BubbleContent>
+        </Bubble>
+      </MessageContent>
+    </Message>
+  );
+}
+```
+
+## API reference
+
+### Message
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `align` | `"start" \| "end"` | None | `end` puts the message on the side of the current user. |

@@ -199,6 +199,191 @@ export default function DropdownAvatarExample() {
 }
 ```
 
+### Shortcuts
+
+```tsx
+import {
+  Button,
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownShortcut,
+  DropdownTrigger,
+} from "@soraui/react";
+
+export default function DropdownShortcutsExample() {
+  return (
+    <Dropdown>
+      <DropdownTrigger asChild>
+        <Button variant="outline">Open</Button>
+      </DropdownTrigger>
+      <DropdownContent style={{ minWidth: "13rem" }}>
+        <DropdownItem>
+          Profile <DropdownShortcut>⇧⌘P</DropdownShortcut>
+        </DropdownItem>
+        <DropdownItem>
+          Billing <DropdownShortcut>⌘B</DropdownShortcut>
+        </DropdownItem>
+        <DropdownItem>
+          Settings <DropdownShortcut>⌘S</DropdownShortcut>
+        </DropdownItem>
+      </DropdownContent>
+    </Dropdown>
+  );
+}
+```
+
+### Submenu
+
+```tsx
+import {
+  Button,
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownSub,
+  DropdownSubContent,
+  DropdownSubTrigger,
+  DropdownTrigger,
+} from "@soraui/react";
+
+export default function DropdownSubmenuExample() {
+  return (
+    <Dropdown>
+      <DropdownTrigger asChild>
+        <Button variant="outline">Open</Button>
+      </DropdownTrigger>
+      <DropdownContent>
+        <DropdownItem>Team</DropdownItem>
+        <DropdownSub>
+          <DropdownSubTrigger>Invite people</DropdownSubTrigger>
+          <DropdownSubContent>
+            <DropdownItem>By email</DropdownItem>
+            <DropdownItem>With a link</DropdownItem>
+          </DropdownSubContent>
+        </DropdownSub>
+        <DropdownItem>New team</DropdownItem>
+      </DropdownContent>
+    </Dropdown>
+  );
+}
+```
+
+### Checkboxes
+
+The menu stays open, so people can change several.
+
+```tsx
+import { useState } from "react";
+import {
+  Button,
+  Dropdown,
+  DropdownCheckboxItem,
+  DropdownContent,
+  DropdownLabel,
+  DropdownTrigger,
+} from "@soraui/react";
+
+export default function DropdownCheckboxesExample() {
+  const [status, setStatus] = useState(true);
+  const [activity, setActivity] = useState(false);
+
+  return (
+    <Dropdown>
+      <DropdownTrigger asChild>
+        <Button variant="outline">View</Button>
+      </DropdownTrigger>
+      <DropdownContent>
+        <DropdownLabel>Show</DropdownLabel>
+        <DropdownCheckboxItem checked={status} onCheckedChange={setStatus}>
+          Status bar
+        </DropdownCheckboxItem>
+        <DropdownCheckboxItem checked={activity} onCheckedChange={setActivity}>
+          Activity bar
+        </DropdownCheckboxItem>
+        <DropdownCheckboxItem disabled>Panel</DropdownCheckboxItem>
+      </DropdownContent>
+    </Dropdown>
+  );
+}
+```
+
+### Radio group
+
+```tsx
+import { useState } from "react";
+import {
+  Button,
+  Dropdown,
+  DropdownContent,
+  DropdownLabel,
+  DropdownRadioGroup,
+  DropdownRadioItem,
+  DropdownTrigger,
+} from "@soraui/react";
+
+export default function DropdownRadioGroupExample() {
+  const [position, setPosition] = useState("bottom");
+
+  return (
+    <Dropdown>
+      <DropdownTrigger asChild>
+        <Button variant="outline">Panel: {position}</Button>
+      </DropdownTrigger>
+      <DropdownContent>
+        <DropdownLabel>Panel position</DropdownLabel>
+        <DropdownRadioGroup value={position} onValueChange={setPosition}>
+          <DropdownRadioItem value="top">Top</DropdownRadioItem>
+          <DropdownRadioItem value="bottom">Bottom</DropdownRadioItem>
+          <DropdownRadioItem value="right">Right</DropdownRadioItem>
+        </DropdownRadioGroup>
+      </DropdownContent>
+    </Dropdown>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import {
+  Button,
+  DirectionProvider,
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownShortcut,
+  DropdownSub,
+  DropdownSubContent,
+  DropdownSubTrigger,
+  DropdownTrigger,
+} from "@soraui/react";
+
+export default function DropdownRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Dropdown>
+        <DropdownTrigger asChild>
+          <Button variant="outline">القائمة</Button>
+        </DropdownTrigger>
+        <DropdownContent>
+          <DropdownItem>
+            الملف الشخصي <DropdownShortcut>⌘P</DropdownShortcut>
+          </DropdownItem>
+          <DropdownSub>
+            <DropdownSubTrigger>دعوة</DropdownSubTrigger>
+            <DropdownSubContent>
+              <DropdownItem>البريد الإلكتروني</DropdownItem>
+              <DropdownItem>رابط</DropdownItem>
+            </DropdownSubContent>
+          </DropdownSub>
+        </DropdownContent>
+      </Dropdown>
+    </DirectionProvider>
+  );
+}
+```
+
 ## API reference
 
 ### Dropdown
@@ -229,3 +414,23 @@ export default function DropdownAvatarExample() {
 | --- | --- | --- | --- |
 | `disabled` | `boolean` | None | Prevents interaction and dims the element. |
 | `destructive` | `boolean` | None | Marks an action that removes something. |
+
+### DropdownCheckboxItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | None | Whether the item is checked. Use with onCheckedChange. |
+| `onCheckedChange` | `(checked: boolean) => void` | None | The menu stays open, so that several items can be changed at once. |
+
+### DropdownRadioGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | None | The current value. Set it together with onValueChange to control it yourself. |
+| `onValueChange` | `(value: string) => void` | None | Called with the new value when it changes. |
+
+### DropdownRadioItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` (required) | `string` | None | The current value. Set it together with onValueChange to control it yourself. |

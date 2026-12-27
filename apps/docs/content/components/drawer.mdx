@@ -207,6 +207,156 @@ export default function DrawerGoal() {
 }
 ```
 
+### Swipe handle
+
+Pull the handle down to close the drawer.
+
+```tsx
+import {
+  Button,
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHandle,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@soraui/react";
+
+export default function DrawerHandleExample() {
+  return (
+    <Drawer side="bottom">
+      <DrawerTrigger asChild>
+        <Button variant="outline">Open</Button>
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHandle />
+        <DrawerHeader>
+          <DrawerTitle>Move to a folder</DrawerTitle>
+          <DrawerDescription>
+            Choose where to keep this order.
+          </DrawerDescription>
+        </DrawerHeader>
+        <DrawerFooter>
+          <DrawerClose asChild>
+            <Button>Move</Button>
+          </DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+```
+
+### Nested
+
+```tsx
+import {
+  Button,
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+  Textarea,
+} from "@soraui/react";
+
+export default function DrawerNestedExample() {
+  return (
+    <Drawer side="bottom">
+      <DrawerTrigger asChild>
+        <Button variant="outline">Open</Button>
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Your order</DrawerTitle>
+          <DrawerDescription>Two cups of coffee.</DrawerDescription>
+        </DrawerHeader>
+        <Drawer side="bottom">
+          <DrawerTrigger asChild>
+            <Button variant="outline">Add a note</Button>
+          </DrawerTrigger>
+          <DrawerContent>
+            <DrawerHeader>
+              <DrawerTitle>Add a note</DrawerTitle>
+              <DrawerDescription>
+                The barista reads it before starting.
+              </DrawerDescription>
+            </DrawerHeader>
+            <Textarea aria-label="Note" />
+          </DrawerContent>
+        </Drawer>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+```
+
+### Dialog on a computer
+
+A dialog on wide screens and a drawer on a phone.
+
+```tsx
+import { useMediaQuery } from "@soraui/hooks";
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Drawer,
+  DrawerContent,
+  DrawerHandle,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+  Field,
+  FieldLabel,
+  Input,
+} from "@soraui/react";
+
+const form = (
+  <Field>
+    <FieldLabel htmlFor="responsive-name">Name</FieldLabel>
+    <Input id="responsive-name" defaultValue="Rina" />
+  </Field>
+);
+
+export default function DrawerResponsiveExample() {
+  const isWide = useMediaQuery("(min-width: 768px)");
+  const trigger = <Button variant="outline">Edit profile</Button>;
+  if (isWide)
+    return (
+      <Dialog>
+        <DialogTrigger asChild>{trigger}</DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit profile</DialogTitle>
+          </DialogHeader>
+          {form}
+        </DialogContent>
+      </Dialog>
+    );
+
+  return (
+    <Drawer side="bottom">
+      <DrawerTrigger asChild>{trigger}</DrawerTrigger>
+      <DrawerContent>
+        <DrawerHandle />
+        <DrawerHeader>
+          <DrawerTitle>Edit profile</DrawerTitle>
+        </DrawerHeader>
+        {form}
+      </DrawerContent>
+    </Drawer>
+  );
+}
+```
+
 ## API reference
 
 ### Drawer
@@ -219,6 +369,18 @@ export default function DrawerGoal() {
 | `side` | `"top" \| "bottom" \| "left" \| "right"` | `"right"` | Edge of the screen it slides in from. |
 
 ### DrawerTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | `false` | Puts the behavior and styles on the child element instead of rendering an extra one. |
+
+### DrawerContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "bottom" \| "left" \| "right"` | None | The edge it slides in from. Replaces the `side` of the Drawer. |
+
+### DrawerClose
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

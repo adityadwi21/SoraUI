@@ -153,6 +153,78 @@ export default function CalendarPersianExample() {
 }
 ```
 
+### Several dates
+
+```tsx
+import { useState } from "react";
+import { Calendar } from "@soraui/react";
+
+export default function CalendarMultipleExample() {
+  const [dates, setDates] = useState<Date[]>([]);
+
+  return (
+    <div>
+      <Calendar
+        mode="multiple"
+        selected={dates}
+        onSelect={(next: Date[] | undefined) => setDates(next ?? [])}
+      />
+      <p role="status" style={{ textAlign: "center", fontSize: "0.875rem" }}>
+        {dates.length} selected
+      </p>
+    </div>
+  );
+}
+```
+
+### Two months
+
+```tsx
+import { Calendar } from "@soraui/react";
+
+export default function CalendarTwoMonthsExample() {
+  return <Calendar mode="range" numberOfMonths={2} />;
+}
+```
+
+### Date and time
+
+```tsx
+import { useState } from "react";
+import {
+  Calendar,
+  Card,
+  CardContent,
+  CardFooter,
+  Field,
+  FieldLabel,
+  Input,
+} from "@soraui/react";
+
+export default function CalendarTimeExample() {
+  const [date, setDate] = useState<Date | undefined>(new Date(2026, 5, 12));
+
+  return (
+    <Card style={{ width: "fit-content" }}>
+      <CardContent>
+        <Calendar
+          mode="single"
+          selected={date}
+          defaultMonth={new Date(2026, 5, 1)}
+          onSelect={setDate}
+        />
+      </CardContent>
+      <CardFooter>
+        <Field>
+          <FieldLabel htmlFor="pickup-time">Pick-up time</FieldLabel>
+          <Input id="pickup-time" type="time" defaultValue="10:30" />
+        </Field>
+      </CardFooter>
+    </Card>
+  );
+}
+```
+
 ## API reference
 
 ### Calendar

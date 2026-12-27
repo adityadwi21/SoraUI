@@ -12,6 +12,7 @@ export interface SidebarProviderProps extends HTMLAttributes<HTMLDivElement> {
   onOpenChange?: ((open: boolean) => void) | undefined;
 }
 export interface SidebarProps extends HTMLAttributes<HTMLDivElement> {
+  /** The sides swap in right-to-left pages. */
   side?: "left" | "right" | undefined;
   /** `floating` and `inset` leave space around the sidebar or the page. */
   variant?: "sidebar" | "floating" | "inset" | undefined;

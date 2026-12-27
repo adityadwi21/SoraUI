@@ -1,0 +1,619 @@
+---
+title: "Sidebar"
+description: "A navigation column that can shrink to icons or slide away. On a phone it opens as a sheet."
+---
+
+# Sidebar
+
+A navigation column that can shrink to icons or slide away. On a phone it opens as a sheet.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add sidebar
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { House, Settings, ShoppingBag, Users } from "lucide-react";
+import {
+  Avatar,
+  AvatarFallback,
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarRail,
+  SidebarTrigger,
+} from "@soraui/react";
+
+const pages = [
+  { title: "Home", icon: House },
+  { title: "Orders", icon: ShoppingBag },
+  { title: "Customers", icon: Users },
+  { title: "Settings", icon: Settings },
+];
+
+<SidebarProvider style={{ minHeight: "24rem" }}>
+  <Sidebar collapsible="icon" style={{ height: "24rem" }}>
+    <SidebarHeader>
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuButton size="lg">
+            <Avatar size="sm">
+              <AvatarFallback>KS</AvatarFallback>
+            </Avatar>
+            <span>Kopi Senja</span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    </SidebarHeader>
+    <SidebarContent>
+      <SidebarGroup>
+        <SidebarGroupLabel>Shop</SidebarGroupLabel>
+        <SidebarMenu>
+          {pages.map(({ title, icon: Icon }, index) => (
+            <SidebarMenuItem key={title}>
+              <SidebarMenuButton
+                asChild
+                isActive={index === 0}
+                tooltip={title}
+              >
+                <a href={`#${title.toLowerCase()}`}>
+                  <Icon size={16} />
+                  <span>{title}</span>
+                </a>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarGroup>
+    </SidebarContent>
+    <SidebarRail />
+  </Sidebar>
+  <SidebarInset>
+    <header
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "0.5rem",
+        padding: "0.75rem",
+        borderBottom: "1px solid var(--ui-border)",
+      }}
+    >
+      <SidebarTrigger /> Home
+    </header>
+    <div style={{ padding: "1rem" }}>Your page goes here.</div>
+  </SidebarInset>
+</SidebarProvider>
+```
+
+## Composition
+
+```text
+SidebarProvider
+├── Sidebar
+│   ├── SidebarHeader
+│   ├── SidebarContent
+│   │   └── SidebarGroup
+│   │       ├── SidebarGroupLabel
+│   │       ├── SidebarGroupAction
+│   │       └── SidebarMenu
+│   │           └── SidebarMenuItem
+│   │               ├── SidebarMenuButton
+│   │               ├── SidebarMenuAction
+│   │               ├── SidebarMenuBadge
+│   │               └── SidebarMenuSub
+│   ├── SidebarFooter
+│   └── SidebarRail
+└── SidebarInset
+    └── SidebarTrigger
+```
+
+## Examples
+
+### Default
+
+```tsx
+import { House, Settings, ShoppingBag, Users } from "lucide-react";
+import {
+  Avatar,
+  AvatarFallback,
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarRail,
+  SidebarTrigger,
+} from "@soraui/react";
+
+const pages = [
+  { title: "Home", icon: House },
+  { title: "Orders", icon: ShoppingBag },
+  { title: "Customers", icon: Users },
+  { title: "Settings", icon: Settings },
+];
+
+export default function SidebarBasicExample() {
+  return (
+    <SidebarProvider style={{ minHeight: "24rem" }}>
+      <Sidebar collapsible="icon" style={{ height: "24rem" }}>
+        <SidebarHeader>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton size="lg">
+                <Avatar size="sm">
+                  <AvatarFallback>KS</AvatarFallback>
+                </Avatar>
+                <span>Kopi Senja</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>Shop</SidebarGroupLabel>
+            <SidebarMenu>
+              {pages.map(({ title, icon: Icon }, index) => (
+                <SidebarMenuItem key={title}>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={index === 0}
+                    tooltip={title}
+                  >
+                    <a href={`#${title.toLowerCase()}`}>
+                      <Icon size={16} />
+                      <span>{title}</span>
+                    </a>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+        <SidebarRail />
+      </Sidebar>
+      <SidebarInset>
+        <header
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.5rem",
+            padding: "0.75rem",
+            borderBottom: "1px solid var(--ui-border)",
+          }}
+        >
+          <SidebarTrigger /> Home
+        </header>
+        <div style={{ padding: "1rem" }}>Your page goes here.</div>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
+```
+
+### Floating
+
+`variant` is `sidebar`, `floating` or `inset`.
+
+```tsx
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@soraui/react";
+
+export default function SidebarVariantExample() {
+  return (
+    <SidebarProvider style={{ minHeight: "18rem" }}>
+      <Sidebar variant="floating" style={{ height: "18rem" }}>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>Library</SidebarGroupLabel>
+            <SidebarMenu>
+              {["Recent", "Favorites", "Archive"].map((title) => (
+                <SidebarMenuItem key={title}>
+                  <SidebarMenuButton>{title}</SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+        <div style={{ padding: "1rem" }}>
+          <SidebarTrigger />
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
+```
+
+### Menu parts
+
+Actions, badges and a second level.
+
+```tsx
+import { Folder, MoreHorizontal, Plus } from "lucide-react";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupAction,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuAction,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSkeleton,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  SidebarProvider,
+} from "@soraui/react";
+
+export default function SidebarMenuExample() {
+  return (
+    <SidebarProvider style={{ minHeight: "22rem" }}>
+      <Sidebar collapsible="none" style={{ height: "22rem" }}>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>Projects</SidebarGroupLabel>
+            <SidebarGroupAction aria-label="Add project">
+              <Plus size={16} />
+            </SidebarGroupAction>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton isActive>
+                  <Folder size={16} />
+                  <span>Website</span>
+                </SidebarMenuButton>
+                <SidebarMenuBadge>12</SidebarMenuBadge>
+                <SidebarMenuSub>
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton href="#pages" isActive>
+                      Pages
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton href="#images">
+                      Images
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                </SidebarMenuSub>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton>
+                  <Folder size={16} />
+                  <span>Menu cards</span>
+                </SidebarMenuButton>
+                <SidebarMenuAction showOnHover aria-label="More for Menu cards">
+                  <MoreHorizontal size={16} />
+                </SidebarMenuAction>
+              </SidebarMenuItem>
+              <SidebarMenuSkeleton showIcon />
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+        <div style={{ padding: "1rem" }}>Content</div>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
+```
+
+### Collapsible group
+
+```tsx
+import { ChevronDown, LifeBuoy, Send } from "lucide-react";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+} from "@soraui/react";
+
+export default function SidebarCollapsibleExample() {
+  return (
+    <SidebarProvider style={{ minHeight: "18rem" }}>
+      <Sidebar collapsible="none" style={{ height: "18rem" }}>
+        <SidebarContent>
+          <Collapsible defaultOpen>
+            <SidebarGroup>
+              <SidebarGroupLabel asChild>
+                <CollapsibleTrigger>
+                  Help{" "}
+                  <ChevronDown
+                    size={14}
+                    style={{ marginInlineStart: "auto" }}
+                  />
+                </CollapsibleTrigger>
+              </SidebarGroupLabel>
+              <CollapsibleContent>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton>
+                      <LifeBuoy size={16} />
+                      <span>Support</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton>
+                      <Send size={16} />
+                      <span>Feedback</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </CollapsibleContent>
+            </SidebarGroup>
+          </Collapsible>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+        <div style={{ padding: "1rem" }}>Content</div>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
+```
+
+### User menu
+
+```tsx
+import { ChevronsUpDown } from "lucide-react";
+import {
+  Avatar,
+  AvatarFallback,
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownTrigger,
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+} from "@soraui/react";
+
+export default function SidebarFooterExample() {
+  return (
+    <SidebarProvider style={{ minHeight: "18rem" }}>
+      <Sidebar collapsible="none" style={{ height: "18rem" }}>
+        <SidebarContent />
+        <SidebarFooter>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <Dropdown>
+                <DropdownTrigger asChild>
+                  <SidebarMenuButton size="lg">
+                    <Avatar size="sm">
+                      <AvatarFallback>RW</AvatarFallback>
+                    </Avatar>
+                    <span>Rina Wulandari</span>
+                    <ChevronsUpDown size={16} />
+                  </SidebarMenuButton>
+                </DropdownTrigger>
+                <DropdownContent placement="top-start">
+                  <DropdownItem>Account</DropdownItem>
+                  <DropdownItem>Log out</DropdownItem>
+                </DropdownContent>
+              </Dropdown>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarFooter>
+      </Sidebar>
+      <SidebarInset>
+        <div style={{ padding: "1rem" }}>Content</div>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
+```
+
+### Controlled
+
+```tsx
+import { useState } from "react";
+import {
+  Button,
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+} from "@soraui/react";
+
+export default function SidebarControlledExample() {
+  const [open, setOpen] = useState(true);
+
+  return (
+    <SidebarProvider
+      open={open}
+      onOpenChange={setOpen}
+      style={{ minHeight: "16rem" }}
+    >
+      <Sidebar style={{ height: "16rem" }}>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>Menu</SidebarGroupLabel>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton>Coffee</SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+        <div style={{ padding: "1rem" }}>
+          <Button
+            variant="outline"
+            size="sm"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? "Close" : "Open"} sidebar
+          </Button>
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import { House, ShoppingBag } from "lucide-react";
+import {
+  DirectionProvider,
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@soraui/react";
+
+export default function SidebarRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <SidebarProvider style={{ minHeight: "16rem" }}>
+        <Sidebar style={{ height: "16rem" }}>
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarGroupLabel>المتجر</SidebarGroupLabel>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton isActive>
+                    <House size={16} />
+                    <span>الرئيسية</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton>
+                    <ShoppingBag size={16} />
+                    <span>الطلبات</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+        <SidebarInset>
+          <div style={{ padding: "1rem" }}>
+            <SidebarTrigger aria-label="القائمة الجانبية" />
+          </div>
+        </SidebarInset>
+      </SidebarProvider>
+    </DirectionProvider>
+  );
+}
+```
+
+## API reference
+
+### SidebarProvider
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultOpen` | `boolean` | `true` | Whether the sidebar starts open, when `open` is not set. |
+| `open` | `boolean` | None | Whether it is open. Set it together with onOpenChange to control it yourself. |
+| `onOpenChange` | `(open: boolean) => void` | None | Called when it opens or closes. |
+
+### Sidebar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `"left" \| "right"` | `"left"` | The sides swap in right-to-left pages. |
+| `variant` | `"sidebar" \| "floating" \| "inset"` | `"sidebar"` | `floating` and `inset` leave space around the sidebar or the page. |
+| `collapsible` | `"icon" \| "none" \| "offcanvas"` | `"offcanvas"` | What closing does: slide away, shrink to icons, or nothing. |
+
+### SidebarGroupLabel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | None | Puts the behavior and styles on the child element instead of rendering an extra one. |
+
+### SidebarGroupAction
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | None | Puts the behavior and styles on the child element instead of rendering an extra one. |
+
+### SidebarMenuButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | `false` | Puts the behavior and styles on the child element instead of rendering an extra one. |
+| `isActive` | `boolean` | `false` | Marks the page that is open now. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Height and padding. |
+| `tooltip` | `ReactNode` | None | Shown beside the icon while the sidebar is shrunk to icons. |
+
+### SidebarMenuAction
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | None | Puts the behavior and styles on the child element instead of rendering an extra one. |
+| `showOnHover` | `boolean` | None | Hides the action until its item is hovered or focused. |
+
+### SidebarMenuSkeleton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `showIcon` | `boolean` | `false` | Shows a placeholder for the icon too. |
+
+### SidebarMenuSubButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | `false` | Puts the behavior and styles on the child element instead of rendering an extra one. |
+| `isActive` | `boolean` | `false` | Marks the page that is open. |

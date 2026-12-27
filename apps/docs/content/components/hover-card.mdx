@@ -28,7 +28,7 @@ import {
 
 <HoverCard>
   <HoverCardTrigger>@soraui/react</HoverCardTrigger>
-  <HoverCardContent>47 React components styled with CSS variables.</HoverCardContent>
+  <HoverCardContent>74 React components styled with CSS variables.</HoverCardContent>
 </HoverCard>
 ```
 
@@ -62,7 +62,7 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "@soraui/react";
         color: "var(--ui-muted-foreground)",
       }}
     >
-      47 React components styled with CSS variables. MIT licensed.
+      74 React components styled with CSS variables. MIT licensed.
     </p>
   </HoverCardContent>
 </HoverCard>
@@ -133,6 +133,53 @@ export default function HoverCardDelayExample() {
 }
 ```
 
+### Sides
+
+Set `placement` on the content.
+
+```tsx
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@soraui/react";
+
+export default function HoverCardSidesExample() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+      {(["left", "top", "bottom", "right"] as const).map((side) => (
+        <HoverCard key={side} openDelay={100}>
+          <HoverCardTrigger>{side}</HoverCardTrigger>
+          <HoverCardContent placement={side} style={{ padding: "0.75rem" }}>
+            Opens on the {side}.
+          </HoverCardContent>
+        </HoverCard>
+      ))}
+    </div>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import {
+  DirectionProvider,
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@soraui/react";
+
+export default function HoverCardRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <HoverCard>
+        <HoverCardTrigger>قهوة الصباح</HoverCardTrigger>
+        <HoverCardContent style={{ padding: "1rem", maxWidth: "16rem" }}>
+          تحميص فاتح مع نكهة الحمضيات.
+        </HoverCardContent>
+      </HoverCard>
+    </DirectionProvider>
+  );
+}
+```
+
 ## API reference
 
 ### HoverCard
@@ -141,3 +188,9 @@ export default function HoverCardDelayExample() {
 | --- | --- | --- | --- |
 | `openDelay` | `number` | `200` | Milliseconds before it opens. |
 | `closeDelay` | `number` | `300` | Milliseconds before it closes. |
+
+### HoverCardContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placement` | `"top" \| "top-start" \| "top-end" \| "bottom" \| "bottom-start" \| "bottom-end" \| "left" \| "left-start" \| "left-end" \| "right" \| "right-start" \| "right-end"` | `"bottom-start"` | Where the card opens, relative to its trigger. |

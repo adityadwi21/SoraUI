@@ -19,6 +19,9 @@
     "baseUrl": ".",
     "paths": {
       "@soraui/react": ["../../packages/react/src/index.ts"],
+      "@soraui/react/chart": ["../../packages/react/src/components/chart/chart.tsx"],
+      "@soraui/react/form": ["../../packages/react/src/components/form/form.tsx"],
+      "@soraui/react/data-grid": ["../../packages/react/src/components/data-grid/data-grid.tsx"],
       "@soraui/react/*": ["../../packages/react/src/*"],
       "@soraui/core": ["../../packages/core/src/index.ts"],
       "@soraui/core/*": ["../../packages/core/src/*"],
