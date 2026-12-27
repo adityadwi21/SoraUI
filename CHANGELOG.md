@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-27
+
 ### Added
 
 - `@soraui/react` exports `useScopedThemeAttributes()`, which copied overlays use to keep the theme of the package's `ThemeScope`.
