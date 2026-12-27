@@ -804,7 +804,7 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                               {playgroundContent.btnDestructive}
                             </Button>
                             <Badge variant="secondary">{playgroundContent.badgeActive}</Badge>
-                            <Badge variant="outline">v0.1.2</Badge>
+                            <Badge variant="outline">v0.1.3</Badge>
                           </div>
                         </div>
 

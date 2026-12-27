@@ -1,6 +1,6 @@
 {
   "name": "@soraui/icons",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "SoraUI icon set — lightweight SVG icons as React components",
   "repository": {
     "type": "git",

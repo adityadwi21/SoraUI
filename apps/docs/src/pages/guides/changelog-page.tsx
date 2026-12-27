@@ -86,6 +86,47 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
 
       {/* ─── TIMELINE ENTRIES ─── */}
       <div className="docs-changelog-timeline">
+        {/* RELEASE: DECEMBER 2026 - v0.1.3 */}
+        <section className="docs-changelog-entry">
+          <div className="docs-changelog-meta">
+            <time className="docs-changelog-date">December 2026</time>
+            <Badge variant="success">v0.1.3</Badge>
+          </div>
+
+          <h2
+            id="december-2026-v0-1-3"
+            className="docs-intro-h2"
+            style={{ marginTop: "0.75rem" }}
+          >
+            <span>SoraUI v0.1.3: Real Source Code from the CLI</span>
+            <a
+              href="#december-2026-v0-1-3"
+              className="docs-intro-anchor"
+              aria-hidden
+            >
+              #
+            </a>
+          </h2>
+
+          <ul>
+            <li>
+              <code>npx @soraui/cli add</code> copies the real source of
+              components, blocks and templates, with everything they are built
+              on. Use <code>--overwrite</code> to replace the empty placeholders
+              of earlier versions.
+            </li>
+            <li>
+              The CLI prints the command that installs the npm packages the
+              copied code still needs.
+            </li>
+            <li>
+              Component sources compile with the React 19 types, and collapsed
+              Accordion items are no longer reachable with the keyboard in React
+              19.
+            </li>
+          </ul>
+        </section>
+
         {/* RELEASE: DECEMBER 2026 - v0.1.2 */}
         <section className="docs-changelog-entry">
           <div className="docs-changelog-meta">
