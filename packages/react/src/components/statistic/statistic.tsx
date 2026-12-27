@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { TrendingUp, TrendingDown } from "lucide-react";
+import { TrendingUp, TrendingDown } from "../../utils/icons";
 import type { StatisticProps } from "./statistic.types";
 
 function cx(...c: (string | undefined | false | null)[]): string {

@@ -109,13 +109,13 @@ export const ManualPage: React.FC<ManualPageProps> = ({ onNavigate }) => {
           <pre className="docs-tabbed-codeblock-pre">
             <code>
               {tab1 === "pnpm" &&
-                "pnpm add @soraui/react @soraui/core @soraui/hooks lucide-react clsx"}
+                "pnpm add @soraui/react @soraui/core @soraui/hooks clsx"}
               {tab1 === "npm" &&
-                "npm install @soraui/react @soraui/core @soraui/hooks lucide-react clsx"}
+                "npm install @soraui/react @soraui/core @soraui/hooks clsx"}
               {tab1 === "yarn" &&
-                "yarn add @soraui/react @soraui/core @soraui/hooks lucide-react clsx"}
+                "yarn add @soraui/react @soraui/core @soraui/hooks clsx"}
               {tab1 === "bun" &&
-                "bun add @soraui/react @soraui/core @soraui/hooks lucide-react clsx"}
+                "bun add @soraui/react @soraui/core @soraui/hooks clsx"}
             </code>
           </pre>
         </div>

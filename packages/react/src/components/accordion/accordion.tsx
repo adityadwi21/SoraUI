@@ -7,7 +7,7 @@ import {
   forwardRef,
   version,
 } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "../../utils/icons";
 import { chain } from "../../utils/events";
 import type {
   AccordionProps,

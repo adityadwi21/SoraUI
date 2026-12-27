@@ -1,5 +1,5 @@
 import { useState, useMemo, type ChangeEvent, type KeyboardEvent } from "react";
-import { ArrowUp, ArrowDown, ArrowUpDown } from "lucide-react";
+import { ArrowUp, ArrowDown, ArrowUpDown } from "../../utils/icons";
 import type { DataTableProps, DataTableColumn } from "./data-table.types";
 
 type SortDirection = "asc" | "desc" | null;

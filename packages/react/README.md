@@ -11,17 +11,19 @@
 
 ```bash
 # Using npm
-npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+npm install @soraui/react @soraui/core @soraui/hooks
 
 # Using pnpm
-pnpm add @soraui/react @soraui/core @soraui/hooks lucide-react
+pnpm add @soraui/react @soraui/core @soraui/hooks
 
 # Using yarn
-yarn add @soraui/react @soraui/core @soraui/hooks lucide-react
+yarn add @soraui/react @soraui/core @soraui/hooks
 
 # Using bun
-bun add @soraui/react @soraui/core @soraui/hooks lucide-react
+bun add @soraui/react @soraui/core @soraui/hooks
 ```
+
+The icons inside the components are built in, so no icon package is needed. The examples use [`lucide-react`](https://lucide.dev) for their own icons; install it if you want the same ones, or pass icons from any other set.
 
 ---
 

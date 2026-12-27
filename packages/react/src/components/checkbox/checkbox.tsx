@@ -5,7 +5,7 @@ import {
   useEffect,
   type ChangeEvent,
 } from "react";
-import { Check, Minus } from "lucide-react";
+import { Check, Minus } from "../../utils/icons";
 import type { CheckboxProps } from "./checkbox.types";
 
 function cx(...c: (string | undefined | false | null)[]): string {

@@ -14,7 +14,7 @@ Before contributing, please understand our core principles:
 - **CSS over JS** : if it can be CSS, it should be CSS
 - **Accessibility is not optional** : every component must pass a11y checks
 - **No unnecessary abstractions** : keep component APIs simple
-- **Universal Lucide Iconography** : always use `lucide-react` for component and block icons
+- **Built-in Lucide icons** : components and blocks use Lucide icons from `packages/react/src/utils/icons.tsx`, never `lucide-react` itself, which would add 37 MB to every install
 
 ---
 
@@ -54,7 +54,7 @@ packages/react/src/components/{name}/
 3. Must pass: TypeScript check, Vitest, a11y tests
 4. Must be within performance budget (see ARCHITECTURE.md)
 5. Must support keyboard navigation, ARIA, and focus management
-6. Icons must strictly be imported from `lucide-react`
+6. Icons come from `packages/react/src/utils/icons.tsx`. To add one, copy its shapes from [lucide.dev](https://lucide.dev) under its Lucide name; `tests/icons.test.tsx` compares it with the original
 
 ---
 
@@ -111,7 +111,7 @@ Before submitting a PR:
 - [ ] No hardcoded colors : all via CSS variables
 - [ ] Keyboard navigation works
 - [ ] ARIA attributes correct
-- [ ] Icons use `lucide-react`
+- [ ] Icons come from `utils/icons.tsx`
 - [ ] Added entry to registry metadata
 - [ ] Added a changeset (`pnpm changeset`)
 

@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { Check } from "lucide-react";
+import { Check } from "../../utils/icons";
 import type { StepperProps, StepperItemProps } from "./stepper.types";
 
 function cx(...c: (string | undefined | false | null)[]): string {

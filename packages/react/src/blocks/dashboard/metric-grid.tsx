@@ -1,4 +1,4 @@
-import { TrendingUp, TrendingDown } from "lucide-react";
+import { TrendingUp, TrendingDown } from "../../utils/icons";
 import { Card, CardContent } from "../../components/card/card";
 import { responsiveColumns } from "../../utils/grid";
 import type { MetricItem } from "../types";

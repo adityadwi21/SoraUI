@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from "react";
-import { Check } from "lucide-react";
+import { Check } from "../../utils/icons";
 import { Input } from "../../components/input/input";
 import { Button } from "../../components/button/button";
 import { Separator } from "../../components/separator/separator";
