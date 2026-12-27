@@ -157,7 +157,7 @@ export function MenuSub({ children }: MenuSubProps) {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const focusFirst = useRef(false);
   const contentId = useId();
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 

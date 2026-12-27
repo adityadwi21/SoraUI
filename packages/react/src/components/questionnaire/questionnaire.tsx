@@ -6,7 +6,6 @@ import {
   useId,
   useRef,
   useState,
-  type FormEvent,
   type KeyboardEvent,
 } from "react";
 import { chain } from "../../utils/events";
@@ -136,7 +135,7 @@ export const Questionnaire = forwardRef<HTMLFormElement, QuestionnaireProps>(
         : undefined;
     };
 
-    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    const handleSubmit: NonNullable<QuestionnaireProps["onSubmit"]> = (e) => {
       const isLast = index === items.length - 1;
       const toCheck = isLast ? items : [items[index]!];
       const invalid = toCheck.find((question) => findError(question));

@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown } from "../../utils/icons";
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
+  ChevronDown,
+} from "../../utils/icons";
 import {
   createColumnHelper,
   useTable,
