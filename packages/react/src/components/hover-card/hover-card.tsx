@@ -7,6 +7,7 @@ import {
   forwardRef,
 } from "react";
 import { usePositioning, Portal } from "@soraui/hooks";
+import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import type {
   HoverCardProps,
   HoverCardTriggerProps,
@@ -102,6 +103,7 @@ export const HoverCardContent = forwardRef<
     const ctx = useContext(HoverCardContext);
     if (!ctx) throw new Error("HoverCardContent must be inside HoverCard");
 
+    const themeAttributes = useScopedThemeAttributes();
     const contentRef = useRef<HTMLDivElement | null>(null);
 
     const { style } = usePositioning(ctx.triggerRef, contentRef, {
@@ -115,6 +117,7 @@ export const HoverCardContent = forwardRef<
     return (
       <Portal>
         <div
+          {...themeAttributes}
           ref={(el) => {
             contentRef.current = el;
             if (typeof ref === "function") ref(el);

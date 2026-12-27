@@ -12,6 +12,7 @@ import {
   useClickOutside,
   useEscapeKey,
 } from "@soraui/hooks";
+import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import type {
   MenubarProps,
   MenubarMenuProps,
@@ -93,6 +94,7 @@ export const MenubarContent = forwardRef<HTMLDivElement, MenubarContentProps>(
     const ctx = useContext(MenuContext);
     if (!ctx) throw new Error("MenubarContent must be inside MenubarMenu");
 
+    const themeAttributes = useScopedThemeAttributes();
     const contentRef = useRef<HTMLDivElement | null>(null);
 
     const { style } = usePositioning(ctx.triggerRef, contentRef, {
@@ -113,6 +115,7 @@ export const MenubarContent = forwardRef<HTMLDivElement, MenubarContentProps>(
     return (
       <Portal>
         <div
+          {...themeAttributes}
           ref={(el) => {
             contentRef.current = el;
             if (typeof ref === "function") ref(el);

@@ -83,7 +83,9 @@ export function PricingTable({
         <div
           style={{
             display: "inline-flex",
+            flexWrap: "wrap",
             alignItems: "center",
+            justifyContent: "center",
             gap: "0.75rem",
           }}
         >
@@ -120,7 +122,7 @@ export function PricingTable({
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
           gap: "1.5rem",
           alignItems: "stretch",
         }}
@@ -136,6 +138,8 @@ export function PricingTable({
                 display: "flex",
                 flexDirection: "column",
                 position: "relative",
+                // The "Most Popular" badge sits on the top border
+                overflow: "visible",
                 border: isPopular
                   ? "2px solid var(--ui-primary, #0ea5e9)"
                   : "1px solid var(--ui-border, #e4e4e7)",

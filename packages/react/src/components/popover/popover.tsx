@@ -15,6 +15,7 @@ import {
   useClickOutside,
   useFocusTrap,
 } from "@soraui/hooks";
+import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import { cloneAsChild } from "../../utils/as-child";
 import type {
   PopoverProps,
@@ -128,6 +129,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
     ref,
   ) => {
     const { open, setOpen, triggerRef, contentId } = usePopoverContext();
+    const themeAttributes = useScopedThemeAttributes();
     const contentRef = useRef<HTMLDivElement | null>(null);
 
     const { style, actualPlacement } = usePositioning(triggerRef, contentRef, {
@@ -153,6 +155,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
     return (
       <Portal>
         <div
+          {...themeAttributes}
           ref={mergedRef}
           id={contentId}
           role="dialog"

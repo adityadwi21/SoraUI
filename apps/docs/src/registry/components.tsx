@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { ComponentDoc } from "./types";
 
 // SoraUI Primitives
@@ -48,7 +49,8 @@ import {
   SelectGroup,
   SelectLabel,
   SelectSeparator,
-  Toast,
+  ToastProvider,
+  useToast,
   Calendar,
   DatePicker,
   Combobox,
@@ -84,6 +86,7 @@ import {
   Stepper,
   StepperItem,
   CommandPalette,
+  CommandItem,
   AlertDialog,
   AlertDialogTrigger,
   AlertDialogContent,
@@ -144,6 +147,43 @@ import {
   Bluetooth,
   Trash2,
 } from "lucide-react";
+
+function ToastDemo() {
+  const { toast } = useToast();
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        toast({
+          title: "Deployment Successful",
+          description: "Your project has been deployed to production.",
+        })
+      }
+    >
+      Show Toast
+    </Button>
+  );
+}
+
+function CommandPaletteDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        Open Command Palette
+      </Button>
+      <CommandPalette open={open} onOpenChange={setOpen}>
+        <CommandItem onSelect={() => setOpen(false)}>
+          Search Documentation
+        </CommandItem>
+        <CommandItem onSelect={() => setOpen(false)}>
+          Create New Project
+        </CommandItem>
+        <CommandItem onSelect={() => setOpen(false)}>Open Settings</CommandItem>
+      </CommandPalette>
+    </>
+  );
+}
 
 export const COMPONENT_DOCS: ComponentDoc[] = [
   {
@@ -1886,11 +1926,31 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
       {
         id: "basic",
         title: "Toast Notification",
-        code: `<Toast id="toast-1" title="Deployment Successful">Your project has been deployed to production.</Toast>`,
+        code: `function ToastDemo() {
+  const { toast } = useToast();
+
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        toast({
+          title: "Deployment Successful",
+          description: "Your project has been deployed to production.",
+        })
+      }
+    >
+      Show Toast
+    </Button>
+  );
+}
+
+<ToastProvider>
+  <ToastDemo />
+</ToastProvider>`,
         render: () => (
-          <Toast id="toast-1" title="Deployment Successful">
-            Your project has been deployed to production.
-          </Toast>
+          <ToastProvider>
+            <ToastDemo />
+          </ToastProvider>
         ),
       },
     ],
@@ -2502,10 +2562,17 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
       {
         id: "basic",
         title: "Command Palette",
-        code: `<CommandPalette placeholder="Type a command or search..." />`,
-        render: () => (
-          <CommandPalette placeholder="Type a command or search..." />
-        ),
+        code: `const [open, setOpen] = useState(false);
+
+<Button variant="outline" onClick={() => setOpen(true)}>
+  Open Command Palette
+</Button>
+<CommandPalette open={open} onOpenChange={setOpen}>
+  <CommandItem onSelect={() => setOpen(false)}>Search Documentation</CommandItem>
+  <CommandItem onSelect={() => setOpen(false)}>Create New Project</CommandItem>
+  <CommandItem onSelect={() => setOpen(false)}>Open Settings</CommandItem>
+</CommandPalette>`,
+        render: () => <CommandPaletteDemo />,
       },
     ],
   },

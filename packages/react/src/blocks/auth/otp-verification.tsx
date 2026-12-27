@@ -113,8 +113,7 @@ export function OTPVerification({
           style={{
             background: "none",
             border: "none",
-            padding: 0,
-            marginLeft: "0.25rem",
+            padding: "0.25rem",
             color: "var(--ui-primary, #0ea5e9)",
             fontWeight: 500,
             cursor: "pointer",

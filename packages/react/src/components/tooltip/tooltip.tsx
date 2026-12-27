@@ -10,6 +10,7 @@ import {
   isValidElement,
 } from "react";
 import { usePositioning, Portal, useEscapeKey } from "@soraui/hooks";
+import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import { cloneAsChild } from "../../utils/as-child";
 import type {
   TooltipProps,
@@ -147,6 +148,7 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
     ref,
   ) => {
     const { open, setOpen, triggerRef, contentId } = useTooltipContext();
+    const themeAttributes = useScopedThemeAttributes();
     const contentRef = useRef<HTMLDivElement | null>(null);
 
     const { style, actualPlacement } = usePositioning(triggerRef, contentRef, {
@@ -169,6 +171,7 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
     return (
       <Portal>
         <div
+          {...themeAttributes}
           ref={mergedRef}
           id={contentId}
           role="tooltip"
