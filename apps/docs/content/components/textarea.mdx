@@ -1,18 +1,45 @@
+---
+title: "Textarea"
+description: "Multi-line text input with custom resize and error states."
+---
+
 # Textarea
 
-Multi-line text input with custom resize control and error state.
+Multi-line text input with custom resize and error states.
 
-## Import
-```tsx
-import { Textarea } from '@soraui/react';
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add textarea
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
+
 ```tsx
-<Textarea placeholder="Enter your feedback..." rows={4} />
-<Textarea error="Feedback is required" />
+import { Textarea } from "@soraui/react";
+
+<Textarea aria-label="Feedback" placeholder="What went wrong?" />
 ```
 
-## Props
-- `error`: `string | boolean`
-- `resize`: `'none' | 'vertical' | 'horizontal' | 'both'`
+## Examples
+
+### Textarea Preview
+
+```tsx
+import { Textarea } from "@soraui/react";
+
+<Textarea aria-label="Feedback" placeholder="What went wrong?" style={{ maxWidth: '400px' }} />
+```
+
+## API reference
+
+### Textarea
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `error` | `boolean` | None | Shows the error style and sets aria-invalid. |
+| `resize` | `"none" \| "vertical" \| "horizontal" \| "both"` | `"vertical"` | Directions the person can resize the field in. |

@@ -32,8 +32,8 @@ export const ManualPage: React.FC<ManualPageProps> = ({ onNavigate }) => {
               type="button"
               className="docs-intro-copy-btn"
               onClick={handleCopyPage}
-              title="Copy Page as Markdown"
-              aria-label="Copy Page as Markdown"
+              title="Copy page as Markdown"
+              aria-label="Copy page as Markdown"
             >
               {copied ? (
                 <>
@@ -43,7 +43,7 @@ export const ManualPage: React.FC<ManualPageProps> = ({ onNavigate }) => {
               ) : (
                 <>
                   <Copy size={14} />
-                  <span>Copy Page</span>
+                  <span>Copy page</span>
                 </>
               )}
             </button>
@@ -155,36 +155,18 @@ export const ManualPage: React.FC<ManualPageProps> = ({ onNavigate }) => {
           </a>
         </h2>
         <p>
-          Import the base tokens or define the 20-token contract in your global
-          stylesheet:
+          Import the component styles and one theme in your global stylesheet:
         </p>
         <CodeBlock
           language="css"
           title="src/index.css"
-          code={`@import '@soraui/core/dist/index.css';
+          code={`@import '@soraui/react/styles';
+@import '@soraui/core/theme/presets/sky.css';
 
-:root {
-  --ui-bg: #ffffff;
-  --ui-fg: #09090b;
-  --ui-card: #ffffff;
-  --ui-card-foreground: #09090b;
-  --ui-primary: #0284c7;
-  --ui-primary-foreground: #ffffff;
-  --ui-muted: #f4f4f5;
-  --ui-muted-foreground: #71717a;
-  --ui-border: #e4e4e7;
-  --ui-radius: 0.5rem;
-}
-
-.dark {
-  --ui-bg: #09090b;
-  --ui-fg: #fafafa;
-  --ui-card: #09090b;
-  --ui-card-foreground: #fafafa;
-  --ui-primary: #38bdf8;
-  --ui-muted: #27272a;
-  --ui-muted-foreground: #a1a1aa;
-  --ui-border: #27272a;
+/* Optional: override what you want to change. */
+:root[data-theme='sky'][data-mode='light'] {
+  --ui-primary: #0f766e;
+  --ui-radius: 0.25rem;
 }`}
         />
       </section>
@@ -203,16 +185,15 @@ export const ManualPage: React.FC<ManualPageProps> = ({ onNavigate }) => {
         <CodeBlock
           language="tsx"
           title="src/App.tsx"
-          code={`import React from 'react';
-import { ThemeProvider, Button } from '@soraui/react';
+          code={`import { ThemeProvider, Button } from '@soraui/react';
 import './index.css';
 
 export default function App() {
   return (
-    <ThemeProvider defaultTheme="system" storageKey="app-theme">
+    <ThemeProvider defaultTheme="sky" defaultMode="system">
       <div className="p-8">
         <h1 className="text-2xl font-bold mb-4">Pure React with SoraUI</h1>
-        <Button variant="primary">Click Me</Button>
+        <Button variant="primary">Save changes</Button>
       </div>
     </ThemeProvider>
   );

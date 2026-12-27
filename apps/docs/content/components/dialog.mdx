@@ -1,16 +1,20 @@
 ---
-title: Dialog
-description: A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
+title: "Dialog"
+description: "Modal dialog with focus trap, backdrop blur, scroll locking, and Escape dismiss."
 ---
 
 # Dialog
 
-Modal overlay dialog with focus management and backdrop scroll lock.
+Modal dialog with focus trap, backdrop blur, scroll locking, and Escape dismiss.
 
 ## Installation
 
 ```bash
+# Copy the source into your project
 npx @soraui/cli add dialog
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
@@ -24,31 +28,98 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-  DialogClose,
   Button,
-} from '@soraui/react';
+} from "@soraui/react";
 
-export default function Example() {
-  return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button>Open Dialog</Button>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Are you absolutely sure?</DialogTitle>
-          <DialogDescription>
-            This action cannot be undone. This will permanently delete your account.
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
-          </DialogClose>
-          <Button variant="destructive">Confirm</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
+<Dialog>
+  <DialogTrigger asChild>
+    <Button variant="outline">Edit profile</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Edit profile</DialogTitle>
+      <DialogDescription>Your name appears on every invoice.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>
+      <Button type="submit">Save changes</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
 ```
+
+## Composition
+
+```text
+Dialog
+├── DialogTrigger
+└── DialogContent
+    ├── DialogHeader
+    │   ├── DialogTitle
+    │   └── DialogDescription
+    └── DialogFooter
+```
+
+## Examples
+
+### Modal Dialog
+
+```tsx
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Input,
+  Label,
+} from "@soraui/react";
+
+<Dialog>
+  <DialogTrigger asChild>
+    <Button variant="primary">Edit Profile</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Edit Profile</DialogTitle>
+      <DialogDescription>Make changes to your profile info here.</DialogDescription>
+    </DialogHeader>
+    <div style={{ display: 'grid', gap: '0.75rem', padding: '1rem 0' }}>
+      <Label htmlFor="dlg-name">Full Name</Label>
+      <Input id="dlg-name" defaultValue="Ada Lovelace" />
+    </div>
+    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
+      <Button variant="primary">Save changes</Button>
+    </div>
+  </DialogContent>
+</Dialog>
+```
+
+## API reference
+
+### Dialog
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Whether it is open. Set it together with onOpenChange to control it yourself. |
+| `defaultOpen` | `boolean` | `false` | Whether it starts open. |
+| `onOpenChange` | `(open: boolean) => void` | None | Called when it opens or closes. |
+
+### DialogTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | None | Puts the behavior and styles on the child element instead of rendering an extra one. |
+
+### DialogContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `closeOnOverlayClick` | `boolean` | `true` | If true, clicking on overlay backdrop will close dialog |
+
+### DialogClose
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | None | Puts the behavior and styles on the child element instead of rendering an extra one. |

@@ -1,6 +1,52 @@
 ---
-title: Input OTP
-description: One-time password verification input.
+title: "Input OTP"
+description: "One-time password PIN input with auto-advance and clipboard paste support."
 ---
+
 # Input OTP
-Digit PIN input with automatic focus advance.
+
+One-time password PIN input with auto-advance and clipboard paste support.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add input-otp
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { useState } from "react";
+import { InputOTP } from "@soraui/react";
+
+const [code, setCode] = useState("");
+
+<InputOTP length={6} value={code} onValueChange={setCode} />
+```
+
+## Examples
+
+### Input OTP Slots
+
+```tsx
+import { InputOTP } from "@soraui/react";
+
+<InputOTP length={6} />
+```
+
+## API reference
+
+### InputOTP
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `length` | `number` | `6` | Number of characters in the code. |
+| `value` | `string` | None | The current value. Set it together with onValueChange to control it yourself. |
+| `defaultValue` | `string` | `""` | The value it starts with. |
+| `onValueChange` | `(code: string) => void` | None | Called with the new value when it changes. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the element. |
+| `autoFocus` | `boolean` | `false` | Focuses the first box when it appears. |

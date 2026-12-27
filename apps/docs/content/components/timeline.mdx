@@ -1,6 +1,74 @@
 ---
-title: Timeline
-description: Event history timeline.
+title: "Timeline"
+description: "A vertical chronological list of events and status milestones."
 ---
+
 # Timeline
-Vertical event activity timeline.
+
+A vertical chronological list of events and status milestones.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add timeline
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { Timeline, TimelineItem } from "@soraui/react";
+
+<Timeline>
+  <TimelineItem active>Out for delivery</TimelineItem>
+  <TimelineItem>Arrived at Bandung hub</TimelineItem>
+  <TimelineItem>Order packed</TimelineItem>
+</Timeline>
+```
+
+## Composition
+
+```text
+Timeline
+└── TimelineItem
+```
+
+## Examples
+
+### Milestone Timeline
+
+```tsx
+import { Timeline, TimelineItem } from "@soraui/react";
+
+<Timeline>
+  <TimelineItem active>
+    <div style={{ fontWeight: 500, fontSize: "0.875rem" }}>Out for delivery</div>
+    <div style={{ fontSize: "0.8125rem", color: "var(--ui-muted-foreground)" }}>
+      Today, 09.15
+    </div>
+  </TimelineItem>
+  <TimelineItem>
+    <div style={{ fontWeight: 500, fontSize: "0.875rem" }}>Arrived at Bandung hub</div>
+    <div style={{ fontSize: "0.8125rem", color: "var(--ui-muted-foreground)" }}>
+      Yesterday, 21.40
+    </div>
+  </TimelineItem>
+  <TimelineItem>
+    <div style={{ fontWeight: 500, fontSize: "0.875rem" }}>Order packed</div>
+    <div style={{ fontSize: "0.8125rem", color: "var(--ui-muted-foreground)" }}>
+      Yesterday, 14.05
+    </div>
+  </TimelineItem>
+</Timeline>
+```
+
+## API reference
+
+### TimelineItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `active` | `boolean` | `false` | Highlights this item as the current one. |

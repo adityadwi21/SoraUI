@@ -1,32 +1,56 @@
 ---
-title: DatePicker
-description: A date picker component with an input trigger and popup calendar.
+title: "Date Picker"
+description: "Date picker input field with floating monthly calendar popover."
 ---
 
-# DatePicker
+# Date Picker
 
-Accessible date picker combining an interactive trigger with a calendar popup.
+Date picker input field with floating monthly calendar popover.
 
 ## Installation
 
 ```bash
+# Copy the source into your project
 npx @soraui/cli add date-picker
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
 
 ```tsx
-import { DatePicker } from '@soraui/react';
-import { useState } from 'react';
+import { useState } from "react";
+import { DatePicker } from "@soraui/react";
 
-export default function Example() {
-  const [date, setDate] = useState<Date | null>(new Date());
+const [date, setDate] = useState<Date | null>(null);
 
-  return (
-    <DatePicker
-      value={date}
-      onValueChange={(d) => setDate(d)}
-    />
-  );
-}
+<DatePicker value={date} onValueChange={setDate} placeholder="Pick a date" />
 ```
+
+## Examples
+
+### DatePicker Input
+
+```tsx
+import { DatePicker } from "@soraui/react";
+
+<DatePicker style={{ maxWidth: '280px' }} />
+```
+
+## API reference
+
+### DatePicker
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `Date \| null` | None | The selected date (controlled) |
+| `defaultValue` | `Date \| null` | `null` | The default selected date (uncontrolled) |
+| `onValueChange` | `(date: Date \| null) => void` | None | Callback fired when selected date changes |
+| `placeholder` | `string` | `"Select date..."` | Placeholder text |
+| `minDate` | `Date` | None | Minimum selectable date |
+| `maxDate` | `Date` | None | Maximum selectable date |
+| `formatDate` | `(date: Date \| null) => string` | None | Custom date formatter |
+| `parseDate` | `(str: string) => Date \| null` | None | Custom date parser |
+| `clearable` | `boolean` | `true` | Whether to show a clear button when a date is selected |
+| `disabled` | `boolean` | `false` | Disabled state |

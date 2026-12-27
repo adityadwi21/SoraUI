@@ -47,7 +47,7 @@ export function CssExporter({ tokens }: CssExporterProps) {
         <h3>Export Pure CSS Variables</h3>
         <div className="css-exporter__actions">
           <button type="button" onClick={handleCopy} className="export-btn">
-            {copied ? "✓ Copied to Clipboard!" : "📋 Copy CSS"}
+            {copied ? "Copied to Clipboard!" : "Copy CSS"}
           </button>
           <button
             type="button"

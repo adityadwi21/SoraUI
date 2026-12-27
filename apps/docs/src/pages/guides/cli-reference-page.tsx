@@ -42,18 +42,18 @@ export const CLIReferencePage: React.FC<CLIReferencePageProps> = ({
               type="button"
               className="docs-intro-copy-btn"
               onClick={handleCopyPage}
-              title="Copy Page Markdown"
-              aria-label="Copy Page Markdown"
+              title="Copy page Markdown"
+              aria-label="Copy page Markdown"
             >
               {copied ? (
                 <>
-                  <Check size={13} style={{ color: "#22c55e" }} />
+                  <Check size={13} />
                   <span>Copied</span>
                 </>
               ) : (
                 <>
                   <Copy size={13} />
-                  <span>Copy Page</span>
+                  <span>Copy page</span>
                 </>
               )}
             </button>

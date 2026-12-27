@@ -1,6 +1,52 @@
 ---
-title: Switch
-description: Toggle switch control.
+title: "Switch"
+description: "A control that allows the user to toggle between on and off states."
 ---
+
 # Switch
-Interactive on/off toggle pill.
+
+A control that allows the user to toggle between on and off states.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add switch
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { Switch, Label } from "@soraui/react";
+
+<div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+  <Switch id="airplane-mode" />
+  <Label htmlFor="airplane-mode">Airplane Mode</Label>
+</div>
+```
+
+## Examples
+
+### Switch Toggle
+
+```tsx
+import { Label, Switch } from "@soraui/react";
+
+<div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+  <Switch id="demo-sw" defaultChecked />
+  <Label htmlFor="demo-sw">Enable Email Notifications</Label>
+</div>
+```
+
+## API reference
+
+### Switch
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | None | Whether it is on. Set it together with onCheckedChange to control it yourself. |
+| `defaultChecked` | `boolean` | `false` | The state it starts in. |
+| `onCheckedChange` | `(checked: boolean) => void` | None | Called with the new state. |

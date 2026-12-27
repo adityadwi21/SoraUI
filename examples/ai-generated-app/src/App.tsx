@@ -133,7 +133,7 @@ export default function App() {
                     borderRadius: "6px",
                   }}
                 >
-                  ✅ Authenticated successfully as {email}
+                  Authenticated successfully as {email}
                 </div>
               )}
             </CardContent>

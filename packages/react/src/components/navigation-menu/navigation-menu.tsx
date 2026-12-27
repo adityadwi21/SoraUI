@@ -5,6 +5,7 @@ import {
   useClickOutside,
   useEscapeKey,
 } from "@soraui/hooks";
+import { ChevronDown } from "lucide-react";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import type {
   NavigationMenuProps,
@@ -89,7 +90,7 @@ export const NavigationMenuTrigger = forwardRef<
     >
       <span>{children}</span>
       <span className="sora-nav-menu__icon" aria-hidden="true">
-        ▾
+        <ChevronDown size={14} />
       </span>
     </button>
   );

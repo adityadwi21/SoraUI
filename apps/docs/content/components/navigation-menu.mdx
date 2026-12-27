@@ -1,6 +1,80 @@
 ---
-title: Navigation Menu
-description: Top navigation with interactive dropdown panels.
+title: "Navigation Menu"
+description: "A collection of links for navigating websites with dropdown content panels."
 ---
+
 # Navigation Menu
-Top navigation bar with dropdown menus.
+
+A collection of links for navigating websites with dropdown content panels.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add navigation-menu
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuList,
+  NavigationMenuItem,
+  NavigationMenuTrigger,
+  NavigationMenuContent,
+} from "@soraui/react";
+
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <ul style={{ display: 'grid', gap: '0.5rem', padding: '1rem', width: 300 }}>
+          <li>Introduction</li>
+          <li>Installation</li>
+          <li>Typography</li>
+        </ul>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+## Composition
+
+```text
+NavigationMenu
+└── NavigationMenuList
+    └── NavigationMenuItem
+        ├── NavigationMenuTrigger
+        └── NavigationMenuContent
+```
+
+## Examples
+
+### Navigation Menu Bar
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@soraui/react";
+
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+      <NavigationMenuContent style={{ padding: '1rem', width: '220px' }}>
+        <p style={{ margin: 0, fontSize: '0.875rem' }}>Explore components & blocks</p>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```

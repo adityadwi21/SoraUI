@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { ComponentDoc } from "./types";
+import PROPS from "./props.json";
 
 // SoraUI Primitives
 import {
@@ -64,7 +65,9 @@ import {
   InputOTP,
   NumberInput,
   Breadcrumb,
+  BreadcrumbList,
   BreadcrumbItem,
+  BreadcrumbPage,
   BreadcrumbLink,
   BreadcrumbSeparator,
   NavigationMenu,
@@ -146,6 +149,7 @@ import {
   Plus,
   Bluetooth,
   Trash2,
+  ChevronDown,
 } from "lucide-react";
 
 function ToastDemo() {
@@ -155,12 +159,12 @@ function ToastDemo() {
       variant="outline"
       onClick={() =>
         toast({
-          title: "Deployment Successful",
-          description: "Your project has been deployed to production.",
+          title: "Changes saved",
+          description: "Your profile is up to date.",
         })
       }
     >
-      Show Toast
+      Save changes
     </Button>
   );
 }
@@ -170,16 +174,16 @@ function CommandPaletteDemo() {
   return (
     <>
       <Button variant="outline" onClick={() => setOpen(true)}>
-        Open Command Palette
+        Open command palette
       </Button>
       <CommandPalette open={open} onOpenChange={setOpen}>
         <CommandItem onSelect={() => setOpen(false)}>
-          Search Documentation
+          Search documentation
         </CommandItem>
         <CommandItem onSelect={() => setOpen(false)}>
-          Create New Project
+          Create project
         </CommandItem>
-        <CommandItem onSelect={() => setOpen(false)}>Open Settings</CommandItem>
+        <CommandItem onSelect={() => setOpen(false)}>Open settings</CommandItem>
       </CommandPalette>
     </>
   );
@@ -196,32 +200,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["button", "action", "cta", "click", "submit"],
     status: "stable",
-    props: [
-      {
-        name: "variant",
-        type: "'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'link'",
-        default: "'primary'",
-        description: "Visual style variant",
-      },
-      {
-        name: "size",
-        type: "'sm' | 'md' | 'lg' | 'icon'",
-        default: "'md'",
-        description: "Button size",
-      },
-      {
-        name: "loading",
-        type: "boolean",
-        default: "false",
-        description: "Displays an animated spinner and disables clicks",
-      },
-      {
-        name: "disabled",
-        type: "boolean",
-        default: "false",
-        description: "Disables button interactions",
-      },
-    ],
+    props: PROPS["button"],
     accessibility: {
       role: "button",
       keyboard: [
@@ -297,26 +276,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["input", "text", "form", "field", "textbox"],
     status: "stable",
-    props: [
-      {
-        name: "size",
-        type: "'sm' | 'md' | 'lg'",
-        default: "'md'",
-        description: "Input height size",
-      },
-      {
-        name: "error",
-        type: "boolean",
-        default: "false",
-        description: "Sets destructive red border and aria-invalid",
-      },
-      {
-        name: "disabled",
-        type: "boolean",
-        default: "false",
-        description: "Disables user input",
-      },
-    ],
+    props: PROPS["input"],
     themingTokens: [
       "--ui-input",
       "--ui-ring",
@@ -328,15 +288,23 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         id: "basic",
         title: "Input States",
         code: `<div style={{ display: 'grid', gap: '0.75rem', maxWidth: '320px' }}>
-  <Input placeholder="Default input..." />
-  <Input error placeholder="Error state..." />
-  <Input disabled placeholder="Disabled input..." />
+  <Input placeholder="name@example.com" aria-label="Email" />
+  <Input error defaultValue="name@example" aria-label="Email with an error" />
+  <Input disabled defaultValue="name@example.com" aria-label="Email, disabled" />
 </div>`,
         render: () => (
           <div style={{ display: "grid", gap: "0.75rem", maxWidth: "320px" }}>
-            <Input placeholder="Default input..." />
-            <Input error placeholder="Error state..." />
-            <Input disabled placeholder="Disabled input..." />
+            <Input placeholder="name@example.com" aria-label="Email" />
+            <Input
+              error
+              defaultValue="name@example"
+              aria-label="Email with an error"
+            />
+            <Input
+              disabled
+              defaultValue="name@example.com"
+              aria-label="Email, disabled"
+            />
           </div>
         ),
       },
@@ -352,36 +320,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["label", "form", "text", "caption", "field"],
     status: "stable",
-    props: [
-      {
-        name: "htmlFor",
-        type: "string",
-        description: "ID of target form input control",
-      },
-      {
-        name: "required",
-        type: "boolean",
-        default: "false",
-        description: "Displays red asterisk indicator",
-      },
-      {
-        name: "disabled",
-        type: "boolean",
-        default: "false",
-        description: "Dims label opacity when control is disabled",
-      },
-      {
-        name: "className",
-        type: "string",
-        description: "Additional CSS class names",
-      },
-      {
-        name: "children",
-        type: "React.ReactNode",
-        required: true,
-        description: "Label text or nested elements",
-      },
-    ],
+    props: PROPS["label"],
     accessibility: {
       role: "label",
       aria: [
@@ -413,7 +352,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         id: "with-input",
         title: "Label in Field",
         description:
-          "Pairing Label with an Input field using htmlFor for seamless click-to-focus.",
+          "Pairing Label with an Input field using htmlFor, so clicking the label focuses the field.",
         code: `<div style={{ display: 'grid', gap: '0.375rem', maxWidth: '340px' }}>
   <Label htmlFor="work-email" required>Work Email</Label>
   <Input id="work-email" type="email" placeholder="name@company.com" />
@@ -471,15 +410,15 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         code: `<div style={{ display: 'grid', gap: '1rem', maxWidth: '340px' }}>
   <div style={{ display: 'grid', gap: '0.375rem' }}>
     <Label htmlFor="field-opt">Full Name (Optional)</Label>
-    <Input id="field-opt" placeholder="John Doe" />
+    <Input id="field-opt" placeholder="Rina Sari" />
   </div>
   <div style={{ display: 'grid', gap: '0.375rem' }}>
     <Label htmlFor="field-req" required>Email Address</Label>
-    <Input id="field-req" placeholder="john@example.com" />
+    <Input id="field-req" placeholder="rina@example.com" />
   </div>
   <div style={{ display: 'grid', gap: '0.375rem' }}>
     <Label htmlFor="field-dis" disabled>Organization (Read Only)</Label>
-    <Input id="field-dis" disabled value="Acme Corporation" />
+    <Input id="field-dis" disabled defaultValue="Studio Awan" />
   </div>
 </div>`,
         render: () => (
@@ -493,19 +432,19 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
           >
             <div style={{ display: "grid", gap: "0.375rem" }}>
               <Label htmlFor="field-opt">Full Name (Optional)</Label>
-              <Input id="field-opt" placeholder="John Doe" />
+              <Input id="field-opt" placeholder="Rina Sari" />
             </div>
             <div style={{ display: "grid", gap: "0.375rem" }}>
               <Label htmlFor="field-req" required>
                 Email Address
               </Label>
-              <Input id="field-req" placeholder="john@example.com" />
+              <Input id="field-req" placeholder="rina@example.com" />
             </div>
             <div style={{ display: "grid", gap: "0.375rem" }}>
               <Label htmlFor="field-dis" disabled>
                 Organization (Read Only)
               </Label>
-              <Input id="field-dis" disabled value="Acme Corporation" />
+              <Input id="field-dis" disabled defaultValue="Studio Awan" />
             </div>
           </div>
         ),
@@ -626,14 +565,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["card", "container", "panel", "box"],
     status: "stable",
-    props: [
-      {
-        name: "elevated",
-        type: "boolean",
-        default: "false",
-        description: "Adds subtle shadow and primary border glow",
-      },
-    ],
+    props: PROPS["card"],
     themingTokens: [
       "--ui-card",
       "--ui-card-foreground",
@@ -698,14 +630,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["badge", "pill", "tag", "status", "chip"],
     status: "stable",
-    props: [
-      {
-        name: "variant",
-        type: "'default' | 'secondary' | 'outline' | 'destructive' | 'success' | 'warning'",
-        default: "'default'",
-        description: "Color style",
-      },
-    ],
+    props: PROPS["badge"],
     examples: [
       {
         id: "basic",
@@ -740,28 +665,16 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["textarea", "multiline", "input", "notes"],
     status: "stable",
-    props: [
-      {
-        name: "error",
-        type: "boolean",
-        default: "false",
-        description: "Error outline state",
-      },
-      {
-        name: "disabled",
-        type: "boolean",
-        default: "false",
-        description: "Disables editing",
-      },
-    ],
+    props: PROPS["textarea"],
     examples: [
       {
         id: "basic",
         title: "Textarea Preview",
-        code: `<Textarea placeholder="Enter your detailed feedback..." style={{ maxWidth: '400px' }} />`,
+        code: `<Textarea aria-label="Feedback" placeholder="What went wrong?" style={{ maxWidth: '400px' }} />`,
         render: () => (
           <Textarea
-            placeholder="Enter your detailed feedback..."
+            aria-label="Feedback"
+            placeholder="What went wrong?"
             style={{ maxWidth: "400px" }}
           />
         ),
@@ -778,49 +691,50 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["separator", "divider", "line", "hr"],
     status: "stable",
-    props: [
-      {
-        name: "orientation",
-        type: "'horizontal' | 'vertical'",
-        default: "'horizontal'",
-        description: "Divider direction",
-      },
-      {
-        name: "decorative",
-        type: "boolean",
-        default: "true",
-        description: "Whether divider is purely visual",
-      },
-    ],
+    props: PROPS["separator"],
     examples: [
       {
         id: "basic",
         title: "Horizontal and Vertical Separators",
-        code: `<div>
-  <div style={{ padding: '0.5rem 0' }}>Section Top</div>
-  <Separator />
-  <div style={{ display: 'flex', alignItems: 'center', height: '24px', gap: '0.5rem', marginTop: '0.5rem' }}>
-    <span>Left</span>
+        code: `<div style={{ width: "100%", maxWidth: "320px" }}>
+  <Typography variant="body">Kemayoran station</Typography>
+  <Typography variant="muted">Reports every 10 minutes</Typography>
+  <Separator style={{ margin: "1rem 0" }} />
+  <div
+    style={{
+      display: "flex",
+      alignItems: "center",
+      gap: "0.75rem",
+      height: "20px",
+      fontSize: "0.875rem",
+    }}
+  >
+    <span>Readings</span>
     <Separator orientation="vertical" />
-    <span>Right</span>
+    <span>Alerts</span>
+    <Separator orientation="vertical" />
+    <span>Settings</span>
   </div>
 </div>`,
         render: () => (
-          <div>
-            <div style={{ padding: "0.5rem 0" }}>Section Top</div>
-            <Separator />
+          <div style={{ width: "100%", maxWidth: "320px" }}>
+            <Typography variant="body">Kemayoran station</Typography>
+            <Typography variant="muted">Reports every 10 minutes</Typography>
+            <Separator style={{ margin: "1rem 0" }} />
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
-                height: "24px",
-                gap: "0.5rem",
-                marginTop: "0.5rem",
+                gap: "0.75rem",
+                height: "20px",
+                fontSize: "0.875rem",
               }}
             >
-              <span>Left</span>
+              <span>Readings</span>
               <Separator orientation="vertical" />
-              <span>Right</span>
+              <span>Alerts</span>
+              <Separator orientation="vertical" />
+              <span>Settings</span>
             </div>
           </div>
         ),
@@ -833,27 +747,28 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     category: "Feedback",
     level: 1,
     description:
-      "Loading placeholder with smooth shimmer animation, respecting reduced motion.",
+      "Loading placeholder with a shimmer that stops when reduced motion is on.",
     dependencies: [],
     tags: ["skeleton", "loading", "placeholder", "shimmer"],
     status: "stable",
-    props: [
-      {
-        name: "variant",
-        type: "'text' | 'circular' | 'rectangular'",
-        default: "'text'",
-        description: "Shape variant",
-      },
-    ],
+    props: PROPS["skeleton"],
     examples: [
       {
         id: "basic",
         title: "Card Skeleton Loading",
-        code: `<div style={{ display: 'flex', gap: '1rem', alignItems: 'center', maxWidth: '360px' }}>
-  <Skeleton variant="circular" style={{ width: '48px', height: '48px' }} />
-  <div style={{ flex: 1, display: 'grid', gap: '0.5rem' }}>
-    <Skeleton style={{ height: '16px', width: '80%' }} />
-    <Skeleton style={{ height: '12px', width: '50%' }} />
+        code: `<div
+  style={{
+    display: "flex",
+    gap: "1rem",
+    alignItems: "center",
+    width: "100%",
+    maxWidth: "360px",
+  }}
+>
+  <Skeleton circle width={48} height={48} />
+  <div style={{ flex: 1, display: "grid", gap: "0.5rem" }}>
+    <Skeleton width="80%" height={16} />
+    <Skeleton width="50%" height={12} />
   </div>
 </div>`,
         render: () => (
@@ -862,13 +777,14 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
               display: "flex",
               gap: "1rem",
               alignItems: "center",
+              width: "100%",
               maxWidth: "360px",
             }}
           >
-            <Skeleton circle style={{ width: "48px", height: "48px" }} />
+            <Skeleton circle width={48} height={48} />
             <div style={{ flex: 1, display: "grid", gap: "0.5rem" }}>
-              <Skeleton style={{ height: "16px", width: "80%" }} />
-              <Skeleton style={{ height: "12px", width: "50%" }} />
+              <Skeleton width="80%" height={16} />
+              <Skeleton width="50%" height={12} />
             </div>
           </div>
         ),
@@ -885,33 +801,26 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["typography", "heading", "text", "h1", "p"],
     status: "stable",
-    props: [
-      {
-        name: "variant",
-        type: "'h1' | 'h2' | 'h3' | 'h4' | 'body' | 'body-sm' | 'lead' | 'muted' | 'code' | 'caption'",
-        default: "'body'",
-        description: "Type scale",
-      },
-      { name: "as", type: "ElementType", description: "HTML tag override" },
-    ],
+    props: PROPS["typography"],
     examples: [
       {
         id: "basic",
         title: "Typography Variants",
-        code: `<div style={{ display: 'grid', gap: '0.5rem' }}>
-  <Typography variant="h2">Heading 2 Title</Typography>
-  <Typography variant="lead">Lead paragraph describing feature details.</Typography>
-  <Typography variant="body">Regular body typography using system font tokens.</Typography>
+        code: `<div style={{ display: "grid", gap: "0.75rem", maxWidth: "440px" }}>
+  <Typography variant="h2">Release notes</Typography>
+  <Typography variant="lead">What changed in this version and what to do before you upgrade.</Typography>
+  <Typography variant="body">The add command now copies the full component source into your project.</Typography>
   <Typography variant="code">pnpm add @soraui/react</Typography>
 </div>`,
         render: () => (
-          <div style={{ display: "grid", gap: "0.5rem" }}>
-            <Typography variant="h2">Heading 2 Title</Typography>
+          <div style={{ display: "grid", gap: "0.75rem", maxWidth: "440px" }}>
+            <Typography variant="h2">Release notes</Typography>
             <Typography variant="lead">
-              Lead paragraph describing feature details.
+              What changed in this version and what to do before you upgrade.
             </Typography>
             <Typography variant="body">
-              Regular body typography using system font tokens.
+              The add command now copies the full component source into your
+              project.
             </Typography>
             <Typography variant="code">pnpm add @soraui/react</Typography>
           </div>
@@ -929,20 +838,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: ["@soraui/hooks"],
     tags: ["tooltip", "hint", "hover", "popover"],
     status: "stable",
-    props: [
-      {
-        name: "content",
-        type: "ReactNode",
-        description: "Tooltip message",
-        required: true,
-      },
-      {
-        name: "placement",
-        type: "Placement",
-        default: "'top'",
-        description: "Preferred direction",
-      },
-    ],
+    props: PROPS["tooltip"],
     accessibility: {
       role: "tooltip",
       keyboard: [{ key: "Escape", action: "Dismisses open tooltip" }],
@@ -986,14 +882,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: ["@soraui/hooks"],
     tags: ["popover", "popup", "floating", "menu"],
     status: "stable",
-    props: [
-      {
-        name: "placement",
-        type: "Placement",
-        default: "'bottom'",
-        description: "Position relative to trigger",
-      },
-    ],
+    props: PROPS["popover"],
     accessibility: {
       role: "dialog",
       keyboard: [
@@ -1050,14 +939,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["tabs", "navigation", "tablist", "panel"],
     status: "stable",
-    props: [
-      {
-        name: "defaultValue",
-        type: "string",
-        description: "Initial active tab value",
-        required: true,
-      },
-    ],
+    props: PROPS["tabs"],
     accessibility: {
       role: "tablist / tab / tabpanel",
       keyboard: [{ key: "Arrow Left / Right", action: "Cycles between tabs" }],
@@ -1066,32 +948,39 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
       {
         id: "basic",
         title: "Tabs Navigation",
-        code: `<Tabs defaultValue="account" style={{ maxWidth: '400px' }}>
+        code: `<Tabs defaultValue="account" style={{ width: "100%", maxWidth: "400px" }}>
   <TabsList>
     <TabsTrigger value="account">Account</TabsTrigger>
     <TabsTrigger value="password">Password</TabsTrigger>
   </TabsList>
-  <TabsContent value="account" style={{ padding: '1rem 0' }}>
-    <p style={{ margin: 0, fontSize: '0.875rem' }}>Update your account details here.</p>
+  <TabsContent value="account" style={{ padding: "1rem 0" }}>
+    <p style={{ margin: 0, fontSize: "0.875rem" }}>
+      Your name and email appear on every invoice.
+    </p>
   </TabsContent>
-  <TabsContent value="password" style={{ padding: '1rem 0' }}>
-    <p style={{ margin: 0, fontSize: '0.875rem' }}>Change your secret password here.</p>
+  <TabsContent value="password" style={{ padding: "1rem 0" }}>
+    <p style={{ margin: 0, fontSize: "0.875rem" }}>
+      Changing your password signs you out on other devices.
+    </p>
   </TabsContent>
 </Tabs>`,
         render: () => (
-          <Tabs defaultValue="account" style={{ maxWidth: "400px" }}>
+          <Tabs
+            defaultValue="account"
+            style={{ width: "100%", maxWidth: "400px" }}
+          >
             <TabsList>
               <TabsTrigger value="account">Account</TabsTrigger>
               <TabsTrigger value="password">Password</TabsTrigger>
             </TabsList>
             <TabsContent value="account" style={{ padding: "1rem 0" }}>
               <p style={{ margin: 0, fontSize: "0.875rem" }}>
-                Update your account details here.
+                Your name and email appear on every invoice.
               </p>
             </TabsContent>
             <TabsContent value="password" style={{ padding: "1rem 0" }}>
               <p style={{ margin: 0, fontSize: "0.875rem" }}>
-                Change your secret password here.
+                Changing your password signs you out on other devices.
               </p>
             </TabsContent>
           </Tabs>
@@ -1109,37 +998,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["accordion", "collapsible", "collapse", "faq"],
     status: "stable",
-    props: [
-      {
-        name: "type",
-        type: "'single' | 'multiple'",
-        default: "'single'",
-        description: "Accordion mode",
-      },
-      {
-        name: "collapsible",
-        type: "boolean",
-        default: "false",
-        description:
-          "Whether active item can be collapsed (only in single mode)",
-      },
-      {
-        name: "value",
-        type: "string | string[]",
-        description: "Controlled value of the active item(s)",
-      },
-      {
-        name: "defaultValue",
-        type: "string | string[]",
-        description: "Default active item(s) on initial render",
-      },
-      {
-        name: "disabled",
-        type: "boolean",
-        default: "false",
-        description: "Disables interaction (used on AccordionItem)",
-      },
-    ],
+    props: PROPS["accordion"],
     accessibility: {
       role: "region",
       keyboard: [
@@ -1499,14 +1358,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: ["@soraui/hooks"],
     tags: ["dialog", "modal", "overlay", "alertdialog"],
     status: "stable",
-    props: [
-      { name: "open", type: "boolean", description: "Controlled open state" },
-      {
-        name: "onOpenChange",
-        type: "(open: boolean) => void",
-        description: "Open change callback",
-      },
-    ],
+    props: PROPS["dialog"],
     accessibility: {
       role: "dialog",
       keyboard: [
@@ -1583,24 +1435,19 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: ["@soraui/hooks"],
     tags: ["dropdown", "menu", "actions", "context"],
     status: "stable",
-    props: [
-      {
-        name: "placement",
-        type: "Placement",
-        default: "'bottom-start'",
-        description: "Menu direction",
-      },
-    ],
+    props: PROPS["dropdown"],
     examples: [
       {
         id: "basic",
         title: "Dropdown Menu",
         code: `<Dropdown>
   <DropdownTrigger asChild>
-    <Button variant="outline">Options ▾</Button>
+    <Button variant="outline">
+      Options <ChevronDown size={16} />
+    </Button>
   </DropdownTrigger>
   <DropdownContent>
-    <DropdownItem>Edit Record</DropdownItem>
+    <DropdownItem>Edit</DropdownItem>
     <DropdownItem>Duplicate</DropdownItem>
     <DropdownItem destructive>Delete</DropdownItem>
   </DropdownContent>
@@ -1608,10 +1455,12 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         render: () => (
           <Dropdown>
             <DropdownTrigger asChild>
-              <Button variant="outline">Options ▾</Button>
+              <Button variant="outline">
+                Options <ChevronDown size={16} />
+              </Button>
             </DropdownTrigger>
             <DropdownContent>
-              <DropdownItem>Edit Record</DropdownItem>
+              <DropdownItem>Edit</DropdownItem>
               <DropdownItem>Duplicate</DropdownItem>
               <DropdownItem destructive>Delete</DropdownItem>
             </DropdownContent>
@@ -1630,43 +1479,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: ["@soraui/hooks"],
     tags: ["select", "listbox", "combobox", "options", "dropdown"],
     status: "stable",
-    props: [
-      {
-        name: "defaultValue",
-        type: "string",
-        description: "The value of the select when initially rendered",
-      },
-      {
-        name: "value",
-        type: "string",
-        description: "The controlled value of the select",
-      },
-      {
-        name: "onValueChange",
-        type: "(value: string) => void",
-        description: "Event handler called when the value changes",
-      },
-      {
-        name: "disabled",
-        type: "boolean",
-        default: "false",
-        description:
-          "When true, prevents the user from interacting with the select",
-      },
-      {
-        name: "name",
-        type: "string",
-        description:
-          "The name of the select field submitted with the enclosing form",
-      },
-      {
-        name: "children",
-        type: "React.ReactNode",
-        required: true,
-        description:
-          "Select compound sub-components (SelectTrigger, SelectContent, etc.)",
-      },
-    ],
+    props: PROPS["select"],
     accessibility: {
       role: "combobox (trigger) / listbox (popup) / option (item)",
       aria: [
@@ -1725,7 +1538,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
           "A standard select dropdown with placeholder and checkmark indicators.",
         code: `<Select defaultValue="apple">
   <SelectTrigger style={{ maxWidth: '280px', width: '100%' }}>
-    <SelectValue placeholder="Select a fruit..." />
+    <SelectValue placeholder="Select a fruit" />
   </SelectTrigger>
   <SelectContent>
     <SelectItem value="apple">Apple</SelectItem>
@@ -1738,7 +1551,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         render: () => (
           <Select defaultValue="apple">
             <SelectTrigger style={{ maxWidth: "280px", width: "100%" }}>
-              <SelectValue placeholder="Select a fruit..." />
+              <SelectValue placeholder="Select a fruit" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="apple">Apple</SelectItem>
@@ -1759,7 +1572,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   <Label htmlFor="framework-select" required>Primary Framework</Label>
   <Select defaultValue="react">
     <SelectTrigger id="framework-select">
-      <SelectValue placeholder="Select framework..." />
+      <SelectValue placeholder="Select a framework" />
     </SelectTrigger>
     <SelectContent>
       <SelectItem value="react">React.js</SelectItem>
@@ -1783,7 +1596,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
             </Label>
             <Select defaultValue="react">
               <SelectTrigger id="framework-select">
-                <SelectValue placeholder="Select framework..." />
+                <SelectValue placeholder="Select a framework" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="react">React.js</SelectItem>
@@ -1802,7 +1615,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
           "Organize related options into labeled categories with separators.",
         code: `<Select defaultValue="tokyo">
   <SelectTrigger style={{ maxWidth: '320px', width: '100%' }}>
-    <SelectValue placeholder="Select a timezone / city..." />
+    <SelectValue placeholder="Select a city" />
   </SelectTrigger>
   <SelectContent>
     <SelectGroup>
@@ -1830,7 +1643,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         render: () => (
           <Select defaultValue="tokyo">
             <SelectTrigger style={{ maxWidth: "320px", width: "100%" }}>
-              <SelectValue placeholder="Select a timezone / city..." />
+              <SelectValue placeholder="Select a city" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -1921,7 +1734,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: ["@soraui/hooks"],
     tags: ["toast", "notification", "snackbar", "alert"],
     status: "stable",
-    props: [{ name: "title", type: "string", description: "Toast title" }],
+    props: PROPS["toast"],
     examples: [
       {
         id: "basic",
@@ -1934,19 +1747,23 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
       variant="outline"
       onClick={() =>
         toast({
-          title: "Deployment Successful",
-          description: "Your project has been deployed to production.",
+          title: "Changes saved",
+          description: "Your profile is up to date.",
         })
       }
     >
-      Show Toast
+      Save changes
     </Button>
   );
 }
 
-<ToastProvider>
-  <ToastDemo />
-</ToastProvider>`,
+export default function App() {
+  return (
+    <ToastProvider>
+      <ToastDemo />
+    </ToastProvider>
+  );
+}`,
         render: () => (
           <ToastProvider>
             <ToastDemo />
@@ -1965,14 +1782,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["calendar", "date", "month", "picker"],
     status: "stable",
-    props: [
-      { name: "value", type: "Date", description: "Selected date" },
-      {
-        name: "onSelect",
-        type: "(date: Date) => void",
-        description: "Date selection callback",
-      },
-    ],
+    props: PROPS["calendar"],
     examples: [
       {
         id: "basic",
@@ -1984,7 +1794,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   },
   {
     id: "date-picker",
-    name: "DatePicker",
+    name: "Date Picker",
     category: "Forms",
     level: 3,
     description:
@@ -1992,14 +1802,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: ["@soraui/hooks"],
     tags: ["date-picker", "calendar", "input"],
     status: "stable",
-    props: [
-      {
-        name: "placeholder",
-        type: "string",
-        default: "'Select date...'",
-        description: "Placeholder label",
-      },
-    ],
+    props: PROPS["date-picker"],
     examples: [
       {
         id: "basic",
@@ -2019,14 +1822,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: ["@soraui/hooks"],
     tags: ["combobox", "autocomplete", "search"],
     status: "stable",
-    props: [
-      {
-        name: "options",
-        type: "Array<{ value, label }>",
-        description: "Searchable items",
-        required: true,
-      },
-    ],
+    props: PROPS["combobox"],
     examples: [
       {
         id: "basic",
@@ -2054,7 +1850,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   },
   {
     id: "file-uploader",
-    name: "FileUploader",
+    name: "File Uploader",
     category: "Forms",
     level: 3,
     description:
@@ -2062,14 +1858,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["file-uploader", "upload", "dropzone"],
     status: "stable",
-    props: [
-      {
-        name: "maxSizeMB",
-        type: "number",
-        default: "5",
-        description: "Maximum file size in MB",
-      },
-    ],
+    props: PROPS["file-uploader"],
     examples: [
       {
         id: "basic",
@@ -2081,7 +1870,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   },
   {
     id: "data-table",
-    name: "DataTable",
+    name: "Data Table",
     category: "Data Display",
     level: 3,
     description:
@@ -2089,40 +1878,51 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["data-table", "table", "grid", "rows"],
     status: "stable",
-    props: [
-      {
-        name: "columns",
-        type: "DataTableColumn<T>[]",
-        description: "Column headers",
-        required: true,
-      },
-      { name: "data", type: "T[]", description: "Row records", required: true },
-    ],
+    props: PROPS["data-table"],
     examples: [
       {
         id: "basic",
         title: "Data Table with Sorting",
         code: `<DataTable
+  style={{ width: "100%" }}
   columns={[
-    { accessorKey: 'id', header: 'ID', sortable: true },
-    { accessorKey: 'name', header: 'Name', sortable: true },
-    { accessorKey: 'status', header: 'Status' },
+    { accessorKey: "name", header: "Service", sortable: true },
+    { accessorKey: "region", header: "Region", sortable: true },
+    { accessorKey: "status", header: "Status" },
   ]}
   data={[
-    { id: '1', name: 'GraphQL API', status: 'Online' },
-    { id: '2', name: 'Redis Cache', status: 'Healthy' },
+    { id: "api", name: "Public API", region: "Jakarta", status: "Online" },
+    { id: "cache", name: "Session cache", region: "Singapore", status: "Online" },
+    { id: "jobs", name: "Email queue", region: "Jakarta", status: "Delayed" },
   ]}
 />`,
         render: () => (
           <DataTable
+            style={{ width: "100%" }}
             columns={[
-              { accessorKey: "id", header: "ID", sortable: true },
-              { accessorKey: "name", header: "Name", sortable: true },
+              { accessorKey: "name", header: "Service", sortable: true },
+              { accessorKey: "region", header: "Region", sortable: true },
               { accessorKey: "status", header: "Status" },
             ]}
             data={[
-              { id: "1", name: "GraphQL API", status: "Online" },
-              { id: "2", name: "Redis Cache", status: "Healthy" },
+              {
+                id: "api",
+                name: "Public API",
+                region: "Jakarta",
+                status: "Online",
+              },
+              {
+                id: "cache",
+                name: "Session cache",
+                region: "Singapore",
+                status: "Online",
+              },
+              {
+                id: "jobs",
+                name: "Email queue",
+                region: "Jakarta",
+                status: "Delayed",
+              },
             ]}
           />
         ),
@@ -2139,14 +1939,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["checkbox", "toggle", "form"],
     status: "stable",
-    props: [
-      { name: "checked", type: "boolean", description: "Checked state" },
-      {
-        name: "onCheckedChange",
-        type: "(checked: boolean) => void",
-        description: "Change callback",
-      },
-    ],
+    props: PROPS["checkbox"],
     examples: [
       {
         id: "basic",
@@ -2166,7 +1959,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   },
   {
     id: "radio-group",
-    name: "RadioGroup",
+    name: "Radio Group",
     category: "Forms",
     level: 2,
     description:
@@ -2174,13 +1967,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["radio-group", "radio", "form"],
     status: "stable",
-    props: [
-      {
-        name: "defaultValue",
-        type: "string",
-        description: "Initial checked radio value",
-      },
-    ],
+    props: PROPS["radio-group"],
     examples: [
       {
         id: "basic",
@@ -2224,14 +2011,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["switch", "toggle", "form"],
     status: "stable",
-    props: [
-      { name: "checked", type: "boolean", description: "Toggle state" },
-      {
-        name: "onCheckedChange",
-        type: "(checked: boolean) => void",
-        description: "Change callback",
-      },
-    ],
+    props: PROPS["switch"],
     examples: [
       {
         id: "basic",
@@ -2261,20 +2041,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["slider", "range", "input"],
     status: "stable",
-    props: [
-      {
-        name: "min",
-        type: "number",
-        default: "0",
-        description: "Minimum value",
-      },
-      {
-        name: "max",
-        type: "number",
-        default: "100",
-        description: "Maximum value",
-      },
-    ],
+    props: PROPS["slider"],
     examples: [
       {
         id: "basic",
@@ -2288,7 +2055,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   },
   {
     id: "input-otp",
-    name: "InputOTP",
+    name: "Input OTP",
     category: "Forms",
     level: 2,
     description:
@@ -2296,19 +2063,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["input-otp", "otp", "2fa", "pin"],
     status: "stable",
-    props: [
-      {
-        name: "length",
-        type: "number",
-        default: "6",
-        description: "Number of digits",
-      },
-      {
-        name: "onValueChange",
-        type: "(val: string) => void",
-        description: "Value update callback",
-      },
-    ],
+    props: PROPS["input-otp"],
     examples: [
       {
         id: "basic",
@@ -2320,18 +2075,14 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   },
   {
     id: "number-input",
-    name: "NumberInput",
+    name: "Number Input",
     category: "Forms",
     level: 1,
     description: "Numeric stepper input with bounds and step control.",
     dependencies: [],
     tags: ["number-input", "stepper", "numeric"],
     status: "stable",
-    props: [
-      { name: "min", type: "number", description: "Minimum bound" },
-      { name: "max", type: "number", description: "Maximum bound" },
-      { name: "step", type: "number", default: "1", description: "Step delta" },
-    ],
+    props: PROPS["number-input"],
     examples: [
       {
         id: "basic",
@@ -2358,29 +2109,41 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["breadcrumb", "path", "navigation"],
     status: "stable",
-    props: [],
+    props: PROPS["breadcrumb"],
     examples: [
       {
         id: "basic",
         title: "Breadcrumb Path",
         code: `<Breadcrumb>
-  <BreadcrumbItem><BreadcrumbLink href="#">Home</BreadcrumbLink></BreadcrumbItem>
-  <BreadcrumbSeparator />
-  <BreadcrumbItem><BreadcrumbLink href="#">Settings</BreadcrumbLink></BreadcrumbItem>
-  <BreadcrumbSeparator />
-  <BreadcrumbItem>Security</BreadcrumbItem>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="#">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbLink href="#">Settings</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Security</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
 </Breadcrumb>`,
         render: () => (
           <Breadcrumb>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="#">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink href="#">Settings</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>Security</BreadcrumbItem>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="#">Home</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink href="#">Settings</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>Security</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
           </Breadcrumb>
         ),
       },
@@ -2388,7 +2151,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   },
   {
     id: "navigation-menu",
-    name: "NavigationMenu",
+    name: "Navigation Menu",
     category: "Navigation",
     level: 2,
     description:
@@ -2396,7 +2159,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: ["@soraui/hooks"],
     tags: ["navigation-menu", "navbar", "menu"],
     status: "stable",
-    props: [],
+    props: PROPS["navigation-menu"],
     examples: [
       {
         id: "basic",
@@ -2436,11 +2199,11 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     category: "Navigation",
     level: 2,
     description:
-      "A desktop-grade horizontal menu bar with nested dropdown menus.",
+      "A horizontal menu bar with dropdown menus, like the one in desktop apps.",
     dependencies: ["@soraui/hooks"],
     tags: ["menubar", "menu", "desktop"],
     status: "stable",
-    props: [],
+    props: PROPS["menubar"],
     examples: [
       {
         id: "basic",
@@ -2449,8 +2212,15 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   <MenubarMenu>
     <MenubarTrigger>File</MenubarTrigger>
     <MenubarContent>
-      <MenubarItem>New File</MenubarItem>
-      <MenubarItem>Open Recent</MenubarItem>
+      <MenubarItem>New file</MenubarItem>
+      <MenubarItem>Open recent</MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+  <MenubarMenu>
+    <MenubarTrigger>Edit</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>Undo</MenubarItem>
+      <MenubarItem>Redo</MenubarItem>
     </MenubarContent>
   </MenubarMenu>
 </Menubar>`,
@@ -2459,8 +2229,15 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
             <MenubarMenu>
               <MenubarTrigger>File</MenubarTrigger>
               <MenubarContent>
-                <MenubarItem>New File</MenubarItem>
-                <MenubarItem>Open Recent</MenubarItem>
+                <MenubarItem>New file</MenubarItem>
+                <MenubarItem>Open recent</MenubarItem>
+              </MenubarContent>
+            </MenubarMenu>
+            <MenubarMenu>
+              <MenubarTrigger>Edit</MenubarTrigger>
+              <MenubarContent>
+                <MenubarItem>Undo</MenubarItem>
+                <MenubarItem>Redo</MenubarItem>
               </MenubarContent>
             </MenubarMenu>
           </Menubar>
@@ -2478,7 +2255,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["pagination", "pager", "navigation"],
     status: "stable",
-    props: [],
+    props: PROPS["pagination"],
     examples: [
       {
         id: "basic",
@@ -2524,7 +2301,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["stepper", "steps", "wizard"],
     status: "stable",
-    props: [],
+    props: PROPS["stepper"],
     examples: [
       {
         id: "basic",
@@ -2550,28 +2327,34 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   },
   {
     id: "command-palette",
-    name: "CommandPalette",
+    name: "Command Palette",
     category: "Navigation",
     level: 2,
     description: "Fast, composable command menu for keyboard-first navigation.",
     dependencies: ["@soraui/hooks"],
     tags: ["command-palette", "cmd-k", "search"],
     status: "stable",
-    props: [],
+    props: PROPS["command-palette"],
     examples: [
       {
         id: "basic",
         title: "Command Palette",
-        code: `const [open, setOpen] = useState(false);
+        code: `export default function CommandPaletteDemo() {
+  const [open, setOpen] = useState(false);
 
-<Button variant="outline" onClick={() => setOpen(true)}>
-  Open Command Palette
-</Button>
-<CommandPalette open={open} onOpenChange={setOpen}>
-  <CommandItem onSelect={() => setOpen(false)}>Search Documentation</CommandItem>
-  <CommandItem onSelect={() => setOpen(false)}>Create New Project</CommandItem>
-  <CommandItem onSelect={() => setOpen(false)}>Open Settings</CommandItem>
-</CommandPalette>`,
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        Open command palette
+      </Button>
+      <CommandPalette open={open} onOpenChange={setOpen}>
+        <CommandItem onSelect={() => setOpen(false)}>Search documentation</CommandItem>
+        <CommandItem onSelect={() => setOpen(false)}>Create project</CommandItem>
+        <CommandItem onSelect={() => setOpen(false)}>Open settings</CommandItem>
+      </CommandPalette>
+    </>
+  );
+}`,
         render: () => <CommandPaletteDemo />,
       },
     ],
@@ -2593,37 +2376,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
       "dialog",
     ],
     status: "stable",
-    props: [
-      {
-        name: "open",
-        type: "boolean",
-        description: "Controlled open state of the alert dialog",
-      },
-      {
-        name: "defaultOpen",
-        type: "boolean",
-        default: "false",
-        description: "Initial open state when uncontrolled",
-      },
-      {
-        name: "onOpenChange",
-        type: "(open: boolean) => void",
-        description: "Callback fired when the open state changes",
-      },
-      {
-        name: "asChild",
-        type: "boolean",
-        default: "false",
-        description:
-          "Merges trigger behavior onto immediate child element (AlertDialogTrigger)",
-      },
-      {
-        name: "size",
-        type: "'default' | 'sm'",
-        default: "'default'",
-        description: "Visual max-width size of AlertDialogContent",
-      },
-    ],
+    props: PROPS["alert-dialog"],
     accessibility: {
       role: "alertdialog",
       keyboard: [
@@ -2680,10 +2433,9 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   </AlertDialogTrigger>
   <AlertDialogContent>
     <AlertDialogHeader>
-      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+      <AlertDialogTitle>Delete this workspace?</AlertDialogTitle>
       <AlertDialogDescription>
-        This action cannot be undone. This will permanently delete your account
-        and remove your data from our servers.
+        All projects and files in it are removed. You cannot undo this.
       </AlertDialogDescription>
     </AlertDialogHeader>
     <AlertDialogFooter>
@@ -2699,10 +2451,10 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                <AlertDialogTitle>Delete this workspace?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This action cannot be undone. This will permanently delete
-                  your account and remove your data from our servers.
+                  All projects and files in it are removed. You cannot undo
+                  this.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
@@ -2874,17 +2626,15 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     <AlertDialogHeader>
       <AlertDialogMedia
         style={{
-          backgroundColor: "rgba(239, 68, 68, 0.1)",
-          color: "#ef4444",
+          backgroundColor: "color-mix(in srgb, var(--ui-destructive) 10%, transparent)",
+          color: "var(--ui-destructive)",
         }}
       >
         <Trash2 size={20} />
       </AlertDialogMedia>
       <AlertDialogTitle>Delete chat?</AlertDialogTitle>
       <AlertDialogDescription>
-        This will permanently delete this chat conversation. View{" "}
-        <span style={{ textDecoration: "underline", cursor: "pointer" }}>Settings</span>{" "}
-        delete any memories saved during this chat.
+        The messages in this chat are removed for everyone. You cannot undo this.
       </AlertDialogDescription>
     </AlertDialogHeader>
     <AlertDialogFooter>
@@ -2902,21 +2652,17 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
               <AlertDialogHeader>
                 <AlertDialogMedia
                   style={{
-                    backgroundColor: "rgba(239, 68, 68, 0.1)",
-                    color: "#ef4444",
+                    backgroundColor:
+                      "color-mix(in srgb, var(--ui-destructive) 10%, transparent)",
+                    color: "var(--ui-destructive)",
                   }}
                 >
                   <Trash2 size={20} />
                 </AlertDialogMedia>
                 <AlertDialogTitle>Delete chat?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This will permanently delete this chat conversation. View{" "}
-                  <span
-                    style={{ textDecoration: "underline", cursor: "pointer" }}
-                  >
-                    Settings
-                  </span>{" "}
-                  delete any memories saved during this chat.
+                  The messages in this chat are removed for everyone. You cannot
+                  undo this.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
@@ -2983,11 +2729,11 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     name: "Drawer",
     category: "Overlays",
     level: 2,
-    description: "A panel that slides in smoothly from the edge of the screen.",
+    description: "A panel that slides in from the edge of the screen.",
     dependencies: ["@soraui/hooks"],
     tags: ["drawer", "sheet", "slideout"],
     status: "stable",
-    props: [],
+    props: PROPS["drawer"],
     examples: [
       {
         id: "basic",
@@ -3028,7 +2774,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   },
   {
     id: "hover-card",
-    name: "HoverCard",
+    name: "Hover Card",
     category: "Overlays",
     level: 2,
     description:
@@ -3036,36 +2782,41 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: ["@soraui/hooks"],
     tags: ["hover-card", "preview", "popup"],
     status: "stable",
-    props: [],
+    props: PROPS["hover-card"],
     examples: [
       {
         id: "basic",
         title: "User Card Preview",
         code: `<HoverCard>
   <HoverCardTrigger>
-    <span style={{ color: 'var(--ui-primary, #0ea5e9)', cursor: 'pointer' }}>@soraui</span>
+    <span style={{ color: "var(--ui-primary)", cursor: "pointer" }}>
+      @soraui/react
+    </span>
   </HoverCardTrigger>
-  <HoverCardContent style={{ padding: '1rem', width: '280px' }}>
-    <h4 style={{ margin: '0 0 0.25rem 0', fontWeight: 600 }}>SoraUI</h4>
-    <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--ui-muted-foreground)' }}>The lightweight, accessible UI ecosystem.</p>
+  <HoverCardContent style={{ padding: "1rem", width: "280px" }}>
+    <div style={{ fontWeight: 500, marginBottom: "0.25rem" }}>@soraui/react</div>
+    <p
+      style={{
+        margin: 0,
+        fontSize: "0.875rem",
+        color: "var(--ui-muted-foreground)",
+      }}
+    >
+      47 React components styled with CSS variables. MIT licensed.
+    </p>
   </HoverCardContent>
 </HoverCard>`,
         render: () => (
           <HoverCard>
             <HoverCardTrigger>
-              <span
-                style={{
-                  color: "var(--ui-primary, #0ea5e9)",
-                  cursor: "pointer",
-                }}
-              >
-                @soraui
+              <span style={{ color: "var(--ui-primary)", cursor: "pointer" }}>
+                @soraui/react
               </span>
             </HoverCardTrigger>
             <HoverCardContent style={{ padding: "1rem", width: "280px" }}>
-              <h4 style={{ margin: "0 0 0.25rem 0", fontWeight: 600 }}>
-                SoraUI
-              </h4>
+              <div style={{ fontWeight: 500, marginBottom: "0.25rem" }}>
+                @soraui/react
+              </div>
               <p
                 style={{
                   margin: 0,
@@ -3073,7 +2824,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
                   color: "var(--ui-muted-foreground)",
                 }}
               >
-                The lightweight, accessible UI ecosystem.
+                47 React components styled with CSS variables. MIT licensed.
               </p>
             </HoverCardContent>
           </HoverCard>
@@ -3083,7 +2834,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   },
   {
     id: "context-menu",
-    name: "ContextMenu",
+    name: "Context Menu",
     category: "Overlays",
     level: 2,
     description:
@@ -3091,14 +2842,14 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: ["@soraui/hooks"],
     tags: ["context-menu", "right-click", "menu"],
     status: "stable",
-    props: [],
+    props: PROPS["context-menu"],
     examples: [
       {
         id: "basic",
         title: "Right-Click Context Area",
         code: `<ContextMenu>
   <ContextMenuTrigger style={{ display: 'flex', height: '100px', width: '280px', alignItems: 'center', justifyContent: 'center', border: '1px dashed var(--ui-border)', borderRadius: 'var(--ui-radius)' }}>
-    Right click inside this box
+    Right-click here
   </ContextMenuTrigger>
   <ContextMenuContent>
     <ContextMenuItem>Copy Link</ContextMenuItem>
@@ -3118,7 +2869,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
                 borderRadius: "var(--ui-radius)",
               }}
             >
-              Right click inside this box
+              Right-click here
             </ContextMenuTrigger>
             <ContextMenuContent>
               <ContextMenuItem>Copy Link</ContextMenuItem>
@@ -3139,14 +2890,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["progress", "bar", "loading"],
     status: "stable",
-    props: [
-      {
-        name: "value",
-        type: "number",
-        default: "0",
-        description: "Progress percentage (0-100)",
-      },
-    ],
+    props: PROPS["progress"],
     examples: [
       {
         id: "basic",
@@ -3166,29 +2910,34 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["avatar", "user", "profile", "image"],
     status: "stable",
-    props: [],
+    props: PROPS["avatar"],
     examples: [
       {
         id: "basic",
         title: "Avatar with Fallback",
-        code: `<div style={{ display: 'flex', gap: '0.75rem' }}>
-  <Avatar><AvatarFallback>AL</AvatarFallback></Avatar>
-  <Avatar><AvatarFallback style={{ backgroundColor: 'var(--ui-primary)', color: 'var(--ui-primary-foreground)' }}>JD</AvatarFallback></Avatar>
+        code: `<div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
+  <Avatar size="sm">
+    <AvatarFallback>AL</AvatarFallback>
+  </Avatar>
+  <Avatar>
+    <AvatarFallback>JD</AvatarFallback>
+  </Avatar>
+  <Avatar size="lg">
+    <AvatarFallback>RS</AvatarFallback>
+  </Avatar>
 </div>`,
         render: () => (
-          <div style={{ display: "flex", gap: "0.75rem" }}>
-            <Avatar>
+          <div
+            style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}
+          >
+            <Avatar size="sm">
               <AvatarFallback>AL</AvatarFallback>
             </Avatar>
             <Avatar>
-              <AvatarFallback
-                style={{
-                  backgroundColor: "var(--ui-primary)",
-                  color: "var(--ui-primary-foreground)",
-                }}
-              >
-                JD
-              </AvatarFallback>
+              <AvatarFallback>JD</AvatarFallback>
+            </Avatar>
+            <Avatar size="lg">
+              <AvatarFallback>RS</AvatarFallback>
             </Avatar>
           </div>
         ),
@@ -3204,25 +2953,33 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["collapsible", "toggle", "expand"],
     status: "stable",
-    props: [],
+    props: PROPS["collapsible"],
     examples: [
       {
         id: "basic",
         title: "Collapsible Area",
-        code: `<Collapsible style={{ maxWidth: '320px' }}>
-  <CollapsibleTrigger>
-    Toggle Details
+        code: `<Collapsible defaultOpen style={{ width: "100%", maxWidth: "360px" }}>
+  <CollapsibleTrigger asChild>
+    <Button variant="outline" size="sm">
+      Delivery details <ChevronDown size={16} />
+    </Button>
   </CollapsibleTrigger>
-  <CollapsibleContent style={{ padding: '0.75rem 0' }}>
-    <p style={{ margin: 0, fontSize: '0.875rem' }}>Hidden secret settings revealed.</p>
+  <CollapsibleContent>
+    <p style={{ margin: "0.75rem 0 0", fontSize: "0.875rem" }}>
+      Courier: JNE Reguler. Estimated arrival: 2 to 3 working days.
+    </p>
   </CollapsibleContent>
 </Collapsible>`,
         render: () => (
-          <Collapsible style={{ maxWidth: "320px" }}>
-            <CollapsibleTrigger>Toggle Details</CollapsibleTrigger>
-            <CollapsibleContent style={{ padding: "0.75rem 0" }}>
-              <p style={{ margin: 0, fontSize: "0.875rem" }}>
-                Hidden secret settings revealed.
+          <Collapsible defaultOpen style={{ width: "100%", maxWidth: "360px" }}>
+            <CollapsibleTrigger asChild>
+              <Button variant="outline" size="sm">
+                Delivery details <ChevronDown size={16} />
+              </Button>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <p style={{ margin: "0.75rem 0 0", fontSize: "0.875rem" }}>
+                Courier: JNE Reguler. Estimated arrival: 2 to 3 working days.
               </p>
             </CollapsibleContent>
           </Collapsible>
@@ -3240,26 +2997,36 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["timeline", "history", "events"],
     status: "stable",
-    props: [],
+    props: PROPS["timeline"],
     examples: [
       {
         id: "basic",
         title: "Milestone Timeline",
         code: `<Timeline>
   <TimelineItem active>
-    <div style={{ fontWeight: 600, fontSize: '0.875rem' }}>10:00 AM</div>
-    <div style={{ fontSize: '0.8125rem', color: 'var(--ui-muted-foreground)' }}>Build Triggered</div>
+    <div style={{ fontWeight: 500, fontSize: "0.875rem" }}>Out for delivery</div>
+    <div style={{ fontSize: "0.8125rem", color: "var(--ui-muted-foreground)" }}>
+      Today, 09.15
+    </div>
   </TimelineItem>
   <TimelineItem>
-    <div style={{ fontWeight: 600, fontSize: '0.875rem' }}>10:02 AM</div>
-    <div style={{ fontSize: '0.8125rem', color: 'var(--ui-muted-foreground)' }}>Deployed to Production</div>
+    <div style={{ fontWeight: 500, fontSize: "0.875rem" }}>Arrived at Bandung hub</div>
+    <div style={{ fontSize: "0.8125rem", color: "var(--ui-muted-foreground)" }}>
+      Yesterday, 21.40
+    </div>
+  </TimelineItem>
+  <TimelineItem>
+    <div style={{ fontWeight: 500, fontSize: "0.875rem" }}>Order packed</div>
+    <div style={{ fontSize: "0.8125rem", color: "var(--ui-muted-foreground)" }}>
+      Yesterday, 14.05
+    </div>
   </TimelineItem>
 </Timeline>`,
         render: () => (
           <Timeline>
             <TimelineItem active>
-              <div style={{ fontWeight: 600, fontSize: "0.875rem" }}>
-                10:00 AM
+              <div style={{ fontWeight: 500, fontSize: "0.875rem" }}>
+                Out for delivery
               </div>
               <div
                 style={{
@@ -3267,12 +3034,12 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
                   color: "var(--ui-muted-foreground)",
                 }}
               >
-                Build Triggered
+                Today, 09.15
               </div>
             </TimelineItem>
             <TimelineItem>
-              <div style={{ fontWeight: 600, fontSize: "0.875rem" }}>
-                10:02 AM
+              <div style={{ fontWeight: 500, fontSize: "0.875rem" }}>
+                Arrived at Bandung hub
               </div>
               <div
                 style={{
@@ -3280,7 +3047,20 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
                   color: "var(--ui-muted-foreground)",
                 }}
               >
-                Deployed to Production
+                Yesterday, 21.40
+              </div>
+            </TimelineItem>
+            <TimelineItem>
+              <div style={{ fontWeight: 500, fontSize: "0.875rem" }}>
+                Order packed
+              </div>
+              <div
+                style={{
+                  fontSize: "0.8125rem",
+                  color: "var(--ui-muted-foreground)",
+                }}
+              >
+                Yesterday, 14.05
               </div>
             </TimelineItem>
           </Timeline>
@@ -3297,34 +3077,49 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["statistic", "kpi", "metric"],
     status: "stable",
-    props: [
-      {
-        name: "title",
-        type: "string",
-        description: "Metric title",
-        required: true,
-      },
-      {
-        name: "value",
-        type: "string | number",
-        description: "Metric value",
-        required: true,
-      },
-    ],
+    props: PROPS["statistic"],
     examples: [
       {
         id: "basic",
         title: "Statistic Metric",
-        code: `<Statistic title="Monthly Recurring Revenue" value="$42,850" />`,
+        code: `<div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+  <Statistic
+    title="Orders this week"
+    value="1,284"
+    trend="up"
+    trendValue="8.2% vs last week"
+  />
+  <Statistic
+    title="Average delivery"
+    value="2.4"
+    suffix=" days"
+    trend="down"
+    trendValue="0.3 days vs last week"
+  />
+</div>`,
         render: () => (
-          <Statistic title="Monthly Recurring Revenue" value="$42,850" />
+          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+            <Statistic
+              title="Orders this week"
+              value="1,284"
+              trend="up"
+              trendValue="8.2% vs last week"
+            />
+            <Statistic
+              title="Average delivery"
+              value="2.4"
+              suffix=" days"
+              trend="down"
+              trendValue="0.3 days vs last week"
+            />
+          </div>
         ),
       },
     ],
   },
   {
     id: "tree-view",
-    name: "TreeView",
+    name: "Tree View",
     category: "Navigation",
     level: 2,
     description:
@@ -3332,14 +3127,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["tree-view", "tree", "files", "hierarchy"],
     status: "stable",
-    props: [
-      {
-        name: "items",
-        type: "TreeItemData[]",
-        description: "Tree items hierarchy",
-        required: true,
-      },
-    ],
+    props: PROPS["tree-view"],
     examples: [
       {
         id: "basic",
@@ -3347,13 +3135,14 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         code: `<TreeView
   items={[
     {
-      id: 'src',
-      label: 'src',
+      id: "src",
+      label: "src",
       children: [
-        { id: 'components', label: 'components' },
-        { id: 'index.ts', label: 'index.ts' },
+        { id: "components", label: "components" },
+        { id: "index.ts", label: "index.ts" },
       ],
     },
+    { id: "package.json", label: "package.json" },
   ]}
 />`,
         render: () => (
@@ -3367,6 +3156,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
                   { id: "index.ts", label: "index.ts" },
                 ],
               },
+              { id: "package.json", label: "package.json" },
             ]}
           />
         ),
@@ -3391,14 +3181,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
       "info",
     ],
     status: "stable",
-    props: [
-      {
-        name: "variant",
-        type: "'default' | 'destructive'",
-        default: "'default'",
-        description: "Visual style variant",
-      },
-    ],
+    props: PROPS["alert"],
     accessibility: {
       role: "alert",
     },
@@ -3416,19 +3199,19 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         description:
           "A standard alert callout with an icon, title, and description.",
         code: `<Alert>
-  <Terminal className="h-4 w-4" />
-  <AlertTitle>Heads up!</AlertTitle>
+  <Terminal size={16} />
+  <AlertTitle>Preview build</AlertTitle>
   <AlertDescription>
-    You can add components and blocks to your app using the SoraUI CLI.
+    This page shows unpublished changes. Visitors still see the old version.
   </AlertDescription>
 </Alert>`,
         render: () => (
           <Alert style={{ maxWidth: "540px" }}>
             <Terminal size={16} />
-            <AlertTitle>Heads up!</AlertTitle>
+            <AlertTitle>Preview build</AlertTitle>
             <AlertDescription>
-              You can add components and blocks to your app using the SoraUI
-              CLI.
+              This page shows unpublished changes. Visitors still see the old
+              version.
             </AlertDescription>
           </Alert>
         ),
@@ -3439,18 +3222,18 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         description:
           "Used for critical errors, failed operations, or destructive states.",
         code: `<Alert variant="destructive">
-  <AlertCircle className="h-4 w-4" />
-  <AlertTitle>Error</AlertTitle>
+  <AlertCircle size={16} />
+  <AlertTitle>Session expired</AlertTitle>
   <AlertDescription>
-    Your session has expired. Please log in again to continue.
+    Log in again to keep working. Your draft is saved.
   </AlertDescription>
 </Alert>`,
         render: () => (
           <Alert variant="destructive" style={{ maxWidth: "540px" }}>
             <AlertCircle size={16} />
-            <AlertTitle>Error</AlertTitle>
+            <AlertTitle>Session expired</AlertTitle>
             <AlertDescription>
-              Your session has expired. Please log in again to continue.
+              Log in again to keep working. Your draft is saved.
             </AlertDescription>
           </Alert>
         ),
@@ -3501,9 +3284,9 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         title: "Warning Notice",
         description:
           "Callout with amber warning tones for non-blocking alerts.",
-        code: `<Alert style={{ borderColor: 'rgba(234, 179, 8, 0.4)', backgroundColor: 'rgba(234, 179, 8, 0.08)' }}>
-  <AlertTriangle className="h-4 w-4" style={{ color: '#eab308' }} />
-  <AlertTitle style={{ color: '#eab308' }}>Plan Limit Approaching</AlertTitle>
+        code: `<Alert style={{ borderColor: 'color-mix(in srgb, var(--ui-warning) 40%, transparent)', backgroundColor: 'color-mix(in srgb, var(--ui-warning) 6%, transparent)' }}>
+  <AlertTriangle size={16} style={{ color: 'var(--ui-warning)' }} />
+  <AlertTitle>Storage is almost full</AlertTitle>
   <AlertDescription>
     You have used 85% of your monthly storage quota. Consider upgrading your plan.
   </AlertDescription>
@@ -3512,14 +3295,14 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
           <Alert
             style={{
               maxWidth: "540px",
-              borderColor: "rgba(234, 179, 8, 0.4)",
-              backgroundColor: "rgba(234, 179, 8, 0.08)",
+              borderColor:
+                "color-mix(in srgb, var(--ui-warning) 40%, transparent)",
+              backgroundColor:
+                "color-mix(in srgb, var(--ui-warning) 6%, transparent)",
             }}
           >
-            <AlertTriangle size={16} style={{ color: "#eab308" }} />
-            <AlertTitle style={{ color: "#eab308" }}>
-              Plan Limit Approaching
-            </AlertTitle>
+            <AlertTriangle size={16} style={{ color: "var(--ui-warning)" }} />
+            <AlertTitle>Storage is almost full</AlertTitle>
             <AlertDescription>
               You have used 85% of your monthly storage quota. Consider
               upgrading your plan.
@@ -3532,27 +3315,27 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         title: "Success Confirmation",
         description:
           "Confirmation alert indicating an operation finished successfully.",
-        code: `<Alert style={{ borderColor: 'rgba(34, 197, 94, 0.4)', backgroundColor: 'rgba(34, 197, 94, 0.08)' }}>
-  <CheckCircle2 className="h-4 w-4" style={{ color: '#22c55e' }} />
-  <AlertTitle style={{ color: '#22c55e' }}>Deployment Live</AlertTitle>
+        code: `<Alert style={{ borderColor: 'color-mix(in srgb, var(--ui-success) 40%, transparent)', backgroundColor: 'color-mix(in srgb, var(--ui-success) 6%, transparent)' }}>
+  <CheckCircle2 size={16} style={{ color: 'var(--ui-success)' }} />
+  <AlertTitle>Site published</AlertTitle>
   <AlertDescription>
-    Your project has been successfully deployed to production.
+    Version 24 is live. It can take a minute to reach every region.
   </AlertDescription>
 </Alert>`,
         render: () => (
           <Alert
             style={{
               maxWidth: "540px",
-              borderColor: "rgba(34, 197, 94, 0.4)",
-              backgroundColor: "rgba(34, 197, 94, 0.08)",
+              borderColor:
+                "color-mix(in srgb, var(--ui-success) 40%, transparent)",
+              backgroundColor:
+                "color-mix(in srgb, var(--ui-success) 6%, transparent)",
             }}
           >
-            <CheckCircle2 size={16} style={{ color: "#22c55e" }} />
-            <AlertTitle style={{ color: "#22c55e" }}>
-              Deployment Live
-            </AlertTitle>
+            <CheckCircle2 size={16} style={{ color: "var(--ui-success)" }} />
+            <AlertTitle>Site published</AlertTitle>
             <AlertDescription>
-              Your project has been successfully deployed to production.
+              Version 24 is live. It can take a minute to reach every region.
             </AlertDescription>
           </Alert>
         ),
@@ -3561,41 +3344,41 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
         id: "custom-colors",
         title: "Custom Colors",
         description:
-          "Override border, background, and text colors using inline styles to create any semantic color tone — info, warning, success, or error.",
+          "Tint the border, background and icon with theme tokens. The text keeps its normal color, so it stays readable in every theme.",
         code: `<div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', maxWidth: '540px' }}>
-  {/* Info — Blue */}
-  <Alert style={{ borderColor: 'rgba(59, 130, 246, 0.4)', backgroundColor: 'rgba(59, 130, 246, 0.06)' }}>
-    <Info className="h-4 w-4" style={{ color: '#3b82f6' }} />
-    <AlertTitle style={{ color: '#3b82f6' }}>New feature available</AlertTitle>
+  {/* Info */}
+  <Alert style={{ borderColor: 'color-mix(in srgb, var(--ui-primary) 40%, transparent)', backgroundColor: 'color-mix(in srgb, var(--ui-primary) 6%, transparent)' }}>
+    <Info size={16} style={{ color: 'var(--ui-primary)' }} />
+    <AlertTitle>Scheduled maintenance</AlertTitle>
     <AlertDescription>
-      Dashboard v2 is live. Explore new analytics and reporting tools.
+      Reports are read-only on Sunday from 01.00 to 03.00 WIB.
     </AlertDescription>
   </Alert>
 
-  {/* Warning — Amber */}
-  <Alert style={{ borderColor: 'rgba(234, 179, 8, 0.4)', backgroundColor: 'rgba(234, 179, 8, 0.06)' }}>
-    <AlertTriangle className="h-4 w-4" style={{ color: '#eab308' }} />
-    <AlertTitle style={{ color: '#eab308' }}>Your subscription will expire in 3 days.</AlertTitle>
+  {/* Warning */}
+  <Alert style={{ borderColor: 'color-mix(in srgb, var(--ui-warning) 40%, transparent)', backgroundColor: 'color-mix(in srgb, var(--ui-warning) 6%, transparent)' }}>
+    <AlertTriangle size={16} style={{ color: 'var(--ui-warning)' }} />
+    <AlertTitle>Subscription ends in 3 days</AlertTitle>
     <AlertDescription>
       Renew now to avoid service interruption or upgrade to a paid plan.
     </AlertDescription>
   </Alert>
 
-  {/* Success — Green */}
-  <Alert style={{ borderColor: 'rgba(34, 197, 94, 0.4)', backgroundColor: 'rgba(34, 197, 94, 0.06)' }}>
-    <CheckCircle2 className="h-4 w-4" style={{ color: '#22c55e' }} />
-    <AlertTitle style={{ color: '#22c55e' }}>Payment confirmed</AlertTitle>
+  {/* Success */}
+  <Alert style={{ borderColor: 'color-mix(in srgb, var(--ui-success) 40%, transparent)', backgroundColor: 'color-mix(in srgb, var(--ui-success) 6%, transparent)' }}>
+    <CheckCircle2 size={16} style={{ color: 'var(--ui-success)' }} />
+    <AlertTitle>Payment confirmed</AlertTitle>
     <AlertDescription>
       Your invoice #1042 has been paid. A receipt has been sent to your email.
     </AlertDescription>
   </Alert>
 
-  {/* Error — Red (custom, not destructive variant) */}
-  <Alert style={{ borderColor: 'rgba(239, 68, 68, 0.4)', backgroundColor: 'rgba(239, 68, 68, 0.06)' }}>
-    <AlertCircle className="h-4 w-4" style={{ color: '#ef4444' }} />
-    <AlertTitle style={{ color: '#ef4444' }}>Build failed</AlertTitle>
+  {/* Error */}
+  <Alert style={{ borderColor: 'color-mix(in srgb, var(--ui-destructive) 40%, transparent)', backgroundColor: 'color-mix(in srgb, var(--ui-destructive) 6%, transparent)' }}>
+    <AlertCircle size={16} style={{ color: 'var(--ui-destructive)' }} />
+    <AlertTitle>Build failed</AlertTitle>
     <AlertDescription>
-      3 errors found in production bundle. Check the build logs for details.
+      3 type errors in checkout.tsx. Open the build log for the line numbers.
     </AlertDescription>
   </Alert>
 </div>`,
@@ -3609,68 +3392,73 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
               width: "100%",
             }}
           >
-            {/* Info — Blue */}
+            {/* Info */}
             <Alert
               style={{
-                borderColor: "rgba(59, 130, 246, 0.4)",
-                backgroundColor: "rgba(59, 130, 246, 0.06)",
+                borderColor:
+                  "color-mix(in srgb, var(--ui-primary) 40%, transparent)",
+                backgroundColor:
+                  "color-mix(in srgb, var(--ui-primary) 6%, transparent)",
               }}
             >
-              <Info size={16} style={{ color: "#3b82f6" }} />
-              <AlertTitle style={{ color: "#3b82f6" }}>
-                New feature available
-              </AlertTitle>
+              <Info size={16} style={{ color: "var(--ui-primary)" }} />
+              <AlertTitle>Scheduled maintenance</AlertTitle>
               <AlertDescription>
-                Dashboard v2 is live. Explore new analytics and reporting tools.
+                Reports are read-only on Sunday from 01.00 to 03.00 WIB.
               </AlertDescription>
             </Alert>
 
-            {/* Warning — Amber */}
+            {/* Warning */}
             <Alert
               style={{
-                borderColor: "rgba(234, 179, 8, 0.4)",
-                backgroundColor: "rgba(234, 179, 8, 0.06)",
+                borderColor:
+                  "color-mix(in srgb, var(--ui-warning) 40%, transparent)",
+                backgroundColor:
+                  "color-mix(in srgb, var(--ui-warning) 6%, transparent)",
               }}
             >
-              <AlertTriangle size={16} style={{ color: "#eab308" }} />
-              <AlertTitle style={{ color: "#eab308" }}>
-                Your subscription will expire in 3 days.
-              </AlertTitle>
+              <AlertTriangle size={16} style={{ color: "var(--ui-warning)" }} />
+              <AlertTitle>Subscription ends in 3 days</AlertTitle>
               <AlertDescription>
                 Renew now to avoid service interruption or upgrade to a paid
                 plan.
               </AlertDescription>
             </Alert>
 
-            {/* Success — Green */}
+            {/* Success */}
             <Alert
               style={{
-                borderColor: "rgba(34, 197, 94, 0.4)",
-                backgroundColor: "rgba(34, 197, 94, 0.06)",
+                borderColor:
+                  "color-mix(in srgb, var(--ui-success) 40%, transparent)",
+                backgroundColor:
+                  "color-mix(in srgb, var(--ui-success) 6%, transparent)",
               }}
             >
-              <CheckCircle2 size={16} style={{ color: "#22c55e" }} />
-              <AlertTitle style={{ color: "#22c55e" }}>
-                Payment confirmed
-              </AlertTitle>
+              <CheckCircle2 size={16} style={{ color: "var(--ui-success)" }} />
+              <AlertTitle>Payment confirmed</AlertTitle>
               <AlertDescription>
                 Your invoice #1042 has been paid. A receipt has been sent to
                 your email.
               </AlertDescription>
             </Alert>
 
-            {/* Error — Red */}
+            {/* Error */}
             <Alert
               style={{
-                borderColor: "rgba(239, 68, 68, 0.4)",
-                backgroundColor: "rgba(239, 68, 68, 0.06)",
+                borderColor:
+                  "color-mix(in srgb, var(--ui-destructive) 40%, transparent)",
+                backgroundColor:
+                  "color-mix(in srgb, var(--ui-destructive) 6%, transparent)",
               }}
             >
-              <AlertCircle size={16} style={{ color: "#ef4444" }} />
-              <AlertTitle style={{ color: "#ef4444" }}>Build failed</AlertTitle>
+              <AlertCircle
+                size={16}
+                style={{ color: "var(--ui-destructive)" }}
+              />
+              <AlertTitle>Build failed</AlertTitle>
               <AlertDescription>
-                3 errors found in production bundle. Check the build logs for
-                details.
+                3 type errors in checkout.tsx. Open the build log for the line
+                numbers.
               </AlertDescription>
             </Alert>
           </div>
@@ -3687,27 +3475,14 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["aspect-ratio", "ratio", "image", "video", "embed", "layout"],
     status: "stable",
-    props: [
-      {
-        name: "ratio",
-        type: "number",
-        default: "16 / 9",
-        description:
-          "Desired aspect ratio width / height (e.g. 16/9, 4/3, 1/1, 9/16, 21/9)",
-      },
-      {
-        name: "className",
-        type: "string",
-        default: "undefined",
-        description: "Additional CSS classes to apply",
-      },
-    ],
+    props: PROPS["aspect-ratio"],
     themingTokens: [],
     examples: [
       {
         id: "basic",
         title: "Demo",
-        description: "Default aspect ratio 16:9 for displaying media and banners.",
+        description:
+          "Default aspect ratio 16:9 for displaying media and banners.",
         code: `<div style={{ width: '100%', maxWidth: '480px', borderRadius: '0.5rem', overflow: 'hidden', border: '1px solid var(--ui-border)' }}>
   <AspectRatio ratio={16 / 9}>
     <img
@@ -3856,14 +3631,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     dependencies: [],
     tags: ["attachment", "file", "upload", "media", "document", "pdf", "image"],
     status: "stable",
-    props: [
-      {
-        name: "layout",
-        type: "'list' | 'grid'",
-        default: "'list'",
-        description: "Layout arrangement for attachments",
-      },
-    ],
+    props: PROPS["attachment"],
     themingTokens: ["--ui-border", "--ui-card", "--ui-primary", "--ui-radius"],
     examples: [
       {

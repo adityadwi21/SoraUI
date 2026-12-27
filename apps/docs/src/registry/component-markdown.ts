@@ -1,0 +1,59 @@
+import { withImports } from "./example-imports";
+import type { ComponentDoc, PropDefinition } from "./types";
+import {
+  getCompositionSnippet,
+  getImportSnippet,
+  getMinimalUsageSnippet,
+} from "./usage-snippets";
+
+const cell = (text: string) => text.replace(/\|/g, "\\|");
+
+function propTable(part: string, props: PropDefinition[]): string {
+  const rows = props.map(
+    (prop) =>
+      `| \`${prop.name}\`${prop.required ? " (required)" : ""} | \`${cell(prop.type)}\` | ${prop.default ? `\`${cell(prop.default)}\`` : "None"} | ${cell(prop.description)} |`,
+  );
+  return [
+    `### ${part}`,
+    "",
+    "| Prop | Type | Default | Description |",
+    "| --- | --- | --- | --- |",
+    ...rows,
+  ].join("\n");
+}
+
+/** A component page as Markdown: for "Copy page" and for content/components. */
+export function componentMarkdown(doc: ComponentDoc): string {
+  const composition = getCompositionSnippet(doc.id);
+  const parts = [...new Set(doc.props.map((prop) => prop.part ?? doc.name))];
+
+  return [
+    `# ${doc.name}`,
+    doc.description,
+    "## Installation",
+    `\`\`\`bash\n# Copy the source into your project\nnpx @soraui/cli add ${doc.id}\n\n# Or install the package\nnpm install @soraui/react @soraui/core @soraui/hooks lucide-react\n\`\`\``,
+    "## Usage",
+    `\`\`\`tsx\n${getImportSnippet(doc)}\n\n${getMinimalUsageSnippet(doc)}\n\`\`\``,
+    composition && `## Composition\n\n\`\`\`text\n${composition}\n\`\`\``,
+    doc.examples.length > 0 && "## Examples",
+    ...doc.examples.map((example) =>
+      [
+        `### ${example.title}`,
+        example.description,
+        `\`\`\`tsx\n${withImports(example.code)}\n\`\`\``,
+      ]
+        .filter(Boolean)
+        .join("\n\n"),
+    ),
+    parts.length > 0 && "## API reference",
+    ...parts.map((part) =>
+      propTable(
+        part,
+        doc.props.filter((prop) => (prop.part ?? doc.name) === part),
+      ),
+    ),
+  ]
+    .filter(Boolean)
+    .join("\n\n")
+    .concat("\n");
+}

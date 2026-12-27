@@ -26,10 +26,10 @@ export interface PricingTableProps {
 
 export function PricingTable({
   title = "Simple, transparent pricing",
-  description = "Choose the plan that fits your project needs. Upgrade or downgrade anytime.",
+  description = "Change or cancel your plan at any time.",
   plans,
   billingInterval: controlledInterval,
-  annualDiscountBadge = "Save 20%",
+  annualDiscountBadge,
   onBillingIntervalChange,
   onSelectPlan,
   className,
@@ -58,7 +58,7 @@ export function PricingTable({
         <h2
           style={{
             fontSize: "clamp(1.75rem, 3vw, 2.5rem)",
-            fontWeight: 700,
+            fontWeight: 600,
             color: "var(--ui-foreground, #0c1a2b)",
             margin: "0 0 1rem 0",
           }}
@@ -122,7 +122,8 @@ export function PricingTable({
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+          gridTemplateColumns:
+            "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
           gap: "1.5rem",
           alignItems: "stretch",
         }}
@@ -176,7 +177,7 @@ export function PricingTable({
                   <span
                     style={{
                       fontSize: "2.5rem",
-                      fontWeight: 800,
+                      fontWeight: 600,
                       color: "var(--ui-foreground, #0c1a2b)",
                     }}
                   >

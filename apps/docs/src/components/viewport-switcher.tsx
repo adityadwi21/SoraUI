@@ -55,7 +55,7 @@ export const ViewportSwitcher: React.FC<ViewportSwitcherProps> = ({
           fontWeight: value === m ? 600 : 500,
           minHeight: "28px",
           boxShadow: value === m ? "0 1px 2px rgba(0,0,0,0.08)" : "none",
-          transition: "all 150ms ease",
+          transition: "color 150ms, background-color 150ms, border-color 150ms",
         }}
       >
         <Icon size={13} />

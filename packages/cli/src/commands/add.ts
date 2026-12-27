@@ -56,7 +56,7 @@ export async function runAdd(
 
   if (options.dryRun) {
     console.log(
-      pc.yellow("\n  🔍 Running in --dry-run mode. No files will be modified."),
+      pc.yellow("\n  Running in --dry-run mode. No files will be modified."),
     );
   }
 

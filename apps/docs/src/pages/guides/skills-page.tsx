@@ -53,18 +53,18 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({ onNavigate }) => {
               type="button"
               className="docs-intro-copy-btn"
               onClick={handleCopyPage}
-              title="Copy Page Markdown"
-              aria-label="Copy Page Markdown"
+              title="Copy page Markdown"
+              aria-label="Copy page Markdown"
             >
               {copied ? (
                 <>
-                  <Check size={13} style={{ color: "#22c55e" }} />
+                  <Check size={13} />
                   <span>Copied</span>
                 </>
               ) : (
                 <>
                   <Copy size={13} />
-                  <span>Copy Page</span>
+                  <span>Copy page</span>
                 </>
               )}
             </button>
@@ -156,7 +156,7 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({ onNavigate }) => {
           </li>
           <li>
             <em style={{ color: "var(--docs-fg)" }}>
-              &ldquo;Can you add a hero section with gradient badge and action
+              &ldquo;Can you add a hero section with badge and action
               buttons?&rdquo;
             </em>
           </li>
@@ -166,7 +166,7 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({ onNavigate }) => {
           The skill reads your project&apos;s <code>soraui.config.json</code>{" "}
           and canonical registry, providing the assistant with your framework,
           aliases, installed components, theme preset, and base tokens so it can
-          generate 100% correct, accessible code on the first try.
+          write code that uses your components and tokens.
         </p>
       </div>
 
@@ -354,8 +354,8 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({ onNavigate }) => {
             <strong style={{ color: "var(--docs-fg)" }}>
               Pattern enforcement:
             </strong>{" "}
-            The assistant follows SoraUI composition rules: zero hardcoded hex
-            colors, strict accessibility attributes (<code>role</code>,{" "}
+            The assistant follows SoraUI composition rules: no hardcoded hex
+            colors, accessibility attributes (<code>role</code>,{" "}
             <code>aria-*</code>, focus management), and decoupled callbacks.
           </li>
           <li>
@@ -461,7 +461,7 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({ onNavigate }) => {
               Theme Presets
             </a>
             <span style={{ color: "var(--docs-fg-muted)" }}>
-              : 9 cosmic theme presets gallery
+              : all nine theme presets
             </span>
           </li>
           <li>

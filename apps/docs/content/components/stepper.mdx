@@ -1,6 +1,68 @@
 ---
-title: Stepper
-description: Multi-step process workflow tracker.
+title: "Stepper"
+description: "Sequential progress tracker showing completed, active, and pending steps."
 ---
+
 # Stepper
-Sequential multi-step progress bar.
+
+Sequential progress tracker showing completed, active, and pending steps.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add stepper
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { Stepper, StepperItem } from "@soraui/react";
+
+<Stepper>
+  <StepperItem step={1} completed>Account</StepperItem>
+  <StepperItem step={2} active>Profile</StepperItem>
+  <StepperItem step={3}>Review</StepperItem>
+</Stepper>
+```
+
+## Composition
+
+```text
+Stepper
+└── StepperItem
+```
+
+## Examples
+
+### Step Tracker
+
+```tsx
+import { Stepper, StepperItem } from "@soraui/react";
+
+<Stepper>
+  <StepperItem step={1} completed>Account</StepperItem>
+  <StepperItem step={2} active>Profile</StepperItem>
+  <StepperItem step={3}>Review</StepperItem>
+</Stepper>
+```
+
+## API reference
+
+### Stepper
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `currentStep` | `number` | None | Number of the active step. |
+| `orientation` | `"vertical" \| "horizontal"` | `"horizontal"` | Direction it is laid out in. |
+
+### StepperItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `step` (required) | `number` | None | Number of this step. |
+| `completed` | `boolean` | `false` | Shows the step as done. |
+| `active` | `boolean` | `false` | Shows the step as the current one. |

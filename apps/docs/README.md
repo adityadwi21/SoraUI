@@ -4,19 +4,21 @@ Official interactive documentation platform for SoraUI, built with Vite, React, 
 
 ---
 
-## 🌟 Key Features
+## What is in it
 
-- **Interactive Component Playground**: Live rendered canvas with code copy, prop tables, and variant toggles for all 47 accessible primitives.
-- **Production Blocks & Templates**: Interactive previews and source code for 14 compound UI blocks and 4 full-page templates.
-- **Dedicated Framework Guides**: Step-by-step setup guides for Next.js (App & Pages Router), Vite SPA, Laravel 11/12 Inertia React, React Router v7 / Remix, Astro Island Architecture, and Manual Pure React setup.
-- **Instant Search (`Cmd + K`)**: Keyboard-driven modal search indexing all components, blocks, templates, and guides with per-category icons.
-- **9-Preset Theme Switcher**: Instant 0ms toggle between light and dark modes across 9 cosmic theme presets.
-- **Unified Action Headers**: Standardized `[ Copy Page ]` Markdown exporter and `[ < | > ]` quick navigation arrow buttons across 100% of documentation pages.
-- **Clean shadcn-Inspired UX**: Polished 3-column layout (Sidebar + Content + Table of Contents) with minimal vertical footprint.
+- A page for every component, block and template, with a live example, its code and its props.
+- Setup guides for Next.js, Vite, Laravel, React Router, Astro and plain React.
+- Search with `Cmd + K` or `Ctrl + K`.
+
+## Keeping the docs right
+
+- Prop tables come from the component types. Run `pnpm generate:props` after you change them.
+- `content/components` holds the component pages as Markdown. Run `pnpm generate:content` after you change an example.
+- `pnpm test` compiles every example against the components, so a wrong prop or a missing import fails.
 
 ---
 
-## 🚀 Running Locally
+## Running Locally
 
 ```bash
 # Start Vite development server

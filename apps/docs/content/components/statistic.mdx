@@ -1,6 +1,68 @@
 ---
-title: Statistic
-description: Metric KPI display.
+title: "Statistic"
+description: "Display statistics or metrics with trend indicators."
 ---
+
 # Statistic
-Metric card with prefix, suffix, and trend indicators.
+
+Display statistics or metrics with trend indicators.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add statistic
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { Statistic } from "@soraui/react";
+
+<Statistic
+  title="Orders this week"
+  value="1,284"
+  trend="up"
+  trendValue="8.2% vs last week"
+/>
+```
+
+## Examples
+
+### Statistic Metric
+
+```tsx
+import { Statistic } from "@soraui/react";
+
+<div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+  <Statistic
+    title="Orders this week"
+    value="1,284"
+    trend="up"
+    trendValue="8.2% vs last week"
+  />
+  <Statistic
+    title="Average delivery"
+    value="2.4"
+    suffix=" days"
+    trend="down"
+    trendValue="0.3 days vs last week"
+  />
+</div>
+```
+
+## API reference
+
+### Statistic
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` (required) | `ReactNode` | None | Name of the metric. |
+| `value` (required) | `ReactNode` | None | Value of the metric. |
+| `prefix` | `ReactNode` | None | Shown before the value, like a currency sign. |
+| `suffix` | `ReactNode` | None | Shown after the value, like a unit. |
+| `trend` | `"up" \| "down"` | None | Direction of the change. |
+| `trendValue` | `string` | None | The change, and what it compares to. |

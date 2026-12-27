@@ -43,7 +43,7 @@ function ToastDemoButton() {
       variant="outline"
       onClick={() =>
         toast({
-          title: "Theme Applied!",
+          title: "Theme applied",
           description: "Your SoraUI custom design tokens are active.",
           variant: "default",
         })

@@ -78,18 +78,18 @@ export const TemplatePage: React.FC<TemplatePageProps> = ({
               type="button"
               className="docs-intro-copy-btn"
               onClick={copyPage}
-              title="Copy Page Markdown"
-              aria-label="Copy Page Markdown"
+              title="Copy page Markdown"
+              aria-label="Copy page Markdown"
             >
               {copied ? (
                 <>
-                  <Check size={13} style={{ color: "#22c55e" }} />
+                  <Check size={13} />
                   <span>Copied</span>
                 </>
               ) : (
                 <>
                   <Copy size={13} />
-                  <span>Copy Page</span>
+                  <span>Copy page</span>
                 </>
               )}
             </button>
@@ -147,7 +147,7 @@ export const TemplatePage: React.FC<TemplatePageProps> = ({
       {/* Live Interactive Preview */}
       <section className="sora-doc-section">
         <h2 id="live-preview" className="sora-doc-h2">
-          <span>Live Interactive Preview</span>
+          <span>Preview</span>
         </h2>
         <ComponentPreview code={doc.code}>{doc.render()}</ComponentPreview>
       </section>

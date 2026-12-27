@@ -24,7 +24,7 @@ export interface HeroSectionProps {
 }
 
 export function HeroSection({
-  badge = { text: "✨ SoraUI v0.1.0 Released" },
+  badge,
   title,
   description,
   primaryCta = { label: "Get Started" },
@@ -41,41 +41,20 @@ export function HeroSection({
         flexDirection: "column",
         alignItems: "center",
         textAlign: "center",
-        position: "relative",
-        overflow: "hidden",
       }}
     >
-      {/* Token-driven ambient glow backdrop */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          top: "-10%",
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: "600px",
-          height: "400px",
-          background:
-            "radial-gradient(ellipse at center, var(--ui-primary, #0ea5e9) 0%, transparent 70%)",
-          opacity: 0.15,
-          filter: "blur(60px)",
-          pointerEvents: "none",
-          zIndex: 0,
-        }}
-      />
-
-      <div style={{ position: "relative", zIndex: 1, maxWidth: "800px" }}>
+      <div style={{ maxWidth: "800px" }}>
         {badge && (
           <div style={{ marginBottom: "1.5rem" }}>
             <Badge
               variant="secondary"
+              asChild={!!badge.href}
               style={{
                 padding: "0.375rem 0.875rem",
                 fontSize: "var(--sora-text-sm, 0.875rem)",
-                cursor: badge.href ? "pointer" : "default",
               }}
             >
-              {badge.text}
+              {badge.href ? <a href={badge.href}>{badge.text}</a> : badge.text}
             </Badge>
           </div>
         )}
@@ -83,7 +62,7 @@ export function HeroSection({
         <h1
           style={{
             fontSize: "clamp(2.25rem, 5vw, 3.75rem)",
-            fontWeight: 800,
+            fontWeight: 600,
             lineHeight: 1.15,
             letterSpacing: "-0.03em",
             color: "var(--ui-foreground, #0c1a2b)",
@@ -154,16 +133,13 @@ export function HeroSection({
       {preview && (
         <div
           style={{
-            position: "relative",
-            zIndex: 1,
             marginTop: "3.5rem",
             width: "100%",
             maxWidth: "1000px",
             borderRadius: "var(--ui-radius, 0.75rem)",
             border: "1px solid var(--ui-border, #e4e4e7)",
             backgroundColor: "var(--ui-card, #ffffff)",
-            boxShadow:
-              "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)",
+            boxShadow: "0 8px 24px -12px rgba(0, 0, 0, 0.2)",
             overflow: "hidden",
           }}
         >

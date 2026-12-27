@@ -55,7 +55,7 @@ export const PlaygroundPage: React.FC = () => {
         <h1
           style={{
             fontSize: "1.875rem",
-            fontWeight: 700,
+            fontWeight: 600,
             letterSpacing: "-0.03em",
             color: "var(--docs-fg)",
             marginBottom: "0.5rem",
@@ -187,7 +187,7 @@ export const PlaygroundPage: React.FC = () => {
                 gap: "0.5rem",
               }}
             >
-              <h3 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: 700 }}>
+              <h3 style={{ margin: 0, fontSize: "1.0625rem", fontWeight: 600 }}>
                 Parent Surface ({rootTheme})
               </h3>
               <Badge variant="default">Preset: {rootTheme}</Badge>

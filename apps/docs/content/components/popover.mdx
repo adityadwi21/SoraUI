@@ -1,39 +1,94 @@
 ---
-title: Popover
-description: Displays rich content in a portal, triggered by a button.
+title: "Popover"
+description: "Floating overlay panel anchored to a trigger with click toggle, outside dismiss, and Escape closing."
 ---
 
 # Popover
 
-A rich floating panel triggered on click.
+Floating overlay panel anchored to a trigger with click toggle, outside dismiss, and Escape closing.
 
 ## Installation
 
 ```bash
+# Copy the source into your project
 npx @soraui/cli add popover
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
 
 ```tsx
-import { Popover, PopoverTrigger, PopoverContent, PopoverClose, Button } from '@soraui/react';
+import {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  Button,
+} from "@soraui/react";
 
-export default function Example() {
-  return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button variant="outline">Open Popover</Button>
-      </PopoverTrigger>
-      <PopoverContent placement="bottom" offset={8}>
-        <div className="p-4">
-          <h4 className="font-medium">Dimensions</h4>
-          <p className="text-sm text-muted">Set the dimensions for the layer.</p>
-          <PopoverClose asChild>
-            <Button size="sm">Done</Button>
-          </PopoverClose>
-        </div>
-      </PopoverContent>
-    </Popover>
-  );
-}
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="outline">Share</Button>
+  </PopoverTrigger>
+  <PopoverContent style={{ width: 260, padding: "1rem" }}>
+    Anyone with the link can view this page.
+  </PopoverContent>
+</Popover>
 ```
+
+## Composition
+
+```text
+Popover
+├── PopoverTrigger
+└── PopoverContent
+```
+
+## Examples
+
+### Popover Panel
+
+```tsx
+import { Button, Popover, PopoverContent, PopoverTrigger } from "@soraui/react";
+
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="outline">Open Popover</Button>
+  </PopoverTrigger>
+  <PopoverContent style={{ padding: '1rem', width: '260px' }}>
+    <h4 style={{ margin: '0 0 0.5rem 0', fontWeight: 600 }}>Dimensions</h4>
+    <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--ui-muted-foreground)' }}>Configure custom width and height variables.</p>
+  </PopoverContent>
+</Popover>
+```
+
+## API reference
+
+### Popover
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Controlled open state |
+| `defaultOpen` | `boolean` | `false` | Default open state for uncontrolled usage |
+| `onOpenChange` | `(open: boolean) => void` | None | Callback fired when open state changes |
+
+### PopoverTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | None | Puts the behavior and styles on the child element instead of rendering an extra one. |
+
+### PopoverContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placement` | `"top" \| "top-start" \| "top-end" \| "bottom" \| "bottom-start" \| "bottom-end" \| "left" \| "left-start" \| "left-end" \| "right" \| "right-start" \| "right-end"` | `"bottom"` | Side of the trigger it opens on. It flips when there is no room. |
+| `offset` | `number` | `8` | Distance from the trigger, in pixels. |
+| `trapFocus` | `boolean` | `false` | Keeps keyboard focus inside and marks the content as a modal dialog. |
+
+### PopoverClose
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | None | Puts the behavior and styles on the child element instead of rendering an extra one. |

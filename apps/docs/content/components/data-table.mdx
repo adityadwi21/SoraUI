@@ -1,36 +1,77 @@
 ---
-title: DataTable
-description: Accessible, lightweight data table with column sorting, search filtering, and pagination.
+title: "Data Table"
+description: "Lightweight sortable, filterable, and paginated data table with row selection."
 ---
 
-# DataTable
+# Data Table
 
-Lightweight data table with zero external dependencies.
+Lightweight sortable, filterable, and paginated data table with row selection.
 
 ## Installation
 
 ```bash
+# Copy the source into your project
 npx @soraui/cli add data-table
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
 
 ```tsx
-import { DataTable } from '@soraui/react';
+import { DataTable } from "@soraui/react";
 
-const data = [
-  { id: 1, name: 'Alice', email: 'alice@example.com', role: 'Admin' },
-  { id: 2, name: 'Bob', email: 'bob@example.com', role: 'User' },
+const members = [
+  { id: "1", name: "Rina Sari", email: "rina@example.com", role: "Admin" },
+  { id: "2", name: "Bayu Pratama", email: "bayu@example.com", role: "Member" },
 ];
 
-const columns = [
-  { header: 'ID', accessorKey: 'id', sortable: true },
-  { header: 'Name', accessorKey: 'name', sortable: true },
-  { header: 'Email', accessorKey: 'email' },
-  { header: 'Role', accessorKey: 'role' },
-];
-
-export default function Example() {
-  return <DataTable data={data} columns={columns} selectable pageSize={5} />;
-}
+<DataTable
+  columns={[
+    { accessorKey: "name", header: "Name", sortable: true },
+    { accessorKey: "email", header: "Email" },
+    { accessorKey: "role", header: "Role" },
+  ]}
+  data={members}
+/>
 ```
+
+## Examples
+
+### Data Table with Sorting
+
+```tsx
+import { DataTable } from "@soraui/react";
+
+<DataTable
+  style={{ width: "100%" }}
+  columns={[
+    { accessorKey: "name", header: "Service", sortable: true },
+    { accessorKey: "region", header: "Region", sortable: true },
+    { accessorKey: "status", header: "Status" },
+  ]}
+  data={[
+    { id: "api", name: "Public API", region: "Jakarta", status: "Online" },
+    { id: "cache", name: "Session cache", region: "Singapore", status: "Online" },
+    { id: "jobs", name: "Email queue", region: "Jakarta", status: "Delayed" },
+  ]}
+/>
+```
+
+## API reference
+
+### DataTable
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` (required) | `T[]` | `[]` | Rows to show. |
+| `columns` (required) | `DataTableColumn<T>[]` | `[]` | Columns, each with an accessorKey, a header and optional sorting and cell renderer. |
+| `pageSize` | `number` | `10` | Rows per page. |
+| `searchable` | `boolean` | `true` | Shows a search field above the table. |
+| `searchPlaceholder` | `string` | `"Filter records..."` | Placeholder of the search field. |
+| `selectable` | `boolean` | `false` | Adds a checkbox to each row. |
+| `getRowId` | `(row: T, index: number) => string \| number` | None | Returns a stable id for a row, so the selection survives new data. |
+| `onSelectionChange` | `(selectedRows: T[]) => void` | None | Called with the selected rows. |
+| `emptyText` | `ReactNode` | `"No records found."` | Shown when there are no rows. |
+| `caption` | `string` | None | Table caption, read by screen readers. |

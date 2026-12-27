@@ -1,111 +1,186 @@
 ---
-title: Alert
-description: Displays a callout banner for user attention with support for status icons and destructive actions.
-featured: true
-base: base
-component: true
+title: "Alert"
+description: "A static inline callout component that displays contextual feedback messages. Use for informational notices, warnings, errors, and success confirmations embedded within page content."
 ---
 
 # Alert
 
-> Displays a callout banner for user attention with support for status icons and destructive actions.
-
-**Status:** stable
-**Package:** `@soraui/react`
-**Path:** `packages/react/src/components/alert/alert.tsx`
-**Styles:** `packages/react/src/styles.css` (`.sora-alert*`)
-
----
+A static inline callout component that displays contextual feedback messages. Use for informational notices, warnings, errors, and success confirmations embedded within page content.
 
 ## Installation
 
 ```bash
-# Via CLI
+# Copy the source into your project
 npx @soraui/cli add alert
 
-# Via NPM
-npm install @soraui/react lucide-react
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
-
----
 
 ## Usage
 
-```tsx showLineNumbers
+```tsx
+import { Terminal } from "lucide-react";
 import { Alert, AlertTitle, AlertDescription } from "@soraui/react";
-import { Terminal, AlertCircle } from "lucide-react";
 
-export function AlertDemo() {
-  return (
-    <Alert>
-      <Terminal size={16} />
-      <AlertTitle>Heads up!</AlertTitle>
-      <AlertDescription>
-        You can add components to your app using the cli.
-      </AlertDescription>
-    </Alert>
-  );
-}
+<Alert>
+  <Terminal size={16} />
+  <AlertTitle>Preview build</AlertTitle>
+  <AlertDescription>
+    This page shows unpublished changes.
+  </AlertDescription>
+</Alert>
 ```
-
----
 
 ## Composition
 
 ```text
 Alert
-├── Icon (Slot)
 ├── AlertTitle
 └── AlertDescription
 ```
 
----
+## Examples
 
-## Variants
+### Default Alert
 
-### Default
+A standard alert callout with an icon, title, and description.
 
 ```tsx
+import { Terminal } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@soraui/react";
+
 <Alert>
   <Terminal size={16} />
-  <AlertTitle>Heads up!</AlertTitle>
+  <AlertTitle>Preview build</AlertTitle>
   <AlertDescription>
-    You can add components to your app using the cli.
+    This page shows unpublished changes. Visitors still see the old version.
   </AlertDescription>
 </Alert>
 ```
 
-### Destructive
+### Destructive Variant
+
+Used for critical errors, failed operations, or destructive states.
 
 ```tsx
+import { AlertCircle } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@soraui/react";
+
 <Alert variant="destructive">
   <AlertCircle size={16} />
-  <AlertTitle>Error</AlertTitle>
+  <AlertTitle>Session expired</AlertTitle>
   <AlertDescription>
-    Your session has expired. Please log in again.
+    Log in again to keep working. Your draft is saved.
   </AlertDescription>
 </Alert>
 ```
 
----
+### With Action
 
-## API Reference
+Alert with an interactive button or call-to-action alongside the message.
+
+```tsx
+import { Alert, AlertDescription, AlertTitle, Button } from "@soraui/react";
+
+<Alert style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', paddingLeft: '1rem' }}>
+  <div>
+    <AlertTitle style={{ margin: 0 }}>Two-factor authentication</AlertTitle>
+    <AlertDescription style={{ margin: 0, marginTop: '0.25rem' }}>
+      Protect your account with an extra security layer.
+    </AlertDescription>
+  </div>
+  <Button size="sm" variant="outline">
+    Enable
+  </Button>
+</Alert>
+```
+
+### Warning Notice
+
+Callout with amber warning tones for non-blocking alerts.
+
+```tsx
+import { AlertTriangle } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@soraui/react";
+
+<Alert style={{ borderColor: 'color-mix(in srgb, var(--ui-warning) 40%, transparent)', backgroundColor: 'color-mix(in srgb, var(--ui-warning) 6%, transparent)' }}>
+  <AlertTriangle size={16} style={{ color: 'var(--ui-warning)' }} />
+  <AlertTitle>Storage is almost full</AlertTitle>
+  <AlertDescription>
+    You have used 85% of your monthly storage quota. Consider upgrading your plan.
+  </AlertDescription>
+</Alert>
+```
+
+### Success Confirmation
+
+Confirmation alert indicating an operation finished successfully.
+
+```tsx
+import { CheckCircle2 } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@soraui/react";
+
+<Alert style={{ borderColor: 'color-mix(in srgb, var(--ui-success) 40%, transparent)', backgroundColor: 'color-mix(in srgb, var(--ui-success) 6%, transparent)' }}>
+  <CheckCircle2 size={16} style={{ color: 'var(--ui-success)' }} />
+  <AlertTitle>Site published</AlertTitle>
+  <AlertDescription>
+    Version 24 is live. It can take a minute to reach every region.
+  </AlertDescription>
+</Alert>
+```
+
+### Custom Colors
+
+Tint the border, background and icon with theme tokens. The text keeps its normal color, so it stays readable in every theme.
+
+```tsx
+import { AlertCircle, AlertTriangle, CheckCircle2, Info } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "@soraui/react";
+
+<div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', maxWidth: '540px' }}>
+  {/* Info */}
+  <Alert style={{ borderColor: 'color-mix(in srgb, var(--ui-primary) 40%, transparent)', backgroundColor: 'color-mix(in srgb, var(--ui-primary) 6%, transparent)' }}>
+    <Info size={16} style={{ color: 'var(--ui-primary)' }} />
+    <AlertTitle>Scheduled maintenance</AlertTitle>
+    <AlertDescription>
+      Reports are read-only on Sunday from 01.00 to 03.00 WIB.
+    </AlertDescription>
+  </Alert>
+
+  {/* Warning */}
+  <Alert style={{ borderColor: 'color-mix(in srgb, var(--ui-warning) 40%, transparent)', backgroundColor: 'color-mix(in srgb, var(--ui-warning) 6%, transparent)' }}>
+    <AlertTriangle size={16} style={{ color: 'var(--ui-warning)' }} />
+    <AlertTitle>Subscription ends in 3 days</AlertTitle>
+    <AlertDescription>
+      Renew now to avoid service interruption or upgrade to a paid plan.
+    </AlertDescription>
+  </Alert>
+
+  {/* Success */}
+  <Alert style={{ borderColor: 'color-mix(in srgb, var(--ui-success) 40%, transparent)', backgroundColor: 'color-mix(in srgb, var(--ui-success) 6%, transparent)' }}>
+    <CheckCircle2 size={16} style={{ color: 'var(--ui-success)' }} />
+    <AlertTitle>Payment confirmed</AlertTitle>
+    <AlertDescription>
+      Your invoice #1042 has been paid. A receipt has been sent to your email.
+    </AlertDescription>
+  </Alert>
+
+  {/* Error */}
+  <Alert style={{ borderColor: 'color-mix(in srgb, var(--ui-destructive) 40%, transparent)', backgroundColor: 'color-mix(in srgb, var(--ui-destructive) 6%, transparent)' }}>
+    <AlertCircle size={16} style={{ color: 'var(--ui-destructive)' }} />
+    <AlertTitle>Build failed</AlertTitle>
+    <AlertDescription>
+      3 type errors in checkout.tsx. Open the build log for the line numbers.
+    </AlertDescription>
+  </Alert>
+</div>
+```
+
+## API reference
 
 ### Alert
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"default" \| "destructive"` | `"default"` | Visual style variant of the alert banner |
-| `className` | `string` | `undefined` | Optional additional CSS classes |
-
-### AlertTitle
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `className` | `string` | `undefined` | Optional additional CSS classes |
-
-### AlertDescription
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `className` | `string` | `undefined` | Optional additional CSS classes |
+| `variant` | `"destructive" \| "default"` | `"default"` | Visual style. |

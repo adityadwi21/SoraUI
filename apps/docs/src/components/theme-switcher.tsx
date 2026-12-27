@@ -43,7 +43,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
         backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")`,
         backgroundRepeat: "no-repeat",
         backgroundPosition: "right 0.45rem center",
-        transition: "all 150ms ease",
+        transition: "color 150ms, background-color 150ms, border-color 150ms",
       }}
     >
       {THEME_DOCS.map((t) => (

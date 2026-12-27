@@ -1,33 +1,101 @@
 ---
-title: Tabs
-description: A set of layered sections of content—known as tab panels—that are displayed one at a time.
+title: "Tabs"
+description: "Tabbed content navigation with roving tabindex keyboard navigation and aria-selected states."
 ---
 
 # Tabs
 
-Accessible layered tab panels.
+Tabbed content navigation with roving tabindex keyboard navigation and aria-selected states.
 
 ## Installation
 
 ```bash
+# Copy the source into your project
 npx @soraui/cli add tabs
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
 
 ```tsx
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@soraui/react';
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@soraui/react";
 
-export default function Example() {
-  return (
-    <Tabs defaultValue="account">
-      <TabsList>
-        <TabsTrigger value="account">Account</TabsTrigger>
-        <TabsTrigger value="password">Password</TabsTrigger>
-      </TabsList>
-      <TabsContent value="account">Account settings form...</TabsContent>
-      <TabsContent value="password">Change password form...</TabsContent>
-    </Tabs>
-  );
-}
+<Tabs defaultValue="account" style={{ width: 400 }}>
+  <TabsList>
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="password">Password</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">
+    <p>Make changes to your account here.</p>
+  </TabsContent>
+  <TabsContent value="password">
+    <p>Change your password here.</p>
+  </TabsContent>
+</Tabs>
 ```
+
+## Composition
+
+```text
+Tabs
+├── TabsList
+│   ├── TabsTrigger
+│   └── TabsTrigger
+├── TabsContent
+└── TabsContent
+```
+
+## Examples
+
+### Tabs Navigation
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@soraui/react";
+
+<Tabs defaultValue="account" style={{ width: "100%", maxWidth: "400px" }}>
+  <TabsList>
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="password">Password</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account" style={{ padding: "1rem 0" }}>
+    <p style={{ margin: 0, fontSize: "0.875rem" }}>
+      Your name and email appear on every invoice.
+    </p>
+  </TabsContent>
+  <TabsContent value="password" style={{ padding: "1rem 0" }}>
+    <p style={{ margin: 0, fontSize: "0.875rem" }}>
+      Changing your password signs you out on other devices.
+    </p>
+  </TabsContent>
+</Tabs>
+```
+
+## API reference
+
+### Tabs
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | None | The value of the currently active tab (controlled) |
+| `defaultValue` | `string` | `""` | The default active tab value (uncontrolled) |
+| `onValueChange` | `(value: string) => void` | None | Callback fired when the active tab changes |
+| `orientation` | `"vertical" \| "horizontal"` | `"horizontal"` | Orientation of the tablist |
+
+### TabsTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` (required) | `string` | None | Unique value identifying this tab |
+
+### TabsContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` (required) | `string` | None | Unique value matching the corresponding trigger |

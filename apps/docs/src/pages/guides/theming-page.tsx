@@ -20,9 +20,6 @@ import {
   Sun,
   Moon,
   AlertCircle,
-  Palette,
-  ShieldCheck,
-  Zap,
 } from "lucide-react";
 import { CodeBlock } from "../../components/code-block";
 import { THEME_DOCS } from "../../registry/themes";
@@ -35,11 +32,13 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
   const [copied, setCopied] = useState(false);
   const [copiedThemeId, setCopiedThemeId] = useState<string | null>(null);
 
-  // Interactive Theme Customizer State
+  // Try a theme State
   const [activeTheme, setActiveTheme] = useState("sky");
   const [activeMode, setActiveMode] = useState<"light" | "dark">("light");
   const [activeLang, setActiveLang] = useState<"en" | "ar" | "he">("en");
-  const [activeRadius, setActiveRadius] = useState<"0" | "0.375" | "0.5" | "0.75" | "1">("0.5");
+  const [activeRadius, setActiveRadius] = useState<
+    "0" | "0.375" | "0.5" | "0.75" | "1"
+  >("0.5");
   const [switchChecked, setSwitchChecked] = useState(true);
   const [showAiNotice, setShowAiNotice] = useState(false);
 
@@ -47,18 +46,18 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
 
   const playgroundContent = {
     en: {
-      title: "SoraUI Theme Playground",
-      desc: "Real-time demonstration of semantic design tokens and components.",
-      section1: "BUTTONS & BADGES",
+      title: "SoraUI theme playground",
+      desc: "Components and tokens in the theme you picked.",
+      section1: "Buttons and badges",
       btnPrimary: "Primary Action",
       btnSecondary: "Secondary",
       btnOutline: "Outline",
       btnDestructive: "Destructive",
       badgeActive: "Active",
-      section2: "INPUT & CONTROLS",
+      section2: "Fields and controls",
       inputPlaceholder: "Enter your email address...",
       switchLabel: "Notifications",
-      footerNote: "Zero-runtime CSS variables",
+      footerNote: "Styled with CSS variables",
       btnSave: "Save Changes",
     },
     ar: {
@@ -86,7 +85,7 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
       btnDestructive: "מחיקה",
       badgeActive: "פעיל כעת",
       section2: "פקדי טופס והזנה",
-      inputPlaceholder: "הזן את כתובת הדוא\"ל שלך...",
+      inputPlaceholder: 'הזן את כתובת הדוא"ל שלך...',
       switchLabel: "התראות",
       footerNote: "משתני CSS ללא עומס זמן ריצה",
       btnSave: "שמור שינויים",
@@ -98,14 +97,14 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
   };
 
   const handleCopyPage = () => {
-    const fullText = `# Theming in SoraUI\n\nZero-runtime CSS variables, 9 accessible space presets, ThemeProvider, ThemeScope, and dual-mode architecture.\n\nhttps://github.com/adityadwi21/SoraUI`;
+    const fullText = `# Theming in SoraUI\n\nSet colors, radius and type with CSS variables, or start from one of nine presets.\n\nhttps://github.com/adityadwi21/SoraUI`;
     navigator.clipboard.writeText(fullText).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleCopyThemeImport = async (id: string) => {
-    const code = `import '@soraui/core/dist/tokens/themes/${id}.css';\n\n// Apply to root or subtree\n<html data-theme="${id}">`;
+    const code = `import "@soraui/react/styles";\nimport "@soraui/core/theme/presets/${id}.css";`;
     try {
       await navigator.clipboard.writeText(code);
       setCopiedThemeId(id);
@@ -122,63 +121,63 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
       id: "sky",
       mode: "light",
       primaryHex: "#0369a1",
-      desc: "Vivid azure cyan & daylight blue with crisp slate neutrals. The default SoraUI theme.",
+      desc: "Clear blue on white. The default theme.",
     },
     {
       name: "Cloud",
       id: "cloud",
       mode: "light",
       primaryHex: "#18181b",
-      desc: "Soft monochrome aesthetic with neutral zinc tones, slate undertones, and minimal styling.",
+      desc: "Black, white and gray, with no accent color.",
     },
     {
       name: "Horizon",
       id: "horizon",
       mode: "light",
       primaryHex: "#c2410c",
-      desc: "Warm dawn sunrise palette with amber, orange highlights, and cozy warm paper cards.",
+      desc: "Burnt orange on warm white.",
     },
     {
       name: "Midnight",
       id: "midnight",
       mode: "dark",
       primaryHex: "#818cf8",
-      desc: "Ultra-deep space navy background with crisp luminescent indigo and cyan highlights.",
+      desc: "Indigo on near black.",
     },
     {
       name: "Aurora",
       id: "aurora",
       mode: "dark",
       primaryHex: "#14b8a6",
-      desc: "Vibrant emerald green & teal nature borealis palette on dark moss green backdrops.",
+      desc: "Teal on deep green.",
     },
     {
       name: "Twilight",
       id: "twilight",
       mode: "dark",
       primaryHex: "#38bdf8",
-      desc: "Deep oceanic indigo and dusk violet sky aesthetic on obsidian card surfaces.",
+      desc: "Light blue on dark navy.",
     },
     {
       name: "Nebula",
       id: "nebula",
       mode: "dark",
       primaryHex: "#c084fc",
-      desc: "Cosmic deep violet and fuchsia nebula glow tailored for gaming and AI interfaces.",
+      desc: "Light purple on deep violet.",
     },
     {
       name: "Eclipse",
       id: "eclipse",
       mode: "dark",
       primaryHex: "#facc15",
-      desc: "Pure high-contrast obsidian black with sharp solar flare gold and amber glow.",
+      desc: "Yellow on pure black.",
     },
     {
       name: "Starlight",
       id: "starlight",
       mode: "dark",
       primaryHex: "#f59e0b",
-      desc: "Deep charcoal dark backdrop with glowing starlight amber accents for dev tools.",
+      desc: "Amber on warm charcoal.",
     },
   ];
 
@@ -331,13 +330,13 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
             >
               {copied ? (
                 <>
-                  <Check size={13} style={{ color: "#22c55e" }} />
+                  <Check size={13} />
                   <span>Copied</span>
                 </>
               ) : (
                 <>
                   <Copy size={13} />
-                  <span>Copy Page</span>
+                  <span>Copy page</span>
                 </>
               )}
             </button>
@@ -366,52 +365,28 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
         </div>
 
         <p className="docs-intro-lead">
-          Using CSS variables to theme your app. Zero runtime CSS, 9 accessible space presets, and seamless light/dark mode dualities.
+          Set colors, radius and type with CSS variables, or start from one of
+          nine presets. Every preset has a light and a dark version, and its
+          text colors are tested for WCAG AA contrast.
         </p>
       </header>
-
-      {/* ─── KEY HIGHLIGHTS ─── */}
-      <div className="docs-feature-cards" style={{ marginTop: "1rem" }}>
-        <div className="docs-feature-card">
-          <div className="docs-feature-icon" style={{ color: "#0284c7" }}>
-            <Zap size={20} />
-          </div>
-          <h3 className="docs-feature-title">0ms Runtime Overhead</h3>
-          <p className="docs-feature-desc">
-            100% native CSS custom properties. No style recalculations, no runtime theme context re-renders, and no bloated JS styling bundles.
-          </p>
-        </div>
-        <div className="docs-feature-card">
-          <div className="docs-feature-icon" style={{ color: "#10b981" }}>
-            <ShieldCheck size={20} />
-          </div>
-          <h3 className="docs-feature-title">WCAG 2.1 AA Guaranteed</h3>
-          <p className="docs-feature-desc">
-            Every text and UI combination across all 9 presets is strictly verified with automated contrast testing (contrast ratio ≥ 4.5:1 for text, ≥ 3:1 for UI elements).
-          </p>
-        </div>
-        <div className="docs-feature-card">
-          <div className="docs-feature-icon" style={{ color: "#8b5cf6" }}>
-            <Palette size={20} />
-          </div>
-          <h3 className="docs-feature-title">Subtree Theme Isolation</h3>
-          <p className="docs-feature-desc">
-            Easily embed dark widgets into light pages with <code>&lt;ThemeScope&gt;</code> without variable leakage or parent mode clashes.
-          </p>
-        </div>
-      </div>
 
       <div className="docs-intro-body" style={{ marginTop: "2rem" }}>
         {/* ─── SECTION 1: INTERACTIVE THEME CUSTOMIZER ─── */}
         <section className="docs-intro-section" id="theme-customizer">
           <h2 className="docs-intro-h2">
-            <span>Interactive Theme Customizer</span>
-            <a href="#theme-customizer" className="docs-intro-anchor" aria-hidden>
+            <span>Try a theme</span>
+            <a
+              href="#theme-customizer"
+              className="docs-intro-anchor"
+              aria-hidden
+            >
               #
             </a>
           </h2>
           <p>
-            Choose any of the 9 space presets, adjust the corner radius, and toggle between light and dark modes to preview live components in real-time:
+            Pick a preset, a corner radius and a mode. The components below
+            follow.
           </p>
 
           <div
@@ -438,11 +413,30 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
               }}
             >
               {/* Preset Selector */}
-              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
-                <span style={{ fontSize: "0.8125rem", fontWeight: 600, color: "var(--docs-fg)" }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.5rem",
+                  flexWrap: "wrap",
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: "0.8125rem",
+                    fontWeight: 600,
+                    color: "var(--docs-fg)",
+                  }}
+                >
                   Preset:
                 </span>
-                <div style={{ display: "inline-flex", flexWrap: "wrap", gap: "0.35rem" }}>
+                <div
+                  style={{
+                    display: "inline-flex",
+                    flexWrap: "wrap",
+                    gap: "0.35rem",
+                  }}
+                >
                   {THEME_DOCS.map((t) => {
                     const isSelected = activeTheme === t.id;
                     return (
@@ -463,12 +457,19 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                           border: isSelected
                             ? "1px solid var(--docs-border-focus, #38bdf8)"
                             : "1px solid var(--docs-border)",
-                          background: isSelected ? "var(--docs-bg)" : "transparent",
-                          color: isSelected ? "var(--docs-fg)" : "var(--docs-fg-muted)",
+                          background: isSelected
+                            ? "var(--docs-bg)"
+                            : "transparent",
+                          color: isSelected
+                            ? "var(--docs-fg)"
+                            : "var(--docs-fg-muted)",
                           fontWeight: isSelected ? 600 : 400,
                           cursor: "pointer",
-                          transition: "all 150ms ease",
-                          boxShadow: isSelected ? "0 1px 2px rgba(0,0,0,0.05)" : "none",
+                          transition:
+                            "color 150ms, background-color 150ms, border-color 150ms",
+                          boxShadow: isSelected
+                            ? "0 1px 2px rgba(0,0,0,0.05)"
+                            : "none",
                         }}
                       >
                         <span
@@ -487,10 +488,29 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
               </div>
 
               {/* Mode & Radius Controls */}
-              <div style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "1rem",
+                  flexWrap: "wrap",
+                }}
+              >
                 {/* Mode Selector */}
-                <div style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
-                  <span style={{ fontSize: "0.8125rem", fontWeight: 600, color: "var(--docs-fg)" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.35rem",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: "0.8125rem",
+                      fontWeight: 600,
+                      color: "var(--docs-fg)",
+                    }}
+                  >
                     Mode:
                   </span>
                   <div
@@ -513,8 +533,14 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                         fontSize: "0.75rem",
                         border: "none",
                         borderRadius: "4px",
-                        background: activeMode === "light" ? "var(--docs-bg)" : "transparent",
-                        color: activeMode === "light" ? "var(--docs-fg)" : "var(--docs-fg-muted)",
+                        background:
+                          activeMode === "light"
+                            ? "var(--docs-bg)"
+                            : "transparent",
+                        color:
+                          activeMode === "light"
+                            ? "var(--docs-fg)"
+                            : "var(--docs-fg-muted)",
                         fontWeight: activeMode === "light" ? 600 : 400,
                         cursor: "pointer",
                       }}
@@ -533,8 +559,14 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                         fontSize: "0.75rem",
                         border: "none",
                         borderRadius: "4px",
-                        background: activeMode === "dark" ? "var(--docs-bg)" : "transparent",
-                        color: activeMode === "dark" ? "var(--docs-fg)" : "var(--docs-fg-muted)",
+                        background:
+                          activeMode === "dark"
+                            ? "var(--docs-bg)"
+                            : "transparent",
+                        color:
+                          activeMode === "dark"
+                            ? "var(--docs-fg)"
+                            : "var(--docs-fg-muted)",
                         fontWeight: activeMode === "dark" ? 600 : 400,
                         cursor: "pointer",
                       }}
@@ -546,8 +578,20 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                 </div>
 
                 {/* Radius Selector */}
-                <div style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
-                  <span style={{ fontSize: "0.8125rem", fontWeight: 600, color: "var(--docs-fg)" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.35rem",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: "0.8125rem",
+                      fontWeight: 600,
+                      color: "var(--docs-fg)",
+                    }}
+                  >
                     Radius:
                   </span>
                   <div
@@ -569,8 +613,14 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                           fontSize: "0.75rem",
                           border: "none",
                           borderRadius: "4px",
-                          background: activeRadius === r ? "var(--docs-bg)" : "transparent",
-                          color: activeRadius === r ? "var(--docs-fg)" : "var(--docs-fg-muted)",
+                          background:
+                            activeRadius === r
+                              ? "var(--docs-bg)"
+                              : "transparent",
+                          color:
+                            activeRadius === r
+                              ? "var(--docs-fg)"
+                              : "var(--docs-fg-muted)",
                           fontWeight: activeRadius === r ? 600 : 400,
                           cursor: "pointer",
                         }}
@@ -582,8 +632,20 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                 </div>
 
                 {/* Language / Direction Selector */}
-                <div style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
-                  <span style={{ fontSize: "0.8125rem", fontWeight: 600, color: "var(--docs-fg)" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.35rem",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: "0.8125rem",
+                      fontWeight: 600,
+                      color: "var(--docs-fg)",
+                    }}
+                  >
                     Language:
                   </span>
                   <div
@@ -603,8 +665,14 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                         fontSize: "0.75rem",
                         border: "none",
                         borderRadius: "4px",
-                        background: activeLang === "en" ? "var(--docs-bg)" : "transparent",
-                        color: activeLang === "en" ? "var(--docs-fg)" : "var(--docs-fg-muted)",
+                        background:
+                          activeLang === "en"
+                            ? "var(--docs-bg)"
+                            : "transparent",
+                        color:
+                          activeLang === "en"
+                            ? "var(--docs-fg)"
+                            : "var(--docs-fg-muted)",
                         fontWeight: activeLang === "en" ? 600 : 400,
                         cursor: "pointer",
                       }}
@@ -619,8 +687,14 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                         fontSize: "0.75rem",
                         border: "none",
                         borderRadius: "4px",
-                        background: activeLang === "ar" ? "var(--docs-bg)" : "transparent",
-                        color: activeLang === "ar" ? "var(--docs-fg)" : "var(--docs-fg-muted)",
+                        background:
+                          activeLang === "ar"
+                            ? "var(--docs-bg)"
+                            : "transparent",
+                        color:
+                          activeLang === "ar"
+                            ? "var(--docs-fg)"
+                            : "var(--docs-fg-muted)",
                         fontWeight: activeLang === "ar" ? 600 : 400,
                         cursor: "pointer",
                       }}
@@ -635,8 +709,14 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                         fontSize: "0.75rem",
                         border: "none",
                         borderRadius: "4px",
-                        background: activeLang === "he" ? "var(--docs-bg)" : "transparent",
-                        color: activeLang === "he" ? "var(--docs-fg)" : "var(--docs-fg-muted)",
+                        background:
+                          activeLang === "he"
+                            ? "var(--docs-bg)"
+                            : "transparent",
+                        color:
+                          activeLang === "he"
+                            ? "var(--docs-fg)"
+                            : "var(--docs-fg-muted)",
                         fontWeight: activeLang === "he" ? 600 : 400,
                         cursor: "pointer",
                       }}
@@ -654,8 +734,6 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                 position: "relative",
                 padding: "2rem",
                 background: "var(--docs-canvas-bg)",
-                backgroundImage: "radial-gradient(var(--docs-canvas-dot) 1px, transparent 1px)",
-                backgroundSize: "20px 20px",
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
@@ -675,7 +753,7 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                     type="button"
                     onClick={() => setShowAiNotice((v) => !v)}
                     onMouseEnter={() => setShowAiNotice(true)}
-                    aria-label="AI Translation Disclaimer"
+                    aria-label="About this translation"
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
@@ -683,18 +761,18 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                       width: "24px",
                       height: "24px",
                       borderRadius: "50%",
-                      border: "1px solid rgba(234, 179, 8, 0.5)",
-                      background: "rgba(234, 179, 8, 0.15)",
-                      color: "#eab308",
+                      border: "1px solid var(--docs-border)",
+                      background: "var(--docs-bg)",
+                      color: "var(--docs-fg-muted)",
                       fontSize: "0.8125rem",
-                      fontWeight: 700,
+                      fontWeight: 600,
                       cursor: "pointer",
-                      boxShadow: "0 2px 6px rgba(0,0,0,0.08)",
-                      transition: "all 150ms ease",
+                      transition:
+                        "color 150ms, background-color 150ms, border-color 150ms",
                     }}
-                    title="AI Translation Disclaimer"
+                    title="About this translation"
                   >
-                    !
+                    <AlertCircle size={14} />
                   </button>
                   {showAiNotice && (
                     <div
@@ -710,7 +788,8 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                         borderRadius: "var(--docs-radius, 8px)",
                         background: "var(--docs-bg, #ffffff)",
                         border: "1px solid var(--docs-border)",
-                        boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.1)",
+                        boxShadow:
+                          "0 10px 25px -5px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.1)",
                         zIndex: 50,
                         fontSize: "0.75rem",
                         lineHeight: 1.45,
@@ -725,22 +804,49 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                           gap: "0.35rem",
                           marginBottom: "0.4rem",
                           fontWeight: 600,
-                          color: "#eab308",
                         }}
                       >
                         <AlertCircle size={14} />
-                        <span>AI Translation Disclaimer</span>
+                        <span>About this translation</span>
                       </div>
                       <p style={{ margin: 0, color: "var(--docs-fg)" }}>
-                        I used AI to translate the text for demonstration purposes. It's not perfect and may contain errors.
+                        I used AI to translate the text for demonstration
+                        purposes. It's not perfect and may contain errors.
                       </p>
-                      <div style={{ borderTop: "1px solid var(--docs-border)", margin: "0.4rem 0" }} />
-                      <p style={{ margin: 0, direction: "rtl", textAlign: "right", color: "var(--docs-fg)" }}>
-                        لقد استخدمت الذكاء الاصطناعي لترجمة النص للأغراض التجريبية فقط. قد لا تكون الترجمة دقيقة وقد تحتوي على أخطاء.
+                      <div
+                        style={{
+                          borderTop: "1px solid var(--docs-border)",
+                          margin: "0.4rem 0",
+                        }}
+                      />
+                      <p
+                        style={{
+                          margin: 0,
+                          direction: "rtl",
+                          textAlign: "right",
+                          color: "var(--docs-fg)",
+                        }}
+                      >
+                        لقد استخدمت الذكاء الاصطناعي لترجمة النص للأغراض
+                        التجريبية فقط. قد لا تكون الترجمة دقيقة وقد تحتوي على
+                        أخطاء.
                       </p>
-                      <div style={{ borderTop: "1px solid var(--docs-border)", margin: "0.4rem 0" }} />
-                      <p style={{ margin: 0, direction: "rtl", textAlign: "right", color: "var(--docs-fg)" }}>
-                        השתמשתי בבינה מלאכותית כדי לתרגם את הטקסט למטרות הדגמה. זה לא מושלם ויכול להכיל שגיאות.
+                      <div
+                        style={{
+                          borderTop: "1px solid var(--docs-border)",
+                          margin: "0.4rem 0",
+                        }}
+                      />
+                      <p
+                        style={{
+                          margin: 0,
+                          direction: "rtl",
+                          textAlign: "right",
+                          color: "var(--docs-fg)",
+                        }}
+                      >
+                        השתמשתי בבינה מלאכותית כדי לתרגם את הטקסט למטרות הדגמה.
+                        זה לא מושלם ויכול להכיל שגיאות.
                       </p>
                     </div>
                   )}
@@ -764,33 +870,70 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                       color: "var(--ui-foreground)",
                       borderRadius: "var(--ui-radius, 0.5rem)",
                       padding: "1.75rem",
-                      boxShadow: "0 0 0 1px var(--ui-border), 0 8px 24px rgba(0,0,0,0.12)",
-                      transition: "all 200ms ease",
+                      boxShadow:
+                        "0 0 0 1px var(--ui-border), 0 8px 24px rgba(0,0,0,0.12)",
+                      transition:
+                        "color 200ms, background-color 200ms, border-color 200ms",
                     }}
                   >
                     {/* Live Card Content */}
-                    <Card style={{ border: "1px solid var(--ui-border)", background: "var(--ui-card)" }}>
+                    <Card
+                      style={{
+                        border: "1px solid var(--ui-border)",
+                        background: "var(--ui-card)",
+                      }}
+                    >
                       <CardHeader>
-                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                          <CardTitle style={{ color: "var(--ui-card-foreground)" }}>
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                          }}
+                        >
+                          <CardTitle
+                            style={{ color: "var(--ui-card-foreground)" }}
+                          >
                             {playgroundContent.title}
                           </CardTitle>
                           <Badge variant="default">
-                            {activeTheme.toUpperCase()} • {activeMode.toUpperCase()}
+                            {activeTheme}, {activeMode}
                           </Badge>
                         </div>
-                        <CardDescription style={{ color: "var(--ui-muted-foreground)" }}>
+                        <CardDescription
+                          style={{ color: "var(--ui-muted-foreground)" }}
+                        >
                           {playgroundContent.desc}
                         </CardDescription>
                       </CardHeader>
 
-                      <CardContent style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+                      <CardContent
+                        style={{
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: "1.25rem",
+                        }}
+                      >
                         {/* Interactive Buttons Row */}
                         <div>
-                          <p style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--ui-muted-foreground)", marginBottom: "0.5rem" }}>
+                          <p
+                            style={{
+                              fontSize: "0.75rem",
+                              fontWeight: 600,
+                              color: "var(--ui-muted-foreground)",
+                              marginBottom: "0.5rem",
+                            }}
+                          >
                             {playgroundContent.section1}
                           </p>
-                          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "center" }}>
+                          <div
+                            style={{
+                              display: "flex",
+                              flexWrap: "wrap",
+                              gap: "0.5rem",
+                              alignItems: "center",
+                            }}
+                          >
                             <Button variant="primary" size="sm">
                               {playgroundContent.btnPrimary}
                             </Button>
@@ -803,21 +946,45 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                             <Button variant="destructive" size="sm">
                               {playgroundContent.btnDestructive}
                             </Button>
-                            <Badge variant="secondary">{playgroundContent.badgeActive}</Badge>
+                            <Badge variant="secondary">
+                              {playgroundContent.badgeActive}
+                            </Badge>
                             <Badge variant="outline">v0.1.3</Badge>
                           </div>
                         </div>
 
                         {/* Interactive Form Row */}
                         <div>
-                          <p style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--ui-muted-foreground)", marginBottom: "0.5rem" }}>
+                          <p
+                            style={{
+                              fontSize: "0.75rem",
+                              fontWeight: 600,
+                              color: "var(--ui-muted-foreground)",
+                              marginBottom: "0.5rem",
+                            }}
+                          >
                             {playgroundContent.section2}
                           </p>
-                          <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap" }}>
+                          <div
+                            style={{
+                              display: "flex",
+                              gap: "0.75rem",
+                              alignItems: "center",
+                              flexWrap: "wrap",
+                            }}
+                          >
                             <div style={{ flex: 1, minWidth: "200px" }}>
-                              <Input placeholder={playgroundContent.inputPlaceholder} />
+                              <Input
+                                placeholder={playgroundContent.inputPlaceholder}
+                              />
                             </div>
-                            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                            <div
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "0.5rem",
+                              }}
+                            >
                               <Switch
                                 id="theme-switch"
                                 checked={switchChecked}
@@ -825,7 +992,11 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                               />
                               <label
                                 htmlFor="theme-switch"
-                                style={{ fontSize: "0.8125rem", color: "var(--ui-foreground)", cursor: "pointer" }}
+                                style={{
+                                  fontSize: "0.8125rem",
+                                  color: "var(--ui-foreground)",
+                                  cursor: "pointer",
+                                }}
                               >
                                 {playgroundContent.switchLabel}
                               </label>
@@ -843,7 +1014,12 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                           alignItems: "center",
                         }}
                       >
-                        <span style={{ fontSize: "0.75rem", color: "var(--ui-muted-foreground)" }}>
+                        <span
+                          style={{
+                            fontSize: "0.75rem",
+                            color: "var(--ui-muted-foreground)",
+                          }}
+                        >
                           {playgroundContent.footerNote}
                         </span>
                         <Button variant="primary" size="sm">
@@ -868,7 +1044,8 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
           </h2>
 
           <p>
-            When initializing your project with <code>npx @soraui/cli init</code>, the CLI configures your{" "}
+            When initializing your project with{" "}
+            <code>npx @soraui/cli init</code>, the CLI configures your{" "}
             <code>components.json</code> with CSS variable tokens enabled:
           </p>
 
@@ -885,8 +1062,10 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
           />
 
           <p style={{ marginTop: "1rem" }}>
-            We use a consistent <strong>background and foreground convention</strong> for colors.
-            The <code>background</code> suffix is omitted when the variable is used for a background color.
+            We use a consistent{" "}
+            <strong>background and foreground convention</strong> for colors.
+            The <code>background</code> suffix is omitted when the variable is
+            used for a background color.
           </p>
 
           <p>Given a background and foreground color token pair:</p>
@@ -898,7 +1077,8 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
           />
 
           <p style={{ marginTop: "0.875rem" }}>
-            This gives us self-documenting and contrast-safe styles across all components:
+            This gives us self-documenting and contrast-safe styles across all
+            components:
           </p>
 
           <CodeBlock
@@ -920,10 +1100,18 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
           </h2>
 
           <p>
-            Here are the 24 canonical semantic variables defined across all SoraUI themes and components:
+            Here are the 24 canonical semantic variables defined across all
+            SoraUI themes and components:
           </p>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.75rem", marginTop: "1.25rem" }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "1.75rem",
+              marginTop: "1.25rem",
+            }}
+          >
             {tokens.map((group) => (
               <div key={group.group}>
                 <h3
@@ -941,7 +1129,9 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                     <thead>
                       <tr>
                         <th style={{ width: "32%" }}>Token Variable</th>
-                        <th style={{ width: "40%" }}>Semantic Role & Description</th>
+                        <th style={{ width: "40%" }}>
+                          Semantic Role & Description
+                        </th>
                         <th style={{ width: "28%" }}>Used In</th>
                       </tr>
                     </thead>
@@ -949,7 +1139,9 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                       {group.items.map((t) => (
                         <tr key={t.variable}>
                           <td>
-                            <code className="docs-token-code">{t.variable}</code>
+                            <code className="docs-token-code">
+                              {t.variable}
+                            </code>
                           </td>
                           <td>{t.role}</td>
                           <td>
@@ -966,7 +1158,11 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
         </section>
 
         {/* ─── SECTION 4: 9 CURATED SPACE PRESETS GALLERY ─── */}
-        <section className="docs-intro-section" id="theme-presets" style={{ marginTop: "3rem" }}>
+        <section
+          className="docs-intro-section"
+          id="theme-presets"
+          style={{ marginTop: "3rem" }}
+        >
           <h2 className="docs-intro-h2">
             <span>Curated 9 Theme Presets</span>
             <a href="#theme-presets" className="docs-intro-anchor" aria-hidden>
@@ -975,7 +1171,8 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
           </h2>
 
           <p>
-            SoraUI provides <strong>9 pre-engineered space & atmosphere themes</strong>, each featuring dual adaptive light & dark modes with verified WCAG 2.1 AA contrast:
+            Import one of these files to use its theme. Each has a light and a
+            dark version.
           </p>
 
           <div
@@ -1013,14 +1210,21 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                       justifyContent: "space-between",
                     }}
                   >
-                    <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.5rem",
+                      }}
+                    >
                       <div
                         style={{
                           width: "20px",
                           height: "20px",
                           borderRadius: "50%",
                           backgroundColor: t.primaryHex,
-                          boxShadow: "0 0 0 2px var(--ui-background), 0 0 0 3px var(--ui-border)",
+                          boxShadow:
+                            "0 0 0 2px var(--ui-background), 0 0 0 3px var(--ui-border)",
                         }}
                       />
                       <span style={{ fontWeight: 600, fontSize: "0.875rem" }}>
@@ -1028,13 +1232,21 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                       </span>
                     </div>
                     <Badge variant="default" style={{ fontSize: "0.6875rem" }}>
-                      {t.mode.toUpperCase()}
+                      {t.mode}
                     </Badge>
                   </div>
                 </ThemeScope>
 
                 {/* Card Details */}
-                <div style={{ padding: "1.25rem", display: "flex", flexDirection: "column", gap: "0.75rem", flex: 1 }}>
+                <div
+                  style={{
+                    padding: "1.25rem",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0.75rem",
+                    flex: 1,
+                  }}
+                >
                   <div>
                     <code
                       style={{
@@ -1058,7 +1270,15 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                     {t.desc}
                   </p>
 
-                  <div style={{ paddingTop: "0.5rem", borderTop: "1px solid var(--docs-border)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div
+                    style={{
+                      paddingTop: "0.5rem",
+                      borderTop: "1px solid var(--docs-border)",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                    }}
+                  >
                     <button
                       type="button"
                       onClick={() => handleCopyThemeImport(t.id)}
@@ -1077,7 +1297,7 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                     >
                       {copiedThemeId === t.id ? (
                         <>
-                          <Check size={12} style={{ color: "#22c55e" }} />
+                          <Check size={12} />
                           <span>Copied</span>
                         </>
                       ) : (
@@ -1126,8 +1346,11 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
           </h2>
 
           <p>
-            SoraUI supports seamless light and dark mode transitions using standard CSS selectors.
-            You can toggle modes by setting either the <code>data-mode</code> attribute or the <code>.dark</code> class on your root <code>&lt;html&gt;</code> element:
+            Each preset switches between light and dark with the{" "}
+            <code>data-mode</code> attribute. You can toggle modes by setting
+            either the <code>data-mode</code> attribute or the{" "}
+            <code>.dark</code> class on your root <code>&lt;html&gt;</code>{" "}
+            element:
           </p>
 
           <CodeBlock
@@ -1151,7 +1374,8 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
             Using ThemeProvider in React
           </h3>
           <p>
-            Wrap your root layout with <code>&lt;ThemeProvider&gt;</code> to manage theme and mode states with persistence:
+            Wrap your root layout with <code>&lt;ThemeProvider&gt;</code> to
+            manage theme and mode states with persistence:
           </p>
 
           <CodeBlock
@@ -1179,7 +1403,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </h2>
 
           <p>
-            Need to render a deep dark widget (such as <code>midnight</code> or <code>twilight</code>) inside a light-themed webpage, or vice versa?
+            Need to render a deep dark widget (such as <code>midnight</code> or{" "}
+            <code>twilight</code>) inside a light-themed webpage, or vice versa?
             Use <code>&lt;ThemeScope&gt;</code>:
           </p>
 
@@ -1192,7 +1417,7 @@ export function MidnightHeroCard() {
     /* Scoped dark card inside any page */
     <ThemeScope theme="midnight" mode="dark">
       <Card>
-        <p>This card renders with dark Midnight tokens regardless of the parent page theme!</p>
+        <p>This card stays dark, whatever the page around it uses.</p>
         <Button variant="primary">Midnight Action</Button>
       </Card>
     </ThemeScope>
@@ -1209,7 +1434,9 @@ export function MidnightHeroCard() {
             }}
           >
             <p>
-              <strong>Zero Leakage Guarantee:</strong> SoraUI presets use isolated selectors (<code>:not([data-mode])</code>) so that parent mode rules never collide or override child scoped containers.
+              <strong>Themes do not mix:</strong> SoraUI presets use isolated
+              selectors (<code>:not([data-mode])</code>) so that parent mode
+              rules never collide or override child scoped containers.
             </p>
           </div>
         </section>
@@ -1224,7 +1451,8 @@ export function MidnightHeroCard() {
           </h2>
 
           <p>
-            To add new custom project tokens or charts, add them directly to your <code>globals.css</code>:
+            To add new custom project tokens or charts, add them directly to
+            your <code>globals.css</code>:
           </p>
 
           <CodeBlock
@@ -1258,8 +1486,11 @@ export function MidnightHeroCard() {
           </h2>
 
           <p>
-            All 47 SoraUI components are architected from the ground up with <strong>CSS Logical Properties</strong> (<code>padding-inline-*</code>, <code>margin-inline-*</code>, <code>inset-inline-*</code>, and <code>text-align: start</code>).
-            No duplicate stylesheets or awkward overrides are required.
+            All 47 SoraUI components are architected from the ground up with{" "}
+            <strong>CSS Logical Properties</strong> (
+            <code>padding-inline-*</code>, <code>margin-inline-*</code>,{" "}
+            <code>inset-inline-*</code>, and <code>text-align: start</code>). No
+            duplicate stylesheets or awkward overrides are required.
           </p>
 
           <h3
@@ -1274,7 +1505,8 @@ export function MidnightHeroCard() {
             Enabling RTL in Your Application
           </h3>
           <p>
-            Simply set the <code>dir="rtl"</code> attribute on your document root or on any parent section:
+            Simply set the <code>dir="rtl"</code> attribute on your document
+            root or on any parent section:
           </p>
 
           <CodeBlock
@@ -1300,7 +1532,8 @@ export function MidnightHeroCard() {
             Subtree RTL Section in React
           </h3>
           <p>
-            You can also localize individual sections or modals without affecting the rest of your page:
+            You can also localize individual sections or modals without
+            affecting the rest of your page:
           </p>
 
           <CodeBlock
@@ -1328,7 +1561,11 @@ export function ArabicFaqSection() {
       </div>
 
       {/* ─── BOTTOM PAGINATION ─── */}
-      <nav className="docs-intro-pagination" aria-label="Pagination" style={{ marginTop: "3.5rem" }}>
+      <nav
+        className="docs-intro-pagination"
+        aria-label="Pagination"
+        style={{ marginTop: "3.5rem" }}
+      >
         <button
           type="button"
           className="docs-intro-pagination-btn prev"
@@ -1346,7 +1583,10 @@ export function ArabicFaqSection() {
           className="docs-intro-pagination-btn next"
           onClick={() => go("/guides/cli-reference")}
         >
-          <div className="docs-intro-pagination-text" style={{ textAlign: "right" }}>
+          <div
+            className="docs-intro-pagination-text"
+            style={{ textAlign: "right" }}
+          >
             <span className="docs-intro-pagination-label">Next</span>
             <span className="docs-intro-pagination-title">CLI Reference</span>
           </div>

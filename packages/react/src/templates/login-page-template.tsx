@@ -14,13 +14,8 @@ export interface LoginPageTemplateProps extends LoginFormProps {
 
 export function LoginPageTemplate({
   brandName = "SoraUI",
-  brandTagline = "Build fast. Ship less. Own your UI.",
-  testimonial = {
-    quote:
-      "SoraUI gave our team the freedom to ship beautiful, accessible interfaces in record time without dependency bloat.",
-    author: "Sofia Davis",
-    role: "Head of Engineering at Acme Corp",
-  },
+  brandTagline = "Sign in to continue",
+  testimonial,
   sidePanelContent,
   ...loginFormProps
 }: LoginPageTemplateProps) {
@@ -50,7 +45,7 @@ export function LoginPageTemplate({
       >
         <div
           style={{
-            fontWeight: 800,
+            fontWeight: 600,
             fontSize: "1.5rem",
             color: "var(--ui-primary, #0ea5e9)",
           }}
@@ -66,7 +61,7 @@ export function LoginPageTemplate({
             <h2
               style={{
                 fontSize: "clamp(1.5rem, 6vw, 2rem)",
-                fontWeight: 700,
+                fontWeight: 600,
                 color: "var(--ui-foreground, #0c1a2b)",
                 lineHeight: 1.2,
                 marginBottom: "1rem",
@@ -74,37 +69,38 @@ export function LoginPageTemplate({
             >
               {brandTagline}
             </h2>
-            <blockquote style={{ margin: 0, padding: 0, border: "none" }}>
-              <p
-                style={{
-                  fontSize: "1rem",
-                  fontStyle: "italic",
-                  color: "var(--ui-muted-foreground, #71717a)",
-                  lineHeight: 1.6,
-                }}
-              >
-                "{testimonial.quote}"
-              </p>
-              <footer
-                style={{
-                  marginTop: "0.75rem",
-                  fontWeight: 600,
-                  fontSize: "var(--sora-text-sm, 0.875rem)",
-                  color: "var(--ui-foreground, #0c1a2b)",
-                }}
-              >
-                {testimonial.author}
-                <span
+            {testimonial && (
+              <blockquote style={{ margin: 0, padding: 0, border: "none" }}>
+                <p
                   style={{
-                    display: "block",
-                    fontWeight: 400,
+                    fontSize: "1rem",
                     color: "var(--ui-muted-foreground, #71717a)",
+                    lineHeight: 1.6,
                   }}
                 >
-                  {testimonial.role}
-                </span>
-              </footer>
-            </blockquote>
+                  “{testimonial.quote}”
+                </p>
+                <footer
+                  style={{
+                    marginTop: "0.75rem",
+                    fontWeight: 600,
+                    fontSize: "var(--sora-text-sm, 0.875rem)",
+                    color: "var(--ui-foreground, #0c1a2b)",
+                  }}
+                >
+                  {testimonial.author}
+                  <span
+                    style={{
+                      display: "block",
+                      fontWeight: 400,
+                      color: "var(--ui-muted-foreground, #71717a)",
+                    }}
+                  >
+                    {testimonial.role}
+                  </span>
+                </footer>
+              </blockquote>
+            )}
           </div>
         )}
 

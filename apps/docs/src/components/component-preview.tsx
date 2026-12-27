@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { ThemeScope } from "@soraui/react";
 import { ViewportSwitcher, ViewportMode } from "./viewport-switcher";
 import { ThemeSwitcher } from "./theme-switcher";
 import { CodeBlock } from "./code-block";
-import { Eye, Code2, Copy, Check, Sparkles } from "lucide-react";
+import { withImports } from "../registry/example-imports";
+import { Eye, Code2, Copy, Check, Info } from "lucide-react";
 
 export interface ComponentPreviewProps {
   children?: React.ReactNode;
@@ -53,7 +54,7 @@ function useDocsMode(): "light" | "dark" {
 
 export const ComponentPreview: React.FC<ComponentPreviewProps> = ({
   children,
-  code,
+  code: example,
   defaultTheme,
   align = "center",
   style,
@@ -62,9 +63,11 @@ export const ComponentPreview: React.FC<ComponentPreviewProps> = ({
   defaultRtl = false,
 }) => {
   const docsMode = useDocsMode();
+  const code = useMemo(() => withImports(example), [example]);
   // Automatically choose dark default theme (midnight) in dark mode, light (sky) in light mode
-  const resolvedDefault = defaultTheme || (docsMode === "dark" ? "midnight" : "sky");
-  
+  const resolvedDefault =
+    defaultTheme || (docsMode === "dark" ? "midnight" : "sky");
+
   const [selectedTheme, setSelectedTheme] = useState<string | null>(null);
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
   const [tab, setTab] = useState<"preview" | "code">("preview");
@@ -100,7 +103,7 @@ export const ComponentPreview: React.FC<ComponentPreviewProps> = ({
             aria-selected={tab === "preview"}
             className={`sora-preview-tab-btn${tab === "preview" ? " active" : ""}`}
             onClick={() => setTab("preview")}
-            title="Interactive Preview"
+            title="Preview"
           >
             <Eye size={13} />
             <span>Preview</span>
@@ -111,7 +114,7 @@ export const ComponentPreview: React.FC<ComponentPreviewProps> = ({
             aria-selected={tab === "code"}
             className={`sora-preview-tab-btn${tab === "code" ? " active" : ""}`}
             onClick={() => setTab("code")}
-            title="View Source Code"
+            title="Code"
           >
             <Code2 size={13} />
             <span>Code</span>
@@ -133,7 +136,11 @@ export const ComponentPreview: React.FC<ComponentPreviewProps> = ({
               type="button"
               className={`sora-preview-dir-btn${isRtl ? " is-rtl" : ""}`}
               onClick={() => setIsRtl((prev) => !prev)}
-              title={isRtl ? "Switch to Left-to-Right (LTR)" : "Switch to Right-to-Left (RTL)"}
+              title={
+                isRtl
+                  ? "Switch to Left-to-Right (LTR)"
+                  : "Switch to Right-to-Left (RTL)"
+              }
               aria-label="Toggle Direction LTR / RTL"
             >
               <span>{isRtl ? "RTL" : "LTR"}</span>
@@ -155,12 +162,12 @@ export const ComponentPreview: React.FC<ComponentPreviewProps> = ({
             type="button"
             className={`sora-preview-copy-btn${copied ? " copied" : ""}`}
             onClick={handleCopy}
-            title={copied ? "Copied to clipboard!" : "Copy code snippet"}
+            title={copied ? "Copied" : "Copy code"}
             aria-label="Copy Code"
           >
             {copied ? (
               <>
-                <Check size={13} style={{ color: "#22c55e" }} />
+                <Check size={13} />
                 <span>Copied</span>
               </>
             ) : (
@@ -185,7 +192,7 @@ export const ComponentPreview: React.FC<ComponentPreviewProps> = ({
             className="sora-preview-viewport-box"
             style={{
               width: vpWidth,
-              transition: "width 0.28s cubic-bezier(0.16, 1, 0.3, 1)",
+              transition: "width 200ms ease-out",
             }}
           >
             <ThemeScope
@@ -206,11 +213,11 @@ export const ComponentPreview: React.FC<ComponentPreviewProps> = ({
                       type="button"
                       onClick={() => setShowAiNotice((v) => !v)}
                       onMouseEnter={() => setShowAiNotice(true)}
-                      aria-label="AI Translation Disclaimer"
+                      aria-label="About this translation"
                       className="sora-rtl-info-icon"
-                      title="AI Translation Disclaimer"
+                      title="About this translation"
                     >
-                      !
+                      <Info size={12} />
                     </button>
                     {showAiNotice && (
                       <div
@@ -218,11 +225,11 @@ export const ComponentPreview: React.FC<ComponentPreviewProps> = ({
                         className="sora-rtl-disclaimer-popup"
                       >
                         <div className="sora-rtl-popup-title">
-                          <Sparkles size={12} />
-                          <span>AI Translation Preview</span>
+                          <span>Machine-translated text</span>
                         </div>
                         <p>
-                          Auto-translated sample strings for testing bidirectional alignment (RTL).
+                          These strings only show how the layout mirrors. Do not
+                          reuse them.
                         </p>
                       </div>
                     )}
@@ -230,9 +237,7 @@ export const ComponentPreview: React.FC<ComponentPreviewProps> = ({
                 )}
 
                 {/* Render Component Content */}
-                <div className="sora-preview-rendered-content">
-                  {children}
-                </div>
+                <div className="sora-preview-rendered-content">{children}</div>
               </div>
             </ThemeScope>
           </div>
@@ -241,15 +246,10 @@ export const ComponentPreview: React.FC<ComponentPreviewProps> = ({
         {/* Code pane — absolutely overlaid on top of the preview area */}
         {tab === "code" && (
           <div className="sora-preview-code-pane">
-            <CodeBlock
-              code={code}
-              language="tsx"
-              hideHeader={true}
-            />
+            <CodeBlock code={code} language="tsx" hideHeader={true} />
           </div>
         )}
       </div>
     </div>
-
   );
 };

@@ -1,49 +1,130 @@
 ---
-title: Combobox
-description: Accessible autocomplete input and searchable command palette with real-time filtering.
+title: "Combobox"
+description: "Autocomplete search input with real-time filtering and listbox popup."
 ---
 
 # Combobox
 
-Autocomplete input combining an editable text field with a floating popup listbox.
-
-## When to use Select vs. Combobox
-
-| Component | Use When |
-|---|---|
-| **Select** | Choosing from a small, fixed list of options (< 15 items) without typing |
-| **Combobox** | Searching and filtering through larger option lists with keyboard autocomplete |
-| **Input** | Freeform text entry without predefined suggestions |
+Autocomplete search input with real-time filtering and listbox popup.
 
 ## Installation
 
 ```bash
+# Copy the source into your project
 npx @soraui/cli add combobox
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
 
 ```tsx
-import { Combobox } from '@soraui/react';
-import { useState } from 'react';
+import { useState } from "react";
+import { Combobox } from "@soraui/react";
 
-const frameworks = [
-  { value: 'next', label: 'Next.js' },
-  { value: 'svelte', label: 'SvelteKit' },
-  { value: 'remix', label: 'Remix' },
-  { value: 'astro', label: 'Astro' },
-];
+const [city, setCity] = useState<string | undefined>();
 
-export default function Example() {
-  const [val, setVal] = useState('');
-
-  return (
-    <Combobox
-      options={frameworks}
-      value={val}
-      onValueChange={setVal}
-      placeholder="Select framework..."
-    />
-  );
-}
+<Combobox
+  options={[
+    { value: "jakarta", label: "Jakarta" },
+    { value: "bandung", label: "Bandung" },
+    { value: "surabaya", label: "Surabaya" },
+  ]}
+  value={city}
+  onValueChange={setCity}
+  placeholder="Select a city"
+/>
 ```
+
+## Composition
+
+```text
+Combobox
+├── ComboboxInput
+└── ComboboxContent
+    ├── ComboboxEmpty
+    └── ComboboxList
+        └── ComboboxItem
+```
+
+## Examples
+
+### Combobox Autocomplete
+
+```tsx
+import { Combobox } from "@soraui/react";
+
+<Combobox
+  options={[
+    { value: 'react', label: 'React.js' },
+    { value: 'next', label: 'Next.js' },
+    { value: 'vite', label: 'Vite' },
+  ]}
+  style={{ maxWidth: '280px' }}
+/>
+```
+
+## API reference
+
+### Combobox
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `T[]` | None | Items to filter, when you build the list from the parts. |
+| `options` | `ComboboxOption[]` | None | Fixed list of options. Use this for a simple combobox without its own parts. |
+| `itemToStringValue` | `(item: T) => string` | None | Text of an item, used for searching and for the field. |
+| `filterItem` | `(item: T, query: string) => boolean` | None | Decides whether an item matches the search text. |
+| `autoHighlight` | `boolean` | `false` | Whether to automatically highlight the first matching item on query change |
+| `open` | `boolean` | None | Controlled open state |
+| `defaultOpen` | `boolean` | `false` | Initial open state |
+| `onOpenChange` | `(open: boolean) => void` | None | Callback when open state changes |
+| `placeholder` | `string` | `"Search..."` | Placeholder of the field, when you use options. |
+| `emptyText` | `ReactNode` | `"No options found."` | Shown when nothing matches, when you use options. |
+| `clearable` | `boolean` | `false` | Whether selection can be cleared |
+| `showClear` | `boolean` | `false` | Alias for clearable |
+| `loading` | `boolean` | `false` | Show animated loading spinner |
+| `disabled` | `boolean` | `false` | Disabled state |
+| `multiple` | `false \| true` | None | Lets the person pick several items. The value is then an array. |
+| `value` | `T \| T[]` | None | Controlled active value |
+| `defaultValue` | `T \| T[]` | None | Initial value for uncontrolled state |
+| `onValueChange` | `(value: T \| undefined) => void \| (value: T[]) => void` | None | Callback fired when selected value changes |
+
+### ComboboxInput
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `showClear` | `boolean` | `false` | Inline clear button |
+| `clearable` | `boolean` | `false` | Alias for showClear |
+| `icon` | `ReactNode` | None | Leading icon or addon |
+| `loading` | `boolean` | None | Loading indicator |
+
+### ComboboxChip
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` (required) | `T` | None | The selected item this chip stands for. |
+| `disabled` | `boolean` | None | Prevents interaction and dims the element. |
+| `onRemove` | `() => void` | None | Called when the chip is removed. |
+
+### ComboboxChipsInput
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `showClear` | `boolean` | None | Inline clear button |
+| `clearable` | `boolean` | None | Alias for showClear |
+| `icon` | `ReactNode` | None | Leading icon or addon |
+| `loading` | `boolean` | None | Loading indicator |
+
+### ComboboxTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | None | Puts the behavior and styles on the child element instead of rendering an extra one. |
+
+### ComboboxItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` (required) | `T` | None | Item value |
+| `disabled` | `boolean` | `false` | Disabled state for this option |

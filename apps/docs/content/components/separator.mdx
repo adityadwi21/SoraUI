@@ -1,18 +1,68 @@
+---
+title: "Separator"
+description: "Visual horizontal or vertical divider, semantic or decorative."
+---
+
 # Separator
 
-Visual divider between elements, horizontal or vertical.
+Visual horizontal or vertical divider, semantic or decorative.
 
-## Import
-```tsx
-import { Separator } from '@soraui/react';
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add separator
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
+
 ```tsx
-<Separator orientation="horizontal" />
-<Separator orientation="vertical" />
+import { Separator } from "@soraui/react";
+
+<div>
+  <p>Kemayoran station</p>
+  <Separator />
+  <p>Reports every 10 minutes</p>
+</div>
 ```
 
-## Props
-- `orientation`: `'horizontal' | 'vertical'` (default: `'horizontal'`)
-- `decorative`: `boolean` (default: `true`)
+## Examples
+
+### Horizontal and Vertical Separators
+
+```tsx
+import { Separator, Typography } from "@soraui/react";
+
+<div style={{ width: "100%", maxWidth: "320px" }}>
+  <Typography variant="body">Kemayoran station</Typography>
+  <Typography variant="muted">Reports every 10 minutes</Typography>
+  <Separator style={{ margin: "1rem 0" }} />
+  <div
+    style={{
+      display: "flex",
+      alignItems: "center",
+      gap: "0.75rem",
+      height: "20px",
+      fontSize: "0.875rem",
+    }}
+  >
+    <span>Readings</span>
+    <Separator orientation="vertical" />
+    <span>Alerts</span>
+    <Separator orientation="vertical" />
+    <span>Settings</span>
+  </div>
+</div>
+```
+
+## API reference
+
+### Separator
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"vertical" \| "horizontal"` | `"horizontal"` | Direction it is laid out in. |
+| `decorative` | `boolean` | `true` | Hides the line from screen readers. Turn it off when the line separates meaning. |

@@ -8,13 +8,7 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from "@soraui/react";
-import {
-  Check,
-  Copy,
-  ChevronLeft,
-  ChevronRight,
-  Zap,
-} from "lucide-react";
+import { Check, Copy, ChevronLeft, ChevronRight, Zap } from "lucide-react";
 
 export interface MigrationPageProps {
   onNavigate?: (path: string) => void;
@@ -35,7 +29,7 @@ export const MigrationPage: React.FC<MigrationPageProps> = ({ onNavigate }) => {
   const handleCopyPage = async () => {
     const text = `# Migration Guide
 
-Step-by-step instructions for migrating your codebase from Tailwind CSS, Radix UI, shadcn/ui, or CSS-in-JS to SoraUI with zero regressions.
+Step-by-step instructions for migrating your codebase from Tailwind CSS, Radix UI, shadcn/ui, or CSS-in-JS to SoraUI.
 
 https://github.com/adityadwi21/SoraUI`;
     try {
@@ -58,18 +52,18 @@ https://github.com/adityadwi21/SoraUI`;
               type="button"
               className="docs-intro-copy-btn"
               onClick={handleCopyPage}
-              title="Copy Page Markdown"
-              aria-label="Copy Page Markdown"
+              title="Copy page Markdown"
+              aria-label="Copy page Markdown"
             >
               {copied ? (
                 <>
-                  <Check size={13} style={{ color: "#22c55e" }} />
+                  <Check size={13} />
                   <span>Copied</span>
                 </>
               ) : (
                 <>
                   <Copy size={13} />
-                  <span>Copy Page</span>
+                  <span>Copy page</span>
                 </>
               )}
             </button>
@@ -98,19 +92,27 @@ https://github.com/adityadwi21/SoraUI`;
         </div>
 
         <p className="sora-doc-lead">
-          Step-by-step instructions for migrating your codebase from Tailwind CSS,
-          Radix UI, shadcn/ui, or CSS-in-JS to SoraUI with zero external primitive
-          dependencies and predictable CSS custom properties.
+          Step-by-step instructions for migrating your codebase from Tailwind
+          CSS, Radix UI, shadcn/ui, or CSS-in-JS to SoraUI.
         </p>
 
         <div className="sora-doc-chips">
-          <Badge variant="secondary" style={{ fontSize: "0.75rem", padding: "0.2rem 0.6rem" }}>
+          <Badge
+            variant="secondary"
+            style={{ fontSize: "0.75rem", padding: "0.2rem 0.6rem" }}
+          >
             Guides
           </Badge>
-          <Badge variant="outline" style={{ fontSize: "0.75rem", padding: "0.2rem 0.6rem" }}>
-            Zero-Runtime CSS
+          <Badge
+            variant="outline"
+            style={{ fontSize: "0.75rem", padding: "0.2rem 0.6rem" }}
+          >
+            CSS variables
           </Badge>
-          <Badge variant="outline" style={{ fontSize: "0.75rem", padding: "0.2rem 0.6rem" }}>
+          <Badge
+            variant="outline"
+            style={{ fontSize: "0.75rem", padding: "0.2rem 0.6rem" }}
+          >
             v0.1.3
           </Badge>
         </div>
@@ -120,12 +122,13 @@ https://github.com/adityadwi21/SoraUI`;
       <section className="sora-doc-section">
         <h2 id="why-migrate" className="sora-doc-h2">
           <span>Why Migrate to SoraUI?</span>
-          <a href="#why-migrate" className="sora-doc-anchor">#</a>
+          <a href="#why-migrate" className="sora-doc-anchor">
+            #
+          </a>
         </h2>
         <p className="sora-subtext">
-          SoraUI is built around three core architectural tenets:
-          <strong> CSS-first design tokens</strong>, <strong>clean BEM class naming</strong> (<code>.sora-[component]</code>),
-          and <strong>zero external primitive dependencies</strong>.
+          The main differences are where the styles live and what you install
+          with the components.
         </p>
 
         {/* Feature Comparison Table */}
@@ -141,34 +144,43 @@ https://github.com/adityadwi21/SoraUI`;
             </thead>
             <tbody>
               <tr>
-                <td style={{ fontWeight: 600 }}>CSS Runtime Overhead</td>
-                <td>Zero (Generated static CSS)</td>
+                <td style={{ fontWeight: 600 }}>
+                  Styles computed in the browser
+                </td>
+                <td>None, the CSS is generated at build time</td>
                 <td>Runtime JS style injection (Emotion)</td>
-                <td style={{ color: "#22c55e", fontWeight: 600 }}>Zero (Standard CSS Custom Properties)</td>
+                <td>None, one static CSS file</td>
               </tr>
               <tr>
                 <td style={{ fontWeight: 600 }}>Primitive Dependencies</td>
-                <td>Multiple <code>@radix-ui/react-*</code> packages</td>
+                <td>
+                  Multiple <code>@radix-ui/react-*</code> packages
+                </td>
                 <td>Coupled to styling engine packages</td>
-                <td style={{ color: "#22c55e", fontWeight: 600 }}>0 external primitive packages</td>
+                <td>
+                  No primitives package. Uses <code>@soraui/hooks</code> and{" "}
+                  <code>lucide-react</code>
+                </td>
               </tr>
               <tr>
                 <td style={{ fontWeight: 600 }}>Build Tooling Dependency</td>
                 <td>Tailwind compiler + PostCSS</td>
                 <td>Babel / SWC CSS-in-JS plugins</td>
-                <td style={{ color: "#22c55e", fontWeight: 600 }}>None (Works with any bundler or vanilla CSS)</td>
+                <td>None (Works with any bundler or vanilla CSS)</td>
               </tr>
               <tr>
                 <td style={{ fontWeight: 600 }}>Theme Customization</td>
                 <td>Tailwind HSL color variables</td>
                 <td>JavaScript theme objects</td>
-                <td style={{ color: "#22c55e", fontWeight: 600 }}>3-Layer CSS Tokens (<code>--ui-*</code>)</td>
+                <td>
+                  3-Layer CSS Tokens (<code>--ui-*</code>)
+                </td>
               </tr>
               <tr>
                 <td style={{ fontWeight: 600 }}>Distribution Model</td>
                 <td>Copy-Paste into codebase</td>
                 <td>NPM package only</td>
-                <td style={{ color: "#22c55e", fontWeight: 600 }}>Both (NPM package OR CLI registry)</td>
+                <td>Both (NPM package OR CLI registry)</td>
               </tr>
             </tbody>
           </table>
@@ -179,32 +191,48 @@ https://github.com/adityadwi21/SoraUI`;
       <section className="sora-doc-section">
         <h2 id="migrating-from-shadcn" className="sora-doc-h2">
           <span>Migrating from shadcn/ui</span>
-          <a href="#migrating-from-shadcn" className="sora-doc-anchor">#</a>
+          <a href="#migrating-from-shadcn" className="sora-doc-anchor">
+            #
+          </a>
         </h2>
         <p className="sora-subtext">
-          SoraUI components share the exact same slot and composition ergonomics as shadcn/ui.
-          You do not need to re-architect your component tree when migrating:
+          Most SoraUI components are made of the same parts as in shadcn/ui, so
+          your component tree can stay as it is:
         </p>
 
         <div className="sora-callout" style={{ margin: "1rem 0" }}>
-          <div className="sora-callout-title" style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
-            <Zap size={14} style={{ color: "#0ea5e9" }} />
-            <span>Drop-in JSX Compatibility</span>
+          <div
+            className="sora-callout-title"
+            style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}
+          >
+            <Zap size={14} />
+            <span>Same names for the parts</span>
           </div>
-          <p style={{ margin: "0.25rem 0 0", fontSize: "0.8125rem", color: "var(--docs-fg-muted)" }}>
-            Components like <code>Accordion</code>, <code>Dialog</code>, <code>Card</code>, <code>Button</code>, and <code>Select</code> share identical sub-component APIs and prop conventions.
+          <p
+            style={{
+              margin: "0.25rem 0 0",
+              fontSize: "0.8125rem",
+              color: "var(--docs-fg-muted)",
+            }}
+          >
+            Components like <code>Accordion</code>, <code>Dialog</code>,{" "}
+            <code>Card</code>, <code>Button</code>, and <code>Select</code> have
+            the same parts. Some props differ, so check the prop table of each
+            component.
           </p>
         </div>
 
         <h3 id="component-import-comparison" className="sora-doc-h3">
           <span>Component Import Comparison</span>
-          <a href="#component-import-comparison" className="sora-doc-anchor">#</a>
+          <a href="#component-import-comparison" className="sora-doc-anchor">
+            #
+          </a>
         </h3>
 
         <CodeBlock
           language="tsx"
           filename="Accordion Migration"
-          code={`// ❌ BEFORE (shadcn/ui)
+          code={`// Before: shadcn/ui
 import {
   Accordion,
   AccordionItem,
@@ -212,7 +240,7 @@ import {
   AccordionContent,
 } from "@/components/ui/accordion";
 
-// ✅ AFTER (SoraUI Package)
+// After: SoraUI
 import {
   Accordion,
   AccordionItem,
@@ -225,7 +253,7 @@ import {
         />
 
         <p className="sora-subtext" style={{ marginTop: "1rem" }}>
-          The JSX usage remains identical:
+          The JSX stays the same:
         </p>
 
         <CodeBlock
@@ -245,14 +273,23 @@ import {
       <section className="sora-doc-section">
         <h2 id="migrating-from-tailwind" className="sora-doc-h2">
           <span>Migrating from Tailwind CSS</span>
-          <a href="#migrating-from-tailwind" className="sora-doc-anchor">#</a>
+          <a href="#migrating-from-tailwind" className="sora-doc-anchor">
+            #
+          </a>
         </h2>
         <p className="sora-subtext">
-          SoraUI replaces utility class compilation with standardized CSS Custom Properties.
-          Here is how to update your global styles:
+          SoraUI replaces utility class compilation with standardized CSS Custom
+          Properties. Here is how to update your global styles:
         </p>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "1rem", margin: "1rem 0" }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "1rem",
+            margin: "1rem 0",
+          }}
+        >
           {/* Step 1 */}
           <div
             style={{
@@ -262,11 +299,25 @@ import {
               background: "var(--docs-bg-card)",
             }}
           >
-            <h4 style={{ margin: "0 0 0.5rem", fontSize: "0.875rem", fontWeight: 600 }}>
+            <h4
+              style={{
+                margin: "0 0 0.5rem",
+                fontSize: "0.875rem",
+                fontWeight: 600,
+              }}
+            >
               1. Replace Global Stylesheet Imports
             </h4>
-            <p style={{ margin: "0 0 0.75rem", fontSize: "0.8125rem", color: "var(--docs-fg-muted)" }}>
-              Import SoraUI core primitives and your chosen theme preset in your main entry file (e.g. <code>main.tsx</code> or <code>globals.css</code>):
+            <p
+              style={{
+                margin: "0 0 0.75rem",
+                fontSize: "0.8125rem",
+                color: "var(--docs-fg-muted)",
+              }}
+            >
+              Import SoraUI core primitives and your chosen theme preset in your
+              main entry file (e.g. <code>main.tsx</code> or{" "}
+              <code>globals.css</code>):
             </p>
             <CodeBlock
               language="css"
@@ -287,11 +338,24 @@ import "@soraui/react/styles";`}
               background: "var(--docs-bg-card)",
             }}
           >
-            <h4 style={{ margin: "0 0 0.5rem", fontSize: "0.875rem", fontWeight: 600 }}>
+            <h4
+              style={{
+                margin: "0 0 0.5rem",
+                fontSize: "0.875rem",
+                fontWeight: 600,
+              }}
+            >
               2. Design Token Translation Map
             </h4>
-            <p style={{ margin: "0 0 0.75rem", fontSize: "0.8125rem", color: "var(--docs-fg-muted)" }}>
-              SoraUI standardizes on semantic hex CSS variables instead of HSL string manipulations:
+            <p
+              style={{
+                margin: "0 0 0.75rem",
+                fontSize: "0.8125rem",
+                color: "var(--docs-fg-muted)",
+              }}
+            >
+              SoraUI standardizes on semantic hex CSS variables instead of HSL
+              string manipulations:
             </p>
 
             <div className="docs-prop-wrap">
@@ -305,39 +369,81 @@ import "@soraui/react/styles";`}
                 </thead>
                 <tbody>
                   <tr>
-                    <td><code>bg-background</code></td>
-                    <td><code>hsl(var(--background))</code></td>
-                    <td><code>var(--ui-background)</code></td>
+                    <td>
+                      <code>bg-background</code>
+                    </td>
+                    <td>
+                      <code>hsl(var(--background))</code>
+                    </td>
+                    <td>
+                      <code>var(--ui-background)</code>
+                    </td>
                   </tr>
                   <tr>
-                    <td><code>text-foreground</code></td>
-                    <td><code>hsl(var(--foreground))</code></td>
-                    <td><code>var(--ui-foreground)</code></td>
+                    <td>
+                      <code>text-foreground</code>
+                    </td>
+                    <td>
+                      <code>hsl(var(--foreground))</code>
+                    </td>
+                    <td>
+                      <code>var(--ui-foreground)</code>
+                    </td>
                   </tr>
                   <tr>
-                    <td><code>bg-primary</code></td>
-                    <td><code>hsl(var(--primary))</code></td>
-                    <td><code>var(--ui-primary)</code></td>
+                    <td>
+                      <code>bg-primary</code>
+                    </td>
+                    <td>
+                      <code>hsl(var(--primary))</code>
+                    </td>
+                    <td>
+                      <code>var(--ui-primary)</code>
+                    </td>
                   </tr>
                   <tr>
-                    <td><code>border-border</code></td>
-                    <td><code>hsl(var(--border))</code></td>
-                    <td><code>var(--ui-border)</code></td>
+                    <td>
+                      <code>border-border</code>
+                    </td>
+                    <td>
+                      <code>hsl(var(--border))</code>
+                    </td>
+                    <td>
+                      <code>var(--ui-border)</code>
+                    </td>
                   </tr>
                   <tr>
-                    <td><code>bg-card</code></td>
-                    <td><code>hsl(var(--card))</code></td>
-                    <td><code>var(--ui-card)</code></td>
+                    <td>
+                      <code>bg-card</code>
+                    </td>
+                    <td>
+                      <code>hsl(var(--card))</code>
+                    </td>
+                    <td>
+                      <code>var(--ui-card)</code>
+                    </td>
                   </tr>
                   <tr>
-                    <td><code>rounded-md</code></td>
-                    <td><code>var(--radius)</code></td>
-                    <td><code>var(--ui-radius)</code></td>
+                    <td>
+                      <code>rounded-md</code>
+                    </td>
+                    <td>
+                      <code>var(--radius)</code>
+                    </td>
+                    <td>
+                      <code>var(--ui-radius)</code>
+                    </td>
                   </tr>
                   <tr>
-                    <td><code>ring-ring</code></td>
-                    <td><code>hsl(var(--ring))</code></td>
-                    <td><code>var(--ui-ring)</code></td>
+                    <td>
+                      <code>ring-ring</code>
+                    </td>
+                    <td>
+                      <code>hsl(var(--ring))</code>
+                    </td>
+                    <td>
+                      <code>var(--ui-ring)</code>
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -350,10 +456,14 @@ import "@soraui/react/styles";`}
       <section className="sora-doc-section">
         <h2 id="migrating-from-radix" className="sora-doc-h2">
           <span>Migrating from Radix Primitives</span>
-          <a href="#migrating-from-radix" className="sora-doc-anchor">#</a>
+          <a href="#migrating-from-radix" className="sora-doc-anchor">
+            #
+          </a>
         </h2>
         <p className="sora-subtext">
-          Instead of installing dozen separate <code>@radix-ui/react-*</code> packages, SoraUI bundles all accessible keyboard behaviors, ARIA attributes, and focus traps directly into <code>@soraui/react</code>:
+          Instead of installing dozen separate <code>@radix-ui/react-*</code>{" "}
+          packages, SoraUI bundles all accessible keyboard behaviors, ARIA
+          attributes, and focus traps directly into <code>@soraui/react</code>:
         </p>
 
         <CodeBlock
@@ -371,10 +481,13 @@ pnpm add @soraui/react @soraui/core`}
       <section className="sora-doc-section">
         <h2 id="automated-cli" className="sora-doc-h2">
           <span>Automated Setup with CLI</span>
-          <a href="#automated-cli" className="sora-doc-anchor">#</a>
+          <a href="#automated-cli" className="sora-doc-anchor">
+            #
+          </a>
         </h2>
         <p className="sora-subtext">
-          Use the SoraUI CLI to initialize your project and add components on demand:
+          Use the SoraUI CLI to initialize your project and add components on
+          demand:
         </p>
 
         <PackageManagerBlock
@@ -404,20 +517,28 @@ pnpm add @soraui/react @soraui/core`}
       <section className="sora-doc-section">
         <h2 id="faq" className="sora-doc-h2">
           <span>Migration FAQ</span>
-          <a href="#faq" className="sora-doc-anchor">#</a>
+          <a href="#faq" className="sora-doc-anchor">
+            #
+          </a>
         </h2>
         <p className="sora-subtext">
-          Answers to common questions about migrating existing projects to SoraUI:
+          Answers to common questions about migrating existing projects to
+          SoraUI:
         </p>
 
         <div style={{ margin: "1.25rem 0" }}>
           <Accordion type="single" collapsible defaultValue="faq-1">
             <AccordionItem value="faq-1">
               <AccordionTrigger>
-                Can I use SoraUI alongside Tailwind CSS during a gradual migration?
+                Can I use SoraUI alongside Tailwind CSS during a gradual
+                migration?
               </AccordionTrigger>
               <AccordionContent>
-                <strong>Yes, absolutely.</strong> SoraUI uses namespaced BEM classes (<code>.sora-[component]</code>) and scoped CSS custom properties (<code>--ui-*</code>). It can safely coexist with Tailwind utility classes in the same application without any naming or specificity conflicts.
+                <strong>Yes, absolutely.</strong> SoraUI uses namespaced BEM
+                classes (<code>.sora-[component]</code>) and scoped CSS custom
+                properties (<code>--ui-*</code>). It can safely coexist with
+                Tailwind utility classes in the same application without any
+                naming or specificity conflicts.
               </AccordionContent>
             </AccordionItem>
 
@@ -426,7 +547,10 @@ pnpm add @soraui/react @soraui/core`}
                 Do I need to rewrite my animations and transitions?
               </AccordionTrigger>
               <AccordionContent>
-                <strong>No.</strong> SoraUI components include GPU-accelerated CSS keyframe animations and smooth transitions natively built into their stylesheets. You don't need any external animation libraries.
+                <strong>No.</strong> SoraUI components include GPU-accelerated
+                CSS keyframe animations and smooth transitions natively built
+                into their stylesheets. You don't need any external animation
+                libraries.
               </AccordionContent>
             </AccordionItem>
 
@@ -435,16 +559,23 @@ pnpm add @soraui/react @soraui/core`}
                 How does SoraUI handle Right-to-Left (RTL) languages?
               </AccordionTrigger>
               <AccordionContent>
-                SoraUI supports bidirectional layouts natively with standard HTML <code>dir="rtl"</code> attributes and CSS flexbox mirroring, requiring zero JavaScript layout recalculations.
+                SoraUI supports bidirectional layouts natively with standard
+                HTML <code>dir="rtl"</code> attributes and CSS flexbox
+                mirroring, without layout code in JavaScript.
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem value="faq-4">
               <AccordionTrigger>
-                Can I choose between NPM package or copy-pasting component source?
+                Can I choose between NPM package or copy-pasting component
+                source?
               </AccordionTrigger>
               <AccordionContent>
-                <strong>Yes.</strong> You can install <code>@soraui/react</code> directly for instant setup, or use <code>npx @soraui/cli add [component]</code> to copy full TypeScript source code directly into your repository so you own 100% of the UI.
+                <strong>Yes.</strong> You can install <code>@soraui/react</code>{" "}
+                directly for instant setup, or use{" "}
+                <code>npx @soraui/cli add [component]</code> to copy full
+                TypeScript source code directly into your repository so you own
+                100% of the UI.
               </AccordionContent>
             </AccordionItem>
           </Accordion>

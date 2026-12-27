@@ -1,6 +1,95 @@
 ---
-title: Pagination
-description: Standalone pagination navigation bar.
+title: "Pagination"
+description: "Numbered page pagination with previous, next, and active states."
 ---
+
 # Pagination
-Pagination navigation links.
+
+Numbered page pagination with previous, next, and active states.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add pagination
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationPrevious,
+  PaginationNext,
+  PaginationEllipsis,
+} from "@soraui/react";
+
+<Pagination>
+  <PaginationContent>
+    <PaginationItem>
+      <PaginationPrevious href="#" />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="#" isActive>1</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="#">2</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationEllipsis />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationNext href="#" />
+    </PaginationItem>
+  </PaginationContent>
+</Pagination>
+```
+
+## Composition
+
+```text
+Pagination
+└── PaginationContent
+    ├── PaginationItem (PaginationPrevious)
+    ├── PaginationItem (PaginationLink)
+    ├── PaginationItem (PaginationEllipsis)
+    └── PaginationItem (PaginationNext)
+```
+
+## Examples
+
+### Numbered Pagination
+
+```tsx
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@soraui/react";
+
+<Pagination>
+  <PaginationContent>
+    <PaginationItem><PaginationPrevious href="#" /></PaginationItem>
+    <PaginationItem><PaginationLink href="#" isActive>1</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationLink href="#">2</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationNext href="#" /></PaginationItem>
+  </PaginationContent>
+</Pagination>
+```
+
+## API reference
+
+### PaginationLink
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `isActive` | `boolean` | None | Marks the current page. |

@@ -83,10 +83,13 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({
         title: g.title,
         category: "Guide",
         description: g.description,
-        href: g.customPath || 
-              (g.id === "introduction" ? "/docs" : 
-               g.id === "cli-reference" ? "/docs/cli" : 
-               `/docs/${g.id}`),
+        href:
+          g.customPath ||
+          (g.id === "introduction"
+            ? "/docs"
+            : g.id === "cli-reference"
+              ? "/docs/cli"
+              : `/docs/${g.id}`),
       }),
     );
     [

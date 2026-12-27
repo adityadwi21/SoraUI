@@ -1,19 +1,64 @@
+---
+title: "Badge"
+description: "Status indicator pill badge with semantic color variants."
+---
+
 # Badge
 
-Status indicator pill badge with multiple variants.
+Status indicator pill badge with semantic color variants.
 
-## Import
-```tsx
-import { Badge } from '@soraui/react';
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add badge
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
+
 ```tsx
-<Badge variant="default">New</Badge>
-<Badge variant="success">Completed</Badge>
-<Badge variant="destructive">Failed</Badge>
+import { Badge } from "@soraui/react";
+
+<Badge variant="secondary">Draft</Badge>
 ```
 
-## Props
-- `variant`: `'default' | 'secondary' | 'outline' | 'destructive' | 'success' | 'warning'`
-- `size`: `'sm' | 'md' | 'lg'`
+## Examples
+
+### Badge Variants
+
+```tsx
+import { Badge } from "@soraui/react";
+
+<div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+  <Badge variant="default">Default</Badge>
+  <Badge variant="secondary">Secondary</Badge>
+  <Badge variant="outline">Outline</Badge>
+  <Badge variant="success">Success</Badge>
+  <Badge variant="warning">Warning</Badge>
+  <Badge variant="destructive">Destructive</Badge>
+</div>
+```
+
+## API reference
+
+### Badge
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"secondary" \| "outline" \| "ghost" \| "destructive" \| "default" \| "success" \| "warning" \| "info" \| "custom"` | `"default"` | Visual variant |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Badge size |
+| `shape` | `"pill" \| "rounded" \| "square"` | `"pill"` | Corner radius shape |
+| `color` | `string` | None | Custom color (Hex, RGB, HSL, or CSS color name, e.g. '#8b5cf6', 'purple', 'pink') |
+| `dot` | `BadgeDotStatus` | None | Render a status dot indicator inside the badge |
+| `pulse` | `boolean` | `false` | Add a pulse glow animation to the dot indicator |
+| `loading` | `boolean` | `false` | Loading state showing an animated spinner |
+| `spinner` | `ReactNode` | None | Custom spinner component (defaults to a sleek animated circle spinner) |
+| `dir` | `"ltr" \| "rtl"` | None | Text reading direction ('ltr' \| 'rtl') |
+| `leftIcon` | `ReactNode` | None | Optional leading icon (icon depan) |
+| `icon` | `ReactNode` | None | Alias for leftIcon (icon depan) |
+| `rightIcon` | `ReactNode` | None | Optional trailing icon (icon belakang) |
+| `asChild` | `boolean` | `false` | Puts the behavior and styles on the child element instead of rendering an extra one. |
+| `onRemove` | `(e: MouseEvent<HTMLButtonElement>) => void` | None | Callback when the remove button is clicked. If provided, renders a close (x) button. |

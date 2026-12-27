@@ -14,6 +14,6 @@ For general component iconography, SoraUI standardizes universally on [`lucide-r
 
 ---
 
-## 📄 License
+## License
 
 MIT © 2026 SoraUI Contributors

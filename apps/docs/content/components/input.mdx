@@ -1,20 +1,50 @@
+---
+title: "Input"
+description: "Accessible text field with error states, multiple sizes, and clean focus transitions."
+---
+
 # Input
 
-Accessible text input field with error states and size variants.
+Accessible text field with error states, multiple sizes, and clean focus transitions.
 
-## Import
-```tsx
-import { Input } from '@soraui/react';
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add input
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
+
 ```tsx
-<Input placeholder="Enter your email" />
-<Input error="Invalid email address" />
-<Input size="sm" placeholder="Compact input" />
+import { Input } from "@soraui/react";
+
+<Input type="email" aria-label="Email" placeholder="name@example.com" />
 ```
 
-## Props
-- `size`: `'sm' | 'md' | 'lg'` (default: `'md'`)
-- `error`: `string | boolean`
-- `disabled`: `boolean`
+## Examples
+
+### Input States
+
+```tsx
+import { Input } from "@soraui/react";
+
+<div style={{ display: 'grid', gap: '0.75rem', maxWidth: '320px' }}>
+  <Input placeholder="name@example.com" aria-label="Email" />
+  <Input error defaultValue="name@example" aria-label="Email with an error" />
+  <Input disabled defaultValue="name@example.com" aria-label="Email, disabled" />
+</div>
+```
+
+## API reference
+
+### Input
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Size variant |
+| `error` | `boolean` | `false` | Error state |
+| `errorMessage` | `string` | None | Error message |

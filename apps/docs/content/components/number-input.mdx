@@ -1,6 +1,49 @@
 ---
-title: Number Input
-description: Numeric stepper input with step buttons.
+title: "Number Input"
+description: "Numeric stepper input with bounds and step control."
 ---
+
 # Number Input
-Accessible numeric input with increment and decrement buttons.
+
+Numeric stepper input with bounds and step control.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add number-input
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { NumberInput } from "@soraui/react";
+
+<NumberInput min={0} max={100} defaultValue={1} step={1} />
+```
+
+## Examples
+
+### Number Stepper
+
+```tsx
+import { NumberInput } from "@soraui/react";
+
+<NumberInput defaultValue={5} min={1} max={10} style={{ maxWidth: '160px' }} />
+```
+
+## API reference
+
+### NumberInput
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | None | The current value. Set it together with onValueChange to control it yourself. |
+| `defaultValue` | `number` | `0` | The value it starts with. |
+| `min` | `number` | `-Infinity` | Lowest value allowed. |
+| `max` | `number` | `Infinity` | Highest value allowed. |
+| `step` | `number` | `1` | Amount the value changes by at a time. |
+| `onValueChange` | `(val: number) => void` | None | Called with the new value when it changes. |

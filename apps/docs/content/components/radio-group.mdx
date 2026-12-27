@@ -1,6 +1,80 @@
 ---
-title: Radio Group
-description: A set of radio buttons with keyboard roving tabindex navigation.
+title: "Radio Group"
+description: "A set of checkable radio buttons where no more than one can be checked at a time."
 ---
+
 # Radio Group
-Single selection within a defined list of options.
+
+A set of checkable radio buttons where no more than one can be checked at a time.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add radio-group
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { RadioGroup, RadioGroupItem, Label } from "@soraui/react";
+
+<RadioGroup defaultValue="comfortable">
+  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+    <RadioGroupItem value="default" id="r1" />
+    <Label htmlFor="r1">Default</Label>
+  </div>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+    <RadioGroupItem value="comfortable" id="r2" />
+    <Label htmlFor="r2">Comfortable</Label>
+  </div>
+</RadioGroup>
+```
+
+## Composition
+
+```text
+RadioGroup
+└── RadioGroupItem
+```
+
+## Examples
+
+### Radio Group Options
+
+```tsx
+import { Label, RadioGroup, RadioGroupItem } from "@soraui/react";
+
+<RadioGroup defaultValue="card">
+  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+    <RadioGroupItem value="card" id="r-card" />
+    <Label htmlFor="r-card">Credit Card</Label>
+  </div>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+    <RadioGroupItem value="paypal" id="r-paypal" />
+    <Label htmlFor="r-paypal">PayPal</Label>
+  </div>
+</RadioGroup>
+```
+
+## API reference
+
+### RadioGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | None | The current value. Set it together with onValueChange to control it yourself. |
+| `defaultValue` | `string` | `""` | The value it starts with. |
+| `onValueChange` | `(value: string) => void` | None | Called with the new value when it changes. |
+| `name` | `string` | None | Name the value is submitted with in a form. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the element. |
+| `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Direction it is laid out in. |
+
+### RadioGroupItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` (required) | `string` | None | Value this option selects. |

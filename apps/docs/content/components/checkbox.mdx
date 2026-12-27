@@ -1,6 +1,52 @@
 ---
-title: Checkbox
-description: A control that allows the user to toggle between checked and not checked.
+title: "Checkbox"
+description: "A control that allows the user to toggle between checked and not checked."
 ---
+
 # Checkbox
-Interactive binary selection control.
+
+A control that allows the user to toggle between checked and not checked.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add checkbox
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { Checkbox, Label } from "@soraui/react";
+
+<div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+  <Checkbox id="terms" />
+  <Label htmlFor="terms">Accept terms and conditions</Label>
+</div>
+```
+
+## Examples
+
+### Checkbox Control
+
+```tsx
+import { Checkbox, Label } from "@soraui/react";
+
+<div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+  <Checkbox id="demo-check" defaultChecked />
+  <Label htmlFor="demo-check">Accept terms and conditions</Label>
+</div>
+```
+
+## API reference
+
+### Checkbox
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean \| "indeterminate"` | None | Whether it is checked. Set it together with onCheckedChange to control it yourself. |
+| `defaultChecked` | `boolean \| "indeterminate"` | `false` | The state it starts in. |
+| `onCheckedChange` | `(checked: boolean \| "indeterminate") => void` | None | Called with the new state. |

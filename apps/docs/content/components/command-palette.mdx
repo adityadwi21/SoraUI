@@ -1,6 +1,78 @@
 ---
-title: Command Palette
-description: Fast command palette modal with keyboard shortcut support.
+title: "Command Palette"
+description: "Fast, composable command menu for keyboard-first navigation."
 ---
+
 # Command Palette
-Modal command runner with Cmd+K / Ctrl+K keyboard shortcut.
+
+Fast, composable command menu for keyboard-first navigation.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add command-palette
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { useState } from "react";
+import { CommandPalette, CommandItem, Button } from "@soraui/react";
+
+const [open, setOpen] = useState(false);
+
+<>
+  <Button onClick={() => setOpen(true)}>Open command palette</Button>
+  <CommandPalette open={open} onOpenChange={setOpen} placeholder="Search">
+    <CommandItem onSelect={() => setOpen(false)}>Search documentation</CommandItem>
+    <CommandItem onSelect={() => setOpen(false)}>Open settings</CommandItem>
+  </CommandPalette>
+</>
+```
+
+## Examples
+
+### Command Palette
+
+```tsx
+import { useState } from "react";
+import { Button, CommandItem, CommandPalette } from "@soraui/react";
+
+export default function CommandPaletteDemo() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        Open command palette
+      </Button>
+      <CommandPalette open={open} onOpenChange={setOpen}>
+        <CommandItem onSelect={() => setOpen(false)}>Search documentation</CommandItem>
+        <CommandItem onSelect={() => setOpen(false)}>Create project</CommandItem>
+        <CommandItem onSelect={() => setOpen(false)}>Open settings</CommandItem>
+      </CommandPalette>
+    </>
+  );
+}
+```
+
+## API reference
+
+### CommandPalette
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Whether it is open. Set it together with onOpenChange to control it yourself. |
+| `onOpenChange` | `(open: boolean) => void` | None | Called when it opens or closes. |
+| `placeholder` | `string` | `"Type a command or search..."` | Text shown while there is no value. |
+
+### CommandItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `onSelect` | `() => void` | None | Called when the item is chosen by click or Enter. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the element. |

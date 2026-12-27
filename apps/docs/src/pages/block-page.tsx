@@ -75,18 +75,18 @@ export const BlockPage: React.FC<BlockPageProps> = ({ doc, onNavigate }) => {
               type="button"
               className="docs-intro-copy-btn"
               onClick={copyPage}
-              title="Copy Page Markdown"
-              aria-label="Copy Page Markdown"
+              title="Copy page Markdown"
+              aria-label="Copy page Markdown"
             >
               {copied ? (
                 <>
-                  <Check size={13} style={{ color: "#22c55e" }} />
+                  <Check size={13} />
                   <span>Copied</span>
                 </>
               ) : (
                 <>
                   <Copy size={13} />
-                  <span>Copy Page</span>
+                  <span>Copy page</span>
                 </>
               )}
             </button>
@@ -140,7 +140,7 @@ export const BlockPage: React.FC<BlockPageProps> = ({ doc, onNavigate }) => {
       {/* Live Interactive Canvas */}
       <section className="sora-doc-section">
         <h2 id="live-preview" className="sora-doc-h2">
-          <span>Live Interactive Preview</span>
+          <span>Preview</span>
         </h2>
         <ComponentPreview code={doc.code}>{doc.render()}</ComponentPreview>
       </section>
@@ -148,10 +148,10 @@ export const BlockPage: React.FC<BlockPageProps> = ({ doc, onNavigate }) => {
       {/* Architecture & Boundary Matrix */}
       <section className="sora-doc-section">
         <h2 id="boundary-matrix" className="sora-doc-h2">
-          <span>Architecture &amp; Boundary Matrix</span>
+          <span>What it does, and what you add</span>
         </h2>
         <p className="sora-subtext">
-          Clear separation between UI primitives and your business logic:
+          The block handles the interface. Data and requests stay in your code.
         </p>
         <div
           style={{
@@ -177,7 +177,7 @@ export const BlockPage: React.FC<BlockPageProps> = ({ doc, onNavigate }) => {
                 color: "var(--docs-fg)",
               }}
             >
-              UI Primitives (SoraUI)
+              SoraUI handles
             </div>
             <p
               style={{
@@ -215,7 +215,7 @@ export const BlockPage: React.FC<BlockPageProps> = ({ doc, onNavigate }) => {
                 color: "var(--docs-fg)",
               }}
             >
-              Customizable Handlers
+              You add
             </div>
             <p
               style={{
@@ -267,7 +267,7 @@ export const BlockPage: React.FC<BlockPageProps> = ({ doc, onNavigate }) => {
       {/* Props Reference */}
       <section className="sora-doc-section">
         <h2 id="props-reference" className="sora-doc-h2">
-          <span>Props Reference</span>
+          <span>Props</span>
         </h2>
         <PropTable props={doc.props} />
       </section>
@@ -275,7 +275,7 @@ export const BlockPage: React.FC<BlockPageProps> = ({ doc, onNavigate }) => {
       {/* Dependencies */}
       <section className="sora-doc-section">
         <h2 id="dependencies" className="sora-doc-h2">
-          <span>Required Dependencies</span>
+          <span>Components it uses</span>
         </h2>
         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
           {doc.dependencies.map((dep) => (

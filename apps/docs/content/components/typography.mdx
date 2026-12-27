@@ -1,19 +1,50 @@
+---
+title: "Typography"
+description: "Polymorphic typography component with 10 heading, body, lead, code, and caption variants."
+---
+
 # Typography
 
-Semantic typography component with heading, body, lead, code, and caption variants.
+Polymorphic typography component with 10 heading, body, lead, code, and caption variants.
 
-## Import
-```tsx
-import { Typography } from '@soraui/react';
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add typography
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
+
 ```tsx
-<Typography variant="h1">Hero Title</Typography>
-<Typography variant="body">Regular body copy paragraph.</Typography>
-<Typography variant="code">const x = 10;</Typography>
+import { Typography } from "@soraui/react";
+
+<Typography variant="h1">Release notes</Typography>
 ```
 
-## Props
-- `variant`: `'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'body' | 'body-sm' | 'caption' | 'lead' | 'code'`
-- `as`: polymorphic HTML element override (`'h1' | 'h2' | 'p' | 'span' | 'code' | ...`)
+## Examples
+
+### Typography Variants
+
+```tsx
+import { Typography } from "@soraui/react";
+
+<div style={{ display: "grid", gap: "0.75rem", maxWidth: "440px" }}>
+  <Typography variant="h2">Release notes</Typography>
+  <Typography variant="lead">What changed in this version and what to do before you upgrade.</Typography>
+  <Typography variant="body">The add command now copies the full component source into your project.</Typography>
+  <Typography variant="code">pnpm add @soraui/react</Typography>
+</div>
+```
+
+## API reference
+
+### Typography
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"h1" \| "h2" \| "h3" \| "h4" \| "body" \| "body-sm" \| "caption" \| "code" \| "lead" \| "muted"` | `"body"` | Text style. |
+| `as` | `"h1" \| "h2" \| "h3" \| "h4" \| "code" \| "h5" \| "h6" \| "p" \| "span" \| "div" \| "small"` | None | HTML element to render, when it should differ from the text style. |

@@ -1,21 +1,69 @@
+---
+title: "Button"
+description: "Interactive button with multiple variants, sizes, loading spinners, and full focus rings."
+---
+
 # Button
 
-Interactive button with multiple variants, sizes, and states.
+Interactive button with multiple variants, sizes, loading spinners, and full focus rings.
 
-## Import
-```tsx
-import { Button } from '@soraui/react';
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add button
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
+
 ```tsx
-<Button variant="primary" size="md">Click me</Button>
-<Button variant="outline" size="sm">Cancel</Button>
-<Button variant="destructive" loading>Deleting...</Button>
+import { Button } from "@soraui/react";
+
+<Button variant="primary">Save changes</Button>
 ```
 
-## Props
-- `variant`: `'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'link'` (default: `'primary'`)
-- `size`: `'sm' | 'md' | 'lg' | 'icon'` (default: `'md'`)
-- `loading`: `boolean` (default: `false`)
-- `disabled`: `boolean` (default: `false`)
+## Examples
+
+### Variants
+
+```tsx
+import { Button } from "@soraui/react";
+
+<div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+  <Button variant="primary">Primary</Button>
+  <Button variant="secondary">Secondary</Button>
+  <Button variant="outline">Outline</Button>
+  <Button variant="ghost">Ghost</Button>
+  <Button variant="destructive">Destructive</Button>
+  <Button variant="link">Link</Button>
+</div>
+```
+
+### Sizes & States
+
+```tsx
+import { Button } from "@soraui/react";
+
+<div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+  <Button size="sm">Small</Button>
+  <Button size="md">Medium</Button>
+  <Button size="lg">Large</Button>
+  <Button loading>Loading</Button>
+  <Button disabled>Disabled</Button>
+</div>
+```
+
+## API reference
+
+### Button
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"primary" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"primary"` | Visual style. |
+| `size` | `"sm" \| "md" \| "lg" \| "icon"` | `"md"` | Height and padding. |
+| `rounded` | `boolean` | `false` | Fully rounded ends. |
+| `loading` | `boolean` | `false` | Shows a spinner and disables the button. |
+| `asChild` | `boolean` | `false` | Puts the behavior and styles on the child element instead of rendering an extra one. |

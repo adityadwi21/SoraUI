@@ -1,16 +1,20 @@
 ---
-title: Dropdown
-description: Displays a contextual menu to the user, triggered by a button.
+title: "Dropdown"
+description: "Contextual action menu with keyboard roving navigation and customizable item actions."
 ---
 
 # Dropdown
 
-Contextual action menu with keyboard roving navigation.
+Contextual action menu with keyboard roving navigation and customizable item actions.
 
 ## Installation
 
 ```bash
+# Copy the source into your project
 npx @soraui/cli add dropdown
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
@@ -24,22 +28,88 @@ import {
   DropdownSeparator,
   DropdownLabel,
   Button,
-} from '@soraui/react';
+} from "@soraui/react";
 
-export default function Example() {
-  return (
-    <Dropdown>
-      <DropdownTrigger asChild>
-        <Button variant="outline">Options</Button>
-      </DropdownTrigger>
-      <DropdownContent>
-        <DropdownLabel>My Account</DropdownLabel>
-        <DropdownItem onClick={() => console.log('Profile')}>Profile</DropdownItem>
-        <DropdownItem onClick={() => console.log('Billing')}>Billing</DropdownItem>
-        <DropdownSeparator />
-        <DropdownItem destructive onClick={() => console.log('Log out')}>Log out</DropdownItem>
-      </DropdownContent>
-    </Dropdown>
-  );
-}
+<Dropdown>
+  <DropdownTrigger asChild>
+    <Button variant="outline">Account</Button>
+  </DropdownTrigger>
+  <DropdownContent>
+    <DropdownLabel>rina@example.com</DropdownLabel>
+    <DropdownSeparator />
+    <DropdownItem>Profile</DropdownItem>
+    <DropdownItem>Billing</DropdownItem>
+    <DropdownItem destructive>Log out</DropdownItem>
+  </DropdownContent>
+</Dropdown>
 ```
+
+## Composition
+
+```text
+Dropdown
+├── DropdownTrigger
+└── DropdownContent
+    ├── DropdownLabel
+    ├── DropdownSeparator
+    └── DropdownItem
+```
+
+## Examples
+
+### Dropdown Menu
+
+```tsx
+import { ChevronDown } from "lucide-react";
+import {
+  Button,
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownTrigger,
+} from "@soraui/react";
+
+<Dropdown>
+  <DropdownTrigger asChild>
+    <Button variant="outline">
+      Options <ChevronDown size={16} />
+    </Button>
+  </DropdownTrigger>
+  <DropdownContent>
+    <DropdownItem>Edit</DropdownItem>
+    <DropdownItem>Duplicate</DropdownItem>
+    <DropdownItem destructive>Delete</DropdownItem>
+  </DropdownContent>
+</Dropdown>
+```
+
+## API reference
+
+### Dropdown
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Whether it is open. Set it together with onOpenChange to control it yourself. |
+| `defaultOpen` | `boolean` | `false` | Whether it starts open. |
+| `onOpenChange` | `(open: boolean) => void` | None | Called when it opens or closes. |
+
+### DropdownTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | None | Puts the behavior and styles on the child element instead of rendering an extra one. |
+
+### DropdownContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placement` | `"top" \| "top-start" \| "top-end" \| "bottom" \| "bottom-start" \| "bottom-end" \| "left" \| "left-start" \| "left-end" \| "right" \| "right-start" \| "right-end"` | `"bottom-start"` | Side of the trigger it opens on. It flips when there is no room. |
+| `align` | `"start" \| "end" \| "center"` | None | Shorthand that lines the menu up with one edge of the trigger, or its center. |
+| `offset` | `number` | `6` | Distance from the trigger, in pixels. |
+
+### DropdownItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disabled` | `boolean` | None | Prevents interaction and dims the element. |
+| `destructive` | `boolean` | None | Marks an action that removes something. |

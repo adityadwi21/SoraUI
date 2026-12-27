@@ -1,6 +1,88 @@
 ---
-title: Collapsible
-description: Expandable disclosure section.
+title: "Collapsible"
+description: "An interactive component which can be expanded or collapsed."
 ---
+
 # Collapsible
-Expandable disclosure component.
+
+An interactive component which can be expanded or collapsed.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add collapsible
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+  Button,
+} from "@soraui/react";
+
+<Collapsible>
+  <CollapsibleTrigger asChild>
+    <Button variant="outline" size="sm">Delivery details</Button>
+  </CollapsibleTrigger>
+  <CollapsibleContent>Estimated arrival: 2 to 3 working days.</CollapsibleContent>
+</Collapsible>
+```
+
+## Composition
+
+```text
+Collapsible
+├── CollapsibleTrigger
+└── CollapsibleContent
+```
+
+## Examples
+
+### Collapsible Area
+
+```tsx
+import { ChevronDown } from "lucide-react";
+import {
+  Button,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@soraui/react";
+
+<Collapsible defaultOpen style={{ width: "100%", maxWidth: "360px" }}>
+  <CollapsibleTrigger asChild>
+    <Button variant="outline" size="sm">
+      Delivery details <ChevronDown size={16} />
+    </Button>
+  </CollapsibleTrigger>
+  <CollapsibleContent>
+    <p style={{ margin: "0.75rem 0 0", fontSize: "0.875rem" }}>
+      Courier: JNE Reguler. Estimated arrival: 2 to 3 working days.
+    </p>
+  </CollapsibleContent>
+</Collapsible>
+```
+
+## API reference
+
+### Collapsible
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Whether it is open. Set it together with onOpenChange to control it yourself. |
+| `defaultOpen` | `boolean` | `false` | Whether it starts open. |
+| `onOpenChange` | `(open: boolean) => void` | None | Called when it opens or closes. |
+| `disabled` | `boolean` | `false` | Prevents interaction and dims the element. |
+
+### CollapsibleTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | `false` | Puts the behavior and styles on the child element instead of rendering an extra one. |

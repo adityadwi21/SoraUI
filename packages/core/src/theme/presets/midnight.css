@@ -56,7 +56,7 @@
   --ui-secondary: #e0e7ff;
   --ui-secondary-foreground: #3730a3;
   --ui-muted: #eef2ff;
-  --ui-muted-foreground: #4338ca;
+  --ui-muted-foreground: #52525b;
   --ui-accent: #e0e7ff;
   --ui-accent-foreground: #4f46e5;
 
@@ -67,7 +67,7 @@
   --ui-success-foreground: #ffffff;
   --ui-warning: #f59e0b;
   --ui-warning-foreground: #ffffff;
-  --ui-border: #6366f1;
-  --ui-input: #6366f1;
+  --ui-border: #8c8ea6;
+  --ui-input: #8c8ea6;
   --ui-ring: #4f46e5;
 }

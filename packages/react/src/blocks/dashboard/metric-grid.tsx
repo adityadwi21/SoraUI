@@ -51,7 +51,7 @@ export function MetricGrid({ items, columns = 4, className }: MetricGridProps) {
                   <div
                     style={{
                       fontSize: "1.75rem",
-                      fontWeight: 700,
+                      fontWeight: 600,
                       color: "var(--ui-foreground, #0c1a2b)",
                       lineHeight: 1.2,
                     }}
