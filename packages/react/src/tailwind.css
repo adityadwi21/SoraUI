@@ -1,0 +1,48 @@
+/**
+ * SoraUI for Tailwind CSS v4. Optional: without Tailwind, use styles.css.
+ *
+ *   @import "tailwindcss";
+ *   @import "@soraui/react/tailwind.css";
+ *
+ * Import it from the same CSS file as Tailwind and instead of styles.css, not
+ * next to it: an extra styles.css outside the layer would beat every class.
+ */
+
+/* SoraUI sits above Tailwind's reset and below its classes. The order is
+   repeated here so that it holds whichever file is imported first. */
+@layer theme, base, components, utilities;
+@import "./all.css" layer(components.sora);
+
+/* The theme as classes: bg-primary, text-muted-foreground, border-border.
+   `inline` makes them follow the nearest ThemeScope. */
+@theme inline {
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
+  --color-card: var(--ui-card);
+  --color-card-foreground: var(--ui-card-foreground);
+  --color-popover: var(--ui-popover);
+  --color-popover-foreground: var(--ui-popover-foreground);
+  --color-primary: var(--ui-primary);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-secondary: var(--ui-secondary);
+  --color-secondary-foreground: var(--ui-secondary-foreground);
+  --color-muted: var(--ui-muted);
+  --color-muted-foreground: var(--ui-muted-foreground);
+  --color-accent: var(--ui-accent);
+  --color-accent-foreground: var(--ui-accent-foreground);
+  --color-destructive: var(--ui-destructive);
+  --color-destructive-foreground: var(--ui-destructive-foreground);
+  --color-success: var(--ui-success);
+  --color-success-foreground: var(--ui-success-foreground);
+  --color-warning: var(--ui-warning);
+  --color-warning-foreground: var(--ui-warning-foreground);
+  --color-border: var(--ui-border);
+  --color-input: var(--ui-input);
+  --color-ring: var(--ui-ring);
+
+  /* Equal to Tailwind's own values while the theme's radius is 0.5rem */
+  --radius-sm: calc(var(--ui-radius, 0.5rem) - 0.25rem);
+  --radius-md: calc(var(--ui-radius, 0.5rem) - 0.125rem);
+  --radius-lg: var(--ui-radius, 0.5rem);
+  --radius-xl: calc(var(--ui-radius, 0.5rem) + 0.25rem);
+}

@@ -109,9 +109,10 @@ export const IntroductionPage: React.FC<IntroductionPageProps> = ({
             generated in the browser.
           </p>
           <p>
-            Class names start with <code>sora-</code>. You can use Tailwind CSS
-            next to SoraUI, and every component takes <code>className</code> and{" "}
-            <code>style</code>, but Tailwind is not required.
+            Class names start with <code>sora-</code>. Every component takes{" "}
+            <code>className</code> and <code>style</code>. Use plain CSS, or{" "}
+            <a href="/docs/tailwind">Tailwind classes</a> if your project has
+            Tailwind.
           </p>
         </section>
 

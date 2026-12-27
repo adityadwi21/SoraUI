@@ -15,7 +15,7 @@ function Skeleton({
 }: SkeletonProps) {
   const inlineStyle: CSSProperties = {
     width,
-    height: height ?? (circle ? width : "1rem"),
+    height: height ?? (circle ? width : undefined),
     ...style,
   };
   return (

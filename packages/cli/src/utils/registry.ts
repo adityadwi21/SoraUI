@@ -69,11 +69,12 @@ export const ALL_THEMES: ThemeItem[] = (embeddedRegistry.themes || []).map(
 );
 
 /**
- * Generates theme CSS snippet.
+ * Generates theme CSS snippet. With `tailwind`, SoraUI goes into a cascade
+ * layer, so that Tailwind classes win over it.
  */
-export function getThemeCSS(themeId: string): string {
+export function getThemeCSS(themeId: string, tailwind = false): string {
   return `/* SoraUI Theme Tokens — ${themeId} */
 @import '@soraui/core/theme/presets/${themeId}.css';
-@import '@soraui/react/styles';
+@import '@soraui/react/${tailwind ? "tailwind.css" : "styles"}';
 `;
 }

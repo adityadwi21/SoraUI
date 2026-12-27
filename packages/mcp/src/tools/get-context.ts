@@ -46,7 +46,7 @@ function getTaskGuidance(
     case "compose":
       return "Use soraui_compose_recipe for deterministic patterns or combine Level 1-2 primitives with <Card>, <Button>, and <ThemeScope>.";
     case "migrate":
-      return "Map Radix/shadcn primitives directly to SoraUI equivalents. Replace Tailwind utility colors with --ui-* CSS custom properties.";
+      return "Map Radix/shadcn primitives directly to SoraUI equivalents. If the project uses Tailwind v4, import @soraui/react/tailwind.css after tailwindcss instead of @soraui/react/styles: utilities then win over component styles, and the theme is available as classes such as bg-primary. Otherwise replace Tailwind utility colors with --ui-* CSS custom properties.";
     case "debug":
       return "Use soraui_validate_composition to detect token violations, boundary leaks, or missing accessibility attributes in your JSX.";
   }

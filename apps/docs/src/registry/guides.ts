@@ -22,6 +22,12 @@ export const GUIDE_DOCS: GuideDoc[] = [
       "CSS variables, ThemeProvider, ThemeScope and the nine presets.",
   },
   {
+    id: "tailwind",
+    title: "Tailwind CSS",
+    category: "Theming",
+    description: "Restyle components with Tailwind classes. Optional.",
+  },
+  {
     id: "cli-reference",
     title: "CLI",
     category: "Getting Started",

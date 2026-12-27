@@ -11,7 +11,7 @@ import {
   ALL_THEMES,
   getThemeCSS,
 } from "../utils/registry";
-import { getInstallCommand } from "../utils/packages";
+import { getInstallCommand, usesTailwind4 } from "../utils/packages";
 import { collectSources } from "../utils/sources";
 
 export interface AddOptions {
@@ -103,11 +103,17 @@ export async function runAdd(
   const required = new Set(["@soraui/core", "@soraui/react"]);
 
   if (kind === "theme") {
+    const tailwind = usesTailwind4(cwd);
     for (const id of found) {
-      await emit(join(cwd, "styles", `sora-theme-${id}.css`), getThemeCSS(id));
+      await emit(
+        join(cwd, "styles", `sora-theme-${id}.css`),
+        getThemeCSS(id, tailwind),
+      );
       console.log(
         pc.dim(
-          `  Import this in your app: import './styles/sora-theme-${id}.css';`,
+          tailwind
+            ? `  Import styles/sora-theme-${id}.css in the CSS file that imports tailwindcss`
+            : `  Import this in your app: import './styles/sora-theme-${id}.css';`,
         ),
       );
     }

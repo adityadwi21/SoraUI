@@ -44,6 +44,18 @@ import "@soraui/react/styles/button.css";
 import "@soraui/react/styles/dialog.css";
 ```
 
+### With Tailwind CSS v4 (optional)
+
+Import `tailwind.css` instead of `styles`, in the CSS file that imports Tailwind:
+
+```css
+@import "tailwindcss";
+@import "@soraui/react/tailwind.css";
+@import "@soraui/core/theme/presets/sky.css";
+```
+
+Tailwind classes then win over the component styles, as in `<Button className="rounded-full px-8">`, and the theme is available as classes such as `bg-primary` and `text-muted-foreground`.
+
 ---
 
 ## Quick Usage
