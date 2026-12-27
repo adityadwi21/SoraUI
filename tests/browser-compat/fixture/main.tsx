@@ -280,6 +280,61 @@ function PopoverCase() {
   );
 }
 
+/** Triggers near the edges, in a scroll area, and with long content. */
+function PositionCase() {
+  const [banner, setBanner] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setBanner(true)}>
+        Show banner
+      </button>
+      {banner && <div style={{ height: 80 }}>Banner</div>}
+      <div
+        data-testid="scroller"
+        style={{
+          height: 160,
+          marginTop: 100,
+          overflow: "auto",
+          border: "1px solid",
+        }}
+      >
+        <Popover>
+          <PopoverTrigger>In scroller</PopoverTrigger>
+          <PopoverContent>Scroller content</PopoverContent>
+        </Popover>
+        <div style={{ height: 600 }} />
+      </div>
+      <div style={{ position: "fixed", top: 300, right: 0 }}>
+        <Dropdown>
+          <DropdownTrigger>Long menu</DropdownTrigger>
+          <DropdownContent>
+            {Array.from({ length: 40 }, (_, i) => (
+              <DropdownItem key={i}>Item {i + 1}</DropdownItem>
+            ))}
+          </DropdownContent>
+        </Dropdown>
+      </div>
+      <div style={{ position: "fixed", bottom: 0, left: 0 }}>
+        <Popover>
+          <PopoverTrigger>At the bottom</PopoverTrigger>
+          <PopoverContent>Bottom content</PopoverContent>
+        </Popover>
+      </div>
+      <div style={{ position: "fixed", bottom: 0, right: 0 }}>
+        <ContextMenu>
+          <ContextMenuTrigger data-testid="corner" style={{ height: 80 }}>
+            Corner
+          </ContextMenuTrigger>
+          <ContextMenuContent>
+            <ContextMenuItem>Copy</ContextMenuItem>
+            <ContextMenuItem>Rename</ContextMenuItem>
+          </ContextMenuContent>
+        </ContextMenu>
+      </div>
+    </>
+  );
+}
+
 function HoverCase() {
   const [clicks, setClicks] = useState(0);
   return (
@@ -375,6 +430,7 @@ const CASES: Record<string, ComponentType> = {
   menus: MenusCase,
   "context-menu": ContextMenuCase,
   popover: PopoverCase,
+  position: PositionCase,
   hover: HoverCase,
   forms: FormsCase,
   calendar: CalendarCase,

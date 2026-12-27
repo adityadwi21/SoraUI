@@ -34,12 +34,63 @@ export interface PositionResult {
   actualPlacement: Placement;
 }
 
+const MARGIN = 8;
+/** A panel is never squeezed below this height; it may cover the anchor then */
+const MIN_HEIGHT = 120;
+
+const OPPOSITE = {
+  top: "bottom",
+  bottom: "top",
+  left: "right",
+  right: "left",
+} as const;
+
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
+function getAncestors(el: Element): Element[] {
+  const ancestors: Element[] = [];
+  for (let node = el.parentElement; node; node = node.parentElement) {
+    ancestors.push(node);
+  }
+  return ancestors;
+}
+
+/** Whether the anchor is scrolled out of the viewport or a scroll container */
+function isAnchorHidden(anchor: Element, rect: DOMRect): boolean {
+  // Elements have no size without layout, such as in jsdom
+  if (!rect.width && !rect.height && !rect.top && !rect.left) return false;
+  const isOutside = (area: {
+    top: number;
+    bottom: number;
+    left: number;
+    right: number;
+  }) =>
+    rect.bottom < area.top ||
+    rect.top > area.bottom ||
+    rect.right < area.left ||
+    rect.left > area.right;
+
+  const { innerHeight: bottom, innerWidth: right } = window;
+  if (isOutside({ top: 0, left: 0, bottom, right })) return true;
+  if (getComputedStyle(anchor).position === "fixed") return false;
+  for (const node of getAncestors(anchor)) {
+    // The viewport scrolls the body and the root, which do not clip
+    if (node === document.body) return false;
+    const { overflow, position } = getComputedStyle(node);
+    if (/auto|scroll|hidden|clip/.test(overflow)) {
+      if (isOutside(node.getBoundingClientRect())) return true;
+    }
+    if (position === "fixed") return false;
+  }
+  return false;
+}
+
 /**
- * Lightweight, rock-solid positioning engine.
- * Computes coordinates relative to viewport, flips on collision, and prevents top-left jumping or detached scrolling.
+ * Places a panel next to its anchor and keeps it there while the page scrolls
+ * or changes. Moves to the opposite side when that has more room, stays inside
+ * the viewport, and sets `--sora-available-height` on the panel, so that CSS
+ * can let long content scroll.
  */
 export function usePositioning(
   anchorRef: RefObject<HTMLElement | null>,
@@ -88,7 +139,7 @@ export function usePositioning(
 
     const anchorRect = anchorRef.current.getBoundingClientRect();
     const floatingEl = floatingRef.current;
-    const floatingRect = floatingEl
+    let floatingRect: { width: number; height: number } = floatingEl
       ? floatingEl.getBoundingClientRect()
       : { width: anchorRect.width, height: 160 };
 
@@ -97,20 +148,7 @@ export function usePositioning(
     const viewportHeight =
       window.innerHeight || document.documentElement.clientHeight || 768;
 
-    // Check if anchor is visible in viewport (or fallback for JSDOM zero-rects)
-    const isAnchorZero =
-      anchorRect.top === 0 &&
-      anchorRect.bottom === 0 &&
-      anchorRect.left === 0 &&
-      anchorRect.right === 0;
-    const isAnchorVisible =
-      isAnchorZero ||
-      (anchorRect.bottom >= 0 &&
-        anchorRect.top <= viewportHeight &&
-        anchorRect.right >= 0 &&
-        anchorRect.left <= viewportWidth);
-
-    if (!isAnchorVisible) {
+    if (isAnchorHidden(anchorRef.current, anchorRect)) {
       setPosition((prev) => ({
         ...prev,
         style: {
@@ -123,69 +161,61 @@ export function usePositioning(
       return;
     }
 
-    let [side, align] = placement.split("-") as [
+    const [side, align] = placement.split("-") as [
       "top" | "bottom" | "left" | "right",
       "start" | "end" | undefined,
     ];
-    let actualSide = side;
+    const room = {
+      top: anchorRect.top - offset - MARGIN,
+      bottom: viewportHeight - anchorRect.bottom - offset - MARGIN,
+      left: anchorRect.left - offset - MARGIN,
+      right: viewportWidth - anchorRect.right - offset - MARGIN,
+    };
+    const isVertical = side === "top" || side === "bottom";
+    // The full height of the content, also while the panel is limited
+    const needed = isVertical
+      ? Math.max(floatingRect.height, floatingEl?.scrollHeight ?? 0)
+      : floatingRect.width;
+    const opposite = OPPOSITE[side];
+    const actualSide =
+      flip && room[side] < needed && room[opposite] > room[side]
+        ? opposite
+        : side;
 
-    // Viewport collision auto-flip
-    if (flip) {
-      if (
-        side === "bottom" &&
-        anchorRect.bottom + offset + floatingRect.height > viewportHeight
-      ) {
-        if (anchorRect.top - offset - floatingRect.height >= 0)
-          actualSide = "top";
-      } else if (
-        side === "top" &&
-        anchorRect.top - offset - floatingRect.height < 0
-      ) {
-        if (anchorRect.bottom + offset + floatingRect.height <= viewportHeight)
-          actualSide = "bottom";
-      } else if (
-        side === "right" &&
-        anchorRect.right + offset + floatingRect.width > viewportWidth
-      ) {
-        if (anchorRect.left - offset - floatingRect.width >= 0)
-          actualSide = "left";
-      } else if (
-        side === "left" &&
-        anchorRect.left - offset - floatingRect.width < 0
-      ) {
-        if (anchorRect.right + offset + floatingRect.width <= viewportWidth)
-          actualSide = "right";
-      }
+    if (floatingEl) {
+      const available = isVertical
+        ? Math.max(MIN_HEIGHT, room[actualSide])
+        : viewportHeight - 2 * MARGIN;
+      floatingEl.style.setProperty(
+        "--sora-available-height",
+        `${Math.floor(available)}px`,
+      );
+      floatingRect = floatingEl.getBoundingClientRect();
     }
 
-    let top = 0;
-    let left = 0;
+    // Along the other axis: the start, end or middle of the anchor
+    const alignTo = (start: number, end: number, size: number) =>
+      align === "start"
+        ? start
+        : align === "end"
+          ? end - size
+          : (start + end - size) / 2;
+    const { width, height } = floatingRect;
 
-    if (actualSide === "bottom") {
-      top = anchorRect.bottom + offset;
-      if (align === "start") left = anchorRect.left;
-      else if (align === "end") left = anchorRect.right - floatingRect.width;
-      else left = anchorRect.left + (anchorRect.width - floatingRect.width) / 2;
-    } else if (actualSide === "top") {
-      top = anchorRect.top - floatingRect.height - offset;
-      if (align === "start") left = anchorRect.left;
-      else if (align === "end") left = anchorRect.right - floatingRect.width;
-      else left = anchorRect.left + (anchorRect.width - floatingRect.width) / 2;
-    } else if (actualSide === "right") {
-      left = anchorRect.right + offset;
-      if (align === "start") top = anchorRect.top;
-      else if (align === "end") top = anchorRect.bottom - floatingRect.height;
-      else top = anchorRect.top + (anchorRect.height - floatingRect.height) / 2;
-    } else if (actualSide === "left") {
-      left = anchorRect.left - floatingRect.width - offset;
-      if (align === "start") top = anchorRect.top;
-      else if (align === "end") top = anchorRect.bottom - floatingRect.height;
-      else top = anchorRect.top + (anchorRect.height - floatingRect.height) / 2;
-    }
+    let top = isVertical
+      ? actualSide === "bottom"
+        ? anchorRect.bottom + offset
+        : anchorRect.top - height - offset
+      : alignTo(anchorRect.top, anchorRect.bottom, height);
+    let left = isVertical
+      ? alignTo(anchorRect.left, anchorRect.right, width)
+      : actualSide === "right"
+        ? anchorRect.right + offset
+        : anchorRect.left - width - offset;
 
     // Boundary constraint within viewport only when anchor is visible
-    top = Math.max(8, Math.min(top, viewportHeight - floatingRect.height - 8));
-    left = Math.max(8, Math.min(left, viewportWidth - floatingRect.width - 8));
+    top = Math.max(MARGIN, Math.min(top, viewportHeight - height - MARGIN));
+    left = Math.max(MARGIN, Math.min(left, viewportWidth - width - MARGIN));
 
     const finalPlacement = (
       align ? `${actualSide}-${align}` : actualSide
@@ -224,6 +254,11 @@ export function usePositioning(
       if (typeof ResizeObserver !== "undefined") {
         ro = new ResizeObserver(() => updatePosition());
         ro.observe(floatingRef.current);
+        // Content that appears next to the anchor resizes one of its ancestors
+        if (anchorRef.current) {
+          ro.observe(anchorRef.current);
+          for (const node of getAncestors(anchorRef.current)) ro.observe(node);
+        }
       }
     };
     raf1 = requestAnimationFrame(attach);
@@ -250,7 +285,7 @@ export function usePositioning(
         capture: true,
       });
     };
-  }, [enabled, updatePosition, floatingRef]);
+  }, [enabled, updatePosition, anchorRef, floatingRef]);
 
   return position;
 }
