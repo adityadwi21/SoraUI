@@ -131,7 +131,14 @@ export const HoverCardContent = forwardRef<
   HoverCardContentProps
 >(
   (
-    { className, style: propStyle, onMouseEnter, onMouseLeave, ...props },
+    {
+      placement = "bottom-start",
+      className,
+      style: propStyle,
+      onMouseEnter,
+      onMouseLeave,
+      ...props
+    },
     ref,
   ) => {
     const ctx = useContext(HoverCardContext);
@@ -141,7 +148,7 @@ export const HoverCardContent = forwardRef<
     const contentRef = useRef<HTMLDivElement | null>(null);
 
     const { style } = usePositioning(ctx.triggerRef, contentRef, {
-      placement: "bottom-start",
+      placement,
       offset: 8,
       enabled: ctx.open,
     });

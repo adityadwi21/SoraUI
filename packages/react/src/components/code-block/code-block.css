@@ -1,0 +1,146 @@
+.sora-code-block {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius, 0.5rem);
+  background-color: var(--ui-muted);
+  color: var(--ui-foreground);
+  font-size: 0.8125rem;
+  text-align: start;
+}
+.sora-code-block--sm {
+  font-size: 0.75rem;
+}
+.sora-code-block--destructive {
+  border-color: color-mix(in srgb, var(--ui-destructive) 40%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--ui-destructive) 8%,
+    var(--ui-background)
+  );
+}
+.sora-code-block__header,
+.sora-code-block__footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.125rem 0.375rem 0.125rem 0.875rem;
+  border-bottom: 1px solid var(--ui-border);
+}
+.sora-code-block__footer {
+  justify-content: center;
+  padding: 0.125rem;
+  border-top: 1px solid var(--ui-border);
+  border-bottom: 0;
+}
+.sora-code-block__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ui-muted-foreground);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sora-code-block__actions {
+  position: absolute;
+  z-index: 1;
+  top: 0.375rem;
+  inset-inline-end: 0.375rem;
+  display: flex;
+  align-items: center;
+}
+.sora-code-block__header > .sora-code-block__actions {
+  position: static;
+  margin-inline-start: auto;
+}
+.sora-code-block__copy.sora-button {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.sora-code-block__content {
+  margin: 0;
+  padding-block: 0.875rem;
+  overflow: auto;
+  direction: ltr;
+  font-family: var(
+    --sora-font-mono,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace
+  );
+  line-height: 1.6;
+  text-align: left;
+  outline: none;
+}
+.sora-code-block--sm .sora-code-block__content {
+  padding-block: 0.625rem;
+}
+.sora-code-block__content:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ui-ring);
+}
+.sora-code-block__content > code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font: inherit;
+}
+.sora-code-block__content--wrap > code {
+  width: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.sora-code-block__line {
+  display: block;
+  min-height: 1.6em;
+  padding-inline: 0.875rem;
+}
+.sora-code-block__line--added {
+  background-color: color-mix(
+    in srgb,
+    var(--ui-success, #10b981) 16%,
+    transparent
+  );
+}
+.sora-code-block__line--removed {
+  background-color: color-mix(in srgb, var(--ui-destructive) 14%, transparent);
+}
+.sora-code-block__line--highlighted {
+  background-color: color-mix(in srgb, var(--ui-primary) 14%, transparent);
+  box-shadow: inset 2px 0 var(--ui-primary);
+}
+.sora-code-block__content--numbered .sora-code-block__line::before {
+  display: inline-block;
+  width: 1.75rem;
+  margin-right: 1rem;
+  color: var(--ui-muted-foreground);
+  content: counter(sora-line);
+  counter-increment: sora-line;
+  text-align: right;
+  user-select: none;
+}
+/* Mixed with the text color, so that every theme keeps its contrast */
+.sora-code-block__comment {
+  color: var(--ui-muted-foreground);
+  font-style: italic;
+}
+.sora-code-block__keyword {
+  color: color-mix(in srgb, #d6409f 60%, var(--ui-foreground));
+}
+.sora-code-block__string {
+  color: color-mix(in srgb, #30a46c 60%, var(--ui-foreground));
+}
+.sora-code-block__number {
+  color: color-mix(in srgb, #f76b15 60%, var(--ui-foreground));
+}
+.sora-code-block__name {
+  color: color-mix(in srgb, #0090ff 60%, var(--ui-foreground));
+}

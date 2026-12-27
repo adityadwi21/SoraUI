@@ -17,9 +17,10 @@ export function focusForKey(key: string): MenuFocus | undefined {
 }
 
 function getItems(menu: HTMLElement, role: ItemRole): HTMLElement[] {
+  // "menuitem" also finds menuitemcheckbox and menuitemradio
   return Array.from(
     menu.querySelectorAll<HTMLElement>(
-      `[role="${role}"]:not([disabled]):not([aria-disabled="true"])`,
+      `[role^="${role}"]:not([disabled]):not([aria-disabled="true"])`,
     ),
   );
 }

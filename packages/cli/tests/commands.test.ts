@@ -140,7 +140,10 @@ describe("CLI commands", () => {
       expect([...packages].sort()).toEqual([
         "@soraui/hooks",
         "@soraui/react",
+        "@tanstack/react-table",
         "react",
+        "react-hook-form",
+        "recharts",
       ]);
     },
   );

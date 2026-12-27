@@ -1,0 +1,281 @@
+---
+title: "Code Block"
+description: "Shows code with colors, line numbers and a copy button. The highlighter is built in."
+---
+
+# Code Block
+
+Shows code with colors, line numbers and a copy button. The highlighter is built in.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add code-block
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks
+```
+
+## Usage
+
+```tsx
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockTitle,
+} from "@soraui/react";
+
+const code = `export function greet(name: string) {
+  // Falls back to a friendly default
+  return \`Hello, \${name || "friend"}!\`;
+}`;
+
+<CodeBlock style={{ maxWidth: "34rem" }}>
+  <CodeBlockHeader>
+    <CodeBlockTitle>greet.ts</CodeBlockTitle>
+    <CodeBlockActions>
+      <CodeBlockCopyButton value={code} />
+    </CodeBlockActions>
+  </CodeBlockHeader>
+  <CodeBlockContent language="tsx">{code}</CodeBlockContent>
+</CodeBlock>
+```
+
+## Composition
+
+```text
+CodeBlock
+├── CodeBlockHeader
+│   ├── CodeBlockTitle
+│   └── CodeBlockActions
+│       └── CodeBlockCopyButton
+├── CodeBlockContent
+│   └── CodeBlockLine
+└── CodeBlockFooter
+```
+
+## Examples
+
+### Default
+
+```tsx
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockTitle,
+} from "@soraui/react";
+
+const code = `export function greet(name: string) {
+  // Falls back to a friendly default
+  return \`Hello, \${name || "friend"}!\`;
+}`;
+
+export default function CodeBlockBasicExample() {
+  return (
+    <CodeBlock style={{ maxWidth: "34rem" }}>
+      <CodeBlockHeader>
+        <CodeBlockTitle>greet.ts</CodeBlockTitle>
+        <CodeBlockActions>
+          <CodeBlockCopyButton value={code} />
+        </CodeBlockActions>
+      </CodeBlockHeader>
+      <CodeBlockContent language="tsx">{code}</CodeBlockContent>
+    </CodeBlock>
+  );
+}
+```
+
+### Line numbers
+
+`startLine` keeps the numbers of the original file.
+
+```tsx
+import { CodeBlock, CodeBlockContent } from "@soraui/react";
+
+const code = `const total = items.reduce(
+  (sum, item) => sum + item.price,
+  0,
+);`;
+
+export default function CodeBlockLineNumbersExample() {
+  return (
+    <CodeBlock style={{ maxWidth: "34rem" }}>
+      <CodeBlockContent language="tsx" lineNumbers startLine={12}>
+        {code}
+      </CodeBlockContent>
+    </CodeBlock>
+  );
+}
+```
+
+### Diff
+
+Mark lines as added, removed or highlighted.
+
+```tsx
+import {
+  CodeBlock,
+  CodeBlockContent,
+  CodeBlockHeader,
+  CodeBlockLine,
+  CodeBlockTitle,
+} from "@soraui/react";
+
+export default function CodeBlockDiffExample() {
+  return (
+    <CodeBlock style={{ maxWidth: "34rem" }}>
+      <CodeBlockHeader>
+        <CodeBlockTitle>package.json</CodeBlockTitle>
+      </CodeBlockHeader>
+      <CodeBlockContent>
+        <CodeBlockLine>{"{"}</CodeBlockLine>
+        <CodeBlockLine variant="removed">
+          {'  "version": "0.1.0",'}
+        </CodeBlockLine>
+        <CodeBlockLine variant="added">{'  "version": "0.2.0",'}</CodeBlockLine>
+        <CodeBlockLine variant="highlighted">
+          {'  "private": true'}
+        </CodeBlockLine>
+        <CodeBlockLine>{"}"}</CodeBlockLine>
+      </CodeBlockContent>
+    </CodeBlock>
+  );
+}
+```
+
+### Languages
+
+The built-in colors cover `tsx`, `json`, `css`, `html` and `bash`.
+
+```tsx
+import {
+  CodeBlock,
+  CodeBlockContent,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@soraui/react";
+
+const samples = {
+  json: `{ "name": "kopi", "open": true }`,
+  css: `.card {\n  color: var(--ui-foreground);\n}`,
+  bash: `npm install @soraui/react # adds the package`,
+} as const;
+
+export default function CodeBlockLanguagesExample() {
+  return (
+    <Tabs defaultValue="json" style={{ width: "100%", maxWidth: "34rem" }}>
+      <TabsList>
+        <TabsTrigger value="json">JSON</TabsTrigger>
+        <TabsTrigger value="css">CSS</TabsTrigger>
+        <TabsTrigger value="bash">Bash</TabsTrigger>
+      </TabsList>
+      {(["json", "css", "bash"] as const).map((language) => (
+        <TabsContent key={language} value={language}>
+          <CodeBlock>
+            <CodeBlockContent language={language}>
+              {samples[language]}
+            </CodeBlockContent>
+          </CodeBlock>
+        </TabsContent>
+      ))}
+    </Tabs>
+  );
+}
+```
+
+### Wrap long lines
+
+```tsx
+import { CodeBlock, CodeBlockContent } from "@soraui/react";
+
+export default function CodeBlockWrapExample() {
+  return (
+    <CodeBlock style={{ maxWidth: "24rem" }}>
+      <CodeBlockContent wrap language="bash">
+        {
+          "curl https://api.kopi.example/v1/orders?status=paid&limit=50 --header 'Accept: application/json'"
+        }
+      </CodeBlockContent>
+    </CodeBlock>
+  );
+}
+```
+
+### Error output
+
+```tsx
+import { CodeBlock, CodeBlockContent } from "@soraui/react";
+
+export default function CodeBlockErrorExample() {
+  return (
+    <CodeBlock variant="destructive" size="sm" style={{ maxWidth: "34rem" }}>
+      <CodeBlockContent>
+        {"Error: Cannot find module './menu'\n    at load (src/server.ts:14:9)"}
+      </CodeBlockContent>
+    </CodeBlock>
+  );
+}
+```
+
+### Height
+
+Limit the height, and longer code scrolls.
+
+```tsx
+import { CodeBlock, CodeBlockContent } from "@soraui/react";
+
+const code = Array.from({ length: 40 }, (_, i) => `step(${i + 1});`).join("\n");
+
+export default function CodeBlockScrollExample() {
+  return (
+    <CodeBlock style={{ maxWidth: "24rem" }}>
+      <CodeBlockContent
+        language="tsx"
+        lineNumbers
+        style={{ maxHeight: "12rem", overflow: "auto" }}
+      >
+        {code}
+      </CodeBlockContent>
+    </CodeBlock>
+  );
+}
+```
+
+## API reference
+
+### CodeBlock
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"destructive" \| "default"` | None | Use destructive for errors and stack traces. |
+| `size` | `"sm" \| "default"` | None | `sm` suits the output of a tool or a command. |
+
+### CodeBlockCopyButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` (required) | `string` | None | The text to copy. |
+
+### CodeBlockContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `language` | `"tsx" \| "json" \| "css" \| "html" \| "bash"` | None | Colors the code, when it is text. |
+| `wrap` | `boolean` | `false` | Wraps long lines instead of scrolling sideways. |
+| `lineNumbers` | `boolean` | `false` | Shows a number before each line. |
+| `startLine` | `number` | `1` | Number of the first line. |
+
+### CodeBlockLine
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "added" \| "removed" \| "highlighted"` | None | Marks a line as added, removed or highlighted. |

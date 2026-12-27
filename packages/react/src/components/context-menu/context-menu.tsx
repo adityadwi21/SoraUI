@@ -16,11 +16,24 @@ import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import { chain } from "../../utils/events";
 import { OnMount } from "../../utils/focus";
 import { focusMenu, moveMenuFocus } from "../../utils/menu";
+import {
+  MenuCheckboxItem,
+  MenuGroup,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+} from "../menu/menu";
+import { createPart } from "../../utils/part";
 import type {
   ContextMenuProps,
   ContextMenuTriggerProps,
   ContextMenuContentProps,
   ContextMenuItemProps,
+  ContextMenuLabelProps,
+  ContextMenuSeparatorProps,
 } from "./context-menu.types";
 
 function cx(...c: (string | undefined | false | null)[]): string {
@@ -220,7 +233,7 @@ export const ContextMenuContent = forwardRef<
 ContextMenuContent.displayName = "ContextMenuContent";
 
 export const ContextMenuItem = forwardRef<HTMLDivElement, ContextMenuItemProps>(
-  ({ disabled, className, onClick, onKeyDown, ...props }, ref) => {
+  ({ disabled, destructive, className, onClick, onKeyDown, ...props }, ref) => {
     const ctx = useContext(ContextMenuCtx);
 
     const handleClick = (e: ReactMouseEvent<HTMLDivElement>) => {
@@ -250,6 +263,7 @@ export const ContextMenuItem = forwardRef<HTMLDivElement, ContextMenuItemProps>(
         className={cx(
           "sora-context-menu__item",
           disabled && "sora-context-menu__item--disabled",
+          destructive && "sora-context-menu__item--destructive",
           className,
         )}
         {...props}
@@ -258,3 +272,29 @@ export const ContextMenuItem = forwardRef<HTMLDivElement, ContextMenuItemProps>(
   },
 );
 ContextMenuItem.displayName = "ContextMenuItem";
+
+export const ContextMenuLabel = createPart<
+  ContextMenuLabelProps,
+  HTMLDivElement
+>("ContextMenuLabel", "div", "sora-context-menu__label");
+export const ContextMenuSeparator = createPart<
+  ContextMenuSeparatorProps,
+  HTMLDivElement
+>(
+  "ContextMenuSeparator",
+  "div",
+  "sora-context-menu__separator",
+  {},
+  { role: "separator" },
+);
+
+export {
+  MenuCheckboxItem as ContextMenuCheckboxItem,
+  MenuGroup as ContextMenuGroup,
+  MenuRadioGroup as ContextMenuRadioGroup,
+  MenuRadioItem as ContextMenuRadioItem,
+  MenuShortcut as ContextMenuShortcut,
+  MenuSub as ContextMenuSub,
+  MenuSubContent as ContextMenuSubContent,
+  MenuSubTrigger as ContextMenuSubTrigger,
+};

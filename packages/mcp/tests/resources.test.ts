@@ -9,12 +9,12 @@ describe("Phase 11 — MCP Resources", () => {
     expect(full.uri).toBe("soraui://registry");
     expect(full.mimeType).toBe("application/json");
     const parsed = JSON.parse(full.text);
-    expect(parsed.components.length).toBe(47);
+    expect(parsed.components.length).toBe(74);
 
     const compsSubpath = getRegistryResource("components");
     expect(compsSubpath.uri).toBe("soraui://registry/components");
     const parsedComps = JSON.parse(compsSubpath.text);
-    expect(parsedComps.components.length).toBe(47);
+    expect(parsedComps.components.length).toBe(74);
   });
 
   it("reads soraui://themes resource with 24-key Theme Contract", () => {

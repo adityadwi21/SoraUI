@@ -1,0 +1,19 @@
+.sora-scroll-area {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--ui-border) transparent;
+  scrollbar-width: thin;
+  outline: none;
+}
+.sora-scroll-area--vertical {
+  overflow-y: auto;
+}
+.sora-scroll-area--horizontal {
+  overflow-x: auto;
+}
+.sora-scroll-area--both {
+  overflow: auto;
+}
+.sora-scroll-area:focus-visible {
+  box-shadow: 0 0 0 2px var(--ui-ring);
+}

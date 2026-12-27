@@ -1,5 +1,5 @@
 import { getComponent } from "../registry/adapter";
-import { toExportName } from "../utils/names";
+import { toExportName, toImportPath } from "../utils/names";
 
 export function handleInspectComponent(params: { name: string }) {
   const component = getComponent(params.name);
@@ -20,7 +20,7 @@ export function handleInspectComponent(params: { name: string }) {
     tags: component.tags || [],
     installation: {
       cli: `npx @soraui/cli add ${component.name}`,
-      npm: `import { ${exportName} } from '@soraui/react';`,
+      npm: `import { ${exportName} } from '${toImportPath(component.name)}';`,
     },
     props: component.props || [
       {

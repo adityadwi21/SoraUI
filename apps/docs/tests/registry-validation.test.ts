@@ -8,8 +8,8 @@ import registryJson from "../../../registry/registry.json";
 
 describe("Phase 10 — Docs Registry Consistency & Validation", () => {
   it("every component in canonical registry.json has a valid documentation entry", () => {
-    expect(registryJson.components.length).toBe(47);
-    expect(COMPONENT_DOCS.length).toBe(47);
+    expect(registryJson.components.length).toBe(74);
+    expect(COMPONENT_DOCS.length).toBe(74);
 
     for (const comp of registryJson.components) {
       const doc = COMPONENT_DOCS.find((c) => c.id === comp.name);

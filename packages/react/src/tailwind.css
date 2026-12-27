@@ -11,7 +11,7 @@
 /* SoraUI sits above Tailwind's reset and below its classes. The order is
    repeated here so that it holds whichever file is imported first. */
 @layer theme, base, components, utilities;
-@import "./styles.css" layer(components.sora);
+@import "./all.css" layer(components.sora);
 
 /* The theme as classes: bg-primary, text-muted-foreground, border-border.
    `inline` makes them follow the nearest ThemeScope. */

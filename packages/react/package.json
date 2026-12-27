@@ -30,8 +30,24 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
+    "./chart": {
+      "types": "./dist/components/chart/chart.d.ts",
+      "import": "./dist/components/chart/chart.js",
+      "require": "./dist/components/chart/chart.cjs"
+    },
+    "./form": {
+      "types": "./dist/components/form/form.d.ts",
+      "import": "./dist/components/form/form.js",
+      "require": "./dist/components/form/form.cjs"
+    },
+    "./data-grid": {
+      "types": "./dist/components/data-grid/data-grid.d.ts",
+      "import": "./dist/components/data-grid/data-grid.js",
+      "require": "./dist/components/data-grid/data-grid.cjs"
+    },
     "./styles": "./dist/styles.css",
     "./styles.css": "./dist/styles.css",
+    "./styles/*.css": "./dist/styles/*.css",
     "./dist/styles.css": "./dist/styles.css",
     "./dist/index.css": "./dist/styles.css",
     "./tailwind.css": "./dist/tailwind.css"
@@ -56,7 +72,21 @@
   },
   "peerDependencies": {
     "react": ">=18.0.0",
-    "react-dom": ">=18.0.0"
+    "react-dom": ">=18.0.0",
+    "@tanstack/react-table": ">=9.0.0",
+    "react-hook-form": ">=7.55.0",
+    "recharts": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@tanstack/react-table": {
+      "optional": true
+    },
+    "react-hook-form": {
+      "optional": true
+    },
+    "recharts": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@soraui/core": "workspace:*",
@@ -64,6 +94,8 @@
   },
   "devDependencies": {
     "@axe-core/react": "^4.13.0",
+    "@hookform/resolvers": "^7.0.34",
+    "@tanstack/react-table": "^9.3.8",
     "@testing-library/jest-dom": "~6.9.1",
     "@testing-library/react": "^16.0.0",
     "@testing-library/user-event": "^14.5.2",
@@ -76,11 +108,16 @@
     "esbuild": "^0.28.2",
     "jsdom": "^27.4.0",
     "lucide-react": "^1.33.0",
+    "postcss": "^8.5.35",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-hook-form": "^7.94.0",
+    "react-is": "^18.3.1",
+    "recharts": "^3.11.3",
     "tsup": "^8.2.4",
     "typescript": "^5.5.4",
     "vitest": "^4.1.12",
-    "vitest-axe": "^0.1.0"
+    "vitest-axe": "^0.1.0",
+    "zod": "^4.6.7"
   }
 }

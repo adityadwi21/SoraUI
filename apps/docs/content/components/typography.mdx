@@ -89,6 +89,67 @@ export default function TypographySemanticTagExample() {
 }
 ```
 
+### Headings
+
+```tsx
+import { Typography } from "@soraui/react";
+
+export default function TypographyHeadingsExample() {
+  return (
+    <div style={{ display: "grid", gap: "0.5rem" }}>
+      <Typography variant="h1">Brewing at home</Typography>
+      <Typography variant="h2">What you need</Typography>
+      <Typography variant="h3">Water</Typography>
+      <Typography variant="h4">Temperature</Typography>
+    </div>
+  );
+}
+```
+
+### Text styles
+
+```tsx
+import { Typography } from "@soraui/react";
+
+export default function TypographyTextExample() {
+  return (
+    <div style={{ display: "grid", gap: "0.75rem", maxWidth: "32rem" }}>
+      <Typography variant="lead">
+        A short introduction in larger text.
+      </Typography>
+      <Typography variant="body">Normal text for most of the page.</Typography>
+      <Typography variant="muted">Less important details.</Typography>
+      <Typography variant="body">
+        Run{" "}
+        <Typography as="span" variant="code">
+          npm install
+        </Typography>{" "}
+        first.
+      </Typography>
+    </div>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import { DirectionProvider, Typography } from "@soraui/react";
+
+export default function TypographyRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <article>
+        <Typography variant="h2">القهوة في المنزل</Typography>
+        <Typography variant="body">
+          استخدم ماءً نقيًا وقهوة مطحونة حديثًا.
+        </Typography>
+      </article>
+    </DirectionProvider>
+  );
+}
+```
+
 ## API reference
 
 ### Typography

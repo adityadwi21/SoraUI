@@ -1,5 +1,15 @@
 import type { ReactNode, HTMLAttributes, ButtonHTMLAttributes } from "react";
 import type { Placement } from "@soraui/hooks";
+import type {
+  MenuCheckboxItemProps,
+  MenuGroupProps,
+  MenuRadioGroupProps,
+  MenuRadioItemProps,
+  MenuShortcutProps,
+  MenuSubProps,
+  MenuSubContentProps,
+  MenuSubTriggerProps,
+} from "../menu/menu.types";
 
 export interface DropdownProps {
   open?: boolean;
@@ -31,3 +41,11 @@ export interface DropdownSeparatorProps extends HTMLAttributes<HTMLHRElement> {}
 export interface DropdownLabelProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }
+export interface DropdownCheckboxItemProps extends MenuCheckboxItemProps {}
+export interface DropdownGroupProps extends MenuGroupProps {}
+export interface DropdownRadioGroupProps extends MenuRadioGroupProps {}
+export interface DropdownRadioItemProps extends MenuRadioItemProps {}
+export interface DropdownShortcutProps extends MenuShortcutProps {}
+export interface DropdownSubProps extends MenuSubProps {}
+export interface DropdownSubContentProps extends MenuSubContentProps {}
+export interface DropdownSubTriggerProps extends MenuSubTriggerProps {}

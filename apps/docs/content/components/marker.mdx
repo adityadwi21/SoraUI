@@ -1,0 +1,156 @@
+---
+title: "Marker"
+description: "A small line in a conversation, such as a date or a status."
+---
+
+# Marker
+
+A small line in a conversation, such as a date or a status.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add marker
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks
+
+# Icons used in the examples below
+npm install lucide-react
+```
+
+## Usage
+
+```tsx
+import { Search } from "lucide-react";
+import { Marker, MarkerContent, MarkerIcon } from "@soraui/react";
+
+<Marker>
+  <MarkerIcon>
+    <Search size={14} />
+  </MarkerIcon>
+  <MarkerContent>Searched 4 files</MarkerContent>
+</Marker>
+```
+
+## Composition
+
+```text
+Marker
+├── MarkerIcon
+└── MarkerContent
+```
+
+## Examples
+
+### Default
+
+```tsx
+import { Search } from "lucide-react";
+import { Marker, MarkerContent, MarkerIcon } from "@soraui/react";
+
+export default function MarkerBasicExample() {
+  return (
+    <Marker>
+      <MarkerIcon>
+        <Search size={14} />
+      </MarkerIcon>
+      <MarkerContent>Searched 4 files</MarkerContent>
+    </Marker>
+  );
+}
+```
+
+### Variant
+
+```tsx
+import { Marker, MarkerContent } from "@soraui/react";
+
+export default function MarkerVariantExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "1.5rem",
+        width: "100%",
+        maxWidth: "26rem",
+      }}
+    >
+      <Marker>
+        <MarkerContent>Default</MarkerContent>
+      </Marker>
+      <Marker variant="border">
+        <MarkerContent>Border</MarkerContent>
+      </Marker>
+      <Marker variant="separator">
+        <MarkerContent>Today</MarkerContent>
+      </Marker>
+    </div>
+  );
+}
+```
+
+### Status
+
+Add `role="status"` so screen readers hear the change.
+
+```tsx
+import { Marker, MarkerContent, MarkerIcon, Spinner } from "@soraui/react";
+
+export default function MarkerStatusExample() {
+  return (
+    <Marker role="status">
+      <MarkerIcon>
+        <Spinner size={14} aria-hidden="true" />
+      </MarkerIcon>
+      <MarkerContent shimmer>Reading the menu...</MarkerContent>
+    </Marker>
+  );
+}
+```
+
+### Link and button
+
+```tsx
+import { GitBranch, RotateCcw } from "lucide-react";
+import { Marker, MarkerContent, MarkerIcon } from "@soraui/react";
+
+export default function MarkerLinkExample() {
+  return (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      <Marker asChild>
+        <a href="#changes">
+          <MarkerIcon>
+            <GitBranch size={14} />
+          </MarkerIcon>
+          <MarkerContent>Opened a branch</MarkerContent>
+        </a>
+      </Marker>
+      <Marker asChild>
+        <button type="button">
+          <MarkerIcon>
+            <RotateCcw size={14} />
+          </MarkerIcon>
+          <MarkerContent>Undo the last change</MarkerContent>
+        </button>
+      </Marker>
+    </div>
+  );
+}
+```
+
+## API reference
+
+### Marker
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "border" \| "separator"` | None | `border` draws a line under the row, `separator` a line on both sides. |
+| `asChild` | `boolean` | None | Render the child element, such as a link or a button, as the marker. |
+
+### MarkerContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `shimmer` | `boolean` | None | Moves a light over the text while something is in progress. |

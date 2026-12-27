@@ -52,8 +52,9 @@ export const TailwindPage: React.FC<TailwindPageProps> = ({ onNavigate }) => {
         />
         <p>
           It replaces <code>@soraui/react/styles</code>. Remove that import if
-          you have it, also from your JavaScript files. Loaded on its own, it
-          beats the Tailwind classes again.
+          you have it, and those of single components such as{" "}
+          <code>styles/button.css</code>, also from your JavaScript files.
+          Loaded on its own, it beats the Tailwind classes again.
         </p>
         <p>
           <code>soraui init</code> writes the right import by itself when the

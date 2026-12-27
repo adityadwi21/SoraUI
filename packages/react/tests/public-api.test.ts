@@ -1,11 +1,14 @@
 import { describe, it, expect } from "vitest";
 import * as SoraUI from "../src/index";
+import * as Chart from "../src/components/chart/chart";
+import * as DataGrid from "../src/components/data-grid/data-grid";
+import * as Form from "../src/components/form/form";
 import registryJson from "../../../registry/registry.json";
 import exportNames from "./exports.json";
 
 describe("Phase 10.5A — Public API Snapshot & Identity Verification", () => {
-  it("exports exactly all 47 primitives registered in canonical registry.json", () => {
-    expect(registryJson.components.length).toBe(47);
+  it("exports exactly all 74 primitives registered in canonical registry.json", () => {
+    expect(registryJson.components.length).toBe(74);
 
     const componentMapping: Record<string, string> = {
       button: "Button",
@@ -55,6 +58,33 @@ describe("Phase 10.5A — Public API Snapshot & Identity Verification", () => {
       alert: "Alert",
       "aspect-ratio": "AspectRatio",
       attachment: "Attachment",
+      spinner: "Spinner",
+      kbd: "Kbd",
+      empty: "Empty",
+      item: "Item",
+      "native-select": "NativeSelect",
+      table: "Table",
+      toggle: "Toggle",
+      "toggle-group": "ToggleGroup",
+      "button-group": "ButtonGroup",
+      "input-group": "InputGroup",
+      field: "Field",
+      "scroll-area": "ScrollArea",
+      resizable: "ResizablePanelGroup",
+      carousel: "Carousel",
+      "code-block": "CodeBlock",
+      bubble: "Bubble",
+      message: "Message",
+      "message-scroller": "MessageScroller",
+      marker: "Marker",
+      trace: "Trace",
+      questionnaire: "Questionnaire",
+      direction: "DirectionProvider",
+      sheet: "Sheet",
+      sidebar: "Sidebar",
+      chart: "ChartContainer",
+      form: "Form",
+      "data-grid": "DataGrid",
     };
 
     for (const comp of registryJson.components) {
@@ -64,7 +94,7 @@ describe("Phase 10.5A — Public API Snapshot & Identity Verification", () => {
         `Missing mapping for registered component "${comp.name}"`,
       ).toBeDefined();
       expect(
-        (SoraUI as any)[exportName!],
+        ({ ...Chart, ...DataGrid, ...Form, ...SoraUI } as any)[exportName!],
         `Expected component "${exportName}" to be exported in @soraui/react`,
       ).toBeDefined();
     }
@@ -130,6 +160,12 @@ describe("Phase 10.5A — Public API Snapshot & Identity Verification", () => {
     expect(SoraUI.ThemeProvider).toBeDefined();
     expect(SoraUI.ThemeScope).toBeDefined();
     expect(SoraUI.useTheme).toBeDefined();
+  });
+
+  it("keeps components that need an extra package out of the main entry", () => {
+    for (const optional of [Chart, DataGrid, Form])
+      for (const name of Object.keys(optional))
+        expect(SoraUI).not.toHaveProperty(name);
   });
 
   // Removing or renaming an export breaks every project that imports it. When

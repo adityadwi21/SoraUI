@@ -180,6 +180,60 @@ import { Alert, AlertDescription, AlertTitle } from "@soraui/react";
 </div>
 ```
 
+### Action
+
+`AlertAction` keeps a button at the end.
+
+```tsx
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+  Button,
+} from "@soraui/react";
+
+export default function AlertActionButtonExample() {
+  return (
+    <Alert style={{ maxWidth: "32rem" }}>
+      <AlertTitle>Dark mode is available</AlertTitle>
+      <AlertDescription>You can turn it on in your profile.</AlertDescription>
+      <AlertAction>
+        <Button size="sm" variant="outline">
+          Turn on
+        </Button>
+      </AlertAction>
+    </Alert>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import { CircleCheck } from "lucide-react";
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+  DirectionProvider,
+} from "@soraui/react";
+
+export default function AlertRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Alert style={{ maxWidth: "28rem" }}>
+        <CircleCheck size={16} />
+        <AlertTitle>تم الدفع بنجاح</AlertTitle>
+        <AlertDescription>
+          أرسلنا الإيصال إلى بريدك الإلكتروني.
+        </AlertDescription>
+      </Alert>
+    </DirectionProvider>
+  );
+}
+```
+
 ## API reference
 
 ### Alert

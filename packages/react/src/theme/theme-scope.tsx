@@ -8,6 +8,8 @@ export interface ThemeScopeProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const ScopedThemeContext = createContext<string | null>(null);
+/** Reading direction set by DirectionProvider, if any. */
+export const DirectionContext = createContext<"ltr" | "rtl" | null>(null);
 const ScopedModeContext = createContext<"light" | "dark" | null>(null);
 
 /**
@@ -18,16 +20,22 @@ export function useScopedTheme(): string | null {
 }
 
 /**
- * Theme attributes for content rendered through a Portal. The portal leaves the
- * ThemeScope element, so the content has to repeat its theme and mode.
+ * Attributes for content rendered through a Portal. The portal leaves the
+ * ThemeScope and DirectionProvider elements, so the content has to repeat their
+ * theme, mode and direction.
  */
 export function useScopedThemeAttributes(): {
   "data-theme"?: string;
   "data-mode"?: "light" | "dark";
+  dir?: "ltr" | "rtl";
 } {
   const theme = useContext(ScopedThemeContext);
   const mode = useContext(ScopedModeContext);
-  return theme && mode ? { "data-theme": theme, "data-mode": mode } : {};
+  const dir = useContext(DirectionContext);
+  return {
+    ...(theme && mode && { "data-theme": theme, "data-mode": mode }),
+    ...(dir && { dir }),
+  };
 }
 
 const DARK_PRESETS = new Set([
@@ -46,8 +54,7 @@ const DARK_PRESETS = new Set([
  */
 export const ThemeScope = forwardRef<HTMLDivElement, ThemeScopeProps>(
   ({ theme, mode, className, children, ...props }, ref) => {
-    const resolvedMode =
-      mode || (DARK_PRESETS.has(theme) ? "dark" : "light");
+    const resolvedMode = mode || (DARK_PRESETS.has(theme) ? "dark" : "light");
 
     return (
       <ScopedThemeContext.Provider value={theme}>

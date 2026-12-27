@@ -9,8 +9,15 @@ const read = (file: string) =>
 describe("Tailwind support", () => {
   // A normal declaration in a low cascade layer loses to Tailwind's utilities,
   // but an `!important` one in that layer beats them.
-  it("styles.css uses !important only where it has to win", () => {
-    const css = read("../src/styles.css")
+  it("the styles use !important only where it has to win", () => {
+    const css = fs
+      .readdirSync(path.resolve(__dirname, "../src"), {
+        recursive: true,
+        encoding: "utf8",
+      })
+      .filter((file) => /(?<!\.module)\.css$/.test(file))
+      .map((file) => read(`../src/${file}`))
+      .join("\n")
       // Users who ask for less motion get it, whatever classes are set
       .replace(
         /@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?\n\}\n\}/g,

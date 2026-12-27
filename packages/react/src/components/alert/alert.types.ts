@@ -9,3 +9,5 @@ export interface AlertProps extends HTMLAttributes<HTMLDivElement> {
 export interface AlertTitleProps extends HTMLAttributes<HTMLHeadingElement> {}
 
 export interface AlertDescriptionProps extends HTMLAttributes<HTMLParagraphElement> {}
+
+export interface AlertActionProps extends HTMLAttributes<HTMLDivElement> {}

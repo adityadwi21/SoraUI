@@ -1,0 +1,3 @@
+.sora-radio-item__input[aria-invalid="true"] + .sora-radio-item__circle {
+  border-color: var(--ui-destructive);
+}

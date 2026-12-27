@@ -105,9 +105,21 @@ function printType(symbol, declaration) {
     .replace(/^\((\([^()]*\) => [^()]+)\)$/, "$1");
 }
 
+/** Types that several components share, and where each one shows them. */
+const SHARED = [
+  { types: "components/menu/menu.types.ts" },
+  { types: "components/drawer/drawer.types.ts", only: "sheet" },
+].map(({ types, only }) => ({ types: path.join(SOURCE, types), only }));
+
 const undocumented = [];
 
-function readProps({ source, types }) {
+function readProps({ id, source, types }) {
+  const files = new Set([
+    types,
+    ...SHARED.filter(({ only }) => !only || only === id).map(
+      ({ types }) => types,
+    ),
+  ]);
   const defaults = readDefaults(source);
   const file = program.getSourceFile(types);
   const rows = [];
@@ -126,7 +138,12 @@ function readProps({ source, types }) {
     for (const variant of variants) {
       for (const symbol of checker.getPropertiesOfType(variant)) {
         const declaration = symbol.declarations?.[0];
-        if (declaration?.getSourceFile() !== file) continue;
+        if (
+          !files.has(
+            path.normalize(declaration?.getSourceFile().fileName ?? ""),
+          )
+        )
+          continue;
         if (SKIPPED.has(symbol.name)) continue;
         const printed = printType(symbol, declaration);
         const known = seen.get(symbol.name);

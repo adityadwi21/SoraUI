@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from "react";
+import type { Placement } from "@soraui/hooks";
 
 export interface HoverCardProps {
   openDelay?: number | undefined;
@@ -6,4 +7,7 @@ export interface HoverCardProps {
   children?: ReactNode | undefined;
 }
 export interface HoverCardTriggerProps extends HTMLAttributes<HTMLSpanElement> {}
-export interface HoverCardContentProps extends HTMLAttributes<HTMLDivElement> {}
+export interface HoverCardContentProps extends HTMLAttributes<HTMLDivElement> {
+  /** Where the card opens, relative to its trigger. */
+  placement?: Placement | undefined;
+}
