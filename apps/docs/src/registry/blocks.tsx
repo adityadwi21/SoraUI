@@ -1,20 +1,25 @@
+import { CloudRain, RadioTower, Settings } from "lucide-react";
+import {
+  Checkbox,
+  DashboardShell,
+  DataTableBlock,
+  FAQSection,
+  FeatureGrid,
+  FooterSection,
+  ForgotPasswordForm,
+  HeroSection,
+  Input,
+  InputOTP,
+  LoginForm,
+  MetricGrid,
+  MultiStepWizard,
+  OTPVerification,
+  PricingTable,
+  RegisterForm,
+  SettingsForm,
+} from "@soraui/react";
 import type { BlockDoc } from "./types";
-
-// Blocks
-import { LoginForm } from "@soraui/react";
-import { RegisterForm } from "@soraui/react";
-import { ForgotPasswordForm } from "@soraui/react";
-import { OTPVerification } from "@soraui/react";
-import { DashboardShell } from "@soraui/react";
-import { MetricGrid } from "@soraui/react";
-import { DataTableBlock } from "@soraui/react";
-import { HeroSection } from "@soraui/react";
-import { FeatureGrid } from "@soraui/react";
-import { PricingTable } from "@soraui/react";
-import { FAQSection } from "@soraui/react";
-import { FooterSection } from "@soraui/react";
-import { MultiStepWizard } from "@soraui/react";
-import { SettingsForm } from "@soraui/react";
+import PROPS from "./props.json";
 
 export const BLOCK_DOCS: BlockDoc[] = [
   {
@@ -26,46 +31,7 @@ export const BLOCK_DOCS: BlockDoc[] = [
     dependencies: ["card", "input", "label", "button", "checkbox", "separator"],
     tags: ["auth", "login", "form", "card"],
     preview: { desktop: true, mobile: true },
-    props: [
-      {
-        name: "title",
-        type: "string",
-        default: "'Welcome back'",
-        description: "Header card title",
-      },
-      {
-        name: "description",
-        type: "string",
-        default: "'Enter your credentials...'",
-        description: "Header card subtitle",
-      },
-      {
-        name: "socialProviders",
-        type: "SocialProvider[]",
-        description: "List of OAuth providers",
-      },
-      {
-        name: "loading",
-        type: "boolean",
-        default: "false",
-        description: "Submitting loading state",
-      },
-      {
-        name: "error",
-        type: "string",
-        description: "Server validation error message",
-      },
-      {
-        name: "onSubmit",
-        type: "(data: { email, password, rememberMe }) => void",
-        description: "Form submission callback",
-      },
-      {
-        name: "onSocialLogin",
-        type: "(providerId: string) => void",
-        description: "OAuth button click callback",
-      },
-    ],
+    props: PROPS["login-form"],
     boundaryExplanation: {
       soraHandles: [
         "Form layout & card styling",
@@ -83,11 +49,11 @@ export const BLOCK_DOCS: BlockDoc[] = [
     },
     code: `<LoginForm
   socialProviders={[
-    { id: 'google', label: 'Continue with Google' },
-    { id: 'github', label: 'Continue with GitHub' },
+    { id: "google", label: "Continue with Google" },
+    { id: "github", label: "Continue with GitHub" },
   ]}
-  onSubmit={(data) => console.log('Login data:', data)}
-  onSocialLogin={(id) => console.log('Social login:', id)}
+  onSubmit={(data) => console.log(data.email)}
+  onSocialLogin={(provider) => console.log(provider)}
 />`,
     render: () => (
       <div style={{ maxWidth: "440px", margin: "0 auto" }}>
@@ -117,31 +83,7 @@ export const BLOCK_DOCS: BlockDoc[] = [
     ],
     tags: ["auth", "register", "signup", "form"],
     preview: { desktop: true, mobile: true },
-    props: [
-      {
-        name: "title",
-        type: "string",
-        default: "'Create an account'",
-        description: "Card title",
-      },
-      {
-        name: "description",
-        type: "string",
-        default: "'Start building faster...'",
-        description: "Card subtitle",
-      },
-      {
-        name: "loading",
-        type: "boolean",
-        default: "false",
-        description: "Submitting loading state",
-      },
-      {
-        name: "onSubmit",
-        type: "(data: { name, email, password }) => void",
-        description: "Registration callback",
-      },
-    ],
+    props: PROPS["register-form"],
     boundaryExplanation: {
       soraHandles: [
         "Full layout and inputs",
@@ -156,9 +98,7 @@ export const BLOCK_DOCS: BlockDoc[] = [
         "User redirection",
       ],
     },
-    code: `<RegisterForm
-  onSubmit={(data) => console.log('Register data:', data)}
-/>`,
+    code: `<RegisterForm onSubmit={(data) => console.log(data.email)} />`,
     render: () => (
       <div style={{ maxWidth: "440px", margin: "0 auto" }}>
         <RegisterForm />
@@ -174,25 +114,7 @@ export const BLOCK_DOCS: BlockDoc[] = [
     dependencies: ["card", "input", "label", "button"],
     tags: ["auth", "password", "reset", "form"],
     preview: { desktop: true, mobile: true },
-    props: [
-      {
-        name: "title",
-        type: "string",
-        default: "'Reset your password'",
-        description: "Card title",
-      },
-      {
-        name: "success",
-        type: "boolean",
-        default: "false",
-        description: "Whether reset email was sent",
-      },
-      {
-        name: "onSubmit",
-        type: "(email: string) => void",
-        description: "Submission callback",
-      },
-    ],
+    props: PROPS["forgot-password-form"],
     boundaryExplanation: {
       soraHandles: [
         "Email field validation UI",
@@ -205,9 +127,7 @@ export const BLOCK_DOCS: BlockDoc[] = [
         "Token generation & expiration",
       ],
     },
-    code: `<ForgotPasswordForm
-  onSubmit={(email) => console.log('Reset email:', email)}
-/>`,
+    code: `<ForgotPasswordForm onSubmit={(email) => console.log(email)} />`,
     render: () => (
       <div style={{ maxWidth: "440px", margin: "0 auto" }}>
         <ForgotPasswordForm />
@@ -223,29 +143,7 @@ export const BLOCK_DOCS: BlockDoc[] = [
     dependencies: ["card", "input-otp", "button"],
     tags: ["auth", "otp", "2fa", "security"],
     preview: { desktop: true, mobile: true },
-    props: [
-      {
-        name: "recipient",
-        type: "string",
-        description: "Masked email or phone recipient",
-      },
-      {
-        name: "length",
-        type: "number",
-        default: "6",
-        description: "Number of OTP slots",
-      },
-      {
-        name: "onVerify",
-        type: "(otp: string) => void",
-        description: "Verification callback",
-      },
-      {
-        name: "onResend",
-        type: "() => void",
-        description: "Resend code callback",
-      },
-    ],
+    props: PROPS["otp-verification"],
     boundaryExplanation: {
       soraHandles: [
         "Slot-by-slot PIN auto-advance",
@@ -258,13 +156,13 @@ export const BLOCK_DOCS: BlockDoc[] = [
       ],
     },
     code: `<OTPVerification
-  recipient="alex@example.com"
-  onVerify={(code) => console.log('Verified code:', code)}
-  onResend={() => console.log('Resend OTP')}
+  recipient="rina@example.com"
+  onVerify={(code) => console.log(code)}
+  onResend={() => console.log("Send a new code")}
 />`,
     render: () => (
       <div style={{ maxWidth: "440px", margin: "0 auto" }}>
-        <OTPVerification recipient="alex@example.com" />
+        <OTPVerification recipient="rina@example.com" />
       </div>
     ),
   },
@@ -277,30 +175,7 @@ export const BLOCK_DOCS: BlockDoc[] = [
     dependencies: ["button", "avatar", "dropdown"],
     tags: ["dashboard", "shell", "sidebar", "layout"],
     preview: { desktop: true, mobile: true },
-    props: [
-      {
-        name: "navigation",
-        type: "NavigationItem[]",
-        description: "Sidebar navigation items",
-        required: true,
-      },
-      {
-        name: "brand",
-        type: "ReactNode",
-        default: "'SoraUI'",
-        description: "Brand element",
-      },
-      {
-        name: "user",
-        type: "{ name: string; email: string; avatar?: string }",
-        description: "Logged in user",
-      },
-      {
-        name: "onNavigate",
-        type: "(item: NavigationItem) => void",
-        description: "Navigation click",
-      },
-    ],
+    props: PROPS["dashboard-shell"],
     boundaryExplanation: {
       soraHandles: [
         "Sidebar collapsing and tablet/mobile toggling",
@@ -315,33 +190,46 @@ export const BLOCK_DOCS: BlockDoc[] = [
       ],
     },
     code: `<DashboardShell
-  brand="Acme Console"
+  brand="Awan"
+  user={{ name: "Rina Sari", email: "rina@example.com" }}
   navigation={[
-    { id: 'overview', label: 'Overview', active: true },
-    { id: 'analytics', label: 'Analytics', badge: 'New' },
-    { id: 'settings', label: 'Settings' },
+    { id: "stations", label: "Stations", icon: <RadioTower size={18} />, active: true },
+    { id: "warnings", label: "Warnings", icon: <CloudRain size={18} />, badge: 2 },
+    { id: "settings", label: "Settings", icon: <Settings size={18} /> },
   ]}
+  onNavigate={(item) => console.log(item.id)}
 >
-  <div>Page Content</div>
+  <p>12 of 14 stations reported in the last hour.</p>
 </DashboardShell>`,
     render: () => (
       <div
         style={{
-          minHeight: "320px",
-          border: "1px solid var(--ui-border, #e4e4e7)",
-          borderRadius: "var(--ui-radius, 0.5rem)",
-          overflow: "hidden",
+          height: "420px",
+          overflow: "auto",
+          border: "1px solid var(--ui-border)",
+          borderRadius: "var(--ui-radius)",
         }}
       >
         <DashboardShell
-          brand="Acme App"
+          brand="Awan"
+          user={{ name: "Rina Sari", email: "rina@example.com" }}
           navigation={[
-            { id: "1", label: "Overview", active: true },
-            { id: "2", label: "Analytics", badge: "Live" },
-            { id: "3", label: "Settings" },
+            {
+              id: "stations",
+              label: "Stations",
+              icon: <RadioTower size={18} />,
+              active: true,
+            },
+            {
+              id: "warnings",
+              label: "Warnings",
+              icon: <CloudRain size={18} />,
+              badge: 2,
+            },
+            { id: "settings", label: "Settings", icon: <Settings size={18} /> },
           ]}
         >
-          <div style={{ padding: "1rem" }}>Welcome to the workspace!</div>
+          <p>12 of 14 stations reported in the last hour.</p>
         </DashboardShell>
       </div>
     ),
@@ -355,20 +243,7 @@ export const BLOCK_DOCS: BlockDoc[] = [
     dependencies: ["card", "statistic"],
     tags: ["dashboard", "metrics", "stats", "kpi"],
     preview: { desktop: true, mobile: true },
-    props: [
-      {
-        name: "items",
-        type: "MetricItem[]",
-        description: "Array of metrics to display",
-        required: true,
-      },
-      {
-        name: "columns",
-        type: "1 | 2 | 3 | 4",
-        default: "4",
-        description: "Grid columns",
-      },
-    ],
+    props: PROPS["metric-grid"],
     boundaryExplanation: {
       soraHandles: [
         "Responsive auto-fit card grid",
@@ -382,32 +257,43 @@ export const BLOCK_DOCS: BlockDoc[] = [
     },
     code: `<MetricGrid
   items={[
-    { label: 'Total Revenue', value: '$128,430', trend: { value: '14.2%', direction: 'up' }, comparison: 'vs last month' },
-    { label: 'Active Users', value: '14,200', trend: { value: '2.1%', direction: 'down' } },
-    { label: 'Conversion Rate', value: '4.8%', trend: { value: '0.4%', direction: 'up' } },
-    { label: 'Avg Session', value: '4m 12s' },
+    {
+      label: "Stations online",
+      value: "12 of 14",
+      trend: { value: "2 fewer", direction: "down" },
+      comparison: "than yesterday",
+    },
+    {
+      label: "Rain today",
+      value: "27.3 mm",
+      trend: { value: "9.1 mm more", direction: "up" },
+      comparison: "than yesterday",
+    },
+    { label: "Warnings sent", value: 2, comparison: "since midnight" },
+    { label: "Readings stored", value: "1,728", comparison: "since midnight" },
   ]}
 />`,
     render: () => (
       <MetricGrid
         items={[
           {
-            label: "Total Revenue",
-            value: "$128,430",
-            trend: { value: "14.2%", direction: "up" },
-            comparison: "vs last month",
+            label: "Stations online",
+            value: "12 of 14",
+            trend: { value: "2 fewer", direction: "down" },
+            comparison: "than yesterday",
           },
           {
-            label: "Active Users",
-            value: "14,200",
-            trend: { value: "2.1%", direction: "down" },
+            label: "Rain today",
+            value: "27.3 mm",
+            trend: { value: "9.1 mm more", direction: "up" },
+            comparison: "than yesterday",
           },
+          { label: "Warnings sent", value: 2, comparison: "since midnight" },
           {
-            label: "Conversion Rate",
-            value: "4.8%",
-            trend: { value: "0.4%", direction: "up" },
+            label: "Readings stored",
+            value: "1,728",
+            comparison: "since midnight",
           },
-          { label: "Avg Session", value: "4m 12s" },
         ]}
       />
     ),
@@ -421,35 +307,7 @@ export const BLOCK_DOCS: BlockDoc[] = [
     dependencies: ["card", "input", "button", "data-table", "pagination"],
     tags: ["dashboard", "table", "crud", "pagination", "search"],
     preview: { desktop: true, mobile: true },
-    props: [
-      {
-        name: "columns",
-        type: "DataTableColumn<T>[]",
-        description: "Column headers and accessors",
-        required: true,
-      },
-      {
-        name: "data",
-        type: "T[]",
-        description: "Records array",
-        required: true,
-      },
-      {
-        name: "totalCount",
-        type: "number",
-        description: "Total records count for pagination",
-      },
-      {
-        name: "onSearch",
-        type: "(query: string) => void",
-        description: "Search input callback",
-      },
-      {
-        name: "onPageChange",
-        type: "(page: number) => void",
-        description: "Page navigation callback",
-      },
-    ],
+    props: PROPS["data-table-block"],
     boundaryExplanation: {
       soraHandles: [
         "Search toolbar & input UI",
@@ -465,31 +323,37 @@ export const BLOCK_DOCS: BlockDoc[] = [
       ],
     },
     code: `<DataTableBlock
+  title="Stations"
+  description="Everything that reports to this account."
   columns={[
-    { accessorKey: 'name', header: 'Name' },
-    { accessorKey: 'role', header: 'Role' },
-    { accessorKey: 'status', header: 'Status' },
+    { accessorKey: "name", header: "Station", sortable: true },
+    { accessorKey: "city", header: "City", sortable: true },
+    { accessorKey: "status", header: "Status" },
   ]}
   data={[
-    { id: '1', name: 'Alice Adams', role: 'Engineer', status: 'Active' },
-    { id: '2', name: 'Bob Baker', role: 'Designer', status: 'Active' },
+    { id: "1", name: "Kemayoran", city: "Jakarta", status: "Online" },
+    { id: "2", name: "Juanda", city: "Surabaya", status: "Online" },
+    { id: "3", name: "Ngurah Rai", city: "Denpasar", status: "Low battery" },
   ]}
+  onExport={() => console.log("Export")}
 />`,
     render: () => (
       <DataTableBlock
+        title="Stations"
+        description="Everything that reports to this account."
         columns={[
-          { accessorKey: "name", header: "Name" },
-          { accessorKey: "role", header: "Role" },
+          { accessorKey: "name", header: "Station", sortable: true },
+          { accessorKey: "city", header: "City", sortable: true },
           { accessorKey: "status", header: "Status" },
         ]}
         data={[
-          { id: "1", name: "Alice Adams", role: "Engineer", status: "Active" },
-          { id: "2", name: "Bob Baker", role: "Designer", status: "Active" },
+          { id: "1", name: "Kemayoran", city: "Jakarta", status: "Online" },
+          { id: "2", name: "Juanda", city: "Surabaya", status: "Online" },
           {
             id: "3",
-            name: "Charlie Clark",
-            role: "Product Lead",
-            status: "Pending",
+            name: "Ngurah Rai",
+            city: "Denpasar",
+            status: "Low battery",
           },
         ]}
       />
@@ -500,37 +364,14 @@ export const BLOCK_DOCS: BlockDoc[] = [
     name: "Hero Section",
     category: "marketing",
     description:
-      "High-impact token-driven marketing hero section with ambient glow and call-to-action buttons.",
+      "Headline, supporting text and up to two actions, with room for a screenshot.",
     dependencies: ["button", "badge"],
     tags: ["marketing", "hero", "landing", "cta"],
     preview: { desktop: true, mobile: true },
-    props: [
-      {
-        name: "title",
-        type: "ReactNode",
-        description: "Headline copy",
-        required: true,
-      },
-      {
-        name: "description",
-        type: "ReactNode",
-        description: "Supporting copy",
-        required: true,
-      },
-      {
-        name: "primaryCta",
-        type: "{ label, href, onClick }",
-        description: "Main CTA action",
-      },
-      {
-        name: "secondaryCta",
-        type: "{ label, href, onClick }",
-        description: "Secondary action",
-      },
-    ],
+    props: PROPS["hero-section"],
     boundaryExplanation: {
       soraHandles: [
-        "Radial token glow backdrop",
+        "Optional line above the headline",
         "Typography scale clamp",
         "Dual CTA alignment",
         "Showcase container wrapping",
@@ -542,17 +383,17 @@ export const BLOCK_DOCS: BlockDoc[] = [
       ],
     },
     code: `<HeroSection
-  title="Build Fast. Ship Less. Own Your UI."
-  description="The lightweight, accessible UI component ecosystem engineered for developers who value performance and clean architecture."
-  primaryCta={{ label: 'Get Started' }}
-  secondaryCta={{ label: 'Documentation' }}
+  title="Know when the rain reaches your street"
+  description="Awan reads the rain gauges in your city every ten minutes and warns you before the water rises."
+  primaryCta={{ label: "Find my station", href: "#stations" }}
+  secondaryCta={{ label: "See the prices", href: "#pricing" }}
 />`,
     render: () => (
       <HeroSection
-        title="Build Fast. Ship Less. Own Your UI."
-        description="The lightweight, accessible UI component ecosystem engineered for developers who value performance and clean architecture."
-        primaryCta={{ label: "Get Started" }}
-        secondaryCta={{ label: "Documentation" }}
+        title="Know when the rain reaches your street"
+        description="Awan reads the rain gauges in your city every ten minutes and warns you before the water rises."
+        primaryCta={{ label: "Find my station", href: "#stations" }}
+        secondaryCta={{ label: "See the prices", href: "#pricing" }}
       />
     ),
   },
@@ -565,31 +406,12 @@ export const BLOCK_DOCS: BlockDoc[] = [
     dependencies: ["card", "badge"],
     tags: ["marketing", "features", "grid"],
     preview: { desktop: true, mobile: true },
-    props: [
-      {
-        name: "title",
-        type: "string",
-        description: "Section title",
-        required: true,
-      },
-      {
-        name: "features",
-        type: "FeatureItem[]",
-        description: "List of features",
-        required: true,
-      },
-      {
-        name: "columns",
-        type: "2 | 3 | 4",
-        default: "3",
-        description: "Column count",
-      },
-    ],
+    props: PROPS["feature-grid"],
     boundaryExplanation: {
       soraHandles: [
         "Responsive CSS grid layout",
         "Icon container styling with accent tokens",
-        "Card elevating & hover transitions",
+        "Equal card heights",
       ],
       consumerHandles: [
         "Feature descriptions & copywriting",
@@ -597,31 +419,46 @@ export const BLOCK_DOCS: BlockDoc[] = [
       ],
     },
     code: `<FeatureGrid
-  title="Everything you need to ship faster"
+  title="What a station gives you"
   features={[
-    { id: '1', title: 'Zero Runtime Styling', description: 'Pure CSS variables mean 0ms stylesheet generation.' },
-    { id: '2', title: 'Full Keyboard A11y', description: 'WAI-ARIA compliant with roving tabindex.' },
-    { id: '3', title: '9 Space Themes', description: 'Light, dark, and ambient space palettes.' },
+    {
+      id: "readings",
+      title: "A reading every ten minutes",
+      description: "Rain, temperature, humidity and wind, kept for five years.",
+    },
+    {
+      id: "warnings",
+      title: "Warnings you set yourself",
+      description: "Pick an amount of rain. You get a message when it is reached.",
+    },
+    {
+      id: "offline",
+      title: "No gaps when the network drops",
+      description: "The station stores readings and sends them when it is back.",
+    },
   ]}
 />`,
     render: () => (
       <FeatureGrid
-        title="Everything you need to ship faster"
+        title="What a station gives you"
         features={[
           {
-            id: "1",
-            title: "Zero Runtime Styling",
-            description: "Pure CSS variables mean 0ms stylesheet generation.",
+            id: "readings",
+            title: "A reading every ten minutes",
+            description:
+              "Rain, temperature, humidity and wind, kept for five years.",
           },
           {
-            id: "2",
-            title: "Full Keyboard A11y",
-            description: "WAI-ARIA compliant with roving tabindex.",
+            id: "warnings",
+            title: "Warnings you set yourself",
+            description:
+              "Pick an amount of rain. You get a message when it is reached.",
           },
           {
-            id: "3",
-            title: "9 Space Themes",
-            description: "Light, dark, and ambient space palettes.",
+            id: "offline",
+            title: "No gaps when the network drops",
+            description:
+              "The station stores readings and sends them when it is back.",
           },
         ]}
       />
@@ -636,24 +473,7 @@ export const BLOCK_DOCS: BlockDoc[] = [
     dependencies: ["card", "button", "badge", "switch"],
     tags: ["marketing", "pricing", "plans", "tier"],
     preview: { desktop: true, mobile: true },
-    props: [
-      {
-        name: "plans",
-        type: "PricingPlan[]",
-        description: "Array of pricing tiers",
-        required: true,
-      },
-      {
-        name: "onBillingIntervalChange",
-        type: '(interval: "monthly" | "annual") => void',
-        description: "Toggle callback",
-      },
-      {
-        name: "onSelectPlan",
-        type: "(plan: PricingPlan) => void",
-        description: "Select plan action",
-      },
-    ],
+    props: PROPS["pricing-table"],
     boundaryExplanation: {
       soraHandles: [
         "Billing interval switch UI",
@@ -669,38 +489,53 @@ export const BLOCK_DOCS: BlockDoc[] = [
     },
     code: `<PricingTable
   plans={[
-    { id: 'starter', name: 'Starter', price: '$0', features: ['1 Project', 'Community Discord'] },
-    { id: 'pro', name: 'Pro', price: '$29', period: 'mo', popular: true, features: ['Unlimited Projects', 'Priority Support', 'Custom Themes'] },
-    { id: 'enterprise', name: 'Enterprise', price: '$99', period: 'mo', features: ['Dedicated SLA', 'Custom Registry', 'Audit Logs'] },
+    {
+      id: "home",
+      name: "Home",
+      price: "Rp 0",
+      features: ["1 station", "30 days of history"],
+    },
+    {
+      id: "school",
+      name: "School",
+      price: "Rp 90.000",
+      period: "month",
+      popular: true,
+      features: ["5 stations", "5 years of history", "CSV export"],
+    },
+    {
+      id: "city",
+      name: "City",
+      price: "Rp 750.000",
+      period: "month",
+      features: ["100 stations", "All history", "API access"],
+    },
   ]}
+  onSelectPlan={(plan) => console.log(plan.id)}
 />`,
     render: () => (
       <PricingTable
         plans={[
           {
-            id: "starter",
-            name: "Starter",
-            price: "$0",
-            features: ["1 Project", "Community Discord"],
+            id: "home",
+            name: "Home",
+            price: "Rp 0",
+            features: ["1 station", "30 days of history"],
           },
           {
-            id: "pro",
-            name: "Pro",
-            price: "$29",
-            period: "mo",
+            id: "school",
+            name: "School",
+            price: "Rp 90.000",
+            period: "month",
             popular: true,
-            features: [
-              "Unlimited Projects",
-              "Priority Support",
-              "Custom Themes",
-            ],
+            features: ["5 stations", "5 years of history", "CSV export"],
           },
           {
-            id: "enterprise",
-            name: "Enterprise",
-            price: "$99",
-            period: "mo",
-            features: ["Dedicated SLA", "Custom Registry", "Audit Logs"],
+            id: "city",
+            name: "City",
+            price: "Rp 750.000",
+            period: "month",
+            features: ["100 stations", "All history", "API access"],
           },
         ]}
       />
@@ -714,25 +549,12 @@ export const BLOCK_DOCS: BlockDoc[] = [
     dependencies: ["accordion"],
     tags: ["marketing", "faq", "accordion"],
     preview: { desktop: true, mobile: true },
-    props: [
-      {
-        name: "title",
-        type: "string",
-        default: "'Frequently asked questions'",
-        description: "Section title",
-      },
-      {
-        name: "items",
-        type: "FAQItem[]",
-        description: "Questions and answers",
-        required: true,
-      },
-    ],
+    props: PROPS["faq-section"],
     boundaryExplanation: {
       soraHandles: [
         "Collapsible accordion triggers",
         "Accessible ARIA expanded states",
-        "Smooth transition collapse",
+        "Open and close transition",
       ],
       consumerHandles: [
         "Product Q&A copywriting",
@@ -741,23 +563,31 @@ export const BLOCK_DOCS: BlockDoc[] = [
     },
     code: `<FAQSection
   items={[
-    { id: '1', question: 'Is SoraUI free for commercial use?', answer: 'Yes! SoraUI is 100% open source under the MIT License.' },
-    { id: '2', question: 'Does SoraUI support Next.js App Router?', answer: 'Yes! All components support React Server Components and SSR.' },
+    {
+      id: "own-station",
+      question: "Can I connect a station I already have?",
+      answer: "Yes, if it can send its readings over MQTT or HTTP.",
+    },
+    {
+      id: "power",
+      question: "How long does the battery last?",
+      answer: "About four months. With the solar panel you do not need to charge it.",
+    },
   ]}
 />`,
     render: () => (
       <FAQSection
         items={[
           {
-            id: "1",
-            question: "Is SoraUI free for commercial use?",
-            answer: "Yes! SoraUI is 100% open source under the MIT License.",
+            id: "own-station",
+            question: "Can I connect a station I already have?",
+            answer: "Yes, if it can send its readings over MQTT or HTTP.",
           },
           {
-            id: "2",
-            question: "Does SoraUI support Next.js App Router?",
+            id: "power",
+            question: "How long does the battery last?",
             answer:
-              "Yes! All components support React Server Components and SSR.",
+              "About four months. With the solar panel you do not need to charge it.",
           },
         ]}
       />
@@ -772,25 +602,7 @@ export const BLOCK_DOCS: BlockDoc[] = [
     dependencies: ["input", "button", "separator"],
     tags: ["marketing", "footer", "newsletter"],
     preview: { desktop: true, mobile: true },
-    props: [
-      {
-        name: "columns",
-        type: "FooterColumn[]",
-        description: "Links columns",
-        required: true,
-      },
-      {
-        name: "brand",
-        type: "ReactNode",
-        default: "'SoraUI'",
-        description: "Brand logo or title",
-      },
-      {
-        name: "onNewsletterSubmit",
-        type: "(email: string) => void",
-        description: "Subscribe callback",
-      },
-    ],
+    props: PROPS["footer-section"],
     boundaryExplanation: {
       soraHandles: [
         "Multi-column link grid",
@@ -803,25 +615,41 @@ export const BLOCK_DOCS: BlockDoc[] = [
       ],
     },
     code: `<FooterSection
+  brand="Awan"
+  description="Rain readings from stations near you."
+  copyright="© 2026 Awan"
   columns={[
-    { title: 'Product', links: [{ label: 'Components', href: '/components' }, { label: 'Themes', href: '/themes' }] },
-    { title: 'Community', links: [{ label: 'GitHub', href: 'https://github.com' }] },
+    {
+      title: "Product",
+      links: [
+        { label: "Stations", href: "#stations" },
+        { label: "Prices", href: "#pricing" },
+      ],
+    },
+    { title: "Help", links: [{ label: "Set up a station", href: "#setup" }] },
   ]}
-  newsletter={{ title: 'Stay Updated' }}
+  newsletter={{ title: "Monthly rain report" }}
+  onNewsletterSubmit={(email) => console.log(email)}
 />`,
     render: () => (
       <FooterSection
+        brand="Awan"
+        description="Rain readings from stations near you."
+        copyright="© 2026 Awan"
         columns={[
           {
             title: "Product",
             links: [
-              { label: "Components", href: "#" },
-              { label: "Themes", href: "#" },
+              { label: "Stations", href: "#stations" },
+              { label: "Prices", href: "#pricing" },
             ],
           },
-          { title: "Community", links: [{ label: "GitHub", href: "#" }] },
+          {
+            title: "Help",
+            links: [{ label: "Set up a station", href: "#setup" }],
+          },
         ]}
-        newsletter={{ title: "Stay Updated" }}
+        newsletter={{ title: "Monthly rain report" }}
       />
     ),
   },
@@ -834,19 +662,7 @@ export const BLOCK_DOCS: BlockDoc[] = [
     dependencies: ["card", "stepper", "button"],
     tags: ["forms", "wizard", "stepper", "flow"],
     preview: { desktop: true, mobile: true },
-    props: [
-      {
-        name: "steps",
-        type: "WizardStep[]",
-        description: "Array of form steps",
-        required: true,
-      },
-      {
-        name: "onComplete",
-        type: "() => void",
-        description: "Completion action",
-      },
-    ],
+    props: PROPS["multi-step-wizard"],
     boundaryExplanation: {
       soraHandles: [
         "Step number tracker header",
@@ -861,36 +677,50 @@ export const BLOCK_DOCS: BlockDoc[] = [
     },
     code: `<MultiStepWizard
   steps={[
-    { id: '1', title: 'Account', component: <div>Step 1: Account Info</div> },
-    { id: '2', title: 'Profile', component: <div>Step 2: Profile Details</div> },
-    { id: '3', title: 'Review', component: <div>Step 3: Review & Submit</div> },
+    {
+      id: "pair",
+      title: "Pair",
+      description: "Enter the code on the back of the station.",
+      component: <InputOTP length={6} aria-label="Pairing code" />,
+    },
+    {
+      id: "place",
+      title: "Place",
+      description: "Name the place where the station stands.",
+      component: <Input aria-label="Name" defaultValue="Kemayoran roof" />,
+    },
+    {
+      id: "warn",
+      title: "Warn",
+      description: "Choose when you want a message.",
+      component: <Checkbox defaultChecked>More than 5 mm in an hour</Checkbox>,
+    },
   ]}
-  onComplete={() => console.log('Wizard complete!')}
+  onComplete={() => console.log("Station added")}
 />`,
     render: () => (
       <MultiStepWizard
         steps={[
           {
-            id: "1",
-            title: "Account",
+            id: "pair",
+            title: "Pair",
+            description: "Enter the code on the back of the station.",
+            component: <InputOTP length={6} aria-label="Pairing code" />,
+          },
+          {
+            id: "place",
+            title: "Place",
+            description: "Name the place where the station stands.",
             component: (
-              <div style={{ padding: "1rem 0" }}>Step 1: Account Setup</div>
+              <Input aria-label="Name" defaultValue="Kemayoran roof" />
             ),
           },
           {
-            id: "2",
-            title: "Profile",
+            id: "warn",
+            title: "Warn",
+            description: "Choose when you want a message.",
             component: (
-              <div style={{ padding: "1rem 0" }}>
-                Step 2: Profile Customization
-              </div>
-            ),
-          },
-          {
-            id: "3",
-            title: "Review",
-            component: (
-              <div style={{ padding: "1rem 0" }}>Step 3: Review & Confirm</div>
+              <Checkbox defaultChecked>More than 5 mm in an hour</Checkbox>
             ),
           },
         ]}
@@ -914,18 +744,7 @@ export const BLOCK_DOCS: BlockDoc[] = [
     ],
     tags: ["forms", "settings", "profile", "account"],
     preview: { desktop: true, mobile: true },
-    props: [
-      {
-        name: "initialData",
-        type: "Record<string, any>",
-        description: "Default form values",
-      },
-      {
-        name: "onSave",
-        type: "(data: Record<string, any>) => void",
-        description: "Save changes action",
-      },
-    ],
+    props: PROPS["settings-form"],
     boundaryExplanation: {
       soraHandles: [
         "General/Notifications/Security tabs switching",
@@ -939,8 +758,13 @@ export const BLOCK_DOCS: BlockDoc[] = [
       ],
     },
     code: `<SettingsForm
-  onSave={(data) => console.log('Saved settings:', data)}
+  initialData={{ name: "Rina Sari", email: "rina@example.com" }}
+  onSave={(data) => console.log(data)}
 />`,
-    render: () => <SettingsForm />,
+    render: () => (
+      <SettingsForm
+        initialData={{ name: "Rina Sari", email: "rina@example.com" }}
+      />
+    ),
   },
 ];

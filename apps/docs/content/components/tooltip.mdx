@@ -1,39 +1,151 @@
 ---
-title: Tooltip
-description: A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.
+title: "Tooltip"
+description: "Floating tooltip popup displayed on hover or keyboard focus with placement collision detection."
 ---
 
 # Tooltip
 
-A floating hint displayed on hover or keyboard focus.
+Floating tooltip popup displayed on hover or keyboard focus with placement collision detection.
 
 ## Installation
 
 ```bash
+# Copy the source into your project
 npx @soraui/cli add tooltip
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
 
 ```tsx
-import { Tooltip, TooltipTrigger, TooltipContent, Button } from '@soraui/react';
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+  Button,
+} from "@soraui/react";
 
-export default function Example() {
+<Tooltip>
+  <TooltipTrigger asChild>
+    <Button variant="outline">Copy key</Button>
+  </TooltipTrigger>
+  <TooltipContent>Copies the API key to your clipboard</TooltipContent>
+</Tooltip>
+```
+
+## Composition
+
+```text
+Tooltip
+├── TooltipTrigger
+└── TooltipContent
+```
+
+## Examples
+
+### Tooltip on Button
+
+```tsx
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from "@soraui/react";
+
+<Tooltip>
+  <TooltipTrigger asChild>
+    <Button variant="outline">Hover or Focus Me</Button>
+  </TooltipTrigger>
+  <TooltipContent>
+    Copy project API key to clipboard
+  </TooltipContent>
+</Tooltip>
+```
+
+### Side
+
+Set `placement` on the content.
+
+```tsx
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from "@soraui/react";
+
+export default function TooltipSideExample() {
   return (
-    <Tooltip delay={150}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+      {(["left", "top", "bottom", "right"] as const).map((side) => (
+        <Tooltip key={side}>
+          <TooltipTrigger asChild>
+            <Button variant="outline">{side}</Button>
+          </TooltipTrigger>
+          <TooltipContent placement={side}>Add to library</TooltipContent>
+        </Tooltip>
+      ))}
+    </div>
+  );
+}
+```
+
+### Icon button with shortcut
+
+The button still needs its own `aria-label`.
+
+```tsx
+import { Save } from "lucide-react";
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from "@soraui/react";
+
+export default function TooltipIconButtonExample() {
+  return (
+    <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="outline">Hover or Focus</Button>
+        <Button variant="outline" size="icon" aria-label="Save">
+          <Save size={16} />
+        </Button>
       </TooltipTrigger>
-      <TooltipContent placement="top">
-        Helpful tooltip message
-      </TooltipContent>
+      <TooltipContent>Save, Ctrl + S</TooltipContent>
     </Tooltip>
   );
 }
 ```
 
-## Accessibility
+### Disabled button
 
-- Applies `role="tooltip"` to the content.
-- Automatically connects `aria-describedby` on the trigger to the tooltip ID when visible.
-- Closes on `Escape` key press.
+A disabled button gets no focus or hover, so put the trigger around it.
+
+```tsx
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from "@soraui/react";
+
+export default function TooltipDisabledButtonExample() {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span tabIndex={0} style={{ display: "inline-block" }}>
+          <Button disabled>Publish</Button>
+        </span>
+      </TooltipTrigger>
+      <TooltipContent>Add a title first</TooltipContent>
+    </Tooltip>
+  );
+}
+```
+
+## API reference
+
+### Tooltip
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Controlled open state |
+| `defaultOpen` | `boolean` | `false` | Default open state for uncontrolled usage |
+| `onOpenChange` | `(open: boolean) => void` | None | Callback fired when open state changes |
+| `delay` | `number` | `200` | Delay in milliseconds before showing tooltip |
+
+### TooltipTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | None | Puts the behavior and styles on the child element instead of rendering an extra one. |
+
+### TooltipContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placement` | `"top" \| "top-start" \| "top-end" \| "bottom" \| "bottom-start" \| "bottom-end" \| "left" \| "left-start" \| "left-end" \| "right" \| "right-start" \| "right-end"` | `"top"` | Placement relative to trigger |
+| `offset` | `number` | `6` | Distance from trigger in pixels |

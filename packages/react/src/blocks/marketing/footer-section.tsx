@@ -22,7 +22,7 @@ export interface FooterSectionProps {
 
 export function FooterSection({
   brand = "SoraUI",
-  description = "Lightweight, CSS-variable first, accessible UI component library for modern web applications.",
+  description,
   columns,
   newsletter,
   copyright = `© ${new Date().getFullYear()} SoraUI. All rights reserved.`,
@@ -53,7 +53,8 @@ export function FooterSection({
           maxWidth: "1200px",
           margin: "0 auto",
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
+          gridTemplateColumns:
+            "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
           gap: "2.5rem",
           marginBottom: "3rem",
         }}
@@ -62,7 +63,7 @@ export function FooterSection({
         <div style={{ maxWidth: "320px" }}>
           <div
             style={{
-              fontWeight: 800,
+              fontWeight: 600,
               fontSize: "1.25rem",
               color: "var(--ui-primary, #0ea5e9)",
               marginBottom: "0.75rem",
@@ -70,15 +71,17 @@ export function FooterSection({
           >
             {brand}
           </div>
-          <p
-            style={{
-              color: "var(--ui-muted-foreground, #71717a)",
-              fontSize: "var(--sora-text-sm, 0.875rem)",
-              lineHeight: 1.6,
-            }}
-          >
-            {description}
-          </p>
+          {description && (
+            <p
+              style={{
+                color: "var(--ui-muted-foreground, #71717a)",
+                fontSize: "var(--sora-text-sm, 0.875rem)",
+                lineHeight: 1.6,
+              }}
+            >
+              {description}
+            </p>
+          )}
 
           {newsletter && (
             <div style={{ marginTop: "1.5rem" }}>
@@ -101,7 +104,7 @@ export function FooterSection({
                     fontSize: "var(--sora-text-xs, 0.75rem)",
                   }}
                 >
-                  <Check size={13} /> Thanks for subscribing!
+                  <Check size={13} /> You are subscribed
                 </p>
               ) : (
                 <form

@@ -1,6 +1,141 @@
 ---
-title: Stepper
-description: Multi-step process workflow tracker.
+title: "Stepper"
+description: "Sequential progress tracker showing completed, active, and pending steps."
 ---
+
 # Stepper
-Sequential multi-step progress bar.
+
+Sequential progress tracker showing completed, active, and pending steps.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add stepper
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
+```
+
+## Usage
+
+```tsx
+import { Stepper, StepperItem } from "@soraui/react";
+
+<Stepper>
+  <StepperItem step={1} completed>Account</StepperItem>
+  <StepperItem step={2} active>Profile</StepperItem>
+  <StepperItem step={3}>Review</StepperItem>
+</Stepper>
+```
+
+## Composition
+
+```text
+Stepper
+└── StepperItem
+```
+
+## Examples
+
+### Step Tracker
+
+```tsx
+import { Stepper, StepperItem } from "@soraui/react";
+
+<Stepper>
+  <StepperItem step={1} completed>Account</StepperItem>
+  <StepperItem step={2} active>Profile</StepperItem>
+  <StepperItem step={3}>Review</StepperItem>
+</Stepper>
+```
+
+### Vertical
+
+```tsx
+import { Stepper, StepperItem } from "@soraui/react";
+
+export default function StepperVerticalExample() {
+  return (
+    <Stepper orientation="vertical" style={{ width: "auto" }}>
+      <StepperItem step={1} completed>
+        Order received
+      </StepperItem>
+      <StepperItem step={2} active>
+        Packing
+      </StepperItem>
+      <StepperItem step={3}>Handed to courier</StepperItem>
+    </Stepper>
+  );
+}
+```
+
+### With buttons
+
+```tsx
+import { useState } from "react";
+import { Button, Stepper, StepperItem } from "@soraui/react";
+
+export default function StepperControlled() {
+  const steps = ["Address", "Payment", "Review"];
+  const [step, setStep] = useState(1);
+
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "1.25rem",
+        width: "100%",
+        maxWidth: "440px",
+      }}
+    >
+      <Stepper>
+        {steps.map((name, index) => (
+          <StepperItem
+            key={name}
+            step={index + 1}
+            completed={index + 1 < step}
+            active={index + 1 === step}
+          >
+            {name}
+          </StepperItem>
+        ))}
+      </Stepper>
+      <div style={{ display: "flex", justifyContent: "space-between" }}>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={step === 1}
+          onClick={() => setStep(step - 1)}
+        >
+          Back
+        </Button>
+        <Button
+          size="sm"
+          disabled={step === steps.length}
+          onClick={() => setStep(step + 1)}
+        >
+          Next
+        </Button>
+      </div>
+    </div>
+  );
+}
+```
+
+## API reference
+
+### Stepper
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `currentStep` | `number` | None | Number of the active step. |
+| `orientation` | `"vertical" \| "horizontal"` | `"horizontal"` | Direction it is laid out in. |
+
+### StepperItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `step` (required) | `number` | None | Number of this step. |
+| `completed` | `boolean` | `false` | Shows the step as done. |
+| `active` | `boolean` | `false` | Shows the step as the current one. |

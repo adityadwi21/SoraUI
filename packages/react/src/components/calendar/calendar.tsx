@@ -124,6 +124,8 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
       return new Date();
     };
 
+    const titleId = useId();
+
     const [viewDate, setViewDate] = useState<Date>(determineInitialDate);
     const displayedMonth = controlledMonth || viewDate;
     const viewYear = displayedMonth.getFullYear();
@@ -447,8 +449,6 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
       }
       return MONTH_NAMES[mIdx] || "";
     };
-
-    const titleId = useId();
 
     // ─── Months Renderer ───
     const monthsToRender = Array.from({ length: numberOfMonths }, (_, i) =>

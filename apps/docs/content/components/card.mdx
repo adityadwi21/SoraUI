@@ -1,20 +1,238 @@
+---
+title: "Card"
+description: "Composable card container with header, title, description, content, and footer."
+---
+
 # Card
 
-Flexible container card with header, title, description, content, and footer.
+Composable card container with header, title, description, content, and footer.
 
-## Import
-```tsx
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@soraui/react';
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add card
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
+
 ```tsx
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from "@soraui/react";
+
 <Card>
   <CardHeader>
-    <CardTitle>Analytics</CardTitle>
-    <CardDescription>View your app traffic</CardDescription>
+    <CardTitle>Invoice 1042</CardTitle>
+    <CardDescription>Due on 14 January</CardDescription>
   </CardHeader>
-  <CardContent>Content here</CardContent>
-  <CardFooter><Button>Learn more</Button></CardFooter>
+  <CardContent>Rp 2.450.000</CardContent>
+  <CardFooter>Sent to rina@example.com</CardFooter>
 </Card>
 ```
+
+## Composition
+
+```text
+Card
+├── CardHeader
+│   ├── CardTitle
+│   └── CardDescription
+├── CardContent
+└── CardFooter
+```
+
+## Examples
+
+### Card Preview
+
+```tsx
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@soraui/react";
+
+<Card elevated style={{ maxWidth: '380px' }}>
+  <CardHeader>
+    <CardTitle>Project Settings</CardTitle>
+    <CardDescription>Configure deployment preferences.</CardDescription>
+  </CardHeader>
+  <CardContent>
+    <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--ui-muted-foreground)' }}>Your build pipeline is currently active.</p>
+  </CardContent>
+  <CardFooter style={{ justifyContent: 'flex-end', gap: '0.5rem' }}>
+    <Button variant="outline" size="sm">Cancel</Button>
+    <Button variant="primary" size="sm">Deploy</Button>
+  </CardFooter>
+</Card>
+```
+
+### Login form
+
+```tsx
+import {
+  Button,
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Input,
+  Label,
+} from "@soraui/react";
+
+export default function CardLoginExample() {
+  return (
+    <Card style={{ width: "100%", maxWidth: "360px" }}>
+      <CardHeader>
+        <CardTitle>Log in to your account</CardTitle>
+        <CardDescription>Use the email you signed up with.</CardDescription>
+        <CardAction>
+          <Button variant="link" size="sm">
+            Sign up
+          </Button>
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        <form
+          id="card-login"
+          onSubmit={(event) => event.preventDefault()}
+          style={{ display: "grid", gap: "1rem" }}
+        >
+          <div style={{ display: "grid", gap: "0.5rem" }}>
+            <Label htmlFor="card-email">Email</Label>
+            <Input id="card-email" type="email" autoComplete="email" required />
+          </div>
+          <div style={{ display: "grid", gap: "0.5rem" }}>
+            <Label htmlFor="card-password">Password</Label>
+            <Input
+              id="card-password"
+              type="password"
+              autoComplete="current-password"
+              required
+            />
+          </div>
+        </form>
+      </CardContent>
+      <CardFooter>
+        <Button type="submit" form="card-login" style={{ width: "100%" }}>
+          Log in
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}
+```
+
+### Small
+
+`size="sm"` tightens the spacing.
+
+```tsx
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Progress,
+} from "@soraui/react";
+
+export default function CardSmallExample() {
+  return (
+    <Card size="sm" style={{ width: "100%", maxWidth: "320px" }}>
+      <CardHeader>
+        <CardTitle>Storage</CardTitle>
+        <CardDescription>7.2 of 10 GB used</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Progress value={72} aria-label="Storage used" />
+      </CardContent>
+      <CardFooter>
+        <Button variant="outline" size="sm" style={{ width: "100%" }}>
+          Free up space
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}
+```
+
+### With a list
+
+```tsx
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Typography,
+} from "@soraui/react";
+
+export default function CardList() {
+  const devices = [
+    { name: "Pixel 9", place: "Bandung, now" },
+    { name: "Chrome on Windows", place: "Jakarta, yesterday" },
+  ];
+
+  return (
+    <Card style={{ width: "100%", maxWidth: "380px" }}>
+      <CardHeader>
+        <CardTitle>Signed-in devices</CardTitle>
+        <CardDescription>Sign out of any you do not recognize.</CardDescription>
+      </CardHeader>
+      <CardContent style={{ display: "grid", gap: "1rem" }}>
+        {devices.map((device) => (
+          <div
+            key={device.name}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "1rem",
+            }}
+          >
+            <div>
+              <Typography variant="body-sm" style={{ fontWeight: 500 }}>
+                {device.name}
+              </Typography>
+              <Typography variant="muted">{device.place}</Typography>
+            </div>
+            <Button variant="outline" size="sm">
+              Sign out
+            </Button>
+          </div>
+        ))}
+      </CardContent>
+    </Card>
+  );
+}
+```
+
+## API reference
+
+### Card
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `elevated` | `boolean` | None | Optional elevated shadow variant |
+| `size` | `"sm" \| "default"` | `"default"` | Size variant controlling card padding and inner spacing |

@@ -1,48 +1,187 @@
 ---
-title: Toast
-description: A succinct message that is displayed temporarily.
+title: "Toast"
+description: "Temporary notifications with queue management and auto-dismiss timers."
 ---
 
 # Toast
 
-Temporary notification system.
+Temporary notifications with queue management and auto-dismiss timers.
 
 ## Installation
 
 ```bash
+# Copy the source into your project
 npx @soraui/cli add toast
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
 
-Wrap your application with `ToastProvider` and invoke toasts using the `useToast` hook:
-
 ```tsx
-import { ToastProvider, useToast, Button } from '@soraui/react';
+import {
+  ToastProvider,
+  useToast,
+  Button,
+} from "@soraui/react";
 
-function App() {
-  return (
-    <ToastProvider>
-      <Page />
-    </ToastProvider>
-  );
-}
-
-function Page() {
+function SaveButton() {
   const { toast } = useToast();
 
   return (
     <Button
       onClick={() =>
         toast({
-          title: 'Event scheduled',
-          description: 'Friday, February 10, 2026 at 5:57 PM',
-          variant: 'success',
+          title: "Changes saved",
+          description: "Your profile is up to date.",
         })
       }
     >
-      Schedule event
+      Save changes
     </Button>
   );
 }
+
+<ToastProvider>
+  <SaveButton />
+</ToastProvider>
 ```
+
+## Examples
+
+### Toast Notification
+
+```tsx
+import { Button, ToastProvider, useToast } from "@soraui/react";
+
+function ToastDemo() {
+  const { toast } = useToast();
+
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        toast({
+          title: "Changes saved",
+          description: "Your profile is up to date.",
+        })
+      }
+    >
+      Save changes
+    </Button>
+  );
+}
+
+export default function App() {
+  return (
+    <ToastProvider>
+      <ToastDemo />
+    </ToastProvider>
+  );
+}
+```
+
+### Variants
+
+```tsx
+import { Button, ToastProvider, useToast } from "@soraui/react";
+
+function Buttons() {
+  const { toast } = useToast();
+
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+      <Button
+        variant="outline"
+        onClick={() =>
+          toast({
+            title: "Report queued",
+            description: "We email it when it is ready.",
+          })
+        }
+      >
+        Default
+      </Button>
+      <Button
+        variant="outline"
+        onClick={() => toast({ variant: "success", title: "Payment received" })}
+      >
+        Success
+      </Button>
+      <Button
+        variant="outline"
+        onClick={() =>
+          toast({
+            variant: "destructive",
+            title: "Upload failed",
+            description: "The file is larger than 5 MB.",
+          })
+        }
+      >
+        Destructive
+      </Button>
+    </div>
+  );
+}
+
+export default function ToastVariants() {
+  return (
+    <ToastProvider>
+      <Buttons />
+    </ToastProvider>
+  );
+}
+```
+
+### With action
+
+Pass a button as `action`, and use the returned id to dismiss the toast.
+
+```tsx
+import { Button, ToastProvider, useToast } from "@soraui/react";
+
+function ArchiveButton() {
+  const { toast, dismiss } = useToast();
+
+  function archive() {
+    const id = toast({
+      title: "Conversation archived",
+      action: (
+        <Button variant="outline" size="sm" onClick={() => dismiss(id)}>
+          Undo
+        </Button>
+      ),
+    });
+  }
+
+  return (
+    <Button variant="outline" onClick={archive}>
+      Archive
+    </Button>
+  );
+}
+
+export default function ToastAction() {
+  return (
+    <ToastProvider>
+      <ArchiveButton />
+    </ToastProvider>
+  );
+}
+```
+
+## API reference
+
+### ToastProvider
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `maxToasts` | `number` | `5` | Maximum number of toasts visible simultaneously |
+
+### Toast
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` (required) | `string` | None | Unique id, used to dismiss the toast. |
+| `variant` | `"destructive" \| "default" \| "success"` | `"default"` | Visual style. |

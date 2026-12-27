@@ -10,6 +10,8 @@ export type ComponentCategory =
   | "Layout";
 
 export interface PropDefinition {
+  /** The component the prop belongs to, such as DialogTrigger. */
+  part?: string;
   name: string;
   type: string;
   default?: string;

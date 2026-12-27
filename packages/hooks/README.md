@@ -7,7 +7,7 @@
 
 ---
 
-## 📦 Installation
+## Installation
 
 ```bash
 # Using npm
@@ -25,7 +25,7 @@ bun add @soraui/hooks
 
 ---
 
-## 🛠️ Available Hooks & Utilities
+## Available Hooks & Utilities
 
 - **`useEscapeKey`**: Accessible keyboard escape key listener with conditional activation.
 - **`useClickOutside`**: Reliable click outside listener for popovers, dialogs, and dropdowns.
@@ -38,6 +38,6 @@ bun add @soraui/hooks
 
 ---
 
-## 📄 License
+## License
 
 MIT © 2026 SoraUI Contributors

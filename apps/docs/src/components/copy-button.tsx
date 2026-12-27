@@ -34,7 +34,7 @@ export const CopyButton: React.FC<CopyButtonProps> = ({ text, style }) => {
         ...style,
       }}
     >
-      {copied ? "✓ Copied" : "Copy"}
+      {copied ? "Copied" : "Copy"}
     </Button>
   );
 };

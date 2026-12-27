@@ -1,65 +1,25 @@
 ---
-title: Alert Dialog
-description: A modal dialog that interrupts the user with important content and expects a response.
-featured: true
-base: base
-component: true
-links:
-  doc: https://base-ui.com/react/components/alert-dialog
-  api: https://base-ui.com/react/components/alert-dialog#api-reference
+title: "Alert Dialog"
+description: "A modal dialog that interrupts the user with important content and expects a response. Blocks interaction until dismissed ideal for destructive or irreversible actions."
 ---
 
-<ComponentPreview
-  styleName="base-nova"
-  name="alert-dialog-demo"
-  previewClassName="h-56"
-/>
+# Alert Dialog
+
+A modal dialog that interrupts the user with important content and expects a response. Blocks interaction until dismissed ideal for destructive or irreversible actions.
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">Command</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
 ```bash
-npx shadcn@latest add alert-dialog
+# Copy the source into your project
+npx @soraui/cli add alert-dialog
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps className="mb-0 pt-2">
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource
-  name="alert-dialog"
-  title="components/ui/alert-dialog.tsx"
-  styleName="base-nova"
-/>
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
 
 ## Usage
 
-```tsx showLineNumbers
+```tsx
 import {
   AlertDialog,
   AlertDialogAction,
@@ -70,33 +30,29 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-```
+  Button,
+} from "@soraui/react";
 
-```tsx showLineNumbers
 <AlertDialog>
-  <AlertDialogTrigger render={<Button variant="outline" />}>
-    Show Dialog
+  <AlertDialogTrigger asChild>
+    <Button variant="destructive">Delete workspace</Button>
   </AlertDialogTrigger>
   <AlertDialogContent>
     <AlertDialogHeader>
-      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+      <AlertDialogTitle>Delete this workspace?</AlertDialogTitle>
       <AlertDialogDescription>
-        This action cannot be undone. This will permanently delete your account
-        from our servers.
+        All projects and files in it are removed. You cannot undo this.
       </AlertDialogDescription>
     </AlertDialogHeader>
     <AlertDialogFooter>
       <AlertDialogCancel>Cancel</AlertDialogCancel>
-      <AlertDialogAction>Continue</AlertDialogAction>
+      <AlertDialogAction>Delete</AlertDialogAction>
     </AlertDialogFooter>
   </AlertDialogContent>
 </AlertDialog>
 ```
 
 ## Composition
-
-Use the following composition to build an `AlertDialog`:
 
 ```text
 AlertDialog
@@ -111,64 +67,207 @@ AlertDialog
         └── AlertDialogAction
 ```
 
-## Basic
+## Examples
 
-A basic alert dialog with a title, description, and cancel and continue buttons.
+### Basic
 
-<ComponentPreview
-  styleName="base-nova"
-  name="alert-dialog-basic"
-  previewClassName="h-56"
-/>
+A standard confirmation dialog with a trigger button.
 
-## Small
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
+} from "@soraui/react";
 
-Use the `size="sm"` prop to make the alert dialog smaller.
-
-<ComponentPreview
-  styleName="base-nova"
-  name="alert-dialog-small"
-  previewClassName="h-56"
-/>
-
-## Media
-
-Use the `AlertDialogMedia` component to add a media element such as an icon or image to the alert dialog.
-
-<ComponentPreview
-  styleName="base-nova"
-  name="alert-dialog-media"
-  previewClassName="h-56"
-/>
-
-## Small with Media
-
-Use the `size="sm"` prop to make the alert dialog smaller and the `AlertDialogMedia` component to add a media element such as an icon or image to the alert dialog.
-
-<ComponentPreview
-  styleName="base-nova"
-  name="alert-dialog-small-media"
-  previewClassName="h-56"
-/>
-
-## Destructive
-
-Use the `AlertDialogAction` component with `variant="destructive"` to add a destructive action button to the alert dialog.
-
-```tsx showLineNumbers
 <AlertDialog>
-  <AlertDialogTrigger render={<Button variant="outline" />}>
-    Delete Chat
+  <AlertDialogTrigger asChild>
+    <Button variant="outline">Show Dialog</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Delete this workspace?</AlertDialogTitle>
+      <AlertDialogDescription>
+        All projects and files in it are removed. You cannot undo this.
+      </AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+      <AlertDialogAction>Continue</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+### Small
+
+Use the size="sm" prop to make the alert dialog smaller.
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
+} from "@soraui/react";
+
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="outline">Show Dialog</Button>
   </AlertDialogTrigger>
   <AlertDialogContent size="sm">
     <AlertDialogHeader>
-      <AlertDialogMedia className="bg-destructive/10 text-destructive">
-        <Trash2Icon />
+      <AlertDialogTitle>
+        Allow accessory to connect?
+      </AlertDialogTitle>
+      <AlertDialogDescription>
+        Do you want to allow the USB accessory to connect to this device?
+      </AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel variant="outline">Don't allow</AlertDialogCancel>
+      <AlertDialogAction>Allow</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+### Media
+
+Use the AlertDialogMedia component to add a media element such as an icon or image to the alert dialog.
+
+```tsx
+import { Plus } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
+} from "@soraui/react";
+
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="outline">Show Dialog</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogMedia>
+        <Plus size={20} />
+      </AlertDialogMedia>
+      <AlertDialogTitle>Share this project?</AlertDialogTitle>
+      <AlertDialogDescription>
+        Anyone with the link will be able to view and edit this project.
+      </AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+      <AlertDialogAction>Share</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+### Small with Media
+
+Use the size="sm" prop to make the alert dialog smaller and the AlertDialogMedia component to add a media element such as an icon or image to the alert dialog.
+
+```tsx
+import { Bluetooth } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
+} from "@soraui/react";
+
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="outline">Show Dialog</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent size="sm">
+    <AlertDialogHeader>
+      <AlertDialogMedia>
+        <Bluetooth size={20} />
+      </AlertDialogMedia>
+      <AlertDialogTitle>
+        Allow accessory to connect?
+      </AlertDialogTitle>
+      <AlertDialogDescription>
+        Do you want to allow the USB accessory to connect to this device?
+      </AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel variant="outline">Don't allow</AlertDialogCancel>
+      <AlertDialogAction>Allow</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+### Destructive
+
+Use the AlertDialogAction component to add a destructive action button to the alert dialog.
+
+```tsx
+import { Trash2 } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
+} from "@soraui/react";
+
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="outline">Delete Chat</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent size="sm">
+    <AlertDialogHeader>
+      <AlertDialogMedia
+        style={{
+          backgroundColor: "color-mix(in srgb, var(--ui-destructive) 10%, transparent)",
+          color: "var(--ui-destructive)",
+        }}
+      >
+        <Trash2 size={20} />
       </AlertDialogMedia>
       <AlertDialogTitle>Delete chat?</AlertDialogTitle>
       <AlertDialogDescription>
-        This will permanently delete this chat conversation. View{" "}
-        <a href="#">Settings</a> delete any memories saved during this chat.
+        The messages in this chat are removed for everyone. You cannot undo this.
       </AlertDialogDescription>
     </AlertDialogHeader>
     <AlertDialogFooter>
@@ -179,42 +278,76 @@ Use the `AlertDialogAction` component with `variant="destructive"` to add a dest
 </AlertDialog>
 ```
 
-<ComponentPreview
-  styleName="base-nova"
-  name="alert-dialog-destructive"
-  previewClassName="h-56"
-/>
+### RTL
 
-## RTL
+To enable RTL support in shadcn/ui, see the RTL configuration guide.
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Button,
+} from "@soraui/react";
 
-<ComponentPreview
-  styleName="base-nova"
-  name="alert-dialog-rtl"
-  direction="rtl"
-  previewClassName="h-56"
-/>
+<div dir="rtl">
+  <AlertDialog>
+    <AlertDialogTrigger asChild>
+      <Button variant="outline">عرض مربع الحوار</Button>
+    </AlertDialogTrigger>
+    <AlertDialogContent size="sm">
+      <AlertDialogHeader>
+        <AlertDialogTitle>هل أنت متأكد تمامًا؟</AlertDialogTitle>
+        <AlertDialogDescription>
+          لا يمكن التراجع عن هذا الإجراء. سيؤدي هذا إلى حذف حسابك نهائيًا وإزالة بياناتك من خوادمنا.
+        </AlertDialogDescription>
+      </AlertDialogHeader>
+      <AlertDialogFooter>
+        <AlertDialogCancel variant="outline">إلغاء</AlertDialogCancel>
+        <AlertDialogAction>متابعة</AlertDialogAction>
+      </AlertDialogFooter>
+    </AlertDialogContent>
+  </AlertDialog>
+</div>
+```
 
-## API Reference
+## API reference
+
+### AlertDialog
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Whether it is open. Set it together with onOpenChange to control it yourself. |
+| `defaultOpen` | `boolean` | `false` | Whether it starts open. |
+| `onOpenChange` | `(open: boolean) => void` | None | Called when it opens or closes. |
 
 ### AlertDialogTrigger
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `asChild` | `boolean` | `false` | Merges trigger behavior onto child element |
-| `render` | `ReactNode` | `undefined` | Custom trigger element (e.g. `<Button />`) |
+| `asChild` | `boolean` | `false` | Puts the behavior and styles on the child element instead of rendering an extra one. |
+| `render` | `ReactNode` | None | Element to use as the trigger, as an alternative to asChild. |
 
 ### AlertDialogContent
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `"default" \| "sm"` | `"default"` | Visual max-width and layout preset |
+| `size` | `"sm" \| "default"` | `"default"` | Width of the dialog. |
 
-### AlertDialogAction / AlertDialogCancel
+### AlertDialogAction
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"default" \| "destructive" \| "soft-destructive" \| "outline" \| "secondary" \| "ghost"` | `"default"` / `"outline"` | Button style variant |
+| `variant` | `"secondary" \| "outline" \| "ghost" \| "destructive" \| "default" \| "soft-destructive"` | `"default"` | Button style. |
 
-For more information about the other components and their props, see the [Base UI documentation](https://base-ui.com/react/components/alert-dialog#api-reference).
+### AlertDialogCancel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"secondary" \| "outline" \| "ghost" \| "destructive" \| "default" \| "soft-destructive"` | `"outline"` | Button style. |

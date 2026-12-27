@@ -10,7 +10,6 @@ import { ComponentsIndexPage } from "./pages/guides/components-index-page";
 import { InstallationPage } from "./pages/guides/installation-page";
 import { ChangelogPage } from "./pages/guides/changelog-page";
 import { ThemingPage } from "./pages/guides/theming-page";
-import { ThemePresetsPage } from "./pages/guides/theme-presets-page";
 import { CLIReferencePage } from "./pages/guides/cli-reference-page";
 import { NextjsPage } from "./pages/guides/nextjs-page";
 import { VitePage } from "./pages/guides/vite-page";
@@ -22,6 +21,7 @@ import { MigrationPage } from "./pages/guides/migration-page";
 import { SkillsPage } from "./pages/guides/skills-page";
 import { McpGuidePage } from "./pages/guides/mcp-guide-page";
 
+import { Button } from "@soraui/react";
 import { getComponentDoc, getBlockDoc, getTemplateDoc } from "./registry";
 
 function normalizeRoute(route: string): string {
@@ -74,7 +74,8 @@ function normalizeRoute(route: string): string {
     r === "/docs/cli-reference"
   )
     return "/docs/cli";
-  if (r === "/skills" || r === "/guides/skills" || r === "/docs/skills") return "/docs/skills";
+  if (r === "/skills" || r === "/guides/skills" || r === "/docs/skills")
+    return "/docs/skills";
   if (
     r === "/mcp" ||
     r === "/mcp-guide" ||
@@ -84,7 +85,11 @@ function normalizeRoute(route: string): string {
     r === "/docs/mcp-guide"
   )
     return "/docs/mcp-guide";
-  if (r === "/changelog" || r === "/guides/changelog" || r === "/docs/changelog")
+  if (
+    r === "/changelog" ||
+    r === "/guides/changelog" ||
+    r === "/docs/changelog"
+  )
     return "/docs/changelog";
   if (
     r === "/next" ||
@@ -95,8 +100,10 @@ function normalizeRoute(route: string): string {
     r === "/docs/nextjs"
   )
     return "/docs/nextjs";
-  if (r === "/vite" || r === "/guides/vite" || r === "/docs/vite") return "/docs/vite";
-  if (r === "/laravel" || r === "/guides/laravel" || r === "/docs/laravel") return "/docs/laravel";
+  if (r === "/vite" || r === "/guides/vite" || r === "/docs/vite")
+    return "/docs/vite";
+  if (r === "/laravel" || r === "/guides/laravel" || r === "/docs/laravel")
+    return "/docs/laravel";
   if (
     r === "/react-router" ||
     r === "/remix" ||
@@ -106,10 +113,20 @@ function normalizeRoute(route: string): string {
     r === "/docs/react-router"
   )
     return "/docs/react-router";
-  if (r === "/astro" || r === "/guides/astro" || r === "/docs/astro") return "/docs/astro";
-  if (r === "/manual" || r === "/guides/manual" || r === "/docs/manual") return "/docs/manual";
-  if (r === "/migration" || r === "/migrate" || r === "/guides/migration" || r === "/docs/migration")
+  if (r === "/astro" || r === "/guides/astro" || r === "/docs/astro")
+    return "/docs/astro";
+  if (r === "/manual" || r === "/guides/manual" || r === "/docs/manual")
+    return "/docs/manual";
+  if (
+    r === "/migration" ||
+    r === "/migrate" ||
+    r === "/guides/migration" ||
+    r === "/docs/migration"
+  )
     return "/docs/migration";
+  // Short links: /components/button and /docs/components/button
+  const component = r.match(/^(?:\/docs)?\/components\/([a-z-]+)$/);
+  if (component) return `/docs/components/base/${component[1]}`;
   if (r === "/playground" || r === "/theme-builder") return "/playground";
   if (r === "/blocks") return "/blocks/login-form";
   if (r === "/templates") return "/templates/dashboard-page";
@@ -117,7 +134,10 @@ function normalizeRoute(route: string): string {
   return r;
 }
 
-function parsePath(pathString: string, hashString: string): { route: string; anchor?: string } {
+function parsePath(
+  pathString: string,
+  hashString: string,
+): { route: string; anchor?: string } {
   let raw = pathString || "/";
   if (!raw || raw === "") return { route: "/" };
 
@@ -207,7 +227,8 @@ export const App: React.FC = () => {
           const el = document.getElementById(parsed.anchor!);
           if (el) {
             const yOffset = -80;
-            const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            const y =
+              el.getBoundingClientRect().top + window.pageYOffset + yOffset;
             window.scrollTo({ top: y, behavior: "smooth" });
           }
         }, 50);
@@ -232,9 +253,6 @@ export const App: React.FC = () => {
     }
     if (currentPath === "/docs/changelog") {
       return <ChangelogPage onNavigate={navigate} />;
-    }
-    if (currentPath === "/docs/theme-presets") {
-      return <ThemePresetsPage onNavigate={navigate} />;
     }
     if (currentPath === "/docs/theming") {
       return <ThemingPage onNavigate={navigate} />;
@@ -298,25 +316,14 @@ export const App: React.FC = () => {
     }
 
     return (
-      <div style={{ textAlign: "center", padding: "4rem 0" }}>
-        <h2 style={{ fontSize: "1.5rem", fontWeight: 700 }}>Page Not Found</h2>
-        <p style={{ color: "var(--ui-muted-foreground)" }}>
-          The requested documentation page does not exist.
+      <div className="docs-not-found">
+        <h1>This page does not exist</h1>
+        <p>
+          Nothing in the docs matches <code>{currentPath}</code>.
         </p>
-        <button
-          onClick={() => navigate("/")}
-          style={{
-            marginTop: "1rem",
-            padding: "0.5rem 1rem",
-            borderRadius: "var(--ui-radius)",
-            border: "none",
-            backgroundColor: "var(--ui-primary)",
-            color: "var(--ui-primary-foreground)",
-            cursor: "pointer",
-          }}
-        >
-          Return to Introduction
-        </button>
+        <Button onClick={() => navigate("/docs/components")}>
+          Browse components
+        </Button>
       </div>
     );
   };

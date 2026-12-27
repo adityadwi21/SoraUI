@@ -50,7 +50,7 @@ function calculatePasswordStrength(password: string): {
 
 export function RegisterForm({
   title = "Create an account",
-  description = "Start building faster with SoraUI components",
+  description = "It takes a name, an email address and a password.",
   socialProviders,
   loading = false,
   error,
@@ -150,7 +150,6 @@ export function RegisterForm({
                 style={{
                   fontSize: "var(--sora-text-xs, 0.75rem)",
                   color: "var(--ui-muted-foreground, #71717a)",
-                  textTransform: "uppercase",
                 }}
               >
                 or register with email
@@ -204,7 +203,7 @@ export function RegisterForm({
             <Input
               id="register-password"
               type="password"
-              placeholder="Create a strong password"
+              placeholder="At least 8 characters"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               disabled={loading}

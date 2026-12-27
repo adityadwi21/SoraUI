@@ -1,10 +1,11 @@
+import { RadioTower, Settings } from "lucide-react";
+import {
+  DashboardPageTemplate,
+  LoginPageTemplate,
+  SaaSLandingPageTemplate,
+  SettingsPageTemplate,
+} from "@soraui/react";
 import type { TemplateDoc } from "./types";
-
-// Templates
-import { LoginPageTemplate } from "@soraui/react";
-import { DashboardPageTemplate } from "@soraui/react";
-import { SaaSLandingPageTemplate } from "@soraui/react";
-import { SettingsPageTemplate } from "@soraui/react";
 
 export const TEMPLATE_DOCS: TemplateDoc[] = [
   {
@@ -12,25 +13,29 @@ export const TEMPLATE_DOCS: TemplateDoc[] = [
     name: "Login Page Template",
     category: "auth",
     description:
-      "Full split-screen authentication page layout with brand quote.",
+      "Sign-in page with the form on one side and your brand, or a quote, on the other.",
     blocks: ["login-form"],
     dependencies: ["card", "input", "label", "button", "checkbox", "separator"],
     tags: ["auth", "login", "template", "split"],
     preview: { desktop: true, mobile: true },
     code: `<LoginPageTemplate
-  brandName="SoraUI"
-  brandTagline="Build fast. Ship less. Own your UI."
+  brandName="Awan"
+  brandTagline="Rain readings from stations near you"
+  onSubmit={(data) => console.log(data.email)}
 />`,
     render: () => (
       <div
         style={{
-          height: "450px",
-          border: "1px solid var(--ui-border, #e4e4e7)",
-          borderRadius: "var(--ui-radius, 0.5rem)",
-          overflow: "hidden",
+          height: "560px",
+          overflow: "auto",
+          border: "1px solid var(--ui-border)",
+          borderRadius: "var(--ui-radius)",
         }}
       >
-        <LoginPageTemplate brandName="Acme SaaS" />
+        <LoginPageTemplate
+          brandName="Awan"
+          brandTagline="Rain readings from stations near you"
+        />
       </div>
     ),
   },
@@ -55,55 +60,87 @@ export const TEMPLATE_DOCS: TemplateDoc[] = [
     preview: { desktop: true, mobile: true },
     code: `<DashboardPageTemplate
   shellProps={{
-    navigation: [{ id: '1', label: 'Overview', active: true }],
+    brand: "Awan",
+    user: { name: "Rina Sari", email: "rina@example.com" },
+    navigation: [
+      { id: "stations", label: "Stations", icon: <RadioTower size={18} />, active: true },
+      { id: "settings", label: "Settings", icon: <Settings size={18} /> },
+    ],
   }}
+  headerTitle="Stations"
+  headerDescription="12 of 14 reported in the last hour."
   metricsProps={{
-    items: [{ label: 'Revenue', value: '$45,200', trend: { value: '12%', direction: 'up' } }],
+    columns: 2,
+    items: [
+      { label: "Rain today", value: "27.3 mm", comparison: "18.2 mm yesterday" },
+      { label: "Warnings sent", value: 2, comparison: "since midnight" },
+    ],
   }}
   tableProps={{
-    columns: [{ accessorKey: 'name', header: 'Name' }],
-    data: [{ id: '1', name: 'Acme Project' }],
+    title: "All stations",
+    columns: [
+      { accessorKey: "name", header: "Station", sortable: true },
+      { accessorKey: "status", header: "Status" },
+    ],
+    data: [
+      { id: "1", name: "Kemayoran", status: "Online" },
+      { id: "2", name: "Ngurah Rai", status: "Low battery" },
+    ],
   }}
 />`,
     render: () => (
       <div
         style={{
-          height: "480px",
-          border: "1px solid var(--ui-border, #e4e4e7)",
-          borderRadius: "var(--ui-radius, 0.5rem)",
-          overflow: "hidden",
+          height: "560px",
+          overflow: "auto",
+          border: "1px solid var(--ui-border)",
+          borderRadius: "var(--ui-radius)",
         }}
       >
         <DashboardPageTemplate
           shellProps={{
-            brand: "Console",
+            brand: "Awan",
+            user: { name: "Rina Sari", email: "rina@example.com" },
             navigation: [
-              { id: "1", label: "Overview", active: true },
-              { id: "2", label: "Projects" },
-            ],
-          }}
-          metricsProps={{
-            items: [
               {
-                label: "Revenue",
-                value: "$45,200",
-                trend: { value: "12%", direction: "up" },
+                id: "stations",
+                label: "Stations",
+                icon: <RadioTower size={18} />,
+                active: true,
               },
               {
-                label: "Users",
-                value: "3,840",
-                trend: { value: "4%", direction: "up" },
+                id: "settings",
+                label: "Settings",
+                icon: <Settings size={18} />,
+              },
+            ],
+          }}
+          headerTitle="Stations"
+          headerDescription="12 of 14 reported in the last hour."
+          metricsProps={{
+            columns: 2,
+            items: [
+              {
+                label: "Rain today",
+                value: "27.3 mm",
+                comparison: "18.2 mm yesterday",
+              },
+              {
+                label: "Warnings sent",
+                value: 2,
+                comparison: "since midnight",
               },
             ],
           }}
           tableProps={{
+            title: "All stations",
             columns: [
-              { accessorKey: "name", header: "Project" },
+              { accessorKey: "name", header: "Station", sortable: true },
               { accessorKey: "status", header: "Status" },
             ],
             data: [
-              { id: "1", name: "Alpha Core", status: "Running" },
-              { id: "2", name: "Beta API", status: "Deployed" },
+              { id: "1", name: "Kemayoran", status: "Online" },
+              { id: "2", name: "Ngurah Rai", status: "Low battery" },
             ],
           }}
         />
@@ -135,68 +172,134 @@ export const TEMPLATE_DOCS: TemplateDoc[] = [
     tags: ["marketing", "landing", "saas", "template"],
     preview: { desktop: true, mobile: true },
     code: `<SaaSLandingPageTemplate
-  hero={{ title: 'Next-Gen Architecture', description: 'Zero-runtime style library' }}
-  features={{ title: 'Features', features: [{ id: '1', title: 'Fast', description: 'Sub-1ms load' }] }}
-  pricing={{ plans: [{ id: '1', name: 'Pro', price: '$29', features: ['All features'] }] }}
-  faq={{ items: [{ id: '1', question: 'Is it free?', answer: 'Yes, MIT license.' }] }}
-  footer={{ columns: [{ title: 'Links', links: [{ label: 'Docs', href: '#' }] }] }}
+  hero={{
+    title: "Know when the rain reaches your street",
+    description:
+      "Awan reads the rain gauges in your city every ten minutes and warns you before the water rises.",
+    primaryCta: { label: "Find my station", href: "#stations" },
+    secondaryCta: { label: "See the prices", href: "#pricing" },
+  }}
+  features={{
+    title: "What a station gives you",
+    columns: 2,
+    features: [
+      {
+        id: "readings",
+        title: "A reading every ten minutes",
+        description: "Rain, temperature, humidity and wind, kept for five years.",
+      },
+      {
+        id: "warnings",
+        title: "Warnings you set yourself",
+        description: "Pick an amount of rain. You get a message when it is reached.",
+      },
+    ],
+  }}
+  pricing={{
+    plans: [
+      {
+        id: "home",
+        name: "Home",
+        price: "Rp 0",
+        features: ["1 station", "30 days of history"],
+      },
+      {
+        id: "school",
+        name: "School",
+        price: "Rp 90.000",
+        period: "month",
+        popular: true,
+        features: ["5 stations", "5 years of history", "CSV export"],
+      },
+    ],
+  }}
+  faq={{
+    items: [
+      {
+        id: "own-station",
+        question: "Can I connect a station I already have?",
+        answer: "Yes, if it can send its readings over MQTT or HTTP.",
+      },
+    ],
+  }}
+  footer={{
+    brand: "Awan",
+    copyright: "© 2026 Awan",
+    columns: [
+      { title: "Product", links: [{ label: "Stations", href: "#stations" }] },
+    ],
+  }}
 />`,
     render: () => (
       <div
         style={{
-          maxHeight: "500px",
-          overflowY: "auto",
-          border: "1px solid var(--ui-border, #e4e4e7)",
-          borderRadius: "var(--ui-radius, 0.5rem)",
+          height: "560px",
+          overflow: "auto",
+          border: "1px solid var(--ui-border)",
+          borderRadius: "var(--ui-radius)",
         }}
       >
         <SaaSLandingPageTemplate
           hero={{
-            title: "Ship Faster with SoraUI",
+            title: "Know when the rain reaches your street",
             description:
-              "Zero runtime styling, pure CSS tokens, full keyboard accessibility.",
+              "Awan reads the rain gauges in your city every ten minutes and warns you before the water rises.",
+            primaryCta: { label: "Find my station", href: "#stations" },
+            secondaryCta: { label: "See the prices", href: "#pricing" },
           }}
           features={{
-            title: "Key Advantages",
+            title: "What a station gives you",
+            columns: 2,
             features: [
               {
-                id: "1",
-                title: "Lightweight",
-                description: "< 1.5 KB per primitive",
+                id: "readings",
+                title: "A reading every ten minutes",
+                description:
+                  "Rain, temperature, humidity and wind, kept for five years.",
               },
-              { id: "2", title: "Themable", description: "9 preset palettes" },
+              {
+                id: "warnings",
+                title: "Warnings you set yourself",
+                description:
+                  "Pick an amount of rain. You get a message when it is reached.",
+              },
             ],
           }}
           pricing={{
             plans: [
               {
-                id: "1",
-                name: "Hobby",
-                price: "$0",
-                features: ["Unlimited Dev"],
+                id: "home",
+                name: "Home",
+                price: "Rp 0",
+                features: ["1 station", "30 days of history"],
               },
               {
-                id: "2",
-                name: "Pro",
-                price: "$19",
+                id: "school",
+                name: "School",
+                price: "Rp 90.000",
+                period: "month",
                 popular: true,
-                features: ["Support", "Templates"],
+                features: ["5 stations", "5 years of history", "CSV export"],
               },
             ],
           }}
           faq={{
             items: [
               {
-                id: "1",
-                question: "Can I use this commercially?",
-                answer:
-                  "Yes! SoraUI is 100% open source under the MIT license.",
+                id: "own-station",
+                question: "Can I connect a station I already have?",
+                answer: "Yes, if it can send its readings over MQTT or HTTP.",
               },
             ],
           }}
           footer={{
+            brand: "Awan",
+            copyright: "© 2026 Awan",
             columns: [
-              { title: "Product", links: [{ label: "Overview", href: "#" }] },
+              {
+                title: "Product",
+                links: [{ label: "Stations", href: "#stations" }],
+              },
             ],
           }}
         />
@@ -223,25 +326,48 @@ export const TEMPLATE_DOCS: TemplateDoc[] = [
     preview: { desktop: true, mobile: true },
     code: `<SettingsPageTemplate
   shellProps={{
-    navigation: [{ id: 'settings', label: 'Settings', active: true }],
+    brand: "Awan",
+    user: { name: "Rina Sari", email: "rina@example.com" },
+    navigation: [
+      { id: "stations", label: "Stations", icon: <RadioTower size={18} /> },
+      { id: "settings", label: "Settings", icon: <Settings size={18} />, active: true },
+    ],
   }}
-  settingsProps={{}}
+  settingsProps={{
+    initialData: { name: "Rina Sari", email: "rina@example.com" },
+    onSave: (data) => console.log(data),
+  }}
 />`,
     render: () => (
       <div
         style={{
-          height: "480px",
-          border: "1px solid var(--ui-border, #e4e4e7)",
-          borderRadius: "var(--ui-radius, 0.5rem)",
-          overflow: "hidden",
+          height: "560px",
+          overflow: "auto",
+          border: "1px solid var(--ui-border)",
+          borderRadius: "var(--ui-radius)",
         }}
       >
         <SettingsPageTemplate
           shellProps={{
-            brand: "Admin",
-            navigation: [{ id: "1", label: "Account Settings", active: true }],
+            brand: "Awan",
+            user: { name: "Rina Sari", email: "rina@example.com" },
+            navigation: [
+              {
+                id: "stations",
+                label: "Stations",
+                icon: <RadioTower size={18} />,
+              },
+              {
+                id: "settings",
+                label: "Settings",
+                icon: <Settings size={18} />,
+                active: true,
+              },
+            ],
           }}
-          settingsProps={{}}
+          settingsProps={{
+            initialData: { name: "Rina Sari", email: "rina@example.com" },
+          }}
         />
       </div>
     ),

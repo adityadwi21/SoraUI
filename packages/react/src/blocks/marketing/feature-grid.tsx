@@ -43,7 +43,7 @@ export function FeatureGrid({
         <h2
           style={{
             fontSize: "clamp(1.75rem, 3vw, 2.5rem)",
-            fontWeight: 700,
+            fontWeight: 600,
             color: "var(--ui-foreground, #0c1a2b)",
             margin: "0 0 1rem 0",
           }}

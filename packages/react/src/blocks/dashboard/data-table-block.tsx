@@ -38,7 +38,7 @@ export interface DataTableBlockProps<TData> {
 
 export function DataTableBlock<TData extends Record<string, any>>({
   title = "Data Management",
-  description = "Manage and filter records across your workspace",
+  description,
   columns,
   data,
   loading = false,
@@ -81,7 +81,7 @@ export function DataTableBlock<TData extends Record<string, any>>({
         >
           <div>
             <CardTitle>{title}</CardTitle>
-            <CardDescription>{description}</CardDescription>
+            {description && <CardDescription>{description}</CardDescription>}
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             {selected.length > 0 && onBulkDelete && (
@@ -90,7 +90,7 @@ export function DataTableBlock<TData extends Record<string, any>>({
                 size="sm"
                 onClick={() => onBulkDelete(selected)}
               >
-                Delete Selected ({selected.length})
+                Delete selected ({selected.length})
               </Button>
             )}
             {onExport && (

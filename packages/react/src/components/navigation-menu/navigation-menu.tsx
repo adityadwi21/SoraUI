@@ -12,6 +12,7 @@ import {
   useDismissableLayer,
   useEscapeKey,
 } from "@soraui/hooks";
+import { ChevronDown } from "lucide-react";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import { chain } from "../../utils/events";
 import { getTabbable, handleEdgeTab, returnFocus } from "../../utils/focus";
@@ -110,7 +111,7 @@ export const NavigationMenuTrigger = forwardRef<
     >
       <span>{children}</span>
       <span className="sora-nav-menu__icon" aria-hidden="true">
-        ▾
+        <ChevronDown size={14} />
       </span>
     </button>
   );

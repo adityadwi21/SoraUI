@@ -1,13 +1,13 @@
 # @soraui/core
 
-> 3-Layer Design Token Engine, Cosmic Themes, and Zero-FOUC Architecture for SoraUI.
+> Design tokens and nine themes for SoraUI, as CSS variables.
 
 [![npm version](https://img.shields.io/npm/v/@soraui/core.svg)](https://www.npmjs.com/package/@soraui/core)
 [![license](https://img.shields.io/npm/l/@soraui/core.svg)](https://github.com/adityadwi21/SoraUI/blob/main/LICENSE)
 
 ---
 
-## 📦 Installation
+## Installation
 
 ```bash
 # Using npm
@@ -25,7 +25,7 @@ bun add @soraui/core
 
 ---
 
-## ⚡ 3-Layer Token Engine
+## 3-Layer Token Engine
 
 SoraUI decouples raw color scales from semantic application contracts:
 
@@ -35,22 +35,23 @@ SoraUI decouples raw color scales from semantic application contracts:
 
 ---
 
-## 🌌 9 Dual-Mode Space Theme Presets
-Each preset includes fully adaptive Light and Dark mode tokens with 100% WCAG 2.1 AA contrast verification:
+## Nine themes
 
-- **Sky**: Vivid azure blue with clean slate neutrals (default theme).
-- **Cloud**: Soft monochrome aesthetic with neutral zinc tones and minimal styling.
-- **Horizon**: Warm dawn sunrise palette with amber, orange highlights, and cozy warm paper cards.
-- **Midnight**: Ultra-deep space navy background with crisp luminescent indigo and cyan highlights.
-- **Aurora**: Vibrant emerald green & teal nature borealis palette on dark moss green backdrops.
-- **Twilight**: Deep oceanic indigo and dusk violet sky aesthetic on obsidian card surfaces.
-- **Nebula**: Cosmic deep violet and fuchsia nebula glow tailored for gaming and AI interfaces.
-- **Eclipse**: Pure high-contrast obsidian black with sharp solar flare gold and amber glow.
-- **Starlight**: Deep charcoal dark backdrop with glowing starlight amber accents for dev tools.
+Each has a light and a dark version. Tests check the text colors for WCAG 2.1 AA contrast.
+
+- **Sky**: Clear blue on white. The default theme.
+- **Cloud**: Black, white and gray, with no accent color.
+- **Horizon**: Burnt orange on warm white.
+- **Midnight**: Indigo on near black.
+- **Aurora**: Teal on deep green.
+- **Twilight**: Light blue on dark navy.
+- **Nebula**: Light purple on deep violet.
+- **Eclipse**: Yellow on pure black.
+- **Starlight**: Amber on warm charcoal.
 
 ---
 
-## 🛡️ Anti-FOUC SSR Initialization
+## Anti-FOUC SSR Initialization
 
 Prevent Flash of Unstyled Content (FOUC) during SSR hydration in Next.js / Remix / Astro:
 
@@ -78,6 +79,6 @@ export default function Document() {
 
 ---
 
-## 📄 License
+## License
 
 MIT © 2026 SoraUI Contributors

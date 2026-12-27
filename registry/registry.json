@@ -247,7 +247,7 @@
       "name": "menubar",
       "type": "registry:ui",
       "level": 2,
-      "description": "A desktop-grade horizontal menu bar with nested dropdown menus.",
+      "description": "Horizontal menu bar with dropdown menus, like the one in desktop apps.",
       "files": ["components/ui/menubar.tsx"],
       "dependencies": ["@soraui/hooks"]
     },
@@ -463,7 +463,7 @@
       "id": "hero-section",
       "name": "Hero Section",
       "category": "marketing",
-      "description": "High-impact token-driven marketing hero section with ambient glow and call-to-action buttons.",
+      "description": "Headline, supporting text and up to two actions, with room for a screenshot.",
       "dependencies": ["button", "badge"],
       "tags": ["marketing", "hero", "landing", "cta"],
       "preview": { "desktop": true, "mobile": true }

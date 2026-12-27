@@ -1,17 +1,141 @@
+---
+title: "Label"
+description: "Renders an accessible label associated with form controls, supporting required asterisks and disabled states."
+---
+
 # Label
 
-Accessible form label with required indicator and disabled state.
+Renders an accessible label associated with form controls, supporting required asterisks and disabled states.
 
-## Import
-```tsx
-import { Label } from '@soraui/react';
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add label
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
+
 ```tsx
-<Label htmlFor="email" required>Email Address</Label>
+import { Label, Input } from "@soraui/react";
+
+<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" />
 ```
 
-## Props
-- `required`: `boolean` (default: `false`)
-- `disabled`: `boolean` (default: `false`)
+## Examples
+
+### Label in Field
+
+Pairing Label with an Input field using htmlFor, so clicking the label focuses the field.
+
+```tsx
+import { Input, Label } from "@soraui/react";
+
+<div style={{ display: 'grid', gap: '0.375rem', maxWidth: '340px' }}>
+  <Label htmlFor="work-email" required>Work Email</Label>
+  <Input id="work-email" type="email" placeholder="name@company.com" />
+</div>
+```
+
+### With Checkbox
+
+Associate a Label with a Checkbox control. Clicking the label toggles the checkbox.
+
+```tsx
+import { Checkbox, Label } from "@soraui/react";
+
+<div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+  <Checkbox id="terms" defaultChecked />
+  <Label htmlFor="terms" style={{ cursor: 'pointer' }}>
+    Accept terms and conditions
+  </Label>
+</div>
+```
+
+### Required & Disabled States
+
+Demonstrating normal, required asterisk, and disabled label styling.
+
+```tsx
+import { Input, Label } from "@soraui/react";
+
+<div style={{ display: 'grid', gap: '1rem', maxWidth: '340px' }}>
+  <div style={{ display: 'grid', gap: '0.375rem' }}>
+    <Label htmlFor="field-opt">Full Name (Optional)</Label>
+    <Input id="field-opt" placeholder="Rina Sari" />
+  </div>
+  <div style={{ display: 'grid', gap: '0.375rem' }}>
+    <Label htmlFor="field-req" required>Email Address</Label>
+    <Input id="field-req" placeholder="rina@example.com" />
+  </div>
+  <div style={{ display: 'grid', gap: '0.375rem' }}>
+    <Label htmlFor="field-dis" disabled>Organization (Read Only)</Label>
+    <Input id="field-dis" disabled defaultValue="Studio Awan" />
+  </div>
+</div>
+```
+
+### Payment Method & Billing Example
+
+A realistic card form layout demonstrating multiple grouped form controls with accessible labels.
+
+```tsx
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Checkbox,
+  Input,
+  Label,
+} from "@soraui/react";
+
+<Card elevated style={{ maxWidth: '420px', width: '100%' }}>
+  <CardHeader>
+    <CardTitle>Payment Method</CardTitle>
+    <CardDescription>All transactions are secure and encrypted.</CardDescription>
+  </CardHeader>
+  <CardContent style={{ display: 'grid', gap: '1rem' }}>
+    <div style={{ display: 'grid', gap: '0.375rem' }}>
+      <Label htmlFor="card-num" required>Card Number</Label>
+      <Input id="card-num" placeholder="1234 5678 9012 3456" />
+    </div>
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+      <div style={{ display: 'grid', gap: '0.375rem' }}>
+        <Label htmlFor="card-exp" required>Expires</Label>
+        <Input id="card-exp" placeholder="MM/YY" />
+      </div>
+      <div style={{ display: 'grid', gap: '0.375rem' }}>
+        <Label htmlFor="card-cvc" required>CVC</Label>
+        <Input id="card-cvc" placeholder="123" />
+      </div>
+    </div>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.25rem' }}>
+      <Checkbox id="save-card" defaultChecked />
+      <Label htmlFor="save-card" style={{ cursor: 'pointer', fontSize: '0.8125rem' }}>
+        Save card for future billing
+      </Label>
+    </div>
+  </CardContent>
+  <CardFooter style={{ justifyContent: 'flex-end', gap: '0.5rem' }}>
+    <Button variant="outline" size="sm">Cancel</Button>
+    <Button variant="primary" size="sm">Submit Payment</Button>
+  </CardFooter>
+</Card>
+```
+
+## API reference
+
+### Label
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `required` | `boolean` | None | Whether the associated field is required — shows visual indicator |
+| `disabled` | `boolean` | None | Whether the associated field is disabled — mutes label appearance |

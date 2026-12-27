@@ -96,8 +96,8 @@ export const LaravelPage: React.FC<LaravelPageProps> = ({ onNavigate }) => {
               type="button"
               className="docs-intro-copy-btn"
               onClick={handleCopyPage}
-              title="Copy Page as Markdown"
-              aria-label="Copy Page as Markdown"
+              title="Copy page as Markdown"
+              aria-label="Copy page as Markdown"
             >
               {copied ? (
                 <>
@@ -107,7 +107,7 @@ export const LaravelPage: React.FC<LaravelPageProps> = ({ onNavigate }) => {
               ) : (
                 <>
                   <Copy size={14} />
-                  <span>Copy Page</span>
+                  <span>Copy page</span>
                 </>
               )}
             </button>
@@ -190,7 +190,7 @@ export const LaravelPage: React.FC<LaravelPageProps> = ({ onNavigate }) => {
           </a>
         </h2>
         <p>
-          Pick a cosmic theme preset, fine-tune the 20 CSS tokens, and generate
+          Pick a theme preset, fine-tune the 20 CSS tokens, and generate
           ready-to-use tokens for your Laravel app:
         </p>
         <div style={{ marginTop: "0.75rem" }}>
@@ -334,11 +334,11 @@ export default defineConfig({
         <CodeBlock
           language="css"
           title="resources/css/app.css"
-          code={`@import '@soraui/core/dist/index.css';
+          code={`@import '@soraui/react/styles';
+@import '@soraui/core/theme/presets/sky.css';
 
-:root {
-  --ui-primary: #0284c7;
-  --ui-radius: 0.5rem;
+:root[data-theme='sky'][data-mode='light'] {
+  --ui-radius: 0.25rem;
 }`}
         />
 
@@ -384,7 +384,7 @@ export default function Welcome() {
         </CardHeader>
         <CardContent>
           <p className="text-slate-600 dark:text-slate-400 mb-4">
-            Zero runtime CSS variables with complete accessibility and Inertia React support.
+            Your Inertia page is using SoraUI components.
           </p>
           <Button variant="primary" className="w-full">
             Get Started

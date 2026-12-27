@@ -1,18 +1,148 @@
+---
+title: "Textarea"
+description: "Multi-line text input with custom resize and error states."
+---
+
 # Textarea
 
-Multi-line text input with custom resize control and error state.
+Multi-line text input with custom resize and error states.
 
-## Import
-```tsx
-import { Textarea } from '@soraui/react';
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add textarea
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
+
 ```tsx
-<Textarea placeholder="Enter your feedback..." rows={4} />
-<Textarea error="Feedback is required" />
+import { Textarea } from "@soraui/react";
+
+<Textarea aria-label="Feedback" placeholder="What went wrong?" />
 ```
 
-## Props
-- `error`: `string | boolean`
-- `resize`: `'none' | 'vertical' | 'horizontal' | 'both'`
+## Examples
+
+### Textarea Preview
+
+```tsx
+import { Textarea } from "@soraui/react";
+
+<Textarea aria-label="Feedback" placeholder="What went wrong?" style={{ maxWidth: '400px' }} />
+```
+
+### With label and help text
+
+```tsx
+import { Label, Textarea, Typography } from "@soraui/react";
+
+export default function TextareaFieldExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "0.5rem",
+        width: "100%",
+        maxWidth: "360px",
+      }}
+    >
+      <Label htmlFor="courier-note">Note for the courier</Label>
+      <Textarea
+        id="courier-note"
+        placeholder="Leave it with the guard"
+        aria-describedby="courier-note-help"
+      />
+      <Typography id="courier-note-help" variant="muted">
+        Printed on the shipping label.
+      </Typography>
+    </div>
+  );
+}
+```
+
+### Disabled
+
+```tsx
+import { Textarea } from "@soraui/react";
+
+export default function TextareaDisabledExample() {
+  return (
+    <Textarea
+      aria-label="Note"
+      defaultValue="This order has shipped."
+      disabled
+      style={{ maxWidth: "360px" }}
+    />
+  );
+}
+```
+
+### Invalid
+
+```tsx
+import { Label, Textarea, Typography } from "@soraui/react";
+
+export default function TextareaInvalidExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "0.5rem",
+        width: "100%",
+        maxWidth: "360px",
+      }}
+    >
+      <Label htmlFor="refund-reason">Reason for the refund</Label>
+      <Textarea
+        id="refund-reason"
+        error
+        defaultValue="Broken"
+        aria-describedby="refund-reason-error"
+      />
+      <Typography
+        id="refund-reason-error"
+        variant="body-sm"
+        style={{ color: "var(--ui-destructive)" }}
+      >
+        Write at least 20 characters.
+      </Typography>
+    </div>
+  );
+}
+```
+
+### With button
+
+```tsx
+import { Button, Textarea } from "@soraui/react";
+
+export default function TextareaWithButtonExample() {
+  return (
+    <form
+      onSubmit={(event) => event.preventDefault()}
+      style={{
+        display: "grid",
+        gap: "0.5rem",
+        width: "100%",
+        maxWidth: "360px",
+      }}
+    >
+      <Textarea aria-label="Message" placeholder="Write a message" />
+      <Button type="submit">Send message</Button>
+    </form>
+  );
+}
+```
+
+## API reference
+
+### Textarea
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `error` | `boolean` | None | Shows the error style and sets aria-invalid. |
+| `resize` | `"none" \| "vertical" \| "horizontal" \| "both"` | `"vertical"` | Directions the person can resize the field in. |

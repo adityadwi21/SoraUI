@@ -1,14 +1,170 @@
+---
+title: "Skeleton"
+description: "Loading placeholder with a shimmer that stops when reduced motion is on."
+---
+
 # Skeleton
 
-Loading placeholder with shimmer animation that respects prefers-reduced-motion.
+Loading placeholder with a shimmer that stops when reduced motion is on.
 
-## Import
-```tsx
-import { Skeleton } from '@soraui/react';
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add skeleton
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks lucide-react
 ```
 
 ## Usage
+
 ```tsx
-<Skeleton className="h-4 w-32" />
-<Skeleton className="h-12 w-12 rounded-full" />
+import { Skeleton } from "@soraui/react";
+
+<div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+  <Skeleton style={{ width: 48, height: 48, borderRadius: '50%' }} />
+  <div style={{ display: 'grid', gap: '0.5rem' }}>
+    <Skeleton style={{ width: 200, height: 16 }} />
+    <Skeleton style={{ width: 150, height: 14 }} />
+  </div>
+</div>
 ```
+
+## Examples
+
+### Card Skeleton Loading
+
+```tsx
+import { Skeleton } from "@soraui/react";
+
+<div
+  style={{
+    display: "flex",
+    gap: "1rem",
+    alignItems: "center",
+    width: "100%",
+    maxWidth: "360px",
+  }}
+>
+  <Skeleton circle width={48} height={48} />
+  <div style={{ flex: 1, display: "grid", gap: "0.5rem" }}>
+    <Skeleton width="80%" height={16} />
+    <Skeleton width="50%" height={12} />
+  </div>
+</div>
+```
+
+### Avatar
+
+```tsx
+import { Skeleton } from "@soraui/react";
+
+export default function SkeletonAvatarExample() {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+      <Skeleton circle width={40} height={40} />
+      <div style={{ display: "grid", gap: "0.5rem" }}>
+        <Skeleton width={150} height={14} />
+        <Skeleton width={100} height={14} />
+      </div>
+    </div>
+  );
+}
+```
+
+### Text
+
+```tsx
+import { Skeleton } from "@soraui/react";
+
+export default function SkeletonTextExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "0.5rem",
+        width: "100%",
+        maxWidth: "320px",
+      }}
+    >
+      <Skeleton width="100%" height={14} />
+      <Skeleton width="100%" height={14} />
+      <Skeleton width="70%" height={14} />
+    </div>
+  );
+}
+```
+
+### Form
+
+```tsx
+import { Skeleton } from "@soraui/react";
+
+export default function SkeletonFormExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "1.25rem",
+        width: "100%",
+        maxWidth: "320px",
+      }}
+    >
+      <div style={{ display: "grid", gap: "0.5rem" }}>
+        <Skeleton width={80} height={14} />
+        <Skeleton width="100%" height={36} />
+      </div>
+      <div style={{ display: "grid", gap: "0.5rem" }}>
+        <Skeleton width={110} height={14} />
+        <Skeleton width="100%" height={36} />
+      </div>
+      <Skeleton width={96} height={36} />
+    </div>
+  );
+}
+```
+
+### Table
+
+```tsx
+import { Skeleton } from "@soraui/react";
+
+export default function SkeletonTableExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "0.75rem",
+        width: "100%",
+        maxWidth: "400px",
+      }}
+    >
+      {[0, 1, 2, 3].map((row) => (
+        <div
+          key={row}
+          style={{
+            display: "grid",
+            gridTemplateColumns: "2fr 1fr 1fr",
+            gap: "1rem",
+          }}
+        >
+          <Skeleton height={14} />
+          <Skeleton height={14} />
+          <Skeleton height={14} />
+        </div>
+      ))}
+    </div>
+  );
+}
+```
+
+## API reference
+
+### Skeleton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `width` | `string \| number` | None | Custom width |
+| `height` | `string \| number` | None | Custom height |
+| `circle` | `boolean` | None | Circle shape variant |

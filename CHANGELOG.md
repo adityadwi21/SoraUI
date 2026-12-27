@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `InputOTP` accepts a whole code at once, such as the one iOS and Android suggest from an SMS.
 - `HoverCard` opens on keyboard focus and on tap.
 - `@soraui/hooks` exports `useDismissableLayer()` and `useScrollLock()`.
+- `@soraui/react` exports `ComboboxChips`, `ComboboxChip`, `ComboboxChipDelete` and `ComboboxChipsInput`, which the docs already described.
+- Docs: 115 more examples, such as forms, invalid and disabled states, and controlled use. Each one is a file that the page both runs and shows.
+- Docs: every example is compiled against the components in a test, and the prop tables come from the types.
 
 ### Changed
 
@@ -24,6 +27,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `useEscapeKey()` ignores an Escape that something else already handled with `preventDefault()`.
 - `TreeView`: the `treeitem` elements receive the focus instead of the `div` inside them.
 - `Calendar`: days no longer have a `sora-cal-*` id, which was not unique with two calendars on a page.
+- Themes: `--ui-muted-foreground` is a neutral tone in every preset instead of a tint of the accent color, and the borders of Sky and Horizon are softer. Midnight has gray borders in light mode instead of indigo ones. Text contrast still meets WCAG AA.
+- `HeroSection` has no default badge and no glow behind the title. A badge with `href` is now a link.
+- `LoginPageTemplate` shows a testimonial only when you pass one. It used to show an invented one.
+- `PricingTable` shows a discount badge only when you pass `annualDiscountBadge`. It used to say "Save 20%".
+- `FAQSection`, `FooterSection`, `DataTableBlock` and `DashboardPageTemplate` show a description only when you pass one.
+- `DashboardShell` and `NavigationMenu` use Lucide icons instead of text symbols.
+- Components no longer animate `all` properties, grow on hover or set labels in capitals. The heaviest font weight is 600.
 
 ### Fixed
 
@@ -39,6 +49,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Toast` waits while the pointer or focus is on it, and its live region exists before the first toast, so screen readers announce it.
 - `Tabs`, `Slider`, `Calendar`, `Menubar` and `TreeView` follow the reading direction with the left and right arrow keys.
 - A disabled `Select` is left out of the submitted form.
+- `OTPVerification`: the default text names the real `length` of the code.
+- `Input`: `errorMessage` is shown under the field and read with it. It used to do nothing.
+- `Combobox`: an invalid field has a red border, and chips have styles.
+- `RadioGroupItem`: `style` applies to the visible item, like `className`.
+- `DatePicker`: the clear button sits next to the calendar icon. `NumberInput` fills its container.
+- Menu items and tabs space their icons, and disabled ones look disabled. This also covers `InputOTP`.
+- MCP: `soraui_compose_recipe` returns code that compiles. It used props that do not exist and left out required ones and the theme import.
+- Docs: usage snippets with wrong props or missing imports, import paths that do not exist, and prop tables that were empty or incomplete. The Manual tab shows the real source.
 
 ## [0.1.3] - 2026-12-27
 

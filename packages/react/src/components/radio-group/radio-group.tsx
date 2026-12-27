@@ -77,6 +77,7 @@ export const RadioGroupItem = forwardRef<HTMLInputElement, RadioGroupItemProps>(
       value,
       disabled: itemDisabled,
       className,
+      style,
       children,
       id: customId,
       ...props
@@ -105,6 +106,7 @@ export const RadioGroupItem = forwardRef<HTMLInputElement, RadioGroupItemProps>(
           disabled && "sora-radio-item--disabled",
           className,
         )}
+        style={style}
       >
         <input
           ref={ref}

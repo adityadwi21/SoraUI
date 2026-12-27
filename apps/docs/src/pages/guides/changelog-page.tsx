@@ -45,13 +45,13 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
             >
               {copied ? (
                 <>
-                  <Check size={13} style={{ color: "#22c55e" }} />
+                  <Check size={13} />
                   <span>Copied</span>
                 </>
               ) : (
                 <>
                   <Copy size={13} />
-                  <span>Copy Page</span>
+                  <span>Copy page</span>
                 </>
               )}
             </button>
@@ -196,9 +196,7 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
             className="docs-intro-h2"
             style={{ marginTop: "0.75rem" }}
           >
-            <span>
-              SoraUI v0.1.1: The Zero-Runtime Token & Component System
-            </span>
+            <span>First public release</span>
             <a
               href="#august-2026-v0-1-0"
               className="docs-intro-anchor"
@@ -209,11 +207,8 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
           </h2>
 
           <p className="docs-changelog-lead">
-            We are excited to announce the official release of{" "}
-            <strong>SoraUI v0.1.1</strong>. SoraUI is built from the ground up
-            to give developers full code ownership, zero-runtime styling, full
-            accessibility, and native Model Context Protocol (MCP) support for
-            AI coding agents.
+            Components you can copy or install, nine themes, a CLI and an MCP
+            server.
           </p>
 
           {/* Feature Highlights Grid */}
@@ -223,14 +218,11 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
                 <div className="docs-changelog-card-icon">
                   <Box size={15} />
                 </div>
-                <div className="docs-changelog-card-title">
-                  47 Accessible Primitives
-                </div>
+                <div className="docs-changelog-card-title">47 components</div>
               </div>
               <p className="docs-changelog-card-desc">
-                Full WAI-ARIA compliance, roving focus, keyboard navigation, and
-                automatic focus trapping without heavy external runtime
-                dependencies.
+                Keyboard navigation, focus handling and ARIA attributes are
+                built in.
               </p>
             </div>
 
@@ -240,12 +232,12 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
                   <Layers size={15} />
                 </div>
                 <div className="docs-changelog-card-title">
-                  14 Blocks & 4 Templates
+                  14 blocks and 4 templates
                 </div>
               </div>
               <p className="docs-changelog-card-desc">
-                Compound UI blocks for Auth, Dashboards, Metric grids, Settings,
-                and full responsive page templates ready to scaffold.
+                Sign-in forms, dashboards, settings and marketing sections, and
+                whole pages made from them.
               </p>
             </div>
 
@@ -254,13 +246,13 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
                 <div className="docs-changelog-card-icon">
                   <Palette size={15} />
                 </div>
-                <div className="docs-changelog-card-title">
-                  9 Cosmic Theme Presets
-                </div>
+                <div className="docs-changelog-card-title">9 themes</div>
               </div>
               <p className="docs-changelog-card-desc">
-                Sky, Cloud, Horizon, Aurora, Twilight, Midnight, Nebula,
-                Eclipse, and Starlight with Dual-Mode Adaptive tokens (Light & Dark), 100% WCAG 2.1 AA contrast verification, and isolated <code>&lt;ThemeScope&gt;</code> subtrees.
+                Sky, Cloud, Horizon, Aurora, Twilight, Midnight, Nebula, Eclipse
+                and Starlight, each in light and dark.{" "}
+                <code>&lt;ThemeScope&gt;</code> sets a theme for one part of a
+                page.
               </p>
             </div>
 
@@ -269,13 +261,11 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
                 <div className="docs-changelog-card-icon">
                   <Bot size={15} />
                 </div>
-                <div className="docs-changelog-card-title">
-                  AI-Native MCP Server
-                </div>
+                <div className="docs-changelog-card-title">MCP server</div>
               </div>
               <p className="docs-changelog-card-desc">
-                Official Model Context Protocol server with 11 structured tools
-                connecting directly to Claude Desktop, Cursor, and Gemini.
+                11 tools that let Claude Desktop, Cursor and Gemini look up
+                components, props and tokens.
               </p>
             </div>
           </div>
@@ -292,7 +282,7 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
           </h3>
           <p>
             Initialize SoraUI in any Next.js, Vite, Laravel, React Router, or
-            Astro project in seconds:
+            Astro project:
           </p>
 
           <CodeBlock language="bash" code="npx @soraui/cli init" />
@@ -399,7 +389,7 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
               <strong>Expandable Code Blocks with Fade Overlay</strong>: Code
               blocks feature high-contrast Expand/Collapse toggles, syntax
               language badges (<code>TS</code>, <code>JS</code>,{" "}
-              <code>CSS</code>), and smooth bottom gradient overlays.
+              <code>CSS</code>), and a fade at the bottom.
             </li>
             <li>
               <strong>3-Column Responsive Layout</strong>: Edge-to-edge layout
@@ -407,9 +397,9 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
               and permanent sticky Table of Contents.
             </li>
             <li>
-              <strong>Zero-Lag Theme Toggle (0ms Latency)</strong>: Removed
-              global transition lag on background switches, enabling instant
-              synchronous theme toggling.
+              <strong>Instant theme toggle</strong>: Removed global transition
+              lag on background switches, enabling instant synchronous theme
+              toggling.
             </li>
           </ul>
         </section>
@@ -441,8 +431,8 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
 
           <ul className="docs-intro-bullet-list" style={{ marginTop: "1rem" }}>
             <li>
-              <strong>Package Manager Matrix</strong>: 100% test pass rate
-              across npm (v11.6), pnpm (v9.7), yarn (v1.22), and bun (v1.4).
+              <strong>Package Manager Matrix</strong>: tests pass on npm
+              (v11.6), pnpm (v9.7), yarn (v1.22), and bun (v1.4).
             </li>
             <li>
               <strong>Developer Adoption Benchmark (T0 → T4)</strong>: Validated
@@ -527,7 +517,7 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
             className="docs-intro-h2"
             style={{ marginTop: "0.75rem" }}
           >
-            <span>9 Cosmic Themes & WCAG 2.1 AA Contrast Engine</span>
+            <span>9 themes and contrast tests</span>
             <a
               href="#july-2026-theme-engine"
               className="docs-intro-anchor"
@@ -544,8 +534,8 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
 
           <ul className="docs-intro-bullet-list" style={{ marginTop: "1rem" }}>
             <li>
-              <strong>Cosmic Presets</strong>: Sky, Cloud, Horizon, Aurora,
-              Twilight, Midnight, Nebula, Eclipse, and Starlight.
+              <strong>Presets</strong>: Sky, Cloud, Horizon, Aurora, Twilight,
+              Midnight, Nebula, Eclipse, and Starlight.
             </li>
             <li>
               <strong>Subtree Theming</strong>:{" "}
