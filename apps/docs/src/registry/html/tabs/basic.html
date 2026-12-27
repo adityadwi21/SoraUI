@@ -1,0 +1,60 @@
+<div
+  class="sora-tabs sora-tabs--horizontal"
+  data-orientation="horizontal"
+  style="width: 100%; max-width: 400px"
+>
+  <div
+    role="tablist"
+    aria-orientation="horizontal"
+    class="sora-tabs__list"
+    data-sora-tabs
+  >
+    <button
+      type="button"
+      role="tab"
+      id="tabs-basic-1-trigger-account"
+      aria-selected="true"
+      aria-controls="tabs-basic-1-panel-account"
+      tabindex="0"
+      class="sora-tabs__trigger sora-tabs__trigger--active"
+    >
+      Account
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="tabs-basic-1-trigger-password"
+      aria-selected="false"
+      aria-controls="tabs-basic-1-panel-password"
+      tabindex="-1"
+      class="sora-tabs__trigger"
+    >
+      Password
+    </button>
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-basic-1-panel-account"
+    aria-labelledby="tabs-basic-1-trigger-account"
+    tabindex="0"
+    class="sora-tabs__content"
+    style="padding: 1rem 0"
+  >
+    <p style="margin: 0; font-size: 0.875rem">
+      Your name and email appear on every invoice.
+    </p>
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-basic-1-panel-password"
+    aria-labelledby="tabs-basic-1-trigger-password"
+    tabindex="0"
+    class="sora-tabs__content"
+    style="padding: 1rem 0px"
+    hidden
+  >
+    <p style="margin: 0px; font-size: 0.875rem">
+      Changing your password signs you out on other devices.
+    </p>
+  </div>
+</div>

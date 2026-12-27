@@ -5,6 +5,7 @@ import { componentMarkdown } from "../registry/component-markdown";
 import { ComponentPreview } from "../components/component-preview";
 import { PropTable } from "../components/prop-table";
 import { CodeBlock } from "../components/code-block";
+import { getHtmlExample } from "../registry/html";
 import { PackageManagerBlock } from "../components/package-manager-block";
 import {
   loadComponentSource,
@@ -198,7 +199,10 @@ export const ComponentPage: React.FC<ComponentPageProps> = ({
       {/* ─── 2. MAIN HERO PREVIEW ─── */}
       {doc.examples[0] && (
         <div className="sora-hero-preview-section">
-          <ComponentPreview code={doc.examples[0].code}>
+          <ComponentPreview
+            code={doc.examples[0].code}
+            html={getHtmlExample(doc.id, doc.examples[0].id)}
+          >
             {doc.examples[0].render()}
           </ComponentPreview>
         </div>
@@ -426,7 +430,10 @@ export const ComponentPage: React.FC<ComponentPageProps> = ({
                         )}
                     </p>
                   )}
-                  <ComponentPreview code={ex.code}>
+                  <ComponentPreview
+                    code={ex.code}
+                    html={getHtmlExample(doc.id, ex.id)}
+                  >
                     {ex.render()}
                   </ComponentPreview>
                 </div>

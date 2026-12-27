@@ -1,0 +1,46 @@
+<button
+  type="button"
+  class="sora-button sora-button--outline sora-button--md"
+  commandfor="alert-dialog-media-1"
+  command="show-modal"
+>
+  Show Dialog
+</button>
+<dialog
+  id="alert-dialog-media-1"
+  role="alertdialog"
+  aria-labelledby="alert-dialog-media-2"
+  aria-describedby="alert-dialog-media-3"
+  class="sora-alert-dialog__content"
+  data-size="default"
+>
+  <div class="sora-alert-dialog__header">
+    <div class="sora-alert-dialog__media">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+    </div>
+    <h2 id="alert-dialog-media-2" class="sora-alert-dialog__title">
+      Share this project?
+    </h2>
+    <p id="alert-dialog-media-3" class="sora-alert-dialog__description">
+      Anyone with the link will be able to view and edit this project.
+    </p>
+  </div>
+  <div class="sora-alert-dialog__footer">
+    <button
+      type="button"
+      class="sora-alert-dialog__cancel"
+      commandfor="alert-dialog-media-1"
+      command="close"
+    >
+      Cancel
+    </button>
+    <button
+      type="button"
+      class="sora-alert-dialog__action"
+      commandfor="alert-dialog-media-1"
+      command="close"
+    >
+      Share
+    </button>
+  </div>
+</dialog>

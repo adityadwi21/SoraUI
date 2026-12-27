@@ -1,0 +1,47 @@
+<div style="display: flex; flex-wrap: wrap; gap: 0.5rem">
+  <button
+    type="button"
+    class="sora-button sora-button--outline sora-button--sm"
+    aria-haspopup="dialog"
+    popovertarget="popover-align-1"
+  >
+    bottom-start
+  </button>
+  <button
+    type="button"
+    class="sora-button sora-button--outline sora-button--sm"
+    aria-haspopup="dialog"
+    popovertarget="popover-align-2"
+  >
+    bottom
+  </button>
+  <button
+    type="button"
+    class="sora-button sora-button--outline sora-button--sm"
+    aria-haspopup="dialog"
+    popovertarget="popover-align-3"
+  >
+    bottom-end
+  </button>
+</div>
+<div id="popover-align-1" role="dialog" class="sora-popover__content" popover>
+  Placed at bottom-start.
+</div>
+<div
+  id="popover-align-2"
+  role="dialog"
+  class="sora-popover__content"
+  popover
+  data-align="center"
+>
+  Placed at bottom.
+</div>
+<div
+  id="popover-align-3"
+  role="dialog"
+  class="sora-popover__content"
+  popover
+  data-align="end"
+>
+  Placed at bottom-end.
+</div>

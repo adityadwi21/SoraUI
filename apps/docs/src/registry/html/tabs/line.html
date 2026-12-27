@@ -1,0 +1,75 @@
+<div
+  class="sora-tabs sora-tabs--horizontal"
+  data-orientation="horizontal"
+  style="width: 100%; max-width: 26rem"
+>
+  <div
+    role="tablist"
+    aria-orientation="horizontal"
+    class="sora-tabs__list sora-tabs__list--line"
+    data-sora-tabs
+  >
+    <button
+      type="button"
+      role="tab"
+      id="tabs-line-1-trigger-overview"
+      aria-selected="true"
+      aria-controls="tabs-line-1-panel-overview"
+      tabindex="0"
+      class="sora-tabs__trigger sora-tabs__trigger--active"
+    >
+      Overview
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="tabs-line-1-trigger-orders"
+      aria-selected="false"
+      aria-controls="tabs-line-1-panel-orders"
+      tabindex="-1"
+      class="sora-tabs__trigger"
+    >
+      Orders
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="tabs-line-1-trigger-reports"
+      aria-selected="false"
+      aria-controls="tabs-line-1-panel-reports"
+      tabindex="-1"
+      class="sora-tabs__trigger"
+    >
+      Reports
+    </button>
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-line-1-panel-overview"
+    aria-labelledby="tabs-line-1-trigger-overview"
+    tabindex="0"
+    class="sora-tabs__content"
+  >
+    Sales went up this week.
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-line-1-panel-orders"
+    aria-labelledby="tabs-line-1-trigger-orders"
+    tabindex="0"
+    class="sora-tabs__content"
+    hidden
+  >
+    You have 12 open orders.
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-line-1-panel-reports"
+    aria-labelledby="tabs-line-1-trigger-reports"
+    tabindex="0"
+    class="sora-tabs__content"
+    hidden
+  >
+    No reports yet.
+  </div>
+</div>

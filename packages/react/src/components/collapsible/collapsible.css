@@ -1,0 +1,7 @@
+/* HTML version: <details> and <summary> */
+.sora-collapsible > summary {
+  list-style: none;
+}
+.sora-collapsible > summary::-webkit-details-marker {
+  display: none;
+}

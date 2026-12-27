@@ -56,6 +56,10 @@ Import `tailwind.css` instead of `styles`, in the CSS file that imports Tailwind
 
 Tailwind classes then win over the component styles, as in `<Button className="rounded-full px-8">`, and the theme is available as classes such as `bg-primary` and `text-muted-foreground`.
 
+### Without React
+
+Most components also work as plain HTML, in Laravel Blade, PHP, Django, Go, Vue and more: load `dist/styles.css`, a theme from `@soraui/core` and the small script `dist/html.js`, then copy the HTML from the docs.
+
 ---
 
 ## Quick Usage

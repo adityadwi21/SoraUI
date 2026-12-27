@@ -1,0 +1,33 @@
+<button
+  type="button"
+  class="sora-button sora-button--outline sora-button--md"
+  commandfor="drawer-handle-1"
+  command="show-modal"
+>
+  Open
+</button>
+<dialog
+  id="drawer-handle-1"
+  aria-labelledby="drawer-handle-2"
+  aria-describedby="drawer-handle-3"
+  class="sora-drawer__content sora-drawer__content--bottom"
+  closedby="any"
+>
+  <div aria-hidden="true" class="sora-drawer__handle"></div>
+  <div class="sora-drawer__header">
+    <h2 id="drawer-handle-2" class="sora-drawer__title">Move to a folder</h2>
+    <p id="drawer-handle-3" class="sora-drawer__description">
+      Choose where to keep this order.
+    </p>
+  </div>
+  <div class="sora-drawer__footer">
+    <button
+      type="button"
+      class="sora-button sora-button--primary sora-button--md"
+      commandfor="drawer-handle-1"
+      command="close"
+    >
+      Move
+    </button>
+  </div>
+</dialog>

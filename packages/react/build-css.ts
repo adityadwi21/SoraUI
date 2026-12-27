@@ -96,6 +96,18 @@ function pickKeyframes(shared: string, css: string): string {
   return frames;
 }
 
+/** Writes dist/html.js, a plain script for pages without React. */
+export async function buildHtmlScript(dist: string) {
+  await build({
+    entryPoints: [join(SRC, "html.ts")],
+    outfile: join(dist, "html.js"),
+    bundle: true,
+    minify: true,
+    format: "iife",
+    target: "es2022",
+  });
+}
+
 /**
  * Writes dist/styles.css with everything, and dist/styles/<component>.css for
  * apps that load only what they use. Those import base.css and the files of

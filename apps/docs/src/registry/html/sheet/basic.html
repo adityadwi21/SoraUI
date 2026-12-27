@@ -1,0 +1,63 @@
+<button
+  type="button"
+  class="sora-button sora-button--outline sora-button--md"
+  commandfor="sheet-basic-1"
+  command="show-modal"
+>
+  Edit profile
+</button>
+<dialog
+  id="sheet-basic-1"
+  aria-labelledby="sheet-basic-2"
+  aria-describedby="sheet-basic-3"
+  class="sora-drawer__content sora-drawer__content--right sora-sheet"
+  closedby="any"
+>
+  <div class="sora-drawer__header">
+    <h2 id="sheet-basic-2" class="sora-drawer__title">Edit profile</h2>
+    <p id="sheet-basic-3" class="sora-drawer__description">
+      Other people see this on your page.
+    </p>
+  </div>
+  <div class="sora-field-group">
+    <div role="group" class="sora-field sora-field--vertical">
+      <label for="sheet-name" class="sora-field__label">Name</label>
+      <input
+        class="sora-input sora-input--md"
+        id="sheet-name"
+        value="Rina Wulandari"
+      >
+    </div>
+    <div role="group" class="sora-field sora-field--vertical">
+      <label for="sheet-user" class="sora-field__label">Username</label>
+      <input class="sora-input sora-input--md" id="sheet-user" value="rina">
+    </div>
+  </div>
+  <div class="sora-drawer__footer">
+    <button
+      type="button"
+      class="sora-button sora-button--primary sora-button--md"
+      commandfor="sheet-basic-1"
+      command="close"
+    >
+      Save changes
+    </button>
+    <button
+      type="button"
+      class="sora-button sora-button--outline sora-button--md"
+      commandfor="sheet-basic-1"
+      command="close"
+    >
+      Cancel
+    </button>
+  </div>
+  <button
+    type="button"
+    class="sora-drawer__close sora-sheet__close"
+    aria-label="Close"
+    commandfor="sheet-basic-1"
+    command="close"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+  </button>
+</dialog>

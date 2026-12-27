@@ -1,0 +1,21 @@
+<div style="max-width: 22rem" class="sora-field-group">
+  <div role="group" class="sora-field sora-field--vertical">
+    <label for="username" class="sora-field__label">Username</label>
+    <input class="sora-input sora-input--md" id="username" placeholder="rina">
+    <p class="sora-field__description">Other people can see this name.</p>
+  </div>
+  <div role="group" class="sora-field sora-field--vertical sora-field--invalid">
+    <label for="new-password" class="sora-field__label">Password</label>
+    <input
+      class="sora-input sora-input--md"
+      aria-invalid="true"
+      aria-describedby="new-password-error"
+      id="new-password"
+      type="password"
+      value="kopi"
+    >
+    <div role="alert" class="sora-field__error" id="new-password-error">
+      Use at least 8 characters.
+    </div>
+  </div>
+</div>

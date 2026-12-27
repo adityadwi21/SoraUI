@@ -16,3 +16,42 @@
 .sora-switch[aria-invalid="true"] {
   border-color: var(--ui-destructive);
 }
+/* HTML version: <input type="checkbox" role="switch"> */
+input.sora-switch {
+  box-sizing: border-box;
+  margin: 0;
+  appearance: none;
+}
+input.sora-switch::before {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background-color: var(--ui-primary-foreground, #fff);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 200ms ease;
+  content: "";
+}
+input.sora-switch:checked {
+  border-color: var(--ui-primary);
+  background-color: var(--ui-primary);
+}
+input.sora-switch:checked::before {
+  transform: translateX(1.25rem);
+}
+input.sora-switch:checked:dir(rtl)::before {
+  transform: translateX(-1.25rem);
+}
+input.sora-switch--sm::before {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+input.sora-switch--sm:checked::before {
+  transform: translateX(0.875rem);
+}
+input.sora-switch--sm:checked:dir(rtl)::before {
+  transform: translateX(-0.875rem);
+}
+input.sora-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

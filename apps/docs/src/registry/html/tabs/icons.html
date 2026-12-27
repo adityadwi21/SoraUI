@@ -1,0 +1,52 @@
+<div class="sora-tabs sora-tabs--horizontal" data-orientation="horizontal">
+  <div
+    role="tablist"
+    aria-orientation="horizontal"
+    class="sora-tabs__list"
+    data-sora-tabs
+  >
+    <button
+      type="button"
+      role="tab"
+      id="tabs-icons-1-trigger-preview"
+      aria-selected="true"
+      aria-controls="tabs-icons-1-panel-preview"
+      tabindex="0"
+      class="sora-tabs__trigger sora-tabs__trigger--active"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      Preview
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="tabs-icons-1-trigger-code"
+      aria-selected="false"
+      aria-controls="tabs-icons-1-panel-code"
+      tabindex="-1"
+      class="sora-tabs__trigger"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg>
+      Code
+    </button>
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-icons-1-panel-preview"
+    aria-labelledby="tabs-icons-1-trigger-preview"
+    tabindex="0"
+    class="sora-tabs__content"
+  >
+    The rendered page.
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-icons-1-panel-code"
+    aria-labelledby="tabs-icons-1-trigger-code"
+    tabindex="0"
+    class="sora-tabs__content"
+    hidden
+  >
+    The source of the page.
+  </div>
+</div>

@@ -56,6 +56,12 @@ packages/react/src/components/{name}/
 5. Must support keyboard navigation, ARIA, and focus management
 6. Icons come from `packages/react/src/utils/icons.tsx`. To add one, copy its shapes from [lucide.dev](https://lucide.dev) under its Lucide name; `tests/icons.test.tsx` compares it with the original
 
+The docs show most examples as HTML and Blade too. The HTML is written from the
+React example: run `pnpm generate:html` in `apps/docs` after changing one. For
+Blade, add `<example>.blade.php` next to the React example when Laravel can do
+more than repeat the HTML, such as a loop or a validation message. Behaviour
+without React lives in `packages/react/src/html.ts`.
+
 ---
 
 ## Testing

@@ -1,0 +1,17 @@
+/* HTML version: <dialog role="alertdialog"> */
+dialog.sora-alert-dialog__content {
+  position: fixed;
+  inset: 0;
+  width: calc(100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow: auto;
+}
+.sora-alert-dialog__content::backdrop {
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  animation: sora-fade-in 150ms ease-out;
+}
+html:has(dialog.sora-alert-dialog__content:modal) {
+  overflow: hidden;
+}

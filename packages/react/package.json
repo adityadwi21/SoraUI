@@ -45,6 +45,7 @@
       "import": "./dist/components/data-grid/data-grid.js",
       "require": "./dist/components/data-grid/data-grid.cjs"
     },
+    "./html": "./dist/html.js",
     "./styles": "./dist/styles.css",
     "./styles.css": "./dist/styles.css",
     "./styles/*.css": "./dist/styles/*.css",
@@ -60,7 +61,8 @@
     "THIRD-PARTY-NOTICES.md"
   ],
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./dist/html.js"
   ],
   "scripts": {
     "build": "tsup",

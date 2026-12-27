@@ -1,0 +1,35 @@
+<form style="display: grid; gap: 1rem; width: 100%; max-width: 360px">
+  <div style="display: grid; gap: 0.5rem">
+    <label class="sora-label" for="form-name">Name<span class="sora-label__required" aria-hidden="true">*</span></label>
+    <input
+      class="sora-input sora-input--md"
+      id="form-name"
+      autocomplete="name"
+      required
+    >
+  </div>
+  <div style="display: grid; gap: 0.5rem">
+    <label class="sora-label" for="form-phone">Phone</label>
+    <input
+      class="sora-input sora-input--md"
+      id="form-phone"
+      type="tel"
+      autocomplete="tel"
+      placeholder="0812 3456 7890"
+    >
+  </div>
+  <div style="display: flex; justify-content: flex-end; gap: 0.5rem">
+    <button
+      type="button"
+      class="sora-button sora-button--outline sora-button--md"
+    >
+      Cancel
+    </button>
+    <button
+      type="submit"
+      class="sora-button sora-button--primary sora-button--md"
+    >
+      Save
+    </button>
+  </div>
+</form>

@@ -11,6 +11,10 @@ export default defineConfig({
         __dirname,
         "../../packages/react/src/all.css",
       ),
+      "@soraui/react/html": path.resolve(
+        __dirname,
+        "../../packages/react/src/html.ts",
+      ),
       // Entries that need an optional package
       ...Object.fromEntries(
         ["chart", "form", "data-grid"].map((name) => [

@@ -137,7 +137,8 @@ export const LaravelPage: React.FC<LaravelPageProps> = ({ onNavigate }) => {
 
         <p className="docs-intro-lead">
           Install and configure Laravel with Inertia.js React and SoraUI design
-          tokens.
+          tokens. If your pages are Blade views without React, follow the{" "}
+          <a href="/docs/html">HTML and Blade guide</a> instead.
         </p>
       </header>
 

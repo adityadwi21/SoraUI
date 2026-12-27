@@ -83,6 +83,11 @@ describe("Phase 10.5D — Granular Bundle Size & Tree-Shaking Budget Contract", 
     expect(sizeKB).toBeLessThan(15);
   });
 
+  it("the script for pages without React stays small (< 5 KB)", () => {
+    const { size } = fs.statSync(path.join(reactDist, "html.js"));
+    expect(size / 1024).toBeLessThan(5);
+  });
+
   it("the main entry does not load the optional packages", () => {
     for (const file of ["index.js", "index.cjs"]) {
       expect(fs.readFileSync(path.join(reactDist, file), "utf8")).not.toMatch(

@@ -1,0 +1,43 @@
+<button
+  type="button"
+  class="sora-button sora-button--outline sora-button--md"
+  commandfor="alert-dialog-small-1"
+  command="show-modal"
+>
+  Show Dialog
+</button>
+<dialog
+  id="alert-dialog-small-1"
+  role="alertdialog"
+  aria-labelledby="alert-dialog-small-2"
+  aria-describedby="alert-dialog-small-3"
+  class="sora-alert-dialog__content sora-alert-dialog__content--sm"
+  data-size="sm"
+>
+  <div class="sora-alert-dialog__header">
+    <h2 id="alert-dialog-small-2" class="sora-alert-dialog__title">
+      Allow accessory to connect?
+    </h2>
+    <p id="alert-dialog-small-3" class="sora-alert-dialog__description">
+      Do you want to allow the USB accessory to connect to this device?
+    </p>
+  </div>
+  <div class="sora-alert-dialog__footer">
+    <button
+      type="button"
+      class="sora-alert-dialog__cancel"
+      commandfor="alert-dialog-small-1"
+      command="close"
+    >
+      Don't allow
+    </button>
+    <button
+      type="button"
+      class="sora-alert-dialog__action"
+      commandfor="alert-dialog-small-1"
+      command="close"
+    >
+      Allow
+    </button>
+  </div>
+</dialog>

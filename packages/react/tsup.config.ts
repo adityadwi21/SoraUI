@@ -2,7 +2,7 @@
 import { defineConfig } from "tsup";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { buildCss } from "./build-css";
+import { buildCss, buildHtmlScript } from "./build-css";
 
 // Rollup's tree-shaking pass strips module directives, so the banner option has
 // no effect; without the directive React Server Components cannot import this.
@@ -113,5 +113,6 @@ export default defineConfig({
   async onSuccess() {
     await addUseClient(join(__dirname, "dist"));
     await buildCss(join(__dirname, "dist"));
+    await buildHtmlScript(join(__dirname, "dist"));
   },
 });

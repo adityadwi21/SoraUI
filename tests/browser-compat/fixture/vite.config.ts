@@ -29,6 +29,10 @@ export default defineConfig({
         find: /^@soraui\/react\/styles\.css$/,
         replacement: fromRepo("packages/react/src/all.css"),
       },
+      {
+        find: /^@soraui\/react\/html$/,
+        replacement: fromRepo("packages/react/src/html.ts"),
+      },
       { find: /^@soraui\/react$/, replacement: fromRepo("packages/react/src") },
     ],
   },

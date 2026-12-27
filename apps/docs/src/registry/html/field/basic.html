@@ -1,0 +1,61 @@
+<form style="width: 100%; max-width: 26rem">
+  <div class="sora-field-group">
+    <fieldset class="sora-field-set">
+      <legend class="sora-field-legend sora-field-legend--legend">
+        Payment
+      </legend>
+      <p class="sora-field__description">
+        Your card is charged when the order ships.
+      </p>
+      <div class="sora-field-group">
+        <div role="group" class="sora-field sora-field--vertical">
+          <label for="card-name" class="sora-field__label">Name on card</label>
+          <input
+            class="sora-input sora-input--md"
+            id="card-name"
+            autocomplete="cc-name"
+          >
+        </div>
+        <div role="group" class="sora-field sora-field--vertical">
+          <label for="card-number" class="sora-field__label">Card number</label>
+          <input
+            class="sora-input sora-input--md"
+            id="card-number"
+            inputmode="numeric"
+            autocomplete="cc-number"
+          >
+          <p class="sora-field__description">The 16 digits on the front.</p>
+        </div>
+      </div>
+    </fieldset>
+    <div class="sora-field-separator"></div>
+    <div role="group" class="sora-field sora-field--horizontal">
+      <label class="sora-checkbox">
+        <input
+          type="checkbox"
+          id="same-address"
+          class="sora-checkbox__input"
+          checked
+        >
+        <span class="sora-checkbox__box" aria-hidden="true"></span>
+      </label>
+      <label for="same-address" class="sora-field__label">
+        Send it to my billing address
+      </label>
+    </div>
+    <div role="group" class="sora-field sora-field--horizontal">
+      <button
+        type="submit"
+        class="sora-button sora-button--primary sora-button--md"
+      >
+        Pay
+      </button>
+      <button
+        type="button"
+        class="sora-button sora-button--outline sora-button--md"
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+</form>
