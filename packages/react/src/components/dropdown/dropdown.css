@@ -1,0 +1,12 @@
+/* HTML version: the popover attribute. html.js sets top and left. */
+.sora-dropdown__content[popover] {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  max-width: calc(100vw - 1rem);
+  margin: 0;
+}
+a.sora-dropdown__item {
+  box-sizing: border-box;
+  text-decoration: none;
+}

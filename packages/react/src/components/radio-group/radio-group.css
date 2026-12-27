@@ -1,3 +1,14 @@
 .sora-radio-item__input[aria-invalid="true"] + .sora-radio-item__circle {
   border-color: var(--ui-destructive);
 }
+/* HTML version: an empty circle follows the input. React puts the dot in it. */
+.sora-radio-item__input:checked + .sora-radio-item__circle:empty {
+  border-color: var(--ui-primary);
+}
+.sora-radio-item__input:checked + .sora-radio-item__circle:empty::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--ui-primary);
+  content: "";
+}

@@ -1761,6 +1761,16 @@ svg {
   will-change: opacity, transform;
   overflow: auto;
 }
+.sora-preview-languages {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.35rem 0.65rem;
+  border-bottom: 1px solid var(--docs-border);
+  background: var(--docs-bg-subtle, var(--docs-bg));
+}
 .sora-preview-code-pane .docs-codeblock {
   margin: 0;
   border: none;
@@ -3286,7 +3296,7 @@ p.home-muted {
 /* =======================================================================
    SMALL SCREENS: previews, code blocks and page navigation
    ======================================================================= */
-.sora-preview-rendered-content > * {
+.sora-preview-rendered-content > :not(dialog, [popover]) {
   min-width: 0;
   max-width: 100%;
 }

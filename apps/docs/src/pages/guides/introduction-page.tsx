@@ -93,6 +93,11 @@ export const IntroductionPage: React.FC<IntroductionPageProps> = ({
             through npm, for example when several projects share one look. Both
             ways use the same code, so you can mix them.
           </p>
+          <p>
+            Not using React? Most components also come as{" "}
+            <a href="/docs/html">HTML and Blade</a>, for Laravel, PHP, Django,
+            Go, Vue and anything else that makes web pages.
+          </p>
         </section>
 
         <section className="docs-intro-section">

@@ -1,0 +1,8 @@
+/* HTML version: the popover attribute. html.js sets top and left. */
+.sora-popover__content[popover] {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  max-width: calc(100vw - 1rem);
+  margin: 0;
+}

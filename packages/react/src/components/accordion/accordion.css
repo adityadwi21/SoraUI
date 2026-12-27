@@ -1,0 +1,11 @@
+/* HTML version: <details> and <summary> */
+summary.sora-accordion__trigger {
+  line-height: normal;
+  list-style: none;
+}
+summary.sora-accordion__trigger::-webkit-details-marker {
+  display: none;
+}
+[open] > summary .sora-accordion__chevron {
+  transform: rotate(180deg);
+}

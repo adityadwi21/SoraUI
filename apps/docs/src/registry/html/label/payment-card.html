@@ -1,0 +1,72 @@
+<div
+  data-size="default"
+  class="sora-card sora-card--elevated"
+  style="max-width: 420px; width: 100%"
+>
+  <div class="sora-card__header">
+    <h3 class="sora-card__title">Payment Method</h3>
+    <p class="sora-card__description">
+      All transactions are secure and encrypted.
+    </p>
+  </div>
+  <div class="sora-card__content" style="display: grid; gap: 1rem">
+    <div style="display: grid; gap: 0.375rem">
+      <label class="sora-label" for="card-num">Card Number<span class="sora-label__required" aria-hidden="true">*</span></label>
+      <input
+        class="sora-input sora-input--md"
+        id="card-num"
+        placeholder="1234 5678 9012 3456"
+      >
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem">
+      <div style="display: grid; gap: 0.375rem">
+        <label class="sora-label" for="card-exp">Expires<span class="sora-label__required" aria-hidden="true">*</span></label>
+        <input
+          class="sora-input sora-input--md"
+          id="card-exp"
+          placeholder="MM/YY"
+        >
+      </div>
+      <div style="display: grid; gap: 0.375rem">
+        <label class="sora-label" for="card-cvc">CVC<span class="sora-label__required" aria-hidden="true">*</span></label>
+        <input
+          class="sora-input sora-input--md"
+          id="card-cvc"
+          placeholder="123"
+        >
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem">
+      <label class="sora-checkbox">
+        <input
+          type="checkbox"
+          id="save-card"
+          class="sora-checkbox__input"
+          checked
+        >
+        <span class="sora-checkbox__box" aria-hidden="true"></span>
+      </label>
+      <label
+        class="sora-label"
+        for="save-card"
+        style="cursor: pointer; font-size: 0.8125rem; user-select: none"
+      >
+        Save card for future billing
+      </label>
+    </div>
+  </div>
+  <div class="sora-card__footer" style="justify-content: flex-end; gap: 0.5rem">
+    <button
+      type="button"
+      class="sora-button sora-button--outline sora-button--sm"
+    >
+      Cancel
+    </button>
+    <button
+      type="button"
+      class="sora-button sora-button--primary sora-button--sm"
+    >
+      Submit Payment
+    </button>
+  </div>
+</div>

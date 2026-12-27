@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="sky" data-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SoraUI without React</title>
+    <script type="module">
+      import "@soraui/react/styles.css";
+      import "@soraui/core/theme/presets/sky.css";
+      import "@soraui/react/html";
+      document.documentElement.dataset.ready = "";
+    </script>
+  </head>
+  <body style="min-height: 200vh; margin: 0; padding: 2rem">
+    <button type="button" commandfor="terms" command="show-modal">
+      Open dialog
+    </button>
+    <dialog
+      id="terms"
+      class="sora-dialog__content"
+      aria-label="Terms"
+      closedby="any"
+    >
+      <input aria-label="Name" />
+      <button type="button" commandfor="terms" command="close">Close</button>
+    </dialog>
+
+    <button type="button" commandfor="delete" command="show-modal">
+      Delete
+    </button>
+    <dialog
+      id="delete"
+      role="alertdialog"
+      class="sora-alert-dialog__content"
+      aria-label="Delete"
+    >
+      <button type="button" commandfor="delete" command="close">Cancel</button>
+    </dialog>
+
+    <div style="display: flex; justify-content: flex-end; margin-top: 2rem">
+      <button type="button" popovertarget="actions" aria-haspopup="menu">
+        Actions
+      </button>
+    </div>
+    <div
+      id="actions"
+      class="sora-dropdown__content"
+      role="menu"
+      popover
+      data-align="end"
+    >
+      <button type="button" role="menuitem" tabindex="-1">Edit</button>
+      <button type="button" role="menuitem" tabindex="-1" disabled>
+        Share
+      </button>
+      <button type="button" role="menuitem" tabindex="-1">Duplicate</button>
+    </div>
+
+    <div class="sora-tabs">
+      <div role="tablist" class="sora-tabs__list" data-sora-tabs>
+        <button
+          type="button"
+          role="tab"
+          id="tab-a"
+          aria-controls="panel-a"
+          aria-selected="true"
+          tabindex="0"
+          class="sora-tabs__trigger sora-tabs__trigger--active"
+        >
+          Account
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-b"
+          aria-controls="panel-b"
+          aria-selected="false"
+          tabindex="-1"
+          class="sora-tabs__trigger"
+        >
+          Password
+        </button>
+      </div>
+      <div role="tabpanel" id="panel-a" aria-labelledby="tab-a">Your name</div>
+      <div role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden>
+        Your password
+      </div>
+    </div>
+
+    <label class="sora-checkbox">
+      <input type="checkbox" class="sora-checkbox__input" />
+      <span class="sora-checkbox__box" aria-hidden="true"></span>
+      Terms
+    </label>
+    <input
+      type="checkbox"
+      role="switch"
+      class="sora-switch"
+      aria-label="Alerts"
+    />
+  </body>
+</html>

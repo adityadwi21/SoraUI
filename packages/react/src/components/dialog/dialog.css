@@ -1,0 +1,18 @@
+/* HTML version: <dialog> */
+dialog.sora-dialog__content {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: calc(100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow: auto;
+}
+.sora-dialog__content::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+  animation: sora-fade-in 150ms ease-out;
+}
+html:has(dialog.sora-dialog__content:modal) {
+  overflow: hidden;
+}

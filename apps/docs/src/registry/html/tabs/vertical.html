@@ -1,0 +1,75 @@
+<div
+  class="sora-tabs sora-tabs--vertical"
+  data-orientation="vertical"
+  style="width: 100%; max-width: 440px"
+>
+  <div
+    role="tablist"
+    aria-orientation="vertical"
+    class="sora-tabs__list"
+    data-sora-tabs
+  >
+    <button
+      type="button"
+      role="tab"
+      id="tabs-vertical-1-trigger-account"
+      aria-selected="true"
+      aria-controls="tabs-vertical-1-panel-account"
+      tabindex="0"
+      class="sora-tabs__trigger sora-tabs__trigger--active"
+    >
+      Account
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="tabs-vertical-1-trigger-password"
+      aria-selected="false"
+      aria-controls="tabs-vertical-1-panel-password"
+      tabindex="-1"
+      class="sora-tabs__trigger"
+    >
+      Password
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="tabs-vertical-1-trigger-alerts"
+      aria-selected="false"
+      aria-controls="tabs-vertical-1-panel-alerts"
+      tabindex="-1"
+      class="sora-tabs__trigger"
+    >
+      Alerts
+    </button>
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-vertical-1-panel-account"
+    aria-labelledby="tabs-vertical-1-trigger-account"
+    tabindex="0"
+    class="sora-tabs__content"
+  >
+    Change your name and photo.
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-vertical-1-panel-password"
+    aria-labelledby="tabs-vertical-1-trigger-password"
+    tabindex="0"
+    class="sora-tabs__content"
+    hidden
+  >
+    Last changed in March.
+  </div>
+  <div
+    role="tabpanel"
+    id="tabs-vertical-1-panel-alerts"
+    aria-labelledby="tabs-vertical-1-trigger-alerts"
+    tabindex="0"
+    class="sora-tabs__content"
+    hidden
+  >
+    Email only.
+  </div>
+</div>

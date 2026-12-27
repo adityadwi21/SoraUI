@@ -1,0 +1,40 @@
+<fieldset style="max-width: 20rem" class="sora-field-set">
+  <legend class="sora-field-legend sora-field-legend--label">
+    Notifications
+  </legend>
+  <div
+    role="radiogroup"
+    aria-orientation="vertical"
+    class="sora-radio-group sora-radio-group--vertical"
+    aria-invalid="true"
+    aria-describedby="notify-error"
+  >
+    <label for="radio-group-invalid-1" class="sora-radio-item">
+      <input
+        type="radio"
+        id="radio-group-invalid-1"
+        name="radio-group-invalid-2"
+        class="sora-radio-item__input"
+        aria-invalid="true"
+        value="email"
+      >
+      <span class="sora-radio-item__circle" aria-hidden="true"></span>
+      <span class="sora-radio-item__label">Email</span>
+    </label>
+    <label for="radio-group-invalid-3" class="sora-radio-item">
+      <input
+        type="radio"
+        id="radio-group-invalid-3"
+        name="radio-group-invalid-2"
+        class="sora-radio-item__input"
+        aria-invalid="true"
+        value="sms"
+      >
+      <span class="sora-radio-item__circle" aria-hidden="true"></span>
+      <span class="sora-radio-item__label">Text message</span>
+    </label>
+  </div>
+  <div role="alert" class="sora-field__error" id="notify-error">
+    Choose how we can reach you.
+  </div>
+</fieldset>

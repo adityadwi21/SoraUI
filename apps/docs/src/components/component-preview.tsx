@@ -4,11 +4,15 @@ import { ViewportSwitcher, ViewportMode } from "./viewport-switcher";
 import { ThemeSwitcher } from "./theme-switcher";
 import { CodeBlock } from "./code-block";
 import { withImports } from "../registry/example-imports";
+import type { getHtmlExample, Language } from "../registry/html";
+import { useCodeLanguage } from "./use-code-language";
 import { Eye, Code2, Copy, Check, Info } from "lucide-react";
 
 export interface ComponentPreviewProps {
   children?: React.ReactNode;
   code: string;
+  /** The same example without React. Adds a choice of language to the code. */
+  html?: ReturnType<typeof getHtmlExample>;
   defaultTheme?: string;
   align?: "center" | "start";
   style?: React.CSSProperties;
@@ -21,6 +25,12 @@ export interface ComponentPreviewProps {
   /** Default RTL state */
   defaultRtl?: boolean;
 }
+
+const LANGUAGES: Record<Language, { label: string; highlight: string }> = {
+  react: { label: "React", highlight: "tsx" },
+  html: { label: "HTML", highlight: "html" },
+  blade: { label: "Blade", highlight: "blade" },
+};
 
 /** Helper to observe the docs layout dark/light mode */
 function useDocsMode(): "light" | "dark" {
@@ -55,6 +65,7 @@ function useDocsMode(): "light" | "dark" {
 export const ComponentPreview: React.FC<ComponentPreviewProps> = ({
   children,
   code: example,
+  html,
   defaultTheme,
   align = "center",
   style,
@@ -63,7 +74,25 @@ export const ComponentPreview: React.FC<ComponentPreviewProps> = ({
   defaultRtl = false,
 }) => {
   const docsMode = useDocsMode();
-  const code = useMemo(() => withImports(example), [example]);
+  const [preferred, setLanguage] = useCodeLanguage();
+  const language = html ? preferred : "react";
+  const [files, setFiles] = useState<{ html: string; blade: string }>();
+  const react = useMemo(() => withImports(example), [example]);
+  // Until the file is there, show nothing instead of the wrong language
+  const code = language === "react" ? react : (files?.[language] ?? "");
+
+  useEffect(() => {
+    if (!html || language === "react") return;
+    let isCurrent = true;
+    // Makes dialogs, menus and tabs in the HTML preview work
+    void import("@soraui/react/html");
+    void Promise.all([html.html(), html.blade()]).then(([html, blade]) => {
+      if (isCurrent) setFiles({ html: html.trimEnd(), blade: blade.trimEnd() });
+    });
+    return () => {
+      isCurrent = false;
+    };
+  }, [html, language]);
   // Automatically choose dark default theme (midnight) in dark mode, light (sky) in light mode
   const resolvedDefault =
     defaultTheme || (docsMode === "dark" ? "midnight" : "sky");
@@ -237,7 +266,17 @@ export const ComponentPreview: React.FC<ComponentPreviewProps> = ({
                 )}
 
                 {/* Render Component Content */}
-                <div className="sora-preview-rendered-content">{children}</div>
+                {language === "react" || !files ? (
+                  <div className="sora-preview-rendered-content">
+                    {children}
+                  </div>
+                ) : (
+                  <div
+                    className="sora-preview-rendered-content"
+                    data-language="html"
+                    dangerouslySetInnerHTML={{ __html: files.html }}
+                  />
+                )}
               </div>
             </ThemeScope>
           </div>
@@ -246,7 +285,30 @@ export const ComponentPreview: React.FC<ComponentPreviewProps> = ({
         {/* Code pane — absolutely overlaid on top of the preview area */}
         {tab === "code" && (
           <div className="sora-preview-code-pane">
-            <CodeBlock code={code} language="tsx" hideHeader={true} />
+            {html && (
+              <div
+                className="sora-preview-languages"
+                role="group"
+                aria-label="Language"
+              >
+                {(Object.keys(LANGUAGES) as Language[]).map((name) => (
+                  <button
+                    key={name}
+                    type="button"
+                    aria-pressed={language === name}
+                    className={`sora-preview-tab-btn${language === name ? " active" : ""}`}
+                    onClick={() => setLanguage(name)}
+                  >
+                    {LANGUAGES[name].label}
+                  </button>
+                ))}
+              </div>
+            )}
+            <CodeBlock
+              code={code}
+              language={LANGUAGES[language].highlight}
+              hideHeader={true}
+            />
           </div>
         )}
       </div>

@@ -24,3 +24,11 @@
   margin: 0 0 -0.5625rem;
   transform: translateX(-50%);
 }
+/* HTML version: <input type="range"> */
+input.sora-slider {
+  margin: 0;
+  accent-color: var(--ui-primary);
+}
+input.sora-slider:disabled {
+  cursor: not-allowed;
+}

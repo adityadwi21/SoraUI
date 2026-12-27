@@ -1,0 +1,40 @@
+<div dir="rtl" style="display: contents">
+  <button
+    type="button"
+    class="sora-button sora-button--outline sora-button--md"
+    commandfor="dialog-rtl-1"
+    command="show-modal"
+  >
+    مشاركة
+  </button>
+  <dialog
+    id="dialog-rtl-1"
+    aria-labelledby="dialog-rtl-2"
+    aria-describedby="dialog-rtl-3"
+    class="sora-dialog__content"
+    closedby="any"
+  >
+    <div class="sora-dialog__header">
+      <h2 id="dialog-rtl-2" class="sora-dialog__title">مشاركة الرابط</h2>
+      <p id="dialog-rtl-3" class="sora-dialog__description">
+        يمكن لأي شخص لديه الرابط عرض الصفحة.
+      </p>
+    </div>
+    <input
+      class="sora-input sora-input--md"
+      aria-label="الرابط"
+      readonly
+      value="https://kopi.example/menu"
+    >
+    <div class="sora-dialog__footer">
+      <button
+        type="button"
+        class="sora-button sora-button--primary sora-button--md"
+        commandfor="dialog-rtl-1"
+        command="close"
+      >
+        تم
+      </button>
+    </div>
+  </dialog>
+</div>

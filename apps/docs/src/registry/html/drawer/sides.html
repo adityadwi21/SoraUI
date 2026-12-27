@@ -1,0 +1,90 @@
+<div style="display: flex; flex-wrap: wrap; gap: 0.5rem">
+  <button
+    type="button"
+    class="sora-button sora-button--outline sora-button--md"
+    commandfor="drawer-sides-1"
+    command="show-modal"
+  >
+    top
+  </button>
+  <button
+    type="button"
+    class="sora-button sora-button--outline sora-button--md"
+    commandfor="drawer-sides-2"
+    command="show-modal"
+  >
+    right
+  </button>
+  <button
+    type="button"
+    class="sora-button sora-button--outline sora-button--md"
+    commandfor="drawer-sides-3"
+    command="show-modal"
+  >
+    bottom
+  </button>
+  <button
+    type="button"
+    class="sora-button sora-button--outline sora-button--md"
+    commandfor="drawer-sides-4"
+    command="show-modal"
+  >
+    left
+  </button>
+</div>
+<dialog
+  id="drawer-sides-1"
+  aria-labelledby="drawer-sides-5"
+  aria-describedby="drawer-sides-6"
+  class="sora-drawer__content sora-drawer__content--top"
+  closedby="any"
+>
+  <div class="sora-drawer__header">
+    <h2 id="drawer-sides-5" class="sora-drawer__title">Filters</h2>
+    <p id="drawer-sides-6" class="sora-drawer__description">
+      This one comes from the top.
+    </p>
+  </div>
+</dialog>
+<dialog
+  id="drawer-sides-2"
+  aria-labelledby="drawer-sides-7"
+  aria-describedby="drawer-sides-8"
+  class="sora-drawer__content sora-drawer__content--right"
+  closedby="any"
+>
+  <div class="sora-drawer__header">
+    <h2 id="drawer-sides-7" class="sora-drawer__title">Filters</h2>
+    <p id="drawer-sides-8" class="sora-drawer__description">
+      This one comes from the right.
+    </p>
+  </div>
+</dialog>
+<dialog
+  id="drawer-sides-3"
+  aria-labelledby="drawer-sides-9"
+  aria-describedby="drawer-sides-10"
+  class="sora-drawer__content sora-drawer__content--bottom"
+  closedby="any"
+>
+  <div class="sora-drawer__header">
+    <h2 id="drawer-sides-9" class="sora-drawer__title">Filters</h2>
+    <p id="drawer-sides-10" class="sora-drawer__description">
+      This one comes from the bottom.
+    </p>
+  </div>
+</dialog>
+<dialog
+  id="drawer-sides-4"
+  aria-labelledby="drawer-sides-11"
+  aria-describedby="drawer-sides-12"
+  class="sora-drawer__content sora-drawer__content--left"
+  closedby="any"
+>
+  <div class="sora-drawer__header">
+    <h2 id="drawer-sides-11" class="sora-drawer__title">Filters</h2>
+    <p id="drawer-sides-12" class="sora-drawer__description">
+      This one comes from the left.
+    </p>
+  </div>
+</dialog>

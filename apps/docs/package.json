@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "generate:props": "node scripts/generate-props.mjs",
     "generate:content": "vitest run tests/content.test.ts --update",
+    "generate:html": "vitest run tests/html.test.ts --update",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:contract": "vitest run tests/contract-regression.test.ts"
@@ -31,6 +32,7 @@
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^27.4.0",
     "typescript": "^5.7.3",
     "vite": "^6.4.6",
     "vitest": "^4.1.12"

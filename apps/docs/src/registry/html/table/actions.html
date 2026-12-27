@@ -1,0 +1,111 @@
+<div class="sora-table-container">
+  <table class="sora-table">
+    <thead class="sora-table__header">
+      <tr class="sora-table__row">
+        <th scope="col" class="sora-table__head">Product</th>
+        <th scope="col" class="sora-table__head">Stock</th>
+        <th scope="col" style="text-align: end" class="sora-table__head">
+          Actions
+        </th>
+      </tr>
+    </thead>
+    <tbody class="sora-table__body">
+      <tr class="sora-table__row">
+        <td class="sora-table__cell">Morning blend</td>
+        <td class="sora-table__cell">12</td>
+        <td style="text-align: end" class="sora-table__cell">
+          <button
+            type="button"
+            class="sora-button sora-button--ghost sora-button--icon sora-dropdown__trigger"
+            aria-label="Actions for Morning blend"
+            aria-haspopup="menu"
+            popovertarget="table-actions-1"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+          </button>
+        </td>
+      </tr>
+      <tr class="sora-table__row">
+        <td class="sora-table__cell">House espresso</td>
+        <td class="sora-table__cell">24</td>
+        <td style="text-align: end" class="sora-table__cell">
+          <button
+            type="button"
+            class="sora-button sora-button--ghost sora-button--icon sora-dropdown__trigger"
+            aria-label="Actions for House espresso"
+            aria-haspopup="menu"
+            popovertarget="table-actions-2"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div
+  id="table-actions-1"
+  role="menu"
+  class="sora-dropdown__content"
+  popover
+  data-align="end"
+>
+  <button
+    type="button"
+    role="menuitem"
+    tabindex="-1"
+    class="sora-dropdown__item"
+  >
+    Edit
+  </button>
+  <button
+    type="button"
+    role="menuitem"
+    tabindex="-1"
+    class="sora-dropdown__item"
+  >
+    Duplicate
+  </button>
+  <hr role="separator" class="sora-dropdown__separator">
+  <button
+    type="button"
+    role="menuitem"
+    tabindex="-1"
+    class="sora-dropdown__item sora-dropdown__item--destructive"
+  >
+    Delete
+  </button>
+</div>
+<div
+  id="table-actions-2"
+  role="menu"
+  class="sora-dropdown__content"
+  popover
+  data-align="end"
+>
+  <button
+    type="button"
+    role="menuitem"
+    tabindex="-1"
+    class="sora-dropdown__item"
+  >
+    Edit
+  </button>
+  <button
+    type="button"
+    role="menuitem"
+    tabindex="-1"
+    class="sora-dropdown__item"
+  >
+    Duplicate
+  </button>
+  <hr role="separator" class="sora-dropdown__separator">
+  <button
+    type="button"
+    role="menuitem"
+    tabindex="-1"
+    class="sora-dropdown__item sora-dropdown__item--destructive"
+  >
+    Delete
+  </button>
+</div>

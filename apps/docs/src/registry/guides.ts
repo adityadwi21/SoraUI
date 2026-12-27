@@ -22,6 +22,13 @@ export const GUIDE_DOCS: GuideDoc[] = [
       "CSS variables, ThemeProvider, ThemeScope and the nine presets.",
   },
   {
+    id: "html",
+    title: "HTML and Blade",
+    category: "Getting Started",
+    description:
+      "Use SoraUI without React, in Laravel, PHP, Django, Go, Vue or plain HTML.",
+  },
+  {
     id: "tailwind",
     title: "Tailwind CSS",
     category: "Theming",

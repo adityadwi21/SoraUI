@@ -1,0 +1,43 @@
+<div role="group" style="max-width: 22rem" class="sora-input-group">
+  <input
+    aria-label="File name"
+    placeholder="File name"
+    class="sora-input-group__control"
+  >
+  <div class="sora-input-group__addon sora-input-group__addon--inline-end">
+    <button
+      type="button"
+      class="sora-button sora-button--ghost sora-button--sm sora-input-group__button sora-input-group__button--xs sora-dropdown__trigger"
+      aria-label="File type"
+      aria-haspopup="menu"
+      popovertarget="input-group-dropdown-1"
+    >
+      .pdf
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+    </button>
+  </div>
+</div>
+<div
+  id="input-group-dropdown-1"
+  role="menu"
+  class="sora-dropdown__content"
+  popover
+  data-align="end"
+>
+  <button
+    type="button"
+    role="menuitem"
+    tabindex="-1"
+    class="sora-dropdown__item"
+  >
+    .pdf
+  </button>
+  <button
+    type="button"
+    role="menuitem"
+    tabindex="-1"
+    class="sora-dropdown__item"
+  >
+    .csv
+  </button>
+</div>

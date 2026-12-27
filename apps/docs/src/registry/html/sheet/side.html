@@ -1,0 +1,126 @@
+<div style="display: flex; flex-wrap: wrap; gap: 0.5rem">
+  <button
+    type="button"
+    class="sora-button sora-button--outline sora-button--md"
+    commandfor="sheet-side-1"
+    command="show-modal"
+  >
+    top
+  </button>
+  <button
+    type="button"
+    class="sora-button sora-button--outline sora-button--md"
+    commandfor="sheet-side-2"
+    command="show-modal"
+  >
+    right
+  </button>
+  <button
+    type="button"
+    class="sora-button sora-button--outline sora-button--md"
+    commandfor="sheet-side-3"
+    command="show-modal"
+  >
+    bottom
+  </button>
+  <button
+    type="button"
+    class="sora-button sora-button--outline sora-button--md"
+    commandfor="sheet-side-4"
+    command="show-modal"
+  >
+    left
+  </button>
+</div>
+<dialog
+  id="sheet-side-1"
+  aria-labelledby="sheet-side-5"
+  aria-describedby="sheet-side-6"
+  class="sora-drawer__content sora-drawer__content--top sora-sheet"
+  closedby="any"
+>
+  <div class="sora-drawer__header">
+    <h2 id="sheet-side-5" class="sora-drawer__title">From the top</h2>
+    <p id="sheet-side-6" class="sora-drawer__description">
+      `side` sets the edge it slides in from.
+    </p>
+  </div>
+  <button
+    type="button"
+    class="sora-drawer__close sora-sheet__close"
+    aria-label="Close"
+    commandfor="sheet-side-1"
+    command="close"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+  </button>
+</dialog>
+<dialog
+  id="sheet-side-2"
+  aria-labelledby="sheet-side-7"
+  aria-describedby="sheet-side-8"
+  class="sora-drawer__content sora-drawer__content--right sora-sheet"
+  closedby="any"
+>
+  <div class="sora-drawer__header">
+    <h2 id="sheet-side-7" class="sora-drawer__title">From the right</h2>
+    <p id="sheet-side-8" class="sora-drawer__description">
+      `side` sets the edge it slides in from.
+    </p>
+  </div>
+  <button
+    type="button"
+    class="sora-drawer__close sora-sheet__close"
+    aria-label="Close"
+    commandfor="sheet-side-2"
+    command="close"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+  </button>
+</dialog>
+<dialog
+  id="sheet-side-3"
+  aria-labelledby="sheet-side-9"
+  aria-describedby="sheet-side-10"
+  class="sora-drawer__content sora-drawer__content--bottom sora-sheet"
+  closedby="any"
+>
+  <div class="sora-drawer__header">
+    <h2 id="sheet-side-9" class="sora-drawer__title">From the bottom</h2>
+    <p id="sheet-side-10" class="sora-drawer__description">
+      `side` sets the edge it slides in from.
+    </p>
+  </div>
+  <button
+    type="button"
+    class="sora-drawer__close sora-sheet__close"
+    aria-label="Close"
+    commandfor="sheet-side-3"
+    command="close"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+  </button>
+</dialog>
+<dialog
+  id="sheet-side-4"
+  aria-labelledby="sheet-side-11"
+  aria-describedby="sheet-side-12"
+  class="sora-drawer__content sora-drawer__content--left sora-sheet"
+  closedby="any"
+>
+  <div class="sora-drawer__header">
+    <h2 id="sheet-side-11" class="sora-drawer__title">From the left</h2>
+    <p id="sheet-side-12" class="sora-drawer__description">
+      `side` sets the edge it slides in from.
+    </p>
+  </div>
+  <button
+    type="button"
+    class="sora-drawer__close sora-sheet__close"
+    aria-label="Close"
+    commandfor="sheet-side-4"
+    command="close"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+  </button>
+</dialog>

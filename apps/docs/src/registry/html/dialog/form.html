@@ -1,0 +1,48 @@
+<button
+  type="button"
+  class="sora-button sora-button--outline sora-button--md"
+  commandfor="dialog-form-1"
+  command="show-modal"
+>
+  Edit profile
+</button>
+<dialog
+  id="dialog-form-1"
+  aria-labelledby="dialog-form-2"
+  aria-describedby="dialog-form-3"
+  class="sora-dialog__content"
+  closedby="any"
+>
+  <div class="sora-dialog__header">
+    <h2 id="dialog-form-2" class="sora-dialog__title">Edit profile</h2>
+    <p id="dialog-form-3" class="sora-dialog__description">
+      Other members see this name.
+    </p>
+  </div>
+  <div style="display: grid; gap: 0.5rem">
+    <label class="sora-label" for="profile-name">Name</label>
+    <input
+      class="sora-input sora-input--md"
+      id="profile-name"
+      value="Rina Wulandari"
+    >
+  </div>
+  <div class="sora-dialog__footer">
+    <button
+      type="button"
+      class="sora-button sora-button--outline sora-button--md"
+      commandfor="dialog-form-1"
+      command="close"
+    >
+      Cancel
+    </button>
+    <button
+      type="button"
+      class="sora-button sora-button--primary sora-button--md"
+      commandfor="dialog-form-1"
+      command="close"
+    >
+      Save
+    </button>
+  </div>
+</dialog>

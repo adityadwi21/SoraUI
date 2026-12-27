@@ -16,3 +16,34 @@
 .sora-drawer__handle:active {
   cursor: grabbing;
 }
+/* HTML version: <dialog> */
+dialog.sora-drawer__content {
+  max-height: 100dvh;
+  margin: 0;
+}
+dialog.sora-drawer__content:not([open]) {
+  display: none;
+}
+dialog.sora-drawer__content--left,
+dialog.sora-drawer__content--right {
+  box-sizing: border-box;
+  height: auto;
+}
+dialog.sora-drawer__content--right {
+  margin-inline-start: auto;
+}
+dialog.sora-drawer__content--top,
+dialog.sora-drawer__content--bottom {
+  width: auto;
+  max-width: none;
+}
+dialog.sora-drawer__content--bottom {
+  margin-top: auto;
+}
+.sora-drawer__content::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+html:has(dialog.sora-drawer__content:modal) {
+  overflow: hidden;
+}

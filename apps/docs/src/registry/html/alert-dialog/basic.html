@@ -1,0 +1,43 @@
+<button
+  type="button"
+  class="sora-button sora-button--outline sora-button--md"
+  commandfor="alert-dialog-basic-1"
+  command="show-modal"
+>
+  Show Dialog
+</button>
+<dialog
+  id="alert-dialog-basic-1"
+  role="alertdialog"
+  aria-labelledby="alert-dialog-basic-2"
+  aria-describedby="alert-dialog-basic-3"
+  class="sora-alert-dialog__content"
+  data-size="default"
+>
+  <div class="sora-alert-dialog__header">
+    <h2 id="alert-dialog-basic-2" class="sora-alert-dialog__title">
+      Delete this workspace?
+    </h2>
+    <p id="alert-dialog-basic-3" class="sora-alert-dialog__description">
+      All projects and files in it are removed. You cannot undo this.
+    </p>
+  </div>
+  <div class="sora-alert-dialog__footer">
+    <button
+      type="button"
+      class="sora-alert-dialog__cancel"
+      commandfor="alert-dialog-basic-1"
+      command="close"
+    >
+      Cancel
+    </button>
+    <button
+      type="button"
+      class="sora-alert-dialog__action"
+      commandfor="alert-dialog-basic-1"
+      command="close"
+    >
+      Continue
+    </button>
+  </div>
+</dialog>

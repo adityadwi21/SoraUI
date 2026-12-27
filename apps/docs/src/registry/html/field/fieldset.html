@@ -1,0 +1,28 @@
+<fieldset style="max-width: 26rem" class="sora-field-set">
+  <legend class="sora-field-legend sora-field-legend--legend">Address</legend>
+  <p class="sora-field__description">Where should we send the order?</p>
+  <div class="sora-field-group">
+    <div role="group" class="sora-field sora-field--vertical">
+      <label for="street" class="sora-field__label">Street</label>
+      <input
+        class="sora-input sora-input--md"
+        id="street"
+        autocomplete="street-address"
+      >
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem">
+      <div role="group" class="sora-field sora-field--vertical">
+        <label for="city" class="sora-field__label">City</label>
+        <input class="sora-input sora-input--md" id="city">
+      </div>
+      <div role="group" class="sora-field sora-field--vertical">
+        <label for="postcode" class="sora-field__label">Postcode</label>
+        <input
+          class="sora-input sora-input--md"
+          id="postcode"
+          inputmode="numeric"
+        >
+      </div>
+    </div>
+  </div>
+</fieldset>

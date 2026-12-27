@@ -1,0 +1,35 @@
+<button
+  type="button"
+  class="sora-button sora-button--outline sora-button--md"
+  aria-haspopup="dialog"
+  popovertarget="popover-form-1"
+>
+  Set size
+</button>
+<div
+  id="popover-form-1"
+  role="dialog"
+  class="sora-popover__content"
+  popover
+  data-align="center"
+  style="width: 260px"
+>
+  <div style="display: grid; gap: 0.75rem">
+    <div style="display: grid; gap: 0.375rem">
+      <label class="sora-label" for="size-width">Width</label>
+      <input class="sora-input sora-input--sm" id="size-width" value="100%">
+    </div>
+    <div style="display: grid; gap: 0.375rem">
+      <label class="sora-label" for="size-height">Height</label>
+      <input class="sora-input sora-input--sm" id="size-height" value="24px">
+    </div>
+    <button
+      type="button"
+      class="sora-button sora-button--primary sora-button--sm"
+      popovertarget="popover-form-1"
+      popovertargetaction="hide"
+    >
+      Apply
+    </button>
+  </div>
+</div>
