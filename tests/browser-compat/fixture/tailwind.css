@@ -1,0 +1,7 @@
+/* SoraUI goes first on purpose: its rules must stay above Tailwind's reset and
+   below Tailwind's classes in either import order. */
+@import "../../../packages/react/src/tailwind.css";
+@import "tailwindcss" source(none);
+@source "./tailwind.tsx";
+@import "../../../packages/core/src/theme/presets/sky.css";
+@import "../../../packages/core/src/theme/presets/midnight.css";

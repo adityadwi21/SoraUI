@@ -534,11 +534,11 @@ pnpm add @soraui/react @soraui/core`}
                 migration?
               </AccordionTrigger>
               <AccordionContent>
-                <strong>Yes, absolutely.</strong> SoraUI uses namespaced BEM
-                classes (<code>.sora-[component]</code>) and scoped CSS custom
-                properties (<code>--ui-*</code>). It can safely coexist with
-                Tailwind utility classes in the same application without any
-                naming or specificity conflicts.
+                <strong>Yes.</strong> Import{" "}
+                <code>@soraui/react/tailwind.css</code> after Tailwind v4, and
+                your Tailwind classes win over the component styles. See{" "}
+                <a href="/docs/tailwind">Tailwind CSS</a> for the setup and for
+                Tailwind v3.
               </AccordionContent>
             </AccordionItem>
 

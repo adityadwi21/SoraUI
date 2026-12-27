@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import { defineConfig } from "tsup";
 import { transform } from "esbuild";
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 // Rollup's tree-shaking pass strips module directives, so the banner option has
@@ -81,5 +81,10 @@ export default defineConfig({
     const { code } = await transform(source, { loader: "css", minify: true });
     await writeFile(join(__dirname, "dist/styles.css"), code);
     await writeFile(join(__dirname, "dist/index.css"), code);
+    // Read by the user's Tailwind, so it is not compiled here
+    await copyFile(
+      join(__dirname, "src/tailwind.css"),
+      join(__dirname, "dist/tailwind.css"),
+    );
   },
 });

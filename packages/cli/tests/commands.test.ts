@@ -177,6 +177,38 @@ describe("CLI commands", () => {
     ).toContain("presets/midnight.css");
   });
 
+  it.each([
+    ["^4.1.0", "@soraui/react/tailwind.css"],
+    ["^3.4.0", "@soraui/react/styles"],
+    [undefined, "@soraui/react/styles"],
+  ])("with tailwindcss %s the theme file imports %s", async (range, path) => {
+    await writeFile(
+      join(cwd, "package.json"),
+      JSON.stringify({ devDependencies: { tailwindcss: range } }),
+    );
+    await runInit({}, cwd);
+    await runAdd(["theme", "aurora"], {}, cwd);
+    for (const file of ["sora-theme.css", "sora-theme-aurora.css"]) {
+      expect(await readFile(join(cwd, "styles", file), "utf8")).toContain(
+        `@import '${path}';`,
+      );
+    }
+  });
+
+  it("an installed @soraui/react without tailwind.css keeps the plain styles", async () => {
+    const dir = join(cwd, "node_modules/@soraui/react");
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, "package.json"), '{"version":"0.0.9"}');
+    await writeFile(
+      join(cwd, "package.json"),
+      '{"dependencies":{"tailwindcss":"4.1.0"}}',
+    );
+    await runInit({}, cwd);
+    expect(
+      await readFile(join(cwd, "styles/sora-theme.css"), "utf8"),
+    ).toContain("@soraui/react/styles");
+  });
+
   it("refuses output directories outside the project", async () => {
     expect(await runInit({ path: "../outside" }, cwd)).toBe(false);
     await writeFile(
