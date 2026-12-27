@@ -1,6 +1,6 @@
 {
   "name": "soraui",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "private": true,
   "description": "SoraUI : Open-source lightweight UI construction system for JavaScript and TypeScript applications.",
   "repository": {

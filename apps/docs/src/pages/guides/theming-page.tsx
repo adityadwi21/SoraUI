@@ -949,7 +949,7 @@ export const ThemingPage: React.FC<ThemingPageProps> = ({ onNavigate }) => {
                             <Badge variant="secondary">
                               {playgroundContent.badgeActive}
                             </Badge>
-                            <Badge variant="outline">v0.1.3</Badge>
+                            <Badge variant="outline">v0.2.0</Badge>
                           </div>
                         </div>
 

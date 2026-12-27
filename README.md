@@ -105,11 +105,11 @@ Tools available to your agent:
 
 | Package                             | Purpose                                                | Version |
 | ----------------------------------- | ------------------------------------------------------ | ------- |
-| [`@soraui/core`](./packages/core)   | Tokens, 24-key Theme Contract, CSS Presets             | `0.1.3` |
-| [`@soraui/hooks`](./packages/hooks) | A11y & interaction primitives (focus trap, escape key) | `0.1.3` |
-| [`@soraui/react`](./packages/react) | 47 primitives, 14 blocks, 4 templates, ThemeProvider   | `0.1.3` |
-| [`@soraui/cli`](./packages/cli)     | CLI code generator & dependency resolver               | `0.1.3` |
-| [`@soraui/mcp`](./packages/mcp)     | Official Model Context Protocol stdio server           | `0.1.3` |
+| [`@soraui/core`](./packages/core)   | Tokens, 24-key Theme Contract, CSS Presets             | `0.2.0` |
+| [`@soraui/hooks`](./packages/hooks) | A11y & interaction primitives (focus trap, escape key) | `0.2.0` |
+| [`@soraui/react`](./packages/react) | 47 primitives, 14 blocks, 4 templates, ThemeProvider   | `0.2.0` |
+| [`@soraui/cli`](./packages/cli)     | CLI code generator & dependency resolver               | `0.2.0` |
+| [`@soraui/mcp`](./packages/mcp)     | Official Model Context Protocol stdio server           | `0.2.0` |
 
 ---
 

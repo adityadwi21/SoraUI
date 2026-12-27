@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
 ### Added
 
 - `ContextMenu` opens on a long press on touch screens. iOS Safari sends no `contextmenu` event, so it could not be opened on an iPhone.
