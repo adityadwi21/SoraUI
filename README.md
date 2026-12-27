@@ -47,6 +47,12 @@ npx @soraui/cli add block login-form metric-grid
 npx @soraui/cli add template dashboard-page
 ```
 
+Projects that use shadcn/ui can install SoraUI with the `shadcn` CLI too:
+
+```bash
+npx shadcn@latest add https://sora.agustinusaditya.my.id/r/button.json
+```
+
 ### 2. Via NPM SDK
 
 ```bash

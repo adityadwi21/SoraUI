@@ -4,13 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node ../../packages/cli/scripts/embed-registry.mjs",
     "dev": "vite",
+    "prebuild": "node ../../packages/cli/scripts/embed-registry.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "generate:props": "node scripts/generate-props.mjs",
     "generate:content": "vitest run tests/content.test.ts --update",
     "generate:html": "vitest run tests/html.test.ts --update",
+    "pretypecheck": "node ../../packages/cli/scripts/embed-registry.mjs",
     "typecheck": "tsc --noEmit",
+    "pretest": "node ../../packages/cli/scripts/embed-registry.mjs",
     "test": "vitest run",
     "test:contract": "vitest run tests/contract-regression.test.ts"
   },
