@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Menu, PanelLeftClose, PanelLeftOpen } from "../../utils/icons";
 import { useEscapeKey } from "@soraui/hooks";
 import { Button } from "../../components/button/button";
 import {

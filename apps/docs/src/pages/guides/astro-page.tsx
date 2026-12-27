@@ -279,13 +279,13 @@ export const AstroPage: React.FC<AstroPageProps> = ({ onNavigate }) => {
           <pre className="docs-tabbed-codeblock-pre">
             <code>
               {tab2 === "pnpm" &&
-                "pnpm add @soraui/react @soraui/core lucide-react"}
+                "pnpm add @soraui/react @soraui/core"}
               {tab2 === "npm" &&
-                "npm install @soraui/react @soraui/core lucide-react"}
+                "npm install @soraui/react @soraui/core"}
               {tab2 === "yarn" &&
-                "yarn add @soraui/react @soraui/core lucide-react"}
+                "yarn add @soraui/react @soraui/core"}
               {tab2 === "bun" &&
-                "bun add @soraui/react @soraui/core lucide-react"}
+                "bun add @soraui/react @soraui/core"}
             </code>
           </pre>
         </div>

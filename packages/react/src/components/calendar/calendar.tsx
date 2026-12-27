@@ -9,7 +9,7 @@ import {
   type KeyboardEvent,
   type ChangeEvent,
 } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "../../utils/icons";
 import { useDirection } from "@soraui/hooks";
 import {
   isSameDay,

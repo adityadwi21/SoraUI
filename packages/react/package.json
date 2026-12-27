@@ -39,7 +39,8 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "sideEffects": [
     "**/*.css"
@@ -58,8 +59,7 @@
   },
   "dependencies": {
     "@soraui/core": "workspace:*",
-    "@soraui/hooks": "workspace:*",
-    "lucide-react": "^1.33.0"
+    "@soraui/hooks": "workspace:*"
   },
   "devDependencies": {
     "@axe-core/react": "^4.13.0",
@@ -74,6 +74,7 @@
     "axe-core": "^4.13.0",
     "esbuild": "^0.28.2",
     "jsdom": "^27.4.0",
+    "lucide-react": "^1.33.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tsup": "^8.2.4",

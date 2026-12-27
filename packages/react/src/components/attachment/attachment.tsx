@@ -9,7 +9,7 @@ import {
   File,
   Loader2,
   X,
-} from "lucide-react";
+} from "../../utils/icons";
 import type {
   AttachmentProps,
   AttachmentItemProps,
