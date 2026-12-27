@@ -12,6 +12,7 @@ import { ChangelogPage } from "./pages/guides/changelog-page";
 import { ThemingPage } from "./pages/guides/theming-page";
 import { CLIReferencePage } from "./pages/guides/cli-reference-page";
 import { NextjsPage } from "./pages/guides/nextjs-page";
+import { TailwindPage } from "./pages/guides/tailwind-page";
 import { VitePage } from "./pages/guides/vite-page";
 import { LaravelPage } from "./pages/guides/laravel-page";
 import { ReactRouterPage } from "./pages/guides/react-router-page";
@@ -102,6 +103,8 @@ function normalizeRoute(route: string): string {
     return "/docs/nextjs";
   if (r === "/vite" || r === "/guides/vite" || r === "/docs/vite")
     return "/docs/vite";
+  if (r === "/tailwind" || r === "/guides/tailwind" || r === "/docs/tailwind")
+    return "/docs/tailwind";
   if (r === "/laravel" || r === "/guides/laravel" || r === "/docs/laravel")
     return "/docs/laravel";
   if (
@@ -262,6 +265,9 @@ export const App: React.FC = () => {
     }
     if (currentPath === "/docs/nextjs") {
       return <NextjsPage onNavigate={navigate} />;
+    }
+    if (currentPath === "/docs/tailwind") {
+      return <TailwindPage onNavigate={navigate} />;
     }
     if (currentPath === "/docs/vite") {
       return <VitePage onNavigate={navigate} />;

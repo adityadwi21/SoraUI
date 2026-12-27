@@ -30,6 +30,24 @@ function installedVersion(cwd: string, name: string): string | undefined {
 }
 
 /**
+ * Whether the project's own Tailwind can read `@soraui/react/tailwind.css`,
+ * which needs Tailwind v4 and a @soraui/react that has the file.
+ */
+export function usesTailwind4(cwd: string): boolean {
+  const manifest = readJson(join(cwd, "package.json"));
+  const range =
+    manifest?.dependencies?.tailwindcss ??
+    manifest?.devDependencies?.tailwindcss;
+  if (!range) return false;
+  const version = installedVersion(cwd, "tailwindcss") ?? String(range);
+  const react = installedVersion(cwd, "@soraui/react");
+  return (
+    Number(version.match(/\d+/)?.[0]) >= 4 &&
+    !(react && isOlder(react, VERSION))
+  );
+}
+
+/**
  * Command that installs the packages the project still needs, or undefined
  * when it has them all. SoraUI packages also have to be as new as this CLI,
  * because the copied sources can use what was added in the same release.

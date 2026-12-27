@@ -1,4 +1,5 @@
 import { fileURLToPath } from "node:url";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, type Plugin } from "vite";
 import { getThemeInitScript } from "../../../packages/core/src/theme/index";
 
@@ -17,7 +18,7 @@ const themeInitScript: Plugin = {
 export default defineConfig({
   root: fromRepo("tests/browser-compat/fixture"),
   cacheDir: fromRepo("node_modules/.vite-browser-compat"),
-  plugins: [themeInitScript],
+  plugins: [themeInitScript, tailwindcss()],
   esbuild: { jsx: "automatic" },
   resolve: {
     dedupe: ["react", "react-dom"],

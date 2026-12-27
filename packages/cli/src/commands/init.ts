@@ -3,7 +3,8 @@ import pc from "picocolors";
 import { mkdir, writeFile } from "fs/promises";
 import { join } from "path";
 import { writeConfig, resolveInProject, DEFAULT_CONFIG } from "../utils/config";
-import { ALL_THEMES } from "../utils/registry";
+import { usesTailwind4 } from "../utils/packages";
+import { ALL_THEMES, getThemeCSS } from "../utils/registry";
 
 export interface InitOptions {
   theme?: string;
@@ -53,14 +54,18 @@ export async function runInit(
     await mkdir(stylesDir, { recursive: true });
     const themeCssPath = join(stylesDir, "sora-theme.css");
 
-    const themeCssContent = `/* SoraUI Theme Tokens — ${config.theme} */
-@import '@soraui/core/theme/presets/${config.theme}.css';
-@import '@soraui/react/styles';
-`;
-    await writeFile(themeCssPath, themeCssContent, "utf8");
+    const tailwind = usesTailwind4(cwd);
+    await writeFile(themeCssPath, getThemeCSS(config.theme, tailwind), "utf8");
     console.log(pc.green("  ✓") + " Created styles/sora-theme.css");
 
     console.log(pc.dim("\n  Next steps:"));
+    if (tailwind) {
+      console.log(
+        pc.dim(
+          "  Import styles/sora-theme.css in the CSS file that imports tailwindcss",
+        ),
+      );
+    }
     console.log(pc.dim("  npx @soraui/cli add button"));
     console.log(pc.dim("  npx @soraui/cli add dialog"));
     console.log(pc.dim("  npx @soraui/cli list\n"));

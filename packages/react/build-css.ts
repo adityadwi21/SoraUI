@@ -99,7 +99,7 @@ function pickKeyframes(shared: string, css: string): string {
 /**
  * Writes dist/styles.css with everything, and dist/styles/<component>.css for
  * apps that load only what they use. Those import base.css and the files of
- * the components they build on.
+ * the components they build on. dist/tailwind.css imports the full file.
  */
 export async function buildCss(dist: string) {
   const result = await build({
@@ -111,6 +111,12 @@ export async function buildCss(dist: string) {
   const full = result.outputFiles[0]!.text;
   await writeFile(join(dist, "styles.css"), full);
   await writeFile(join(dist, "index.css"), full);
+  // The user's own Tailwind compiles this one, so only its import is changed
+  const tailwind = await readFile(join(SRC, "tailwind.css"), "utf8");
+  await writeFile(
+    join(dist, "tailwind.css"),
+    tailwind.replace('"./all.css"', '"./styles.css"'),
+  );
 
   const shared = await readFile(join(SRC, "styles.css"), "utf8");
   const components = await readComponents();

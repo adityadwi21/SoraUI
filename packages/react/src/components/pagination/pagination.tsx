@@ -72,7 +72,6 @@ export const PaginationPrevious = forwardRef<
     ref={ref}
     aria-label="Go to previous page"
     className={cx("sora-pagination__prev", className)}
-    style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}
     {...props}
   >
     <ChevronLeft size={14} aria-hidden="true" />
@@ -89,7 +88,6 @@ export const PaginationNext = forwardRef<
     ref={ref}
     aria-label="Go to next page"
     className={cx("sora-pagination__next", className)}
-    style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}
     {...props}
   >
     {children || <span>Next</span>}
