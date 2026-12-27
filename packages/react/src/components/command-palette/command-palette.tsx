@@ -8,7 +8,12 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { Portal, useEscapeKey, useFocusTrap } from "@soraui/hooks";
+import {
+  Portal,
+  useEscapeKey,
+  useFocusTrap,
+  useScrollLock,
+} from "@soraui/hooks";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import type {
   CommandPaletteProps,
@@ -74,6 +79,7 @@ function CommandPalettePanel({
 }) {
   const themeAttributes = useScopedThemeAttributes();
   const dialogRef = useFocusTrap(true);
+  useScrollLock();
   const listRef = useRef<HTMLDivElement | null>(null);
   const listId = useId();
   const [query, setQuery] = useState("");

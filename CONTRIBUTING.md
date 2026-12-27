@@ -63,8 +63,16 @@ packages/react/src/components/{name}/
 ```bash
 pnpm test           # All unit tests
 pnpm typecheck      # TypeScript check
-pnpm test:visual    # Playwright browser visual tests
+pnpm test:browser   # Playwright: Chromium, Firefox, WebKit and touch screens
 ```
+
+`pnpm test:browser` needs the browsers once: `npx playwright install --with-deps`.
+The tests open the small app in `tests/browser-compat/fixture`, not the docs site;
+add a scenario there when you change how a component behaves.
+
+WebKit is the engine of Safari, not Safari itself. Before a release, check on a
+real iPhone: long press on `ContextMenu`, an SMS code in `InputOTP`, scrolling
+behind an open `Dialog`, and VoiceOver.
 
 ---
 

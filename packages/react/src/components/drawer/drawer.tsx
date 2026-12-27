@@ -1,16 +1,23 @@
 import {
   useState,
   useId,
-  useEffect,
+  useRef,
   createContext,
   useContext,
   forwardRef,
   isValidElement,
   type MouseEvent,
 } from "react";
-import { Portal, useFocusTrap, useEscapeKey } from "@soraui/hooks";
+import {
+  Portal,
+  useDismissableLayer,
+  useEscapeKey,
+  useFocusTrap,
+  useScrollLock,
+} from "@soraui/hooks";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import { cloneAsChild } from "../../utils/as-child";
+import { useLabel, useLabelIds, type LabelIds } from "../../utils/labels";
 import type {
   DrawerProps,
   DrawerTriggerProps,
@@ -27,12 +34,11 @@ function cx(...c: (string | undefined | false | null)[]): string {
   return c.filter(Boolean).join(" ");
 }
 
-interface DrawerContextValue {
+interface DrawerContextValue extends LabelIds {
   open: boolean;
   setOpen: (v: boolean) => void;
   side: DrawerSide;
-  titleId: string;
-  descId: string;
+  triggerRef: React.MutableRefObject<HTMLElement | null>;
 }
 
 const DrawerContext = createContext<DrawerContextValue | null>(null);
@@ -48,8 +54,8 @@ export function Drawer({
   const isControlled = controlledOpen !== undefined;
   const open = isControlled ? controlledOpen : uncontrolledOpen;
 
-  const titleId = useId();
-  const descId = useId();
+  const labelIds = useLabelIds();
+  const triggerRef = useRef<HTMLElement | null>(null);
 
   const setOpen = (val: boolean) => {
     if (!isControlled) setUncontrolledOpen(val);
@@ -57,7 +63,9 @@ export function Drawer({
   };
 
   return (
-    <DrawerContext.Provider value={{ open, setOpen, side, titleId, descId }}>
+    <DrawerContext.Provider
+      value={{ open, setOpen, side, triggerRef, ...labelIds }}
+    >
       {children}
     </DrawerContext.Provider>
   );
@@ -68,6 +76,12 @@ export const DrawerTrigger = forwardRef<HTMLButtonElement, DrawerTriggerProps>(
     const ctx = useContext(DrawerContext);
     if (!ctx) throw new Error("DrawerTrigger must be within Drawer");
 
+    const mergedRef = (el: HTMLButtonElement | null) => {
+      ctx.triggerRef.current = el;
+      if (typeof ref === "function") ref(el);
+      else if (ref) ref.current = el;
+    };
+
     const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
       onClick?.(e);
       ctx.setOpen(true);
@@ -75,7 +89,7 @@ export const DrawerTrigger = forwardRef<HTMLButtonElement, DrawerTriggerProps>(
 
     if (asChild && isValidElement(children)) {
       return cloneAsChild(children, {
-        ref,
+        ref: mergedRef,
         onClick: handleClick,
         className,
         ...props,
@@ -84,7 +98,7 @@ export const DrawerTrigger = forwardRef<HTMLButtonElement, DrawerTriggerProps>(
 
     return (
       <button
-        ref={ref}
+        ref={mergedRef}
         type="button"
         className={cx("sora-drawer__trigger", className)}
         onClick={handleClick}
@@ -103,24 +117,20 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
     if (!ctx) throw new Error("DrawerContent must be within Drawer");
 
     const themeAttributes = useScopedThemeAttributes();
-    const contentRef = useFocusTrap(ctx.open);
+    const wrapperRef = useRef<HTMLDivElement | null>(null);
+    const contentRef = useFocusTrap(ctx.open, {
+      returnFocusRef: ctx.triggerRef,
+    });
     useEscapeKey(() => ctx.setOpen(false), ctx.open);
-
-    // Scroll lock on body
-    useEffect(() => {
-      if (!ctx.open || typeof document === "undefined") return;
-      const originalOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.overflow = originalOverflow;
-      };
-    }, [ctx.open]);
+    useDismissableLayer(wrapperRef, () => {}, ctx.open);
+    useScrollLock(ctx.open);
 
     if (!ctx.open) return null;
 
     return (
       <Portal>
         <div
+          ref={wrapperRef}
           {...themeAttributes}
           className="sora-drawer__backdrop"
           onClick={() => ctx.setOpen(false)}
@@ -134,7 +144,7 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
             role="dialog"
             aria-modal="true"
             aria-labelledby={ctx.titleId}
-            aria-describedby={ctx.descId}
+            aria-describedby={ctx.descriptionId}
             onClick={(e) => e.stopPropagation()}
             className={cx(
               "sora-drawer__content",
@@ -164,12 +174,14 @@ export const DrawerHeader = forwardRef<HTMLDivElement, DrawerHeaderProps>(
 DrawerHeader.displayName = "DrawerHeader";
 
 export const DrawerTitle = forwardRef<HTMLHeadingElement, DrawerTitleProps>(
-  ({ className, ...props }, ref) => {
-    const ctx = useContext(DrawerContext);
+  ({ className, id, ...props }, ref) => {
+    const generatedId = useId();
+    const titleId = id ?? generatedId;
+    useLabel(titleId, useContext(DrawerContext)?.setTitleId);
     return (
       <h2
         ref={ref}
-        id={ctx?.titleId}
+        id={titleId}
         className={cx("sora-drawer__title", className)}
         {...props}
       />
@@ -181,12 +193,14 @@ DrawerTitle.displayName = "DrawerTitle";
 export const DrawerDescription = forwardRef<
   HTMLParagraphElement,
   DrawerDescriptionProps
->(({ className, ...props }, ref) => {
-  const ctx = useContext(DrawerContext);
+>(({ className, id, ...props }, ref) => {
+  const generatedId = useId();
+  const descriptionId = id ?? generatedId;
+  useLabel(descriptionId, useContext(DrawerContext)?.setDescriptionId);
   return (
     <p
       ref={ref}
-      id={ctx?.descId}
+      id={descriptionId}
       className={cx("sora-drawer__description", className)}
       {...props}
     />

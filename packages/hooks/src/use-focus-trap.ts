@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { isInLayerAbove } from "./use-dismissable-layer";
 
 const FOCUSABLE_SELECTORS = [
   "button:not([disabled])",
@@ -12,6 +13,11 @@ const FOCUSABLE_SELECTORS = [
 export interface UseFocusTrapOptions {
   returnFocusOnDeactivate?: boolean;
   initialFocusRef?: React.RefObject<HTMLElement | null>;
+  /**
+   * Gets the focus on close when nothing had it before, e.g. the trigger:
+   * Safari does not focus a button that is clicked.
+   */
+  returnFocusRef?: React.RefObject<HTMLElement | null> | undefined;
 }
 
 /**
@@ -52,7 +58,12 @@ export function useFocusTrap(
 
     function handleKeyDown(e: KeyboardEvent) {
       const container = containerRef.current;
-      if (e.key !== "Tab" || !container) return;
+      if (e.key !== "Tab" || !container || e.defaultPrevented) return;
+      // A menu or dialog opened from here is in charge while it has the focus
+      const active = document.activeElement;
+      if (!container.contains(active) && isInLayerAbove(container, active)) {
+        return;
+      }
 
       const focusable = Array.from(
         container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS),
@@ -89,14 +100,20 @@ export function useFocusTrap(
     return () => {
       clearTimeout(focusTimer);
       document.removeEventListener("keydown", handleKeyDown);
-      if (
-        options.returnFocusOnDeactivate !== false &&
-        previousActiveElementRef.current
-      ) {
-        previousActiveElementRef.current.focus?.();
+      if (options.returnFocusOnDeactivate === false) return;
+      const previous = previousActiveElementRef.current;
+      if (previous && previous !== document.body && previous.isConnected) {
+        previous.focus?.();
+      } else {
+        options.returnFocusRef?.current?.focus();
       }
     };
-  }, [active, options.returnFocusOnDeactivate, options.initialFocusRef]);
+  }, [
+    active,
+    options.returnFocusOnDeactivate,
+    options.initialFocusRef,
+    options.returnFocusRef,
+  ]);
 
   return containerRef;
 }

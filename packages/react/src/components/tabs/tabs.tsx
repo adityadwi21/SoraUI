@@ -8,6 +8,8 @@ import {
   forwardRef,
   type KeyboardEvent,
 } from "react";
+import { useDirection } from "@soraui/hooks";
+import { chain } from "../../utils/events";
 import type {
   TabsProps,
   TabsListProps,
@@ -75,8 +77,9 @@ export function Tabs({
 }
 
 export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
-  ({ className, children, ...props }, ref) => {
+  ({ className, children, onKeyDown, ...props }, ref) => {
     const { orientation } = useTabsContext();
+    const { resolveArrowKey } = useDirection();
     const listRef = useRef<HTMLDivElement | null>(null);
 
     const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -96,8 +99,9 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
       let nextIndex = -1;
 
       if (orientation === "horizontal") {
-        if (e.key === "ArrowRight") nextIndex = (activeIndex + 1) % tabs.length;
-        else if (e.key === "ArrowLeft")
+        const direction = resolveArrowKey(e);
+        if (direction === "next") nextIndex = (activeIndex + 1) % tabs.length;
+        else if (direction === "prev")
           nextIndex = (activeIndex - 1 + tabs.length) % tabs.length;
       } else {
         if (e.key === "ArrowDown") nextIndex = (activeIndex + 1) % tabs.length;
@@ -128,7 +132,7 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
         ref={mergedRef}
         role="tablist"
         aria-orientation={orientation}
-        onKeyDown={handleKeyDown}
+        onKeyDown={chain(onKeyDown, handleKeyDown)}
         className={cx("sora-tabs__list", className)}
         {...props}
       >
@@ -140,7 +144,10 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
 TabsList.displayName = "TabsList";
 
 export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
-  ({ value: tabValue, disabled, className, children, ...props }, ref) => {
+  (
+    { value: tabValue, disabled, className, children, onClick, ...props },
+    ref,
+  ) => {
     const { value, setValue, baseId } = useTabsContext();
     const isSelected = value === tabValue;
 
@@ -157,7 +164,7 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
         aria-controls={panelId}
         tabIndex={isSelected ? 0 : -1}
         disabled={disabled}
-        onClick={() => setValue(tabValue)}
+        onClick={chain(onClick, () => setValue(tabValue))}
         className={cx(
           "sora-tabs__trigger",
           isSelected && "sora-tabs__trigger--active",

@@ -7,6 +7,8 @@ type EscapeHandler = (event: KeyboardEvent) => void;
 const layers: { current: EscapeHandler }[] = [];
 
 function handleKeyDown(event: KeyboardEvent) {
+  // Already used by the focused element, e.g. to close a Combobox list
+  if (event.defaultPrevented) return;
   if (event.key === "Escape") layers[layers.length - 1]?.current(event);
 }
 

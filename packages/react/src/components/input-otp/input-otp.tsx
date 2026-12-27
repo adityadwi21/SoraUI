@@ -41,13 +41,29 @@ export const InputOTP = forwardRef<HTMLDivElement, InputOTPProps>(
     };
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>, idx: number) => {
-      const char = e.target.value.slice(-1);
+      let text = e.target.value.replace(/\s/g, "");
+      const previous = digits[idx]!;
+      // One character typed next to the old one replaces it
+      if (previous && text.length === 2) text = text.replace(previous, "");
+      if (text.length > 1) {
+        // A code filled in at once, e.g. from an SMS on iOS and Android
+        fillFrom(idx, text);
+        return;
+      }
       const next = [...digits];
-      next[idx] = char;
+      next[idx] = text;
       updateDigits(next);
-      if (char && idx < length - 1) {
+      if (text && idx < length - 1) {
         inputRefs.current[idx + 1]?.focus();
       }
+    };
+
+    const fillFrom = (idx: number, text: string) => {
+      const next = [...digits];
+      const chars = text.slice(0, length - idx).split("");
+      next.splice(idx, chars.length, ...chars);
+      updateDigits(next);
+      inputRefs.current[Math.min(length - 1, idx + chars.length)]?.focus();
     };
 
     const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>, idx: number) => {
@@ -95,7 +111,7 @@ export const InputOTP = forwardRef<HTMLDivElement, InputOTPProps>(
             type="text"
             inputMode="numeric"
             pattern="[0-9]*"
-            maxLength={1}
+            autoComplete={i === 0 ? "one-time-code" : "off"}
             value={digit}
             disabled={disabled}
             autoFocus={autoFocus && i === 0}

@@ -78,8 +78,8 @@ export const ToastViewport = forwardRef<HTMLDivElement, ToastViewportProps>(
     const themeAttributes = useScopedThemeAttributes();
     const { toasts, dismiss } = useToast();
 
-    if (toasts.length === 0) return null;
-
+    // Stays mounted while empty: screen readers only announce changes inside a
+    // live region that was already there
     return (
       <Portal>
         <div
@@ -108,12 +108,14 @@ function ToastItem({
   data: ToastData;
   dismiss: (id: string) => void;
 }) {
+  const [isPaused, setIsPaused] = useState(false);
+
   // `dismiss` is stable, so adding another toast does not restart this timer
   useEffect(() => {
-    if (!data.duration || data.duration === Infinity) return;
+    if (!data.duration || data.duration === Infinity || isPaused) return;
     const timer = setTimeout(() => dismiss(data.id), data.duration);
     return () => clearTimeout(timer);
-  }, [data.id, data.duration, dismiss]);
+  }, [data.id, data.duration, dismiss, isPaused]);
 
   const isDestructive = data.variant === "destructive";
 
@@ -121,6 +123,11 @@ function ToastItem({
     <div
       role={isDestructive ? "alert" : "status"}
       className={cx("sora-toast", "sora-toast--" + (data.variant ?? "default"))}
+      // Does not disappear while it is being read or used
+      onPointerEnter={(e) => setIsPaused(e.pointerType !== "touch")}
+      onPointerLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
     >
       <div className="sora-toast__body">
         {data.title && <div className="sora-toast__title">{data.title}</div>}

@@ -1,37 +1,35 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * SoraUI — Playwright Configuration (Phase 12)
+ * SoraUI: Playwright configuration
  *
- * Projects:
- *   - chromium: Primary browser / CI gating
- *   - firefox: Cross-browser smoke
- *   - webkit:  Safari proxy. "WebKit verified" in CI context.
- *              Native Safari on macOS is an optional release verification step.
+ * tests/browser-compat/    behaviour in Chromium, Firefox and WebKit, on
+ *                          desktop and on touch screens. Runs against its own
+ *                          fixture app, see tests/browser-compat/fixture.
+ * tests/visual-regression/ screenshots. Needs PLAYWRIGHT_BASE_URL to point at a
+ *                          server that has the `/visual-test/*` pages.
  *
- * Test folders:
- *   tests/browser-compat/   — 12C browser a11y smoke + 12E FOUC + 12F cross-browser
- *   tests/visual-regression/ — 12G visual snapshots
+ * WebKit is the engine of Safari, but it is not Safari. Check long press,
+ * VoiceOver and the on-screen keyboard on a real iPhone before a release.
  */
-
-const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000";
+const FIXTURE_URL = "http://localhost:4178";
+const TOUCH_TESTS = "**/browser-compat/touch.spec.ts";
 
 export default defineConfig({
-  // Location of all Playwright tests
   testDir: "./tests",
   testMatch: [
     "**/browser-compat/**/*.spec.ts",
     "**/visual-regression/**/*.spec.ts",
   ],
 
-  // Shared settings
   timeout: 30_000,
+  fullyParallel: true,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI ? "github" : "html",
 
   use: {
-    baseURL: BASE_URL,
+    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? FIXTURE_URL,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
@@ -39,31 +37,41 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
+      testIgnore: TOUCH_TESTS,
       use: { ...devices["Desktop Chrome"] },
     },
     {
       name: "firefox",
+      testIgnore: TOUCH_TESTS,
       use: { ...devices["Desktop Firefox"] },
     },
     {
       name: "webkit",
-      // Labeled "WebKit verified" — approximates Safari rendering.
-      // For native Safari verification, run on a macOS runner with Safari installed.
+      testIgnore: TOUCH_TESTS,
       use: { ...devices["Desktop Safari"] },
+    },
+    {
+      name: "android",
+      testMatch: TOUCH_TESTS,
+      use: { ...devices["Pixel 7"] },
+    },
+    {
+      name: "iphone",
+      testMatch: TOUCH_TESTS,
+      use: { ...devices["iPhone 15"] },
     },
   ],
 
-  // Visual regression snapshot directory — committed to repo as baseline
+  // Visual regression snapshot directory
   snapshotDir: "./tests/visual-regression/__snapshots__",
   snapshotPathTemplate: "{snapshotDir}/{testFilePath}/{arg}-{projectName}{ext}",
 
-  // Start dev server automatically when running locally (not in CI)
-  webServer: process.env.CI
+  webServer: process.env.PLAYWRIGHT_BASE_URL
     ? undefined
     : {
-        command: "pnpm --filter @soraui/docs dev",
-        url: BASE_URL,
-        reuseExistingServer: true,
-        timeout: 120_000,
+        command: "vite --config tests/browser-compat/fixture/vite.config.ts",
+        url: FIXTURE_URL,
+        reuseExistingServer: !process.env.CI,
+        timeout: 60_000,
       },
 });

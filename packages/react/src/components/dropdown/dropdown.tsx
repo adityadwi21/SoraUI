@@ -6,17 +6,24 @@ import {
   useId,
   useCallback,
   forwardRef,
-  cloneElement,
   isValidElement,
-  type ReactElement,
   type KeyboardEvent,
 } from "react";
 import {
   usePositioning,
   Portal,
   useEscapeKey,
-  useClickOutside,
+  useDismissableLayer,
 } from "@soraui/hooks";
+import { cloneAsChild } from "../../utils/as-child";
+import { OnMount, returnFocus } from "../../utils/focus";
+import {
+  focusForClick,
+  focusForKey,
+  focusMenu,
+  moveMenuFocus,
+  type MenuFocus,
+} from "../../utils/menu";
 import type {
   DropdownProps,
   DropdownTriggerProps,
@@ -30,6 +37,7 @@ interface DropdownContextValue {
   open: boolean;
   setOpen: (open: boolean) => void;
   triggerRef: React.MutableRefObject<HTMLElement | null>;
+  focusRef: React.MutableRefObject<MenuFocus>;
   contentId: string;
 }
 
@@ -58,6 +66,7 @@ export function Dropdown({
   const open = isControlled ? controlledOpen : uncontrolledOpen;
 
   const triggerRef = useRef<HTMLElement | null>(null);
+  const focusRef = useRef<MenuFocus>("first");
   const contentId = useId();
 
   const setOpen = useCallback(
@@ -71,15 +80,18 @@ export function Dropdown({
   );
 
   return (
-    <DropdownContext.Provider value={{ open, setOpen, triggerRef, contentId }}>
+    <DropdownContext.Provider
+      value={{ open, setOpen, triggerRef, focusRef, contentId }}
+    >
       {children}
     </DropdownContext.Provider>
   );
 }
 
 export const DropdownTrigger = forwardRef<HTMLElement, DropdownTriggerProps>(
-  ({ asChild, children, className, onClick, ...props }, ref) => {
-    const { open, setOpen, triggerRef, contentId } = useDropdownContext();
+  ({ asChild, children, className, onClick, onKeyDown, ...props }, ref) => {
+    const { open, setOpen, triggerRef, focusRef, contentId } =
+      useDropdownContext();
 
     const mergedRef = (node: HTMLElement | null) => {
       (triggerRef as React.MutableRefObject<HTMLElement | null>).current = node;
@@ -89,46 +101,37 @@ export const DropdownTrigger = forwardRef<HTMLElement, DropdownTriggerProps>(
     };
 
     const handleClick = (e: React.MouseEvent<HTMLElement>) => {
+      focusRef.current = focusForClick(e);
       setOpen(!open);
       onClick?.(e as React.MouseEvent<HTMLButtonElement>);
     };
 
+    const handleKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+      onKeyDown?.(e as KeyboardEvent<HTMLButtonElement>);
+      const target = focusForKey(e.key);
+      if (!target || open || e.defaultPrevented) return;
+      e.preventDefault();
+      focusRef.current = target;
+      setOpen(true);
+    };
+
+    const triggerProps = {
+      ref: mergedRef,
+      "aria-haspopup": "menu" as const,
+      "aria-expanded": open,
+      "aria-controls": open ? contentId : undefined,
+      onClick: handleClick,
+      onKeyDown: handleKeyDown,
+      className: cx("sora-dropdown__trigger", className),
+      ...props,
+    };
+
     if (asChild && isValidElement(children)) {
-      const child = children as ReactElement<any>;
-      return cloneElement(child, {
-        ref: (node: HTMLElement | null) => {
-          mergedRef(node);
-          const childRef = (child as any).ref;
-          if (typeof childRef === "function") childRef(node);
-          else if (childRef) childRef.current = node;
-        },
-        "aria-haspopup": "menu",
-        "aria-expanded": open,
-        "aria-controls": open ? contentId : undefined,
-        onClick: (e: React.MouseEvent<HTMLElement>) => {
-          handleClick(e);
-          (child.props as any).onClick?.(e);
-        },
-        className: cx(
-          "sora-dropdown__trigger",
-          className,
-          (child.props as any).className
-        ),
-        ...props,
-      });
+      return cloneAsChild(children, triggerProps);
     }
 
     return (
-      <button
-        ref={mergedRef}
-        type="button"
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls={open ? contentId : undefined}
-        onClick={handleClick}
-        className={cx("sora-dropdown__trigger", className)}
-        {...props}
-      >
+      <button type="button" {...triggerProps}>
         {children}
       </button>
     );
@@ -144,12 +147,14 @@ export const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
       offset = 6,
       className,
       style: propStyle,
+      onKeyDown,
       children,
       ...props
     },
     ref,
   ) => {
-    const { open, setOpen, triggerRef, contentId } = useDropdownContext();
+    const { open, setOpen, triggerRef, focusRef, contentId } =
+      useDropdownContext();
     const contentRef = useRef<HTMLDivElement | null>(null);
 
     // Support align="start" | "end" | "center" as alias for bottom-start / bottom-end
@@ -157,10 +162,10 @@ export const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
       align === "start"
         ? "bottom-start"
         : align === "end"
-        ? "bottom-end"
-        : align === "center"
-        ? "bottom"
-        : placement;
+          ? "bottom-end"
+          : align === "center"
+            ? "bottom"
+            : placement;
 
     const { style, actualPlacement } = usePositioning(triggerRef, contentRef, {
       placement: resolvedPlacement,
@@ -173,44 +178,24 @@ export const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
       triggerRef.current?.focus();
     }, open);
 
-    useClickOutside([triggerRef, contentRef], () => setOpen(false), open);
+    useDismissableLayer(
+      [triggerRef, contentRef],
+      () => {
+        returnFocus(contentRef.current, triggerRef.current);
+        setOpen(false);
+      },
+      open,
+    );
 
     const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-      const container = contentRef.current;
-      if (!container) return;
-
-      const items = Array.from(
-        container.querySelectorAll<HTMLButtonElement>(
-          '[role="menuitem"]:not([disabled])',
-        ),
-      );
-      if (items.length === 0) return;
-
-      const activeIndex = items.indexOf(
-        document.activeElement as HTMLButtonElement,
-      );
-      let nextIndex = -1;
-
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        nextIndex = activeIndex === -1 ? 0 : (activeIndex + 1) % items.length;
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        nextIndex =
-          activeIndex === -1
-            ? items.length - 1
-            : (activeIndex - 1 + items.length) % items.length;
-      } else if (e.key === "Home") {
-        e.preventDefault();
-        nextIndex = 0;
-      } else if (e.key === "End") {
-        e.preventDefault();
-        nextIndex = items.length - 1;
+      onKeyDown?.(e);
+      if (e.key === "Tab") {
+        // The browser moves on from the trigger
+        triggerRef.current?.focus();
+        setOpen(false);
+        return;
       }
-
-      if (nextIndex >= 0 && nextIndex < items.length) {
-        items[nextIndex]?.focus();
-      }
+      moveMenuFocus(e, contentRef.current, "menuitem");
     };
 
     const mergedRef = (node: HTMLDivElement | null) => {
@@ -254,6 +239,11 @@ export const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
         >
           {children}
         </div>
+        <OnMount
+          run={() =>
+            focusMenu(contentRef.current, "menuitem", focusRef.current)
+          }
+        />
       </Portal>
     );
   },

@@ -31,8 +31,9 @@ bun add @soraui/hooks
 - **`useClickOutside`**: Reliable click outside listener for popovers, dialogs, and dropdowns.
 - **`useFocusTrap`**: WAI-ARIA compliant modal focus trapping with initial focus and restore focus on unmount.
 - **`usePositioning`**: Lightweight, collision-aware floating element positioning (no heavy external dependencies).
-- **`useControllableState`**: Seamless handling of controlled vs uncontrolled component states.
-- **`useRovingFocus`**: Keyboard navigation (arrow keys, Home/End) across tablists, menus, and item lists.
+- **`useDismissableLayer`**: Closes stacked overlays in the right order when the page is pressed.
+- **`useScrollLock`**: Stops the page behind an overlay from scrolling, also with several overlays open.
+- **`useDirection`**: Reading direction of an element, and arrow keys that follow it.
 - **`Portal`**: Render overlay elements cleanly into `document.body` or custom DOM containers.
 
 ---

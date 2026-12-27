@@ -1,15 +1,9 @@
-import {
-  useState,
-  useCallback,
-  useRef,
-  forwardRef,
-  type KeyboardEvent,
-  type MouseEvent,
-} from "react";
+import { useState, useCallback, useRef, forwardRef } from "react";
 import { Calendar as CalendarIcon, X } from "lucide-react";
 import { Popover, PopoverTrigger, PopoverContent } from "../popover/popover";
 import { Calendar } from "../calendar/calendar";
 import { formatDate as defaultFormatDate } from "../calendar/calendar.utils";
+import { OnMount } from "../../utils/focus";
 import type { DatePickerProps } from "./date-picker.types";
 
 function cx(...c: (string | undefined | false | null)[]): string {
@@ -41,6 +35,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
 
     const [open, setOpen] = useState(false);
     const triggerBtnRef = useRef<HTMLButtonElement | null>(null);
+    const calendarRef = useRef<HTMLDivElement | null>(null);
 
     const handleSelect = useCallback(
       (newDate: Date) => {
@@ -52,26 +47,16 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
       [isControlled, onValueChange],
     );
 
-    const handleClear = (e: MouseEvent<HTMLSpanElement>) => {
-      e.stopPropagation();
+    const handleClear = () => {
       if (!isControlled) setUncontrolledValue(null);
       onValueChange?.(null);
       triggerBtnRef.current?.focus();
     };
 
-    const handleClearKeyDown = (e: KeyboardEvent<HTMLSpanElement>) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        e.stopPropagation();
-        if (!isControlled) setUncontrolledValue(null);
-        onValueChange?.(null);
-        triggerBtnRef.current?.focus();
-      }
-    };
-
     const formattedValue = customFormatDate
       ? customFormatDate(selectedDate)
       : defaultFormatDate(selectedDate);
+    const canClear = clearable && Boolean(formattedValue) && !disabled;
 
     return (
       <div ref={ref} className={cx("sora-date-picker", className)} {...props}>
@@ -95,37 +80,46 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
               <span className="sora-date-picker__value">
                 {formattedValue || placeholder}
               </span>
-              <div className="sora-date-picker__actions">
-                {clearable && formattedValue && !disabled && (
-                  <span
-                    role="button"
-                    tabIndex={0}
-                    aria-label="Clear selected date"
-                    onClick={handleClear}
-                    onKeyDown={handleClearKeyDown}
-                    className="sora-date-picker__clear-btn"
-                  >
-                    <X size={13} aria-hidden="true" />
-                  </span>
-                )}
+              <span className="sora-date-picker__actions">
+                {canClear && <span className="sora-date-picker__clear-space" />}
                 <CalendarIcon
                   size={14}
                   className="sora-date-picker__icon"
                   aria-hidden="true"
                 />
-              </div>
+              </span>
             </button>
           </PopoverTrigger>
+          {canClear && (
+            <button
+              type="button"
+              aria-label="Clear selected date"
+              onClick={handleClear}
+              className="sora-date-picker__clear-btn"
+            >
+              <X size={13} aria-hidden="true" />
+            </button>
+          )}
           <PopoverContent
             className="sora-date-picker__popover"
             placement="bottom-start"
             offset={4}
           >
             <Calendar
+              ref={calendarRef}
               value={selectedDate}
               onValueChange={handleSelect}
               minDate={minDate}
               maxDate={maxDate}
+            />
+            <OnMount
+              run={() =>
+                calendarRef.current
+                  ?.querySelector<HTMLElement>(
+                    '[role="gridcell"][tabindex="0"]',
+                  )
+                  ?.focus()
+              }
             />
           </PopoverContent>
         </Popover>

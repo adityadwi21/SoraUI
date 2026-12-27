@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import * as SoraUI from "../src/index";
 import registryJson from "../../../registry/registry.json";
+import exportNames from "./exports.json";
 
 describe("Phase 10.5A — Public API Snapshot & Identity Verification", () => {
   it("exports exactly all 47 primitives registered in canonical registry.json", () => {
@@ -129,5 +130,11 @@ describe("Phase 10.5A — Public API Snapshot & Identity Verification", () => {
     expect(SoraUI.ThemeProvider).toBeDefined();
     expect(SoraUI.ThemeScope).toBeDefined();
     expect(SoraUI.useTheme).toBeDefined();
+  });
+
+  // Removing or renaming an export breaks every project that imports it. When
+  // exports.json changes on purpose, say so in CHANGELOG.md.
+  it("exports the same names as before", () => {
+    expect(Object.keys(SoraUI).sort()).toEqual(exportNames);
   });
 });

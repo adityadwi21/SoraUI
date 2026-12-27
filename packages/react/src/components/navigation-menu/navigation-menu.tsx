@@ -1,12 +1,21 @@
-import { forwardRef, useState, useRef, createContext, useContext } from "react";
+import {
+  forwardRef,
+  useState,
+  useRef,
+  createContext,
+  useContext,
+  type KeyboardEvent,
+} from "react";
 import {
   usePositioning,
   Portal,
-  useClickOutside,
+  useDismissableLayer,
   useEscapeKey,
 } from "@soraui/hooks";
 import { ChevronDown } from "lucide-react";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
+import { chain } from "../../utils/events";
+import { getTabbable, handleEdgeTab, returnFocus } from "../../utils/focus";
 import type {
   NavigationMenuProps,
   NavigationMenuListProps,
@@ -23,6 +32,7 @@ interface NavItemContextValue {
   open: boolean;
   setOpen: (v: boolean) => void;
   triggerRef: React.RefObject<HTMLButtonElement>;
+  contentRef: React.MutableRefObject<HTMLDivElement | null>;
 }
 
 const NavItemContext = createContext<NavItemContextValue | null>(null);
@@ -50,10 +60,11 @@ export const NavigationMenuItem = forwardRef<
 >(({ className, children, ...props }, ref) => {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const contentRef = useRef<HTMLDivElement | null>(null);
 
   return (
     <NavItemContext.Provider
-      value={{ open, setOpen, triggerRef: triggerRef as any }}
+      value={{ open, setOpen, triggerRef: triggerRef as any, contentRef }}
     >
       <li ref={ref} className={cx("sora-nav-menu__item", className)} {...props}>
         {children}
@@ -66,10 +77,19 @@ NavigationMenuItem.displayName = "NavigationMenuItem";
 export const NavigationMenuTrigger = forwardRef<
   HTMLButtonElement,
   NavigationMenuTriggerProps
->(({ className, children, ...props }, ref) => {
+>(({ className, children, onClick, onKeyDown, ...props }, ref) => {
   const ctx = useContext(NavItemContext);
   if (!ctx)
     throw new Error("NavigationMenuTrigger must be within NavigationMenuItem");
+
+  // The content is in a portal, but comes right after the trigger
+  const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const enters = e.key === "ArrowDown" || (e.key === "Tab" && !e.shiftKey);
+    const first = enters && getTabbable(ctx.contentRef.current)[0];
+    if (!first) return;
+    e.preventDefault();
+    first.focus();
+  };
 
   return (
     <button
@@ -80,7 +100,8 @@ export const NavigationMenuTrigger = forwardRef<
       }}
       type="button"
       aria-expanded={ctx.open}
-      onClick={() => ctx.setOpen(!ctx.open)}
+      onClick={chain(onClick, () => ctx.setOpen(!ctx.open))}
+      onKeyDown={chain(onKeyDown, handleKeyDown)}
       className={cx(
         "sora-nav-menu__trigger",
         ctx.open && "sora-nav-menu__trigger--open",
@@ -100,13 +121,13 @@ NavigationMenuTrigger.displayName = "NavigationMenuTrigger";
 export const NavigationMenuContent = forwardRef<
   HTMLDivElement,
   NavigationMenuContentProps
->(({ className, style: propStyle, ...props }, ref) => {
+>(({ className, style: propStyle, onKeyDown, ...props }, ref) => {
   const ctx = useContext(NavItemContext);
   if (!ctx)
     throw new Error("NavigationMenuContent must be within NavigationMenuItem");
 
   const themeAttributes = useScopedThemeAttributes();
-  const contentRef = useRef<HTMLDivElement | null>(null);
+  const { contentRef } = ctx;
 
   const { style } = usePositioning(ctx.triggerRef, contentRef, {
     placement: "bottom-start",
@@ -114,12 +135,12 @@ export const NavigationMenuContent = forwardRef<
     enabled: ctx.open,
   });
 
-  useClickOutside(
-    [ctx.triggerRef, contentRef],
-    () => ctx.setOpen(false),
-    ctx.open,
-  );
-  useEscapeKey(() => ctx.setOpen(false), ctx.open);
+  const close = () => {
+    returnFocus(contentRef.current, ctx.triggerRef.current);
+    ctx.setOpen(false);
+  };
+  useDismissableLayer([ctx.triggerRef, contentRef], close, ctx.open);
+  useEscapeKey(close, ctx.open);
 
   if (!ctx.open) return null;
 
@@ -132,6 +153,9 @@ export const NavigationMenuContent = forwardRef<
           if (typeof ref === "function") ref(el);
           else if (ref) (ref as any).current = el;
         }}
+        onKeyDown={chain(onKeyDown, (e) =>
+          handleEdgeTab(e, ctx.triggerRef.current, close),
+        )}
         style={{ ...style, ...propStyle }}
         className={cx("sora-nav-menu__content", className)}
         {...props}

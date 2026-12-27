@@ -7,8 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `ContextMenu` opens on a long press on touch screens. iOS Safari sends no `contextmenu` event, so it could not be opened on an iPhone.
+- `Slider` can be dragged with a mouse or a finger, and reacts to Page Up and Page Down. It used to react to clicks on the track only.
+- `Dropdown`, `Select`, `Menubar` and `ContextMenu` work from the keyboard: opening moves the focus into the menu, and arrow keys, Home, End and typing a name move it. `Select` opens on the current choice.
+- `TreeView` follows the arrow keys, Home and End, and takes one stop in the tab order.
+- `InputOTP` accepts a whole code at once, such as the one iOS and Android suggest from an SMS.
+- `HoverCard` opens on keyboard focus and on tap.
+- `@soraui/hooks` exports `useDismissableLayer()` and `useScrollLock()`.
+- `@soraui/react` exports `ComboboxChips`, `ComboboxChip`, `ComboboxChipDelete` and `ComboboxChipsInput`, which the docs already described.
+- Docs: 115 more examples, such as forms, invalid and disabled states, and controlled use. Each one is a file that the page both runs and shows.
+- Docs: every example is compiled against the components in a test, and the prop tables come from the types.
+
 ### Changed
 
+- `Popover` moves the focus to its content when its trigger opens it, and Tab continues after the trigger. A popover that opens by itself leaves the focus alone.
+- `Tooltip` no longer opens on tap, where it covered the page until the next tap.
+- `useEscapeKey()` ignores an Escape that something else already handled with `preventDefault()`.
+- `TreeView`: the `treeitem` elements receive the focus instead of the `div` inside them.
+- `Calendar`: days no longer have a `sora-cal-*` id, which was not unique with two calendars on a page.
 - Themes: `--ui-muted-foreground` is a neutral tone in every preset instead of a tint of the accent color, and the borders of Sky and Horizon are softer. Midnight has gray borders in light mode instead of indigo ones. Text contrast still meets WCAG AA.
 - `HeroSection` has no default badge and no glow behind the title. A badge with `href` is now a link.
 - `LoginPageTemplate` shows a testimonial only when you pass one. It used to show an invented one.
@@ -19,21 +37,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Event handlers you pass to `TabsTrigger`, `TabsList`, `Accordion`, `AccordionTrigger`, `Switch`, `MenubarTrigger`, `NavigationMenuTrigger`, `SelectContent`, `SelectItem`, `DropdownContent` and `TooltipTrigger` run next to the component's own. They used to replace it, so an `onClick` on a tab stopped the tab from opening.
+- A `Popover` stays open while a `Select` or another overlay inside it is used.
+- Tab reaches every control of a dialog opened from another dialog.
+- Escape in a `Combobox` closes its list and not the `Dialog` around it.
+- The page scrolls again after overlapping dialogs close in the order they were opened.
+- `Dialog`, `AlertDialog`, `Drawer` and `Popover` return the focus to their trigger in browsers that do not focus a clicked button, such as Safari.
+- `Dialog`, `AlertDialog` and `Drawer` only point to a title and description that are rendered, and follow a custom `id` on them.
+- `Calendar`: the arrow keys stay in the calendar that has the focus, skip disabled days, and keep the focus when the month changes. One day per month is always reachable with Tab.
+- `DatePicker` moves the focus to the calendar when it opens. Its clear button is no longer nested in another button.
+- `Toast` waits while the pointer or focus is on it, and its live region exists before the first toast, so screen readers announce it.
+- `Tabs`, `Slider`, `Calendar`, `Menubar` and `TreeView` follow the reading direction with the left and right arrow keys.
+- A disabled `Select` is left out of the submitted form.
 - `OTPVerification`: the default text names the real `length` of the code.
 - `Input`: `errorMessage` is shown under the field and read with it. It used to do nothing.
-- `Calendar`: with two calendars on a page, arrow keys no longer move focus to the other one.
 - `Combobox`: an invalid field has a red border, and chips have styles.
 - `RadioGroupItem`: `style` applies to the visible item, like `className`.
 - `DatePicker`: the clear button sits next to the calendar icon. `NumberInput` fills its container.
 - Menu items and tabs space their icons, and disabled ones look disabled. This also covers `InputOTP`.
 - MCP: `soraui_compose_recipe` returns code that compiles. It used props that do not exist and left out required ones and the theme import.
 - Docs: usage snippets with wrong props or missing imports, import paths that do not exist, and prop tables that were empty or incomplete. The Manual tab shows the real source.
-
-### Added
-
-- `@soraui/react` exports `ComboboxChips`, `ComboboxChip`, `ComboboxChipDelete` and `ComboboxChipsInput`, which the docs already described.
-- Docs: 115 more examples, such as forms, invalid and disabled states, and controlled use. Each one is a file that the page both runs and shows.
-- Docs: every example is compiled against the components in a test, and the prop tables come from the types.
 
 ## [0.1.3] - 2026-12-27
 
