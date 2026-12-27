@@ -33,12 +33,12 @@
     "dist"
   ],
   "scripts": {
-    "prebuild": "node -e \"fs.copyFileSync('../../registry/registry.json', 'src/utils/canonical-registry.json')\"",
+    "prebuild": "node scripts/embed-registry.mjs",
     "build": "tsup",
     "dev": "tsup --watch",
-    "pretypecheck": "node -e \"fs.copyFileSync('../../registry/registry.json', 'src/utils/canonical-registry.json')\"",
+    "pretypecheck": "node scripts/embed-registry.mjs",
     "typecheck": "tsc --noEmit",
-    "pretest": "node -e \"fs.copyFileSync('../../registry/registry.json', 'src/utils/canonical-registry.json')\"",
+    "pretest": "node scripts/embed-registry.mjs",
     "test": "vitest run",
     "clean": "rm -rf dist"
   },

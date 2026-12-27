@@ -1126,7 +1126,8 @@ export const ComboboxTrigger = forwardRef<
   };
 
   if (asChild && React.isValidElement(children)) {
-    return React.cloneElement(children as React.ReactElement<any>, {
+    const child = children as React.ReactElement<any>;
+    return React.cloneElement(child, {
       ref: (el: any) => {
         (triggerRef as any).current = el;
         if (typeof forwardedRef === "function") forwardedRef(el);
@@ -1137,7 +1138,7 @@ export const ComboboxTrigger = forwardRef<
       "aria-controls": listboxId,
       disabled,
       onClick: (e: any) => {
-        children.props.onClick?.(e);
+        child.props.onClick?.(e);
         handleClick(e);
       },
     });

@@ -9,12 +9,10 @@ import {
   ALL_BLOCKS,
   ALL_TEMPLATES,
   ALL_THEMES,
-  resolveDependencies,
-  getComponentCode,
-  getBlockCode,
-  getTemplateCode,
   getThemeCSS,
 } from "../utils/registry";
+import { getInstallCommand } from "../utils/packages";
+import { collectSources } from "../utils/sources";
 
 export interface AddOptions {
   overwrite?: boolean;
@@ -79,18 +77,6 @@ export async function runAdd(
     console.log(pc.green("  ✓") + ` Generated ${label}`);
   };
 
-  const emitComponents = async (names: Iterable<string>) => {
-    for (const name of names) {
-      await emit(join(componentsDir, `${name}.tsx`), getComponentCode(name));
-    }
-  };
-
-  const emitBlocks = async (ids: Iterable<string>) => {
-    for (const id of ids) {
-      await emit(join(cwd, "components/blocks", `${id}.tsx`), getBlockCode(id));
-    }
-  };
-
   const first = targets[0]!.toLowerCase();
   const kind = KINDS.find((k) => k === first);
   const names = (kind ? targets.slice(1) : targets).map((t) => t.toLowerCase());
@@ -113,6 +99,9 @@ export async function runAdd(
     ),
   );
 
+  // The stylesheet that every item relies on imports these two.
+  const required = new Set(["@soraui/core", "@soraui/react"]);
+
   if (kind === "theme") {
     for (const id of found) {
       await emit(join(cwd, "styles", `sora-theme-${id}.css`), getThemeCSS(id));
@@ -122,30 +111,20 @@ export async function runAdd(
         ),
       );
     }
-  } else if (kind === "block") {
-    await emitBlocks(found);
-    await emitComponents(
-      new Set(found.flatMap((id) => resolveDependencies(id, "block"))),
-    );
-  } else if (kind === "template") {
-    for (const id of found) {
-      await emit(
-        join(cwd, "components/templates", `${id}.tsx`),
-        getTemplateCode(id),
-      );
-    }
-    await emitBlocks(
-      new Set(
-        ALL_TEMPLATES.filter((t) => found.includes(t.id)).flatMap(
-          (t) => t.blocks,
-        ),
-      ),
-    );
-    await emitComponents(
-      new Set(found.flatMap((id) => resolveDependencies(id, "template"))),
-    );
   } else {
-    await emitComponents(found);
+    const { files, packages } = collectSources(kind ?? "component", found, {
+      component: componentsDir,
+      block: join(cwd, "components/blocks"),
+      template: join(cwd, "components/templates"),
+    });
+    for (const file of files) await emit(file.path, file.code);
+    packages.forEach((name) => required.add(name));
+  }
+
+  const install = found.length > 0 && getInstallCommand(required, cwd);
+  if (install) {
+    console.log(pc.yellow("\n  Install the packages this code needs:"));
+    console.log(`  ${install}`);
   }
 
   if (missing.length > 0) {

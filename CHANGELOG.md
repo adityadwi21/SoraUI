@@ -7,13 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `@soraui/react` exports `useScopedThemeAttributes()`, which copied overlays use to keep the theme of the package's `ThemeScope`.
+- `soraui add` prints the command that installs the npm packages the copied code still needs, or needs in a newer version.
+
+### Fixed
+
+- CLI: `add` copies the real source of components, blocks and templates, with their types, helpers and the components they are built on. It used to write an empty placeholder `<div>`. Run `add` with `--overwrite` to replace placeholders from earlier versions; this also replaces your own changes to those files.
+- `Accordion`: the links and buttons in a collapsed item can no longer be reached with the keyboard in React 19.
+- Component sources compile with the React 19 type definitions.
+
 ## [0.1.2] - 2026-12-27
 
 ### Security
 
 - Updated dependencies with known vulnerabilities (Vite 6, Vitest 4, jsdom 27, MCP SDK 1.32 and transitive packages); `pnpm audit` reports none.
 - `getThemeInitScript()` escapes its options, so a value can no longer break out of the inline `<script>`.
-- Install instructions use `npx @soraui/cli`. The `soraui` name they used before is not registered on npm, so anyone could have claimed it.
+- Install instructions use `npx @soraui/cli`. The `soraui` name they used before is not registered on npm.
 - The CLI refuses output directories outside the project and unknown theme names.
 - `FileUploader` applies `accept` to dropped files. This is a convenience check; servers must still validate uploads.
 - GitHub workflows run with read-only repository permissions.
