@@ -1,0 +1,11 @@
+.sora-input-otp__separator {
+  align-self: center;
+  flex: none;
+  width: 0.625rem;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--ui-muted-foreground);
+}
+.sora-input-otp__slot[aria-invalid="true"] {
+  border-color: var(--ui-destructive);
+}

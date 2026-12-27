@@ -209,6 +209,8 @@ export type {
   ToastCloseProps,
   ToastActionProps,
   ToastVariant,
+  ToastPosition,
+  ToastPromiseMessages,
 } from "./components/toast/toast.types";
 
 // Level 3 — Advanced Components
@@ -390,10 +392,18 @@ export type {
 export {
   CommandPalette,
   CommandItem,
+  Command,
+  CommandGroup,
+  CommandSeparator,
+  CommandShortcut,
 } from "./components/command-palette/command-palette";
 export type {
   CommandPaletteProps,
   CommandItemProps,
+  CommandProps,
+  CommandGroupProps,
+  CommandSeparatorProps,
+  CommandShortcutProps,
 } from "./components/command-palette/command-palette.types";
 
 export {
@@ -540,12 +550,18 @@ export type {
 } from "./components/tree-view/tree-view.types";
 
 // Expansion Components — Alert, AspectRatio, Attachment
-export { Alert, AlertTitle, AlertDescription } from "./components/alert/alert";
+export {
+  Alert,
+  AlertTitle,
+  AlertDescription,
+  AlertAction,
+} from "./components/alert/alert";
 export type {
   AlertProps,
   AlertTitleProps,
   AlertDescriptionProps,
   AlertVariant,
+  AlertActionProps,
 } from "./components/alert/alert.types";
 
 export { AspectRatio } from "./components/aspect-ratio/aspect-ratio";

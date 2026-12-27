@@ -1,11 +1,11 @@
 import { forwardRef } from "react";
-import { LoaderCircle } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { cx } from "../../utils/part";
 import type { SpinnerProps } from "./spinner.types";
 
 export const Spinner = forwardRef<SVGSVGElement, SpinnerProps>(
   ({ size = 16, className, ...props }, ref) => (
-    <LoaderCircle
+    <Loader2
       ref={ref}
       role="status"
       aria-label="Loading"

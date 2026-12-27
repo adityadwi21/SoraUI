@@ -2,7 +2,7 @@
 import { build, transform } from "esbuild";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import postcss, { type AtRule, type Rule } from "postcss";
+import postcss from "postcss";
 
 const SRC = join(__dirname, "src");
 const COMPONENTS = join(SRC, "components");
@@ -65,30 +65,35 @@ function findOwners(components: Component[]): Map<string, Set<string>> {
   return owners;
 }
 
-/** Keeps the rules of styles.css for which `keep` returns true. */
+/** Keeps the rules for which `keep` returns true. Keyframes are left out. */
 function pick(css: string, keep: (blocks: string[]) => boolean): string {
   const root = postcss.parse(css);
   root.walkComments((comment) => void comment.remove());
-  root.walkRules((rule: Rule) => {
-    if ((rule.parent as AtRule | undefined)?.name?.endsWith("keyframes"))
-      return;
+  root.walkAtRules(/keyframes$/, (rule) => void rule.remove());
+  root.walkRules((rule) => {
     const selectors = rule.selectors.filter((s) => keep(blocksOf(s)));
     if (selectors.length) rule.selectors = selectors;
     else rule.remove();
   });
-  const isUsed = (name: string) => {
-    let used = false;
-    root.walkDecls(/^animation/, (decl) => {
-      if (decl.value.split(/[\s,]+/).includes(name)) used = true;
-    });
-    return used;
-  };
   root.walkAtRules((rule) => {
-    const isKeyframes = rule.name.endsWith("keyframes");
-    if (isKeyframes ? !isUsed(rule.params) : rule.nodes?.length === 0)
-      rule.remove();
+    if (rule.nodes?.length === 0) rule.remove();
   });
   return root.toString();
+}
+
+/** The keyframes from `shared` that the animations in `css` name. */
+function pickKeyframes(shared: string, css: string): string {
+  const root = postcss.parse(css);
+  const names = new Set<string>();
+  root.walkDecls(/^animation/, (decl) =>
+    decl.value.split(/[\s,]+/).forEach((word) => names.add(word)),
+  );
+  root.walkAtRules("keyframes", (rule) => void names.delete(rule.params));
+  let frames = "";
+  postcss.parse(shared).walkAtRules("keyframes", (rule) => {
+    if (names.has(rule.params)) frames += rule.toString();
+  });
+  return frames;
 }
 
 /**
@@ -126,14 +131,7 @@ export async function buildCss(dist: string) {
       const own = pick(shared, (blocks) =>
         blocks.some((block) => owners.get(block)?.has(name)),
       );
-      // Animations that styles.css defines for more than one component
-      const keyframes = pick(
-        shared + css,
-        (blocks) => css !== "" && blocks.length > 0 && css.includes(blocks[0]!),
-      )
-        .match(/@keyframes [\w-]+ \{[\s\S]*?\n\}/g)
-        ?.filter((frames) => !own.includes(frames) && !css.includes(frames));
-      return write(name, (keyframes ?? []).join("\n") + own + css, [
+      return write(name, pickKeyframes(shared, own + css) + own + css, [
         "base",
         ...[...needs].filter((other) => other !== name).sort(),
       ]);

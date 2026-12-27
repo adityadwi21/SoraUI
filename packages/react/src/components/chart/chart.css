@@ -34,7 +34,9 @@
   fill: var(--ui-muted-foreground);
 }
 .sora-chart .recharts-cartesian-grid line,
-.sora-chart .recharts-polar-grid :is(path, line, circle),
+.sora-chart .recharts-polar-grid path,
+.sora-chart .recharts-polar-grid line,
+.sora-chart .recharts-polar-grid circle,
 .sora-chart .recharts-tooltip-cursor {
   stroke: var(--ui-border);
 }
@@ -62,7 +64,8 @@
   align-items: center;
   gap: 0.5rem;
 }
-.sora-chart :is(.sora-chart__tooltip-row, .sora-chart__legend-item) > svg {
+.sora-chart .sora-chart__tooltip-row > svg,
+.sora-chart .sora-chart__legend-item > svg {
   width: 0.75rem;
   height: 0.75rem;
   color: var(--ui-muted-foreground);

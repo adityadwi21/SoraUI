@@ -15,14 +15,15 @@ import {
   useScrollLock,
 } from "@soraui/hooks";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
+import { createPart, cx } from "../../utils/part";
 import type {
-  CommandPaletteProps,
+  CommandGroupProps,
   CommandItemProps,
+  CommandPaletteProps,
+  CommandProps,
+  CommandSeparatorProps,
+  CommandShortcutProps,
 } from "./command-palette.types";
-
-function cx(...c: (string | undefined | false | null)[]): string {
-  return c.filter(Boolean).join(" ");
-}
 
 export function CommandPalette({
   open: controlledOpen,
@@ -80,6 +81,40 @@ function CommandPalettePanel({
   const themeAttributes = useScopedThemeAttributes();
   const dialogRef = useFocusTrap(true);
   useScrollLock();
+
+  return (
+    <div
+      {...themeAttributes}
+      className="sora-command-palette__backdrop"
+      onClick={onClose}
+    >
+      <div
+        ref={(el) => {
+          dialogRef.current = el;
+        }}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
+        className="sora-command-palette__dialog"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <Command autoFocus placeholder={placeholder}>
+          {children}
+        </Command>
+      </div>
+    </div>
+  );
+}
+
+/** The search field and the list of a CommandPalette, for use inside a page. */
+export function Command({
+  placeholder = "Type a command or search...",
+  emptyText = "No results found.",
+  autoFocus = false,
+  className,
+  children,
+  ...props
+}: CommandProps) {
   const listRef = useRef<HTMLDivElement | null>(null);
   const listId = useId();
   const [query, setQuery] = useState("");
@@ -103,6 +138,11 @@ function CommandPalettePanel({
     for (const item of items) {
       item.hidden = !(item.textContent ?? "").toLowerCase().includes(needle);
     }
+    for (const group of listRef.current?.querySelectorAll<HTMLElement>(
+      ".sora-command-palette__group",
+    ) ?? [])
+      group.hidden = !group.querySelector('[role="option"]:not([hidden])');
+    listRef.current?.toggleAttribute("data-searching", needle !== "");
     setIsEmpty(needle !== "" && items.every((item) => item.hidden));
 
     const enabled = getEnabledItems();
@@ -135,53 +175,38 @@ function CommandPalettePanel({
   };
 
   return (
-    <div
-      {...themeAttributes}
-      className="sora-command-palette__backdrop"
-      onClick={onClose}
-    >
-      <div
-        ref={(el) => {
-          dialogRef.current = el;
-        }}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Command palette"
-        className="sora-command-palette__dialog"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="sora-command-palette__header">
-          <input
-            type="text"
-            role="combobox"
-            autoFocus
-            autoComplete="off"
-            aria-label={placeholder}
-            aria-expanded="true"
-            aria-controls={listId}
-            aria-activedescendant={activeId}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder={placeholder}
-            className="sora-command-palette__input"
-          />
-        </div>
-        <div
-          ref={listRef}
-          id={listId}
-          role="listbox"
-          aria-label="Commands"
-          className="sora-command-palette__list"
-        >
-          {children}
-        </div>
-        {isEmpty && (
-          <div role="status" className="sora-command-palette__empty">
-            No results found.
-          </div>
-        )}
+    <div className={cx("sora-command-palette", className)} {...props}>
+      <div className="sora-command-palette__header">
+        <input
+          type="text"
+          role="combobox"
+          autoFocus={autoFocus}
+          autoComplete="off"
+          aria-label={placeholder}
+          aria-expanded="true"
+          aria-controls={listId}
+          aria-activedescendant={activeId}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder={placeholder}
+          className="sora-command-palette__input"
+        />
       </div>
+      <div
+        ref={listRef}
+        id={listId}
+        role="listbox"
+        aria-label="Commands"
+        className="sora-command-palette__list"
+      >
+        {children}
+      </div>
+      {isEmpty && (
+        <div role="status" className="sora-command-palette__empty">
+          {emptyText}
+        </div>
+      )}
     </div>
   );
 }
@@ -213,3 +238,42 @@ export const CommandItem = forwardRef<HTMLDivElement, CommandItemProps>(
   },
 );
 CommandItem.displayName = "CommandItem";
+
+/** Hidden while none of its items match the search. */
+export const CommandGroup = forwardRef<HTMLDivElement, CommandGroupProps>(
+  ({ heading, className, children, ...props }, ref) => {
+    const headingId = useId();
+    return (
+      <div
+        ref={ref}
+        role="group"
+        aria-labelledby={heading ? headingId : undefined}
+        className={cx("sora-command-palette__group", className)}
+        {...props}
+      >
+        {heading && (
+          <div id={headingId} className="sora-command-palette__group-heading">
+            {heading}
+          </div>
+        )}
+        {children}
+      </div>
+    );
+  },
+);
+CommandGroup.displayName = "CommandGroup";
+
+export const CommandSeparator = createPart<
+  CommandSeparatorProps,
+  HTMLDivElement
+>(
+  "CommandSeparator",
+  "div",
+  "sora-command-palette__separator",
+  {},
+  { "aria-hidden": true },
+);
+export const CommandShortcut = createPart<
+  CommandShortcutProps,
+  HTMLSpanElement
+>("CommandShortcut", "span", "sora-command-palette__shortcut");

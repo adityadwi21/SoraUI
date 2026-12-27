@@ -5,13 +5,18 @@ import {
   useCallback,
   useEffect,
   forwardRef,
+  type ReactNode,
 } from "react";
 import { X } from "lucide-react";
+import { Spinner } from "../spinner/spinner";
 import { Portal } from "@soraui/hooks";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import type {
   ToastData,
+  ToastPosition,
+  ToastPromiseMessages,
   ToastProviderProps,
+  ToastVariant,
   ToastViewportProps,
   ToastProps,
   ToastTitleProps,
@@ -21,7 +26,15 @@ import type {
 interface ToastContextValue {
   toasts: ToastData[];
   toast: (options: Omit<ToastData, "id">) => string;
+  /** Changes a toast that is showing, and restarts its timer. */
+  update: (id: string, options: Partial<Omit<ToastData, "id">>) => void;
+  /** Shows how a promise is doing, and returns that promise. */
+  promise: <T>(
+    promise: Promise<T>,
+    messages: ToastPromiseMessages<T>,
+  ) => Promise<T>;
   dismiss: (id: string) => void;
+  position: ToastPosition;
 }
 
 const ToastContext = createContext<ToastContextValue | null>(null);
@@ -32,7 +45,11 @@ function generateId() {
   return `sora-toast-${idCounter}`;
 }
 
-export function ToastProvider({ maxToasts = 5, children }: ToastProviderProps) {
+export function ToastProvider({
+  maxToasts = 5,
+  position = "bottom-end",
+  children,
+}: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastData[]>([]);
 
   const dismiss = useCallback((id: string) => {
@@ -49,8 +66,48 @@ export function ToastProvider({ maxToasts = 5, children }: ToastProviderProps) {
     [maxToasts],
   );
 
+  const update = useCallback(
+    (id: string, options: Partial<Omit<ToastData, "id">>) =>
+      setToasts((prev) =>
+        prev.map((t) => (t.id === id ? { ...t, ...options } : t)),
+      ),
+    [],
+  );
+
+  const promise = useCallback(
+    <T,>(running: Promise<T>, messages: ToastPromiseMessages<T>) => {
+      const id = toast({
+        title: messages.loading,
+        variant: "loading",
+        duration: Infinity,
+      });
+      const finish = (variant: ToastVariant, title: ReactNode) =>
+        update(id, { title, variant, duration: 5000 });
+      running.then(
+        (value) =>
+          finish(
+            "success",
+            typeof messages.success === "function"
+              ? messages.success(value)
+              : messages.success,
+          ),
+        (error: unknown) =>
+          finish(
+            "destructive",
+            typeof messages.error === "function"
+              ? messages.error(error)
+              : messages.error,
+          ),
+      );
+      return running;
+    },
+    [toast, update],
+  );
+
   return (
-    <ToastContext.Provider value={{ toasts, toast, dismiss }}>
+    <ToastContext.Provider
+      value={{ toasts, toast, update, promise, dismiss, position }}
+    >
       {children}
       <ToastViewport />
     </ToastContext.Provider>
@@ -64,6 +121,8 @@ export function useToast() {
   }
   return {
     toast: context.toast,
+    update: context.update,
+    promise: context.promise,
     dismiss: context.dismiss,
     toasts: context.toasts,
   };
@@ -77,6 +136,7 @@ export const ToastViewport = forwardRef<HTMLDivElement, ToastViewportProps>(
   ({ className, ...props }, ref) => {
     const themeAttributes = useScopedThemeAttributes();
     const { toasts, dismiss } = useToast();
+    const position = useContext(ToastContext)?.position ?? "bottom-end";
 
     // Stays mounted while empty: screen readers only announce changes inside a
     // live region that was already there
@@ -88,7 +148,11 @@ export const ToastViewport = forwardRef<HTMLDivElement, ToastViewportProps>(
           role="region"
           aria-label="Notifications"
           aria-live="polite"
-          className={cx("sora-toast__viewport", className)}
+          className={cx(
+            "sora-toast__viewport",
+            position !== "bottom-end" && `sora-toast__viewport--${position}`,
+            className,
+          )}
           {...props}
         >
           {toasts.map((item) => (
@@ -117,6 +181,9 @@ function ToastItem({
     return () => clearTimeout(timer);
   }, [data.id, data.duration, dismiss, isPaused]);
 
+  const icon =
+    data.icon ??
+    (data.variant === "loading" ? <Spinner aria-hidden="true" /> : null);
   const isDestructive = data.variant === "destructive";
 
   return (
@@ -129,6 +196,7 @@ function ToastItem({
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
     >
+      {icon && <div className="sora-toast__icon">{icon}</div>}
       <div className="sora-toast__body">
         {data.title && <div className="sora-toast__title">{data.title}</div>}
         {data.description && (
