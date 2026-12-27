@@ -24,6 +24,16 @@ import {
   moveMenuFocus,
   type MenuFocus,
 } from "../../utils/menu";
+import {
+  MenuCheckboxItem,
+  MenuGroup,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+} from "../menu/menu";
 import type {
   MenubarProps,
   MenubarMenuProps,
@@ -167,6 +177,8 @@ export const MenubarContent = forwardRef<HTMLDivElement, MenubarContentProps>(
     useEscapeKey(close, ctx.open);
 
     const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+      // Already used, for example to open a submenu
+      if (e.defaultPrevented) return;
       // Tab continues after the trigger; the Menubar opens the next menu
       if (["Tab", "ArrowLeft", "ArrowRight"].includes(e.key)) close();
       else moveMenuFocus(e, contentRef.current, "menuitem");
@@ -252,3 +264,14 @@ export const MenubarSeparator = forwardRef<
   />
 ));
 MenubarSeparator.displayName = "MenubarSeparator";
+
+export {
+  MenuCheckboxItem as MenubarCheckboxItem,
+  MenuGroup as MenubarGroup,
+  MenuRadioGroup as MenubarRadioGroup,
+  MenuRadioItem as MenubarRadioItem,
+  MenuShortcut as MenubarShortcut,
+  MenuSub as MenubarSub,
+  MenuSubContent as MenubarSubContent,
+  MenuSubTrigger as MenubarSubTrigger,
+};

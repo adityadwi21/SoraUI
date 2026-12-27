@@ -1,12 +1,7 @@
-import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 export type ButtonVariant =
-  | "primary"
-  | "secondary"
-  | "outline"
-  | "ghost"
-  | "destructive"
-  | "link";
+  "primary" | "secondary" | "outline" | "ghost" | "destructive" | "link";
 
 export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
@@ -22,9 +17,5 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Render as a different HTML element or component (polymorphic) */
   asChild?: boolean;
   /** Button content */
-  children?: ReactNode;
-}
-
-export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {
   children?: ReactNode;
 }

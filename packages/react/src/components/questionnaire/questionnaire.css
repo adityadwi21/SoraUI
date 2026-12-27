@@ -1,0 +1,102 @@
+.sora-questionnaire {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  color: var(--ui-foreground);
+  font-family: var(--sora-font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
+}
+.sora-questionnaire__progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--ui-muted-foreground);
+  font-size: 0.8125rem;
+}
+.sora-questionnaire__steps {
+  display: flex;
+  gap: 0.25rem;
+}
+.sora-questionnaire__steps > span {
+  width: 1.25rem;
+  height: 0.25rem;
+  border-radius: 9999px;
+  background-color: var(--ui-border);
+}
+.sora-questionnaire__steps > [data-done] {
+  background-color: var(--ui-primary);
+}
+.sora-questionnaire__item {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sora-questionnaire__title {
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.sora-questionnaire__description {
+  margin: 0.25rem 0 0;
+  color: var(--ui-muted-foreground);
+  line-height: 1.5;
+}
+.sora-questionnaire__choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.sora-questionnaire__choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius, 0.5rem);
+  cursor: pointer;
+}
+.sora-questionnaire__choice:hover {
+  background-color: var(--ui-muted);
+}
+.sora-questionnaire__choice:has(:checked) {
+  border-color: var(--ui-primary);
+  background-color: color-mix(in srgb, var(--ui-primary) 6%, transparent);
+}
+.sora-questionnaire__choice:has(:focus-visible) {
+  box-shadow: 0 0 0 2px var(--ui-ring);
+}
+.sora-questionnaire__control {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--ui-primary);
+  outline: none;
+}
+.sora-questionnaire__choice-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+  line-height: 1.4;
+}
+.sora-questionnaire__error {
+  margin: 0.75rem 0 0;
+  color: var(--ui-destructive);
+}
+.sora-questionnaire__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.sora-questionnaire__previous {
+  margin-inline-end: auto;
+}

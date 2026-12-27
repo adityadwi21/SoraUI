@@ -1,0 +1,70 @@
+.sora-trace {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+  color: var(--ui-muted-foreground);
+  font-family: var(--sora-font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.sora-trace a {
+  width: fit-content;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.sora-trace a:hover,
+.sora-trace__trigger:hover {
+  color: var(--ui-foreground);
+}
+.sora-trace__trigger.sora-collapsible__trigger {
+  gap: 0.25rem;
+  max-width: 100%;
+}
+.sora-trace__line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.sora-trace__line--error {
+  color: var(--ui-destructive);
+}
+.sora-trace__line--pending {
+  opacity: 0.6;
+}
+.sora-trace__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.sora-trace__icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+.sora-trace__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sora-trace__description {
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+.sora-trace__chevron {
+  flex-shrink: 0;
+  transition: rotate 150ms ease;
+}
+[dir="rtl"] .sora-trace__chevron {
+  rotate: 180deg;
+}
+.sora-trace__trigger[aria-expanded="true"] > .sora-trace__chevron {
+  rotate: 90deg;
+}
+.sora-trace__content {
+  padding-block: 0.5rem 0.25rem;
+  padding-inline-start: 1.5rem;
+}

@@ -1,0 +1,61 @@
+.sora-data-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  font-family: var(--sora-font-sans, inherit);
+}
+.sora-data-grid__toolbar,
+.sora-data-grid__footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sora-data-grid__filter {
+  max-width: 20rem;
+}
+.sora-data-grid__toolbar > :last-child:not(:first-child),
+.sora-data-grid__columns:only-child {
+  margin-inline-start: auto;
+}
+.sora-data-grid__table {
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius, 0.5rem);
+}
+.sora-data-grid__select {
+  width: 1rem;
+  padding-inline-end: 0;
+}
+.sora-data-grid__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: -0.25rem -0.5rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: var(--ui-radius, 0.25rem);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.sora-data-grid__sort:hover {
+  background-color: var(--ui-muted);
+  color: var(--ui-foreground);
+}
+.sora-data-grid__sort:focus-visible {
+  outline: 2px solid var(--ui-ring);
+}
+.sora-table__cell.sora-data-grid__empty {
+  height: 6rem;
+  color: var(--ui-muted-foreground);
+  text-align: center;
+}
+.sora-data-grid__footer {
+  color: var(--ui-muted-foreground);
+  font-size: 0.875rem;
+}
+.sora-data-grid__footer > span {
+  flex: 1;
+}

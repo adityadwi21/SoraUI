@@ -63,6 +63,8 @@
   },
   "devDependencies": {
     "@axe-core/react": "^4.13.0",
+    "@hookform/resolvers": "^7.0.34",
+    "@tanstack/react-table": "^9.3.8",
     "@testing-library/jest-dom": "~6.9.1",
     "@testing-library/react": "^16.0.0",
     "@testing-library/user-event": "^14.5.2",
@@ -74,11 +76,16 @@
     "axe-core": "^4.13.0",
     "esbuild": "^0.28.2",
     "jsdom": "^27.4.0",
+    "postcss": "^8.5.35",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-hook-form": "^7.94.0",
+    "react-is": "^18.3.1",
+    "recharts": "^3.11.3",
     "tsup": "^8.2.4",
     "typescript": "^5.5.4",
     "vitest": "^4.1.12",
-    "vitest-axe": "^0.1.0"
+    "vitest-axe": "^0.1.0",
+    "zod": "^4.6.7"
   }
 }

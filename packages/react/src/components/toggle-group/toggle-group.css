@@ -1,0 +1,39 @@
+.sora-toggle-group {
+  display: inline-flex;
+  align-items: center;
+}
+.sora-toggle-group--vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+.sora-toggle-group--joined > .sora-toggle:not(:first-child):not(:last-child) {
+  border-radius: 0;
+}
+.sora-toggle-group--joined.sora-toggle-group--horizontal
+  > .sora-toggle:first-child:not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.sora-toggle-group--joined.sora-toggle-group--horizontal
+  > .sora-toggle:last-child:not(:first-child) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.sora-toggle-group--joined.sora-toggle-group--horizontal
+  > .sora-toggle--outline:not(:first-child) {
+  margin-inline-start: -1px;
+}
+.sora-toggle-group--joined.sora-toggle-group--vertical
+  > .sora-toggle:first-child:not(:last-child) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.sora-toggle-group--joined.sora-toggle-group--vertical
+  > .sora-toggle:last-child:not(:first-child) {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+.sora-toggle-group--joined.sora-toggle-group--vertical
+  > .sora-toggle--outline:not(:first-child) {
+  margin-top: -1px;
+}

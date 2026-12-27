@@ -1,0 +1,9 @@
+.sora-spinner {
+  flex-shrink: 0;
+  animation: sora-spin 0.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sora-spinner {
+    animation-duration: 3s;
+  }
+}
