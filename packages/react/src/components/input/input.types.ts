@@ -10,6 +10,6 @@ export interface InputProps extends Omit<
   size?: InputSize;
   /** Error state */
   error?: boolean;
-  /** Error message */
+  /** Message under the field. Also marks the field as invalid. */
   errorMessage?: string;
 }

@@ -35,6 +35,49 @@ import { NumberInput } from "@soraui/react";
 <NumberInput defaultValue={5} min={1} max={10} style={{ maxWidth: '160px' }} />
 ```
 
+### With label
+
+```tsx
+import { useState } from "react";
+import { Label, NumberInput, Typography } from "@soraui/react";
+
+export default function NumberInputField() {
+  const [guests, setGuests] = useState(2);
+
+  return (
+    <div style={{ display: "grid", gap: "0.5rem", width: "180px" }}>
+      <Label htmlFor="guests">Guests</Label>
+      <NumberInput
+        id="guests"
+        min={1}
+        max={8}
+        value={guests}
+        onValueChange={setGuests}
+      />
+      <Typography variant="muted">Tables seat up to 8.</Typography>
+    </div>
+  );
+}
+```
+
+### Decimal steps
+
+```tsx
+import { NumberInput } from "@soraui/react";
+
+export default function NumberInputDecimalExample() {
+  return (
+    <NumberInput
+      aria-label="Weight in kilograms"
+      min={0}
+      step={0.5}
+      defaultValue={1.5}
+      style={{ maxWidth: "160px" }}
+    />
+  );
+}
+```
+
 ## API reference
 
 ### NumberInput

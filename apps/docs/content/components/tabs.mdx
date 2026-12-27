@@ -77,6 +77,75 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@soraui/react";
 </Tabs>
 ```
 
+### Vertical
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@soraui/react";
+
+export default function TabsVerticalExample() {
+  return (
+    <Tabs
+      defaultValue="account"
+      orientation="vertical"
+      style={{ width: "100%", maxWidth: "440px" }}
+    >
+      <TabsList>
+        <TabsTrigger value="account">Account</TabsTrigger>
+        <TabsTrigger value="password">Password</TabsTrigger>
+        <TabsTrigger value="alerts">Alerts</TabsTrigger>
+      </TabsList>
+      <TabsContent value="account">Change your name and photo.</TabsContent>
+      <TabsContent value="password">Last changed in March.</TabsContent>
+      <TabsContent value="alerts">Email only.</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+### Disabled
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@soraui/react";
+
+export default function TabsDisabledExample() {
+  return (
+    <Tabs defaultValue="home">
+      <TabsList>
+        <TabsTrigger value="home">Home</TabsTrigger>
+        <TabsTrigger value="reports" disabled>
+          Reports
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="home">Reports open after the first sale.</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+### Icons
+
+```tsx
+import { Code, Eye } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@soraui/react";
+
+export default function TabsIconsExample() {
+  return (
+    <Tabs defaultValue="preview">
+      <TabsList>
+        <TabsTrigger value="preview">
+          <Eye size={16} /> Preview
+        </TabsTrigger>
+        <TabsTrigger value="code">
+          <Code size={16} /> Code
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="preview">The rendered page.</TabsContent>
+      <TabsContent value="code">The source of the page.</TabsContent>
+    </Tabs>
+  );
+}
+```
+
 ## API reference
 
 ### Tabs

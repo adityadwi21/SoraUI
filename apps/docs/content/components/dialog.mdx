@@ -96,6 +96,174 @@ import {
 </Dialog>
 ```
 
+### With form
+
+```tsx
+import {
+  Button,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Input,
+  Label,
+} from "@soraui/react";
+
+export default function DialogFormExample() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline">Edit profile</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Edit profile</DialogTitle>
+          <DialogDescription>Other members see this name.</DialogDescription>
+        </DialogHeader>
+        <div style={{ display: "grid", gap: "0.5rem" }}>
+          <Label htmlFor="profile-name">Name</Label>
+          <Input id="profile-name" defaultValue="Rina Wulandari" />
+        </div>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DialogClose>
+          <DialogClose asChild>
+            <Button>Save</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+### Scrollable content
+
+The title and buttons stay in view while the text scrolls.
+
+```tsx
+import {
+  Button,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Typography,
+} from "@soraui/react";
+
+export default function DialogScrollableExample() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline">Read the terms</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Rental terms</DialogTitle>
+          <DialogDescription>Read these before you book.</DialogDescription>
+        </DialogHeader>
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Rental terms"
+          style={{
+            display: "grid",
+            gap: "1rem",
+            maxHeight: "40vh",
+            overflowY: "auto",
+          }}
+        >
+          {[
+            "Pick-up",
+            "Fuel",
+            "Damage",
+            "Late return",
+            "Cancelling",
+            "Deposit",
+          ].map((title) => (
+            <section key={title}>
+              <Typography variant="h4" as="h3">
+                {title}
+              </Typography>
+              <Typography variant="body-sm">
+                Bring your ID and the card you paid with. Check the vehicle with
+                our staff and take photos of any marks before you leave.
+              </Typography>
+            </section>
+          ))}
+        </div>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button>Done</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+### Controlled
+
+Close the dialog from your own code, for example after a request.
+
+```tsx
+import { useState } from "react";
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@soraui/react";
+
+export default function DialogControlled() {
+  const [open, setOpen] = useState(false);
+  const [sending, setSending] = useState(false);
+
+  function send() {
+    setSending(true);
+    setTimeout(() => {
+      setSending(false);
+      setOpen(false);
+    }, 1200);
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button variant="outline">Send invoice</Button>
+      </DialogTrigger>
+      <DialogContent closeOnOverlayClick={false}>
+        <DialogHeader>
+          <DialogTitle>Send invoice 0042?</DialogTitle>
+          <DialogDescription>
+            It goes to finance@kopi.example.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <Button loading={sending} onClick={send}>
+            Send
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
 ## API reference
 
 ### Dialog

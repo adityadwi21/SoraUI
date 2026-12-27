@@ -119,6 +119,11 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
       return new Date();
     };
 
+    const titleId = useId();
+    /** Unique per calendar, so arrow keys never move focus to another one. */
+    const dayId = (date: Date) =>
+      `${titleId}-${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+
     const [viewDate, setViewDate] = useState<Date>(determineInitialDate);
     const displayedMonth = controlledMonth || viewDate;
     const viewYear = displayedMonth.getFullYear();
@@ -232,7 +237,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
           1,
         );
         const el = document.getElementById(
-          `sora-cal-${start.getFullYear()}-${start.getMonth()}-${start.getDate()}`,
+          dayId(start),
         );
         el?.focus();
         return;
@@ -244,7 +249,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
           0,
         );
         const el = document.getElementById(
-          `sora-cal-${end.getFullYear()}-${end.getMonth()}-${end.getDate()}`,
+          dayId(end),
         );
         el?.focus();
         return;
@@ -281,7 +286,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 
         setTimeout(() => {
           const el = document.getElementById(
-            `sora-cal-${target.getFullYear()}-${target.getMonth()}-${target.getDate()}`,
+            dayId(target),
           );
           el?.focus();
         }, 0);
@@ -415,8 +420,6 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
       }
       return MONTH_NAMES[mIdx] || "";
     };
-
-    const titleId = useId();
 
     // ─── Months Renderer ───
     const monthsToRender = Array.from({ length: numberOfMonths }, (_, i) =>
@@ -649,7 +652,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
                             return (
                               <button
                                 key={`${date.toISOString()}-${cellIdx}`}
-                                id={`sora-cal-${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`}
+                                id={dayId(date)}
                                 type="button"
                                 role="gridcell"
                                 aria-label={formatDayAriaLabel(date, dayNumber)}

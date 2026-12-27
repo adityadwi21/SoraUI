@@ -44,3 +44,21 @@ describe("Input — Keyboard (a11y)", () => {
     expect(input).toHaveValue("hello");
   });
 });
+
+describe("Input — errorMessage", () => {
+  it("shows the message and links it to the field", () => {
+    render(
+      <Input
+        aria-label="Email"
+        aria-describedby="help"
+        errorMessage="Add a domain."
+      />,
+    );
+    const input = screen.getByRole("textbox");
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveAttribute(
+      "aria-describedby",
+      `help ${screen.getByText("Add a domain.").id}`,
+    );
+  });
+});

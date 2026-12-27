@@ -55,6 +55,110 @@ import { Skeleton } from "@soraui/react";
 </div>
 ```
 
+### Avatar
+
+```tsx
+import { Skeleton } from "@soraui/react";
+
+export default function SkeletonAvatarExample() {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+      <Skeleton circle width={40} height={40} />
+      <div style={{ display: "grid", gap: "0.5rem" }}>
+        <Skeleton width={150} height={14} />
+        <Skeleton width={100} height={14} />
+      </div>
+    </div>
+  );
+}
+```
+
+### Text
+
+```tsx
+import { Skeleton } from "@soraui/react";
+
+export default function SkeletonTextExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "0.5rem",
+        width: "100%",
+        maxWidth: "320px",
+      }}
+    >
+      <Skeleton width="100%" height={14} />
+      <Skeleton width="100%" height={14} />
+      <Skeleton width="70%" height={14} />
+    </div>
+  );
+}
+```
+
+### Form
+
+```tsx
+import { Skeleton } from "@soraui/react";
+
+export default function SkeletonFormExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "1.25rem",
+        width: "100%",
+        maxWidth: "320px",
+      }}
+    >
+      <div style={{ display: "grid", gap: "0.5rem" }}>
+        <Skeleton width={80} height={14} />
+        <Skeleton width="100%" height={36} />
+      </div>
+      <div style={{ display: "grid", gap: "0.5rem" }}>
+        <Skeleton width={110} height={14} />
+        <Skeleton width="100%" height={36} />
+      </div>
+      <Skeleton width={96} height={36} />
+    </div>
+  );
+}
+```
+
+### Table
+
+```tsx
+import { Skeleton } from "@soraui/react";
+
+export default function SkeletonTableExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "0.75rem",
+        width: "100%",
+        maxWidth: "400px",
+      }}
+    >
+      {[0, 1, 2, 3].map((row) => (
+        <div
+          key={row}
+          style={{
+            display: "grid",
+            gridTemplateColumns: "2fr 1fr 1fr",
+            gap: "1rem",
+          }}
+        >
+          <Skeleton height={14} />
+          <Skeleton height={14} />
+          <Skeleton height={14} />
+        </div>
+      ))}
+    </div>
+  );
+}
+```
+
 ## API reference
 
 ### Skeleton

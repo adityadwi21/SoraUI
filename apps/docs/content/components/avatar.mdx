@@ -60,6 +60,83 @@ import { Avatar, AvatarFallback } from "@soraui/react";
 </div>
 ```
 
+### Badge
+
+```tsx
+import { Avatar, AvatarBadge, AvatarFallback } from "@soraui/react";
+
+export default function AvatarBadgeExample() {
+  return (
+    <div style={{ display: "flex", gap: "1rem" }}>
+      <Avatar>
+        <AvatarFallback>RW</AvatarFallback>
+        <AvatarBadge status="online" />
+      </Avatar>
+      <Avatar>
+        <AvatarFallback>BP</AvatarFallback>
+        <AvatarBadge status="busy" />
+      </Avatar>
+      <Avatar>
+        <AvatarFallback>MA</AvatarFallback>
+        <AvatarBadge status="offline" />
+      </Avatar>
+    </div>
+  );
+}
+```
+
+### Group
+
+`max` folds the rest into a count.
+
+```tsx
+import { Avatar, AvatarFallback, AvatarGroup } from "@soraui/react";
+
+export default function AvatarGroupExample() {
+  return (
+    <AvatarGroup max={3}>
+      <Avatar>
+        <AvatarFallback>RW</AvatarFallback>
+      </Avatar>
+      <Avatar>
+        <AvatarFallback>BP</AvatarFallback>
+      </Avatar>
+      <Avatar>
+        <AvatarFallback>MA</AvatarFallback>
+      </Avatar>
+      <Avatar>
+        <AvatarFallback>DS</AvatarFallback>
+      </Avatar>
+      <Avatar>
+        <AvatarFallback>LN</AvatarFallback>
+      </Avatar>
+    </AvatarGroup>
+  );
+}
+```
+
+### Shape
+
+```tsx
+import { Avatar, AvatarFallback } from "@soraui/react";
+
+export default function AvatarShapeExample() {
+  return (
+    <div style={{ display: "flex", gap: "0.75rem" }}>
+      <Avatar>
+        <AvatarFallback>C</AvatarFallback>
+      </Avatar>
+      <Avatar shape="rounded">
+        <AvatarFallback>R</AvatarFallback>
+      </Avatar>
+      <Avatar shape="square">
+        <AvatarFallback>S</AvatarFallback>
+      </Avatar>
+    </div>
+  );
+}
+```
+
 ## API reference
 
 ### Avatar

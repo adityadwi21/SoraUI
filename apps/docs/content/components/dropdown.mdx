@@ -83,6 +83,122 @@ import {
 </Dropdown>
 ```
 
+### Icons and labels
+
+```tsx
+import { CreditCard, LogOut, Settings, User } from "lucide-react";
+import {
+  Button,
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownLabel,
+  DropdownSeparator,
+  DropdownTrigger,
+} from "@soraui/react";
+
+export default function DropdownIconsExample() {
+  return (
+    <Dropdown>
+      <DropdownTrigger asChild>
+        <Button variant="outline">Account</Button>
+      </DropdownTrigger>
+      <DropdownContent>
+        <DropdownLabel>rina@kopi.example</DropdownLabel>
+        <DropdownItem>
+          <User size={16} /> Profile
+        </DropdownItem>
+        <DropdownItem>
+          <CreditCard size={16} /> Billing
+        </DropdownItem>
+        <DropdownItem>
+          <Settings size={16} /> Settings
+        </DropdownItem>
+        <DropdownSeparator />
+        <DropdownItem>
+          <LogOut size={16} /> Log out
+        </DropdownItem>
+      </DropdownContent>
+    </Dropdown>
+  );
+}
+```
+
+### Destructive and disabled
+
+```tsx
+import { MoreHorizontal, Pencil, Share, Trash2 } from "lucide-react";
+import {
+  Button,
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownSeparator,
+  DropdownTrigger,
+} from "@soraui/react";
+
+export default function DropdownDestructiveExample() {
+  return (
+    <Dropdown>
+      <DropdownTrigger asChild>
+        <Button variant="outline" size="icon" aria-label="File actions">
+          <MoreHorizontal size={16} />
+        </Button>
+      </DropdownTrigger>
+      <DropdownContent align="end">
+        <DropdownItem>
+          <Pencil size={16} /> Rename
+        </DropdownItem>
+        <DropdownItem disabled>
+          <Share size={16} /> Share
+        </DropdownItem>
+        <DropdownSeparator />
+        <DropdownItem destructive>
+          <Trash2 size={16} /> Delete
+        </DropdownItem>
+      </DropdownContent>
+    </Dropdown>
+  );
+}
+```
+
+### Avatar trigger
+
+```tsx
+import {
+  Avatar,
+  AvatarFallback,
+  Button,
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownTrigger,
+} from "@soraui/react";
+
+export default function DropdownAvatarExample() {
+  return (
+    <Dropdown>
+      <DropdownTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          rounded
+          aria-label="Open account menu"
+        >
+          <Avatar size="sm">
+            <AvatarFallback>RW</AvatarFallback>
+          </Avatar>
+        </Button>
+      </DropdownTrigger>
+      <DropdownContent>
+        <DropdownItem>Profile</DropdownItem>
+        <DropdownItem>Log out</DropdownItem>
+      </DropdownContent>
+    </Dropdown>
+  );
+}
+```
+
 ## API reference
 
 ### Dropdown

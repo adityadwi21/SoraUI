@@ -35,6 +35,84 @@ import { Slider } from "@soraui/react";
 <Slider defaultValue={50} style={{ maxWidth: '300px' }} />
 ```
 
+### Controlled
+
+Show the value next to the label.
+
+```tsx
+import { useState } from "react";
+import { Slider } from "@soraui/react";
+
+export default function SliderControlled() {
+  const [volume, setVolume] = useState(30);
+
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "0.75rem",
+        width: "100%",
+        maxWidth: "300px",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          fontSize: "0.875rem",
+        }}
+      >
+        <span id="volume-label">Volume</span>
+        <span>{volume}%</span>
+      </div>
+      <Slider
+        aria-labelledby="volume-label"
+        value={volume}
+        onValueChange={setVolume}
+      />
+    </div>
+  );
+}
+```
+
+### Steps
+
+`step` sets the distance between values.
+
+```tsx
+import { Slider } from "@soraui/react";
+
+export default function SliderStepsExample() {
+  return (
+    <Slider
+      aria-label="Discount"
+      min={0}
+      max={50}
+      step={10}
+      defaultValue={20}
+      style={{ maxWidth: "300px" }}
+    />
+  );
+}
+```
+
+### Disabled
+
+```tsx
+import { Slider } from "@soraui/react";
+
+export default function SliderDisabledExample() {
+  return (
+    <Slider
+      aria-label="Brightness"
+      defaultValue={40}
+      disabled
+      style={{ maxWidth: "300px" }}
+    />
+  );
+}
+```
+
 ## API reference
 
 ### Slider

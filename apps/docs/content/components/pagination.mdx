@@ -86,6 +86,117 @@ import {
 </Pagination>
 ```
 
+### Many pages
+
+Skip the middle with `PaginationEllipsis`.
+
+```tsx
+import { Fragment, useState } from "react";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+} from "@soraui/react";
+
+export default function PaginationMany() {
+  const last = 12;
+  const [page, setPage] = useState(6);
+  const shown = [1, page - 1, page, page + 1, last].filter(
+    (number, index, all) =>
+      number >= 1 && number <= last && all.indexOf(number) === index,
+  );
+
+  function go(event: { preventDefault: () => void }, next: number) {
+    event.preventDefault();
+    setPage(Math.min(last, Math.max(1, next)));
+  }
+
+  return (
+    <Pagination>
+      <PaginationContent style={{ flexWrap: "wrap", justifyContent: "center" }}>
+        {shown.map((number, index) => (
+          <Fragment key={number}>
+            {index > 0 && number - shown[index - 1]! > 1 && (
+              <PaginationItem>
+                <PaginationEllipsis />
+              </PaginationItem>
+            )}
+            <PaginationItem>
+              <PaginationLink
+                href={`?page=${number}`}
+                isActive={number === page}
+                onClick={(event) => go(event, number)}
+              >
+                {number}
+              </PaginationLink>
+            </PaginationItem>
+          </Fragment>
+        ))}
+      </PaginationContent>
+    </Pagination>
+  );
+}
+```
+
+### With rows per page
+
+```tsx
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationNext,
+  PaginationPrevious,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@soraui/react";
+
+export default function PaginationRowsPerPageExample() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "1rem",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+        <span id="rows-label" style={{ fontSize: "0.875rem" }}>
+          Rows per page
+        </span>
+        <Select defaultValue="25">
+          <SelectTrigger aria-labelledby="rows-label" style={{ width: "84px" }}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="10">10</SelectItem>
+            <SelectItem value="25">25</SelectItem>
+            <SelectItem value="50">50</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      <Pagination>
+        <PaginationContent>
+          <PaginationItem>
+            <PaginationPrevious href="?page=1" />
+          </PaginationItem>
+          <PaginationItem>
+            <PaginationNext href="?page=3" />
+          </PaginationItem>
+        </PaginationContent>
+      </Pagination>
+    </div>
+  );
+}
+```
+
 ## API reference
 
 ### PaginationLink

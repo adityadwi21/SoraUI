@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { ComponentDoc } from "./types";
 import PROPS from "./props.json";
+import { getExamples } from "./examples";
 
 // SoraUI Primitives
 import {
@@ -189,7 +190,7 @@ function CommandPaletteDemo() {
   );
 }
 
-export const COMPONENT_DOCS: ComponentDoc[] = [
+const DOCS: ComponentDoc[] = [
   {
     id: "button",
     name: "Button",
@@ -234,33 +235,6 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
             <Button variant="ghost">Ghost</Button>
             <Button variant="destructive">Destructive</Button>
             <Button variant="link">Link</Button>
-          </div>
-        ),
-      },
-      {
-        id: "sizes",
-        title: "Sizes & States",
-        code: `<div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-  <Button size="sm">Small</Button>
-  <Button size="md">Medium</Button>
-  <Button size="lg">Large</Button>
-  <Button loading>Loading</Button>
-  <Button disabled>Disabled</Button>
-</div>`,
-        render: () => (
-          <div
-            style={{
-              display: "flex",
-              gap: "0.5rem",
-              alignItems: "center",
-              flexWrap: "wrap",
-            }}
-          >
-            <Button size="sm">Small</Button>
-            <Button size="md">Medium</Button>
-            <Button size="lg">Large</Button>
-            <Button loading>Loading</Button>
-            <Button disabled>Disabled</Button>
           </div>
         ),
       },
@@ -3749,3 +3723,9 @@ export default function App() {
     ],
   },
 ];
+
+/** The first example of each component is above; the rest are files. */
+export const COMPONENT_DOCS: ComponentDoc[] = DOCS.map((doc) => ({
+  ...doc,
+  examples: [...doc.examples, ...getExamples(doc.id)],
+}));

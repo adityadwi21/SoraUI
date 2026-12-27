@@ -55,7 +55,7 @@
       "part": "Input",
       "name": "errorMessage",
       "type": "string",
-      "description": "Error message"
+      "description": "Message under the field. Also marks the field as invalid."
     }
   ],
   "label": [

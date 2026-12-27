@@ -20,11 +20,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `OTPVerification`: the default text names the real `length` of the code.
+- `Input`: `errorMessage` is shown under the field and read with it. It used to do nothing.
+- `Calendar`: with two calendars on a page, arrow keys no longer move focus to the other one.
+- `Combobox`: an invalid field has a red border, and chips have styles.
+- `RadioGroupItem`: `style` applies to the visible item, like `className`.
+- `DatePicker`: the clear button sits next to the calendar icon. `NumberInput` fills its container.
+- Menu items and tabs space their icons, and disabled ones look disabled. This also covers `InputOTP`.
 - MCP: `soraui_compose_recipe` returns code that compiles. It used props that do not exist and left out required ones and the theme import.
 - Docs: usage snippets with wrong props or missing imports, import paths that do not exist, and prop tables that were empty or incomplete. The Manual tab shows the real source.
 
 ### Added
 
+- `@soraui/react` exports `ComboboxChips`, `ComboboxChip`, `ComboboxChipDelete` and `ComboboxChipsInput`, which the docs already described.
+- Docs: 115 more examples, such as forms, invalid and disabled states, and controlled use. Each one is a file that the page both runs and shows.
 - Docs: every example is compiled against the components in a test, and the prop tables come from the types.
 
 ## [0.1.3] - 2026-12-27

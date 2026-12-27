@@ -38,6 +38,121 @@ import { Calendar } from "@soraui/react";
 <Calendar />
 ```
 
+### Range
+
+```tsx
+import { Calendar } from "@soraui/react";
+
+export default function CalendarRangeExample() {
+  return (
+    <Calendar
+      mode="range"
+      defaultMonth={new Date(2027, 0, 1)}
+      defaultSelected={{
+        from: new Date(2027, 0, 12),
+        to: new Date(2027, 0, 16),
+      }}
+    />
+  );
+}
+```
+
+### Month and year selector
+
+Useful for dates far away, such as a birthday.
+
+```tsx
+import { Calendar } from "@soraui/react";
+
+export default function CalendarMonthYearExample() {
+  return <Calendar captionLayout="dropdown" fromYear={1950} toYear={2030} />;
+}
+```
+
+### Booked dates
+
+`disabled` takes a date, a list or a function.
+
+```tsx
+import { Calendar } from "@soraui/react";
+
+export default function CalendarBooked() {
+  const booked = [6, 7, 8, 20, 21].map((day) => new Date(2027, 0, day));
+
+  return (
+    <Calendar
+      mode="single"
+      defaultMonth={new Date(2027, 0, 1)}
+      disabled={booked}
+    />
+  );
+}
+```
+
+### Presets
+
+```tsx
+import { useState } from "react";
+import { Button, Calendar } from "@soraui/react";
+
+export default function CalendarPresets() {
+  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [month, setMonth] = useState(new Date());
+
+  function pick(days: number) {
+    const next = new Date();
+    next.setDate(next.getDate() + days);
+    setDate(next);
+    setMonth(next);
+  }
+
+  return (
+    <div style={{ display: "grid", gap: "0.75rem", justifyItems: "center" }}>
+      <Calendar
+        mode="single"
+        selected={date}
+        onSelect={setDate}
+        month={month}
+        onMonthChange={setMonth}
+      />
+      <div style={{ display: "flex", gap: "0.5rem" }}>
+        <Button variant="outline" size="sm" onClick={() => pick(0)}>
+          Today
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => pick(1)}>
+          Tomorrow
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => pick(7)}>
+          In a week
+        </Button>
+      </div>
+    </div>
+  );
+}
+```
+
+### Week numbers
+
+Weeks start on Monday here.
+
+```tsx
+import { Calendar } from "@soraui/react";
+
+export default function CalendarWeekNumbersExample() {
+  return <Calendar showWeekNumber weekStartsOn={1} />;
+}
+```
+
+### Persian calendar
+
+```tsx
+import { Calendar } from "@soraui/react";
+
+export default function CalendarPersianExample() {
+  return <Calendar calendarSystem="persian" locale="fa" dir="rtl" />;
+}
+```
+
 ## API reference
 
 ### Calendar

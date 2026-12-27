@@ -38,6 +38,91 @@ import { InputOTP } from "@soraui/react";
 <InputOTP length={6} />
 ```
 
+### Four digits
+
+```tsx
+import { InputOTP } from "@soraui/react";
+
+export default function InputOtpFourDigitsExample() {
+  return <InputOTP length={4} aria-label="PIN" />;
+}
+```
+
+### Controlled
+
+```tsx
+import { useState } from "react";
+import { InputOTP, Typography } from "@soraui/react";
+
+export default function InputOTPControlled() {
+  const [code, setCode] = useState("");
+
+  return (
+    <div style={{ display: "grid", gap: "0.75rem", justifyItems: "center" }}>
+      <InputOTP value={code} onValueChange={setCode} aria-label="Code" />
+      <Typography variant="muted" aria-live="polite">
+        {code.length < 6
+          ? `${6 - code.length} digits to go`
+          : `You entered ${code}`}
+      </Typography>
+    </div>
+  );
+}
+```
+
+### Form
+
+```tsx
+import { useState } from "react";
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  InputOTP,
+} from "@soraui/react";
+
+export default function InputOTPForm() {
+  const [code, setCode] = useState("");
+
+  return (
+    <Card style={{ width: "100%", maxWidth: "380px" }}>
+      <CardHeader>
+        <CardTitle>Check your phone</CardTitle>
+        <CardDescription>
+          We sent a code to the number ending in 7890.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <InputOTP
+          value={code}
+          onValueChange={setCode}
+          aria-label="Verification code"
+        />
+      </CardContent>
+      <CardFooter>
+        <Button disabled={code.length < 6} style={{ width: "100%" }}>
+          Verify
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}
+```
+
+### Disabled
+
+```tsx
+import { InputOTP } from "@soraui/react";
+
+export default function InputOtpDisabledExample() {
+  return <InputOTP defaultValue="482913" disabled aria-label="Code" />;
+}
+```
+
 ## API reference
 
 ### InputOTP

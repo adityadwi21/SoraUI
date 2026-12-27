@@ -21,7 +21,6 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
     }}
   >
     <select
-      id="preview-theme"
       value={value}
       onChange={(e) => onChange(e.target.value)}
       aria-label="Component Theme Scope"

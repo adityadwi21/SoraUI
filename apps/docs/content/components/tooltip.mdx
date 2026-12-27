@@ -60,6 +60,72 @@ import { Button, Tooltip, TooltipContent, TooltipTrigger } from "@soraui/react";
 </Tooltip>
 ```
 
+### Side
+
+Set `placement` on the content.
+
+```tsx
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from "@soraui/react";
+
+export default function TooltipSideExample() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+      {(["left", "top", "bottom", "right"] as const).map((side) => (
+        <Tooltip key={side}>
+          <TooltipTrigger asChild>
+            <Button variant="outline">{side}</Button>
+          </TooltipTrigger>
+          <TooltipContent placement={side}>Add to library</TooltipContent>
+        </Tooltip>
+      ))}
+    </div>
+  );
+}
+```
+
+### Icon button with shortcut
+
+The button still needs its own `aria-label`.
+
+```tsx
+import { Save } from "lucide-react";
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from "@soraui/react";
+
+export default function TooltipIconButtonExample() {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="outline" size="icon" aria-label="Save">
+          <Save size={16} />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>Save, Ctrl + S</TooltipContent>
+    </Tooltip>
+  );
+}
+```
+
+### Disabled button
+
+A disabled button gets no focus or hover, so put the trigger around it.
+
+```tsx
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from "@soraui/react";
+
+export default function TooltipDisabledButtonExample() {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span tabIndex={0} style={{ display: "inline-block" }}>
+          <Button disabled>Publish</Button>
+        </span>
+      </TooltipTrigger>
+      <TooltipContent>Add a title first</TooltipContent>
+    </Tooltip>
+  );
+}
+```
+
 ## API reference
 
 ### Tooltip

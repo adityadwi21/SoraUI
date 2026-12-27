@@ -65,6 +65,175 @@ import { Combobox } from "@soraui/react";
 />
 ```
 
+### Clear button
+
+```tsx
+import { Combobox } from "@soraui/react";
+
+export default function ComboboxClearableExample() {
+  return (
+    <Combobox
+      aria-label="Courier"
+      placeholder="Find a courier"
+      clearable
+      defaultValue="jne"
+      options={[
+        { value: "jne", label: "JNE" },
+        { value: "sicepat", label: "SiCepat" },
+        { value: "anteraja", label: "AnterAja" },
+      ]}
+      style={{ maxWidth: "280px" }}
+    />
+  );
+}
+```
+
+### Descriptions
+
+Each option can have a second line.
+
+```tsx
+import { Combobox } from "@soraui/react";
+
+export default function ComboboxDescriptionsExample() {
+  return (
+    <Combobox
+      aria-label="Role"
+      placeholder="Choose a role"
+      options={[
+        {
+          value: "viewer",
+          label: "Viewer",
+          description: "Can read everything",
+        },
+        { value: "editor", label: "Editor", description: "Can change pages" },
+        {
+          value: "owner",
+          label: "Owner",
+          description: "Can also manage billing",
+        },
+      ]}
+      style={{ maxWidth: "280px" }}
+    />
+  );
+}
+```
+
+### Multiple
+
+`multiple` keeps a list, shown as chips you can remove.
+
+```tsx
+import { useState } from "react";
+import {
+  Combobox,
+  ComboboxChip,
+  ComboboxChipDelete,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxItem,
+  ComboboxList,
+} from "@soraui/react";
+
+export default function ComboboxMultiple() {
+  const toppings = ["Boba", "Grass jelly", "Pudding", "Red bean"];
+  const [picked, setPicked] = useState<string[]>(["Boba"]);
+
+  return (
+    <Combobox
+      multiple
+      items={toppings}
+      value={picked}
+      onValueChange={setPicked}
+      style={{ maxWidth: "320px" }}
+    >
+      <ComboboxChips>
+        {picked.map((topping) => (
+          <ComboboxChip key={topping} value={topping}>
+            {topping}
+            <ComboboxChipDelete aria-label={`Remove ${topping}`} />
+          </ComboboxChip>
+        ))}
+        <ComboboxChipsInput aria-label="Toppings" placeholder="Add a topping" />
+      </ComboboxChips>
+      <ComboboxContent>
+        <ComboboxList>
+          {(topping: string) => (
+            <ComboboxItem key={topping} value={topping}>
+              {topping}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+        <ComboboxEmpty>No topping found.</ComboboxEmpty>
+      </ComboboxContent>
+    </Combobox>
+  );
+}
+```
+
+### Groups
+
+Compose the parts yourself to group the options.
+
+```tsx
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxLabel,
+  ComboboxList,
+  ComboboxSeparator,
+} from "@soraui/react";
+
+export default function ComboboxGroupsExample() {
+  return (
+    <Combobox aria-label="Time zone" style={{ maxWidth: "280px" }}>
+      <ComboboxInput placeholder="Find a time zone" />
+      <ComboboxContent>
+        <ComboboxList>
+          <ComboboxEmpty>No time zone found.</ComboboxEmpty>
+          <ComboboxGroup>
+            <ComboboxLabel>Indonesia</ComboboxLabel>
+            <ComboboxItem value="Jakarta">Jakarta</ComboboxItem>
+            <ComboboxItem value="Makassar">Makassar</ComboboxItem>
+            <ComboboxItem value="Jayapura">Jayapura</ComboboxItem>
+          </ComboboxGroup>
+          <ComboboxSeparator />
+          <ComboboxGroup>
+            <ComboboxLabel>Nearby</ComboboxLabel>
+            <ComboboxItem value="Singapore">Singapore</ComboboxItem>
+            <ComboboxItem value="Darwin">Darwin</ComboboxItem>
+          </ComboboxGroup>
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  );
+}
+```
+
+### Disabled
+
+```tsx
+import { Combobox } from "@soraui/react";
+
+export default function ComboboxDisabledExample() {
+  return (
+    <Combobox
+      aria-label="Branch"
+      placeholder="Choose a city first"
+      disabled
+      options={[]}
+      style={{ maxWidth: "280px" }}
+    />
+  );
+}
+```
+
 ## API reference
 
 ### Combobox

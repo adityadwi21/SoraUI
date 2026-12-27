@@ -416,7 +416,14 @@ export const ComponentPage: React.FC<ComponentPageProps> = ({
                     </a>
                   </h2>
                   {ex.description && (
-                    <p className="sora-subtext">{ex.description}</p>
+                    <p className="sora-subtext">
+                      {/* Text between backticks is code. */}
+                      {ex.description
+                        .split("`")
+                        .map((text, part) =>
+                          part % 2 ? <code key={part}>{text}</code> : text,
+                        )}
+                    </p>
                   )}
                   <ComponentPreview code={ex.code}>
                     {ex.render()}

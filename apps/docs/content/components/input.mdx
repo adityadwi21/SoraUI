@@ -39,6 +39,180 @@ import { Input } from "@soraui/react";
 </div>
 ```
 
+### With label and help text
+
+Point `aria-describedby` at the help text so screen readers read it.
+
+```tsx
+import { Input, Label, Typography } from "@soraui/react";
+
+export default function InputFieldExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "0.5rem",
+        width: "100%",
+        maxWidth: "320px",
+      }}
+    >
+      <Label htmlFor="username">Username</Label>
+      <Input
+        id="username"
+        placeholder="rina.w"
+        aria-describedby="username-help"
+      />
+      <Typography id="username-help" variant="muted">
+        3 to 20 letters, numbers or dots.
+      </Typography>
+    </div>
+  );
+}
+```
+
+### Disabled
+
+```tsx
+import { Input, Label } from "@soraui/react";
+
+export default function InputDisabledExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "0.5rem",
+        width: "100%",
+        maxWidth: "320px",
+      }}
+    >
+      <Label htmlFor="workspace-url" disabled>
+        Workspace URL
+      </Label>
+      <Input id="workspace-url" value="rumah-kopi" readOnly disabled />
+    </div>
+  );
+}
+```
+
+### Invalid
+
+`errorMessage` marks the field and says what to fix.
+
+```tsx
+import { Input, Label } from "@soraui/react";
+
+export default function InputInvalidExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "0.5rem",
+        width: "100%",
+        maxWidth: "320px",
+      }}
+    >
+      <Label htmlFor="work-email">Work email</Label>
+      <Input
+        id="work-email"
+        type="email"
+        defaultValue="rina@kopi"
+        errorMessage="Add the rest of the domain, such as kopi.example."
+      />
+    </div>
+  );
+}
+```
+
+### File
+
+```tsx
+import { Input, Label } from "@soraui/react";
+
+export default function InputFileExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "0.5rem",
+        width: "100%",
+        maxWidth: "320px",
+      }}
+    >
+      <Label htmlFor="receipt">Receipt</Label>
+      <Input id="receipt" type="file" accept="image/*,.pdf" />
+    </div>
+  );
+}
+```
+
+### With button
+
+```tsx
+import { Button, Input } from "@soraui/react";
+
+export default function InputWithButtonExample() {
+  return (
+    <form
+      onSubmit={(event) => event.preventDefault()}
+      style={{
+        display: "flex",
+        gap: "0.5rem",
+        width: "100%",
+        maxWidth: "360px",
+      }}
+    >
+      <Input
+        type="search"
+        placeholder="Order number"
+        aria-label="Order number"
+      />
+      <Button type="submit" variant="outline">
+        Track
+      </Button>
+    </form>
+  );
+}
+```
+
+### Form
+
+```tsx
+import { Button, Input, Label } from "@soraui/react";
+
+export default function InputFormExample() {
+  return (
+    <form
+      onSubmit={(event) => event.preventDefault()}
+      style={{ display: "grid", gap: "1rem", width: "100%", maxWidth: "360px" }}
+    >
+      <div style={{ display: "grid", gap: "0.5rem" }}>
+        <Label htmlFor="form-name" required>
+          Name
+        </Label>
+        <Input id="form-name" autoComplete="name" required />
+      </div>
+      <div style={{ display: "grid", gap: "0.5rem" }}>
+        <Label htmlFor="form-phone">Phone</Label>
+        <Input
+          id="form-phone"
+          type="tel"
+          autoComplete="tel"
+          placeholder="0812 3456 7890"
+        />
+      </div>
+      <div
+        style={{ display: "flex", justifyContent: "flex-end", gap: "0.5rem" }}
+      >
+        <Button type="button" variant="outline">
+          Cancel
+        </Button>
+        <Button type="submit">Save</Button>
+      </div>
+    </form>
+  );
+}
+```
+
 ## API reference
 
 ### Input
@@ -47,4 +221,4 @@ import { Input } from "@soraui/react";
 | --- | --- | --- | --- |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Size variant |
 | `error` | `boolean` | `false` | Error state |
-| `errorMessage` | `string` | None | Error message |
+| `errorMessage` | `string` | None | Message under the field. Also marks the field as invalid. |

@@ -54,6 +54,56 @@ import { Statistic } from "@soraui/react";
 </div>
 ```
 
+### Prefix and suffix
+
+```tsx
+import { Statistic } from "@soraui/react";
+
+export default function StatisticAffixesExample() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+      <Statistic title="Sales today" prefix="Rp" value="4.250.000" />
+      <Statistic title="On-time deliveries" value="96" suffix="%" />
+    </div>
+  );
+}
+```
+
+### Cards in a grid
+
+Each statistic is its own card, so a grid is enough.
+
+```tsx
+import { Statistic } from "@soraui/react";
+
+export default function StatisticCardExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+        gap: "1rem",
+        width: "100%",
+      }}
+    >
+      <Statistic
+        title="Visitors"
+        value="8,412"
+        trend="up"
+        trendValue="6% vs May"
+      />
+      <Statistic title="Orders" value="391" trend="up" trendValue="2% vs May" />
+      <Statistic
+        title="Returns"
+        value="14"
+        trend="down"
+        trendValue="5 fewer than May"
+      />
+    </div>
+  );
+}
+```
+
 ## API reference
 
 ### Statistic

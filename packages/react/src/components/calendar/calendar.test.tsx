@@ -33,11 +33,7 @@ describe("Calendar Component & A11y", () => {
     const baseDate = new Date(2026, 7, 1);
 
     render(
-      <Calendar
-        mode="range"
-        defaultMonth={baseDate}
-        onSelect={handleSelect}
-      />,
+      <Calendar mode="range" defaultMonth={baseDate} onSelect={handleSelect} />,
     );
 
     const day10 = screen.getByRole("gridcell", { name: "August 10, 2026" });
@@ -123,12 +119,7 @@ describe("Calendar Component & A11y", () => {
   });
 
   it("supports rendering multiple months (numberOfMonths={2})", () => {
-    render(
-      <Calendar
-        numberOfMonths={2}
-        defaultMonth={new Date(2026, 7, 1)}
-      />,
-    );
+    render(<Calendar numberOfMonths={2} defaultMonth={new Date(2026, 7, 1)} />);
 
     expect(screen.getByText("August 2026")).toBeInTheDocument();
     expect(screen.getByText("September 2026")).toBeInTheDocument();
@@ -164,10 +155,7 @@ describe("Calendar Component & A11y", () => {
     const handleSelect = vi.fn();
 
     render(
-      <Calendar
-        defaultValue={new Date(2026, 7, 10)}
-        onSelect={handleSelect}
-      />,
+      <Calendar defaultValue={new Date(2026, 7, 10)} onSelect={handleSelect} />,
     );
 
     const day10 = screen.getByRole("gridcell", { name: "August 10, 2026" });
@@ -194,7 +182,9 @@ describe("Calendar Component & A11y", () => {
         defaultMonth={testDate}
       />,
     );
-    expect(persianContainer.querySelector(".sora-calendar")).toBeInTheDocument();
+    expect(
+      persianContainer.querySelector(".sora-calendar"),
+    ).toBeInTheDocument();
 
     // Hijri / Islamic calendar
     const { container: hijriContainer } = render(
@@ -210,13 +200,12 @@ describe("Calendar Component & A11y", () => {
   it("renders week numbers when showWeekNumber={true}", () => {
     const testDate = new Date(2026, 7, 1);
     const { container } = render(
-      <Calendar
-        showWeekNumber={true}
-        defaultMonth={testDate}
-      />,
+      <Calendar showWeekNumber={true} defaultMonth={testDate} />,
     );
 
-    const weekNumbers = container.querySelectorAll(".sora-calendar__week-number");
+    const weekNumbers = container.querySelectorAll(
+      ".sora-calendar__week-number",
+    );
     expect(weekNumbers.length).toBeGreaterThan(0);
     // Week number for Aug 1, 2026 should be rendered
     expect(weekNumbers[0]).toBeInTheDocument();
@@ -256,10 +245,7 @@ describe("Calendar Component & A11y", () => {
   it("supports timeZone prop for rendering localized dates", () => {
     const testDate = new Date(2026, 7, 15);
     const { container } = render(
-      <Calendar
-        defaultMonth={testDate}
-        timeZone="Asia/Tokyo"
-      />,
+      <Calendar defaultMonth={testDate} timeZone="Asia/Tokyo" />,
     );
     expect(container.querySelector(".sora-calendar")).toBeInTheDocument();
   });
@@ -277,5 +263,25 @@ describe("Calendar Component & A11y", () => {
     expect(screen.getByText("August 2026")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Next month" }));
     expect(handleMonthChange).toHaveBeenCalledWith(expect.any(Date));
+  });
+
+  it("keeps arrow keys inside the calendar that has focus", async () => {
+    const month = new Date(2027, 0, 1);
+    render(
+      <>
+        <Calendar data-testid="one" defaultMonth={month} />
+        <Calendar data-testid="two" defaultMonth={month} />
+      </>,
+    );
+    const second = screen.getByTestId("two");
+    const day = Array.from(second.querySelectorAll("button")).find(
+      (button) => button.textContent === "12",
+    )!;
+    day.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await vi.waitFor(() =>
+      expect(document.activeElement).toHaveTextContent("13"),
+    );
+    expect(second).toContainElement(document.activeElement as HTMLElement);
   });
 });

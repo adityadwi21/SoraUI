@@ -70,6 +70,107 @@ import {
 </Collapsible>
 ```
 
+### Controlled
+
+Show a few items, and the rest on request.
+
+```tsx
+import { useState } from "react";
+import { ChevronsUpDown } from "lucide-react";
+import {
+  Button,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@soraui/react";
+
+export default function CollapsibleControlled() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Collapsible
+      open={open}
+      onOpenChange={setOpen}
+      style={{ width: "100%", maxWidth: "320px", fontSize: "0.875rem" }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <span style={{ fontWeight: 500 }}>Order #4189</span>
+        <CollapsibleTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={open ? "Hide items" : "Show items"}
+          >
+            <ChevronsUpDown size={16} />
+          </Button>
+        </CollapsibleTrigger>
+      </div>
+      <p style={{ margin: "0.5rem 0" }}>Gayo beans, 500 g</p>
+      <CollapsibleContent>
+        <p style={{ margin: "0.5rem 0" }}>Paper filters, 100 pieces</p>
+        <p style={{ margin: "0.5rem 0" }}>Glass server, 600 ml</p>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+}
+```
+
+### Settings panel
+
+```tsx
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+  Input,
+  Label,
+} from "@soraui/react";
+
+export default function CollapsibleSettingsExample() {
+  return (
+    <Card size="sm" style={{ width: "100%", maxWidth: "320px" }}>
+      <CardHeader>
+        <CardTitle>Label size</CardTitle>
+        <CardDescription>In millimeters.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Collapsible>
+          <div style={{ display: "flex", gap: "0.5rem" }}>
+            <Input aria-label="Width" defaultValue="100" />
+            <Input aria-label="Height" defaultValue="150" />
+          </div>
+          <CollapsibleContent>
+            <div
+              style={{ display: "grid", gap: "0.5rem", marginTop: "0.75rem" }}
+            >
+              <Label htmlFor="label-margin">Margin</Label>
+              <Input id="label-margin" defaultValue="4" />
+            </div>
+          </CollapsibleContent>
+          <CollapsibleTrigger asChild>
+            <Button variant="ghost" size="sm" style={{ marginTop: "0.75rem" }}>
+              Margin settings
+            </Button>
+          </CollapsibleTrigger>
+        </Collapsible>
+      </CardContent>
+    </Card>
+  );
+}
+```
+
 ## API reference
 
 ### Collapsible

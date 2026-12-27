@@ -42,18 +42,135 @@ import { Button } from "@soraui/react";
 </div>
 ```
 
-### Sizes & States
+### Size
+
+`size` goes from `sm` to `lg`.
 
 ```tsx
 import { Button } from "@soraui/react";
 
-<div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-  <Button size="sm">Small</Button>
-  <Button size="md">Medium</Button>
-  <Button size="lg">Large</Button>
-  <Button loading>Loading</Button>
-  <Button disabled>Disabled</Button>
-</div>
+export default function ButtonSizeExample() {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: "0.5rem",
+      }}
+    >
+      <Button size="sm" variant="outline">
+        Small
+      </Button>
+      <Button variant="outline">Default</Button>
+      <Button size="lg" variant="outline">
+        Large
+      </Button>
+    </div>
+  );
+}
+```
+
+### Icon
+
+Use `size="icon"` for a square button, and give it an `aria-label`.
+
+```tsx
+import { ArrowUp, Plus } from "lucide-react";
+import { Button } from "@soraui/react";
+
+export default function ButtonIconExample() {
+  return (
+    <div style={{ display: "flex", gap: "0.5rem" }}>
+      <Button variant="outline" size="icon" aria-label="Go up">
+        <ArrowUp size={16} />
+      </Button>
+      <Button variant="outline" size="icon" rounded aria-label="Add item">
+        <Plus size={16} />
+      </Button>
+    </div>
+  );
+}
+```
+
+### With icon
+
+Put the icon before or after the text.
+
+```tsx
+import { ArrowRight, GitBranch } from "lucide-react";
+import { Button } from "@soraui/react";
+
+export default function ButtonWithIconExample() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+      <Button variant="outline">
+        <GitBranch size={16} /> New branch
+      </Button>
+      <Button>
+        Continue <ArrowRight size={16} />
+      </Button>
+    </div>
+  );
+}
+```
+
+### Loading
+
+`loading` shows a spinner and blocks clicks.
+
+```tsx
+import { useState } from "react";
+import { Button } from "@soraui/react";
+
+export default function ButtonLoading() {
+  const [saving, setSaving] = useState(false);
+
+  function save() {
+    setSaving(true);
+    setTimeout(() => setSaving(false), 2000);
+  }
+
+  return (
+    <Button loading={saving} onClick={save}>
+      {saving ? "Saving" : "Save changes"}
+    </Button>
+  );
+}
+```
+
+### Button group
+
+`ButtonGroup` joins related actions.
+
+```tsx
+import { Button, ButtonGroup } from "@soraui/react";
+
+export default function ButtonGroupExample() {
+  return (
+    <ButtonGroup aria-label="Message actions">
+      <Button variant="outline">Archive</Button>
+      <Button variant="outline">Report</Button>
+      <Button variant="outline">Snooze</Button>
+    </ButtonGroup>
+  );
+}
+```
+
+### As a link
+
+`asChild` gives a link the look of a button.
+
+```tsx
+import { Button } from "@soraui/react";
+
+export default function ButtonAsChildExample() {
+  return (
+    <Button asChild>
+      <a href="/docs/installation">Read the install guide</a>
+    </Button>
+  );
+}
 ```
 
 ## API reference

@@ -38,6 +38,95 @@ import { DatePicker } from "@soraui/react";
 <DatePicker style={{ maxWidth: '280px' }} />
 ```
 
+### Date of birth
+
+`maxDate` rules out days in the future.
+
+```tsx
+import { DatePicker, Label } from "@soraui/react";
+
+export default function DatePickerBirthdayExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "0.5rem",
+        width: "100%",
+        maxWidth: "280px",
+      }}
+    >
+      <Label>Date of birth</Label>
+      <DatePicker placeholder="Pick a date" maxDate={new Date()} />
+    </div>
+  );
+}
+```
+
+### Start and end
+
+Two pickers, where the end cannot be before the start.
+
+```tsx
+import { useState } from "react";
+import { DatePicker, Label } from "@soraui/react";
+
+export default function DatePickerRange() {
+  const [start, setStart] = useState<Date | null>(null);
+  const [end, setEnd] = useState<Date | null>(null);
+
+  return (
+    <div
+      style={{ display: "grid", gap: "1rem", width: "100%", maxWidth: "280px" }}
+    >
+      <div style={{ display: "grid", gap: "0.5rem" }}>
+        <Label>Check-in</Label>
+        <DatePicker
+          value={start}
+          onValueChange={setStart}
+          placeholder="Check-in date"
+        />
+      </div>
+      <div style={{ display: "grid", gap: "0.5rem" }}>
+        <Label>Check-out</Label>
+        <DatePicker
+          value={end}
+          onValueChange={setEnd}
+          placeholder="Check-out date"
+          disabled={!start}
+          {...(start && { minDate: start })}
+        />
+      </div>
+    </div>
+  );
+}
+```
+
+### Custom format
+
+`formatDate` decides how the date reads in the field.
+
+```tsx
+import { DatePicker } from "@soraui/react";
+
+export default function DatePickerFormatExample() {
+  return (
+    <DatePicker
+      defaultValue={new Date(2027, 7, 17)}
+      formatDate={(date) =>
+        date
+          ? date.toLocaleDateString("id-ID", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })
+          : ""
+      }
+      style={{ maxWidth: "280px" }}
+    />
+  );
+}
+```
+
 ## API reference
 
 ### DatePicker

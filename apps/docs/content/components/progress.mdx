@@ -35,6 +35,61 @@ import { Progress } from "@soraui/react";
 <Progress value={65} style={{ maxWidth: '320px' }} />
 ```
 
+### With label
+
+```tsx
+import { Progress } from "@soraui/react";
+
+export default function ProgressLabelExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: "0.5rem",
+        width: "100%",
+        maxWidth: "320px",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          fontSize: "0.875rem",
+        }}
+      >
+        <span id="upload-label">Uploading photos</span>
+        <span>12 of 18</span>
+      </div>
+      <Progress aria-labelledby="upload-label" value={12} max={18} />
+    </div>
+  );
+}
+```
+
+### Controlled
+
+```tsx
+import { useState } from "react";
+import { Progress, Slider } from "@soraui/react";
+
+export default function ProgressControlled() {
+  const [value, setValue] = useState(40);
+
+  return (
+    <div
+      style={{ display: "grid", gap: "1rem", width: "100%", maxWidth: "320px" }}
+    >
+      <Progress aria-label="Profile completed" value={value} />
+      <Slider
+        aria-label="Change the progress"
+        value={value}
+        onValueChange={setValue}
+      />
+    </div>
+  );
+}
+```
+
 ## API reference
 
 ### Progress
