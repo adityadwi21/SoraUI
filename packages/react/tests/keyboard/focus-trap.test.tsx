@@ -9,10 +9,10 @@
  * Note: focus trap behavior requires the useFocusTrap hook from @soraui/hooks
  * which uses a real tabbable-element scan over the live DOM.
  */
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import React, { useState } from "react";
+import React from "react";
 
 import {
   Dialog,

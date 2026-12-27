@@ -65,7 +65,7 @@ describe("Attachment component", () => {
   });
 
   it("supports AttachmentItem variants (elevated, pill, loading)", () => {
-    const { container } = render(
+    render(
       <>
         <AttachmentItem elevated data-testid="elevated-item" />
         <AttachmentItem variant="pill" data-testid="pill-item" />
@@ -84,7 +84,7 @@ describe("Attachment component", () => {
   });
 
   it("renders AttachmentIcon with different types and spinner", () => {
-    const { container } = render(
+    render(
       <>
         <AttachmentIcon type="image" data-testid="icon-image" />
         <AttachmentIcon type="video" data-testid="icon-video" />

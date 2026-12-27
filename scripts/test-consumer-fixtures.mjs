@@ -220,7 +220,6 @@ async function run() {
       serverProc.stderr?.on('data', (d) => { serverLogs += d.toString(); });
 
       const serverUrl = `http://127.0.0.1:${port}`;
-      let serverError = null;
 
       try {
         await waitForHttp(serverUrl, 30000);
@@ -307,7 +306,6 @@ async function run() {
           });
         }
       } catch (err) {
-        serverError = err;
         results.push({
           name: fixture.name,
           title: fixture.title,

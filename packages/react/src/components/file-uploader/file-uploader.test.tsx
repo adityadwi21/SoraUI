@@ -5,7 +5,6 @@ import { FileUploader } from "./file-uploader";
 
 describe("FileUploader Component & A11y", () => {
   it("renders dropzone, supports keyboard activation, and lists files", async () => {
-    const user = userEvent.setup();
     const handleChange = vi.fn();
 
     render(
