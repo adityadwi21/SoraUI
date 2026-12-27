@@ -98,7 +98,7 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
             className="docs-intro-h2"
             style={{ marginTop: "0.75rem" }}
           >
-            <span>SoraUI v0.1.2: Security and Bug Fixes</span>
+            <span>SoraUI v0.1.2: Security, Responsive and Bug Fixes</span>
             <a
               href="#december-2026-v0-1-2"
               className="docs-intro-anchor"
@@ -120,6 +120,15 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
             <li>
               Opening a Combobox no longer re-renders forever, and dialogs,
               drawers and popovers keep focus inside.
+            </li>
+            <li>
+              Components, blocks and templates fit small screens, and overlays
+              keep the theme of their ThemeScope. In MetricGrid and FeatureGrid,{" "}
+              <code>columns</code> is now a maximum.
+            </li>
+            <li>
+              CommandPalette filters its items, and Select shows the label of
+              the selected item.
             </li>
             <li>
               DataTable, NumberInput, Slider, Calendar, Toast and the
