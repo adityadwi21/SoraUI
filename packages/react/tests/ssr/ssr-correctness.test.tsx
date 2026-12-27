@@ -10,7 +10,7 @@
  * Note: FOUC prevention is tested separately in tests/browser-compat/fouc-prevention.spec.ts
  * using Playwright (because FOUC verification requires real browser CSS evaluation).
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 
 import React from "react";
 import { renderToString } from "react-dom/server";

@@ -897,7 +897,7 @@ margin-inline-start: 0.5rem;
 position: fixed;
 z-index: 9999;
 min-width: var(--trigger-width, 11rem);
-max-height: 16rem;
+max-height: min(16rem, var(--sora-available-height, 16rem));
 overflow-y: auto; background-color: var(--ui-popover, var(--ui-card, #ffffff)); color: var(--ui-popover-foreground, var(--ui-foreground, #09090b));
 border: 1px solid var(--ui-border);
 border-radius: var(--ui-radius, 0.5rem);
@@ -1289,7 +1289,7 @@ border: none; box-shadow: none;
 .sora-combobox__icon { color: var(--ui-muted-foreground); pointer-events: none; flex-shrink: 0; }
 .sora-combobox__spinner { color: var(--ui-muted-foreground); animation: sora-spin 600ms linear infinite; flex-shrink: 0; }
 .sora-combobox__content {
-  min-width: 12rem; max-height: 18rem; overflow-y: auto; z-index: 50;
+  min-width: 12rem; max-height: min(18rem, var(--sora-available-height, 18rem)); overflow-y: auto; z-index: 50;
   background-color: var(--ui-popover, var(--ui-card, var(--ui-background)));
   color: var(--ui-popover-foreground, var(--ui-foreground));
   border: 1px solid var(--ui-border); border-radius: var(--ui-radius, 0.5rem); padding: 0.25rem;
@@ -3206,7 +3206,7 @@ max-width: calc(100vw - 1rem);
 .sora-nav-menu__content {
 box-sizing: border-box;
 max-width: calc(100vw - 1rem);
-max-height: calc(100vh - 1rem);
+max-height: var(--sora-available-height, calc(100vh - 1rem));
 overflow-y: auto;
 }
 /* Rows of controls wrap, shrink or scroll instead of overflowing */

@@ -36,6 +36,7 @@ export async function getConfig(
   } catch (error) {
     throw new Error(
       `Could not read soraui.config.json: ${(error as Error).message}`,
+      { cause: error },
     );
   }
 }
