@@ -1,7 +1,18 @@
 /// <reference types="node" />
 import { defineConfig } from "tsup";
-import { copyFile } from "node:fs/promises";
+import { transform } from "esbuild";
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+
+// Rollup's tree-shaking pass strips module directives, so the banner option has
+// no effect; without the directive React Server Components cannot import this.
+async function addUseClient(dir: string) {
+  for (const file of await readdir(dir, { recursive: true })) {
+    if (!/\.c?js$/.test(file)) continue;
+    const path = join(dir, file);
+    await writeFile(path, `"use client";${await readFile(path, "utf8")}`);
+  }
+}
 
 export default defineConfig({
   entry: [
@@ -58,23 +69,17 @@ export default defineConfig({
   dts: {
     entry: "src/index.ts",
   },
-  clean: false,
+  clean: true,
   sourcemap: true,
   treeshake: true,
   splitting: true,
   external: ["react", "react-dom", "@soraui/core", "@soraui/hooks"],
   minify: false,
-  banner: {
-    js: "'use client';",
-  },
   async onSuccess() {
-    await copyFile(
-      join(__dirname, "src/styles.css"),
-      join(__dirname, "dist/styles.css"),
-    );
-    await copyFile(
-      join(__dirname, "src/styles.css"),
-      join(__dirname, "dist/index.css"),
-    );
+    await addUseClient(join(__dirname, "dist"));
+    const source = await readFile(join(__dirname, "src/styles.css"), "utf8");
+    const { code } = await transform(source, { loader: "css", minify: true });
+    await writeFile(join(__dirname, "dist/styles.css"), code);
+    await writeFile(join(__dirname, "dist/index.css"), code);
   },
 });

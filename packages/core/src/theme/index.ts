@@ -39,6 +39,21 @@ export interface ThemeInitScriptOptions {
 }
 
 /**
+ * Encodes a value as a JS string literal that is safe inside an inline
+ * <script>: it can neither end the string nor close the script element.
+ */
+function toScriptString(value: string): string {
+  return JSON.stringify(value)
+    .slice(1, -1)
+    .replace(/\\"/g, '"')
+    .replace(
+      /['<>\u2028\u2029]/g,
+      (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`,
+    )
+    .replace(/^|$/g, "'");
+}
+
+/**
  * Generates an inline JavaScript script for <head> injection that initializes
  * data-theme and data-mode before paint, completely eliminating FOUC (Flash of Unstyled Content).
  */
@@ -52,7 +67,7 @@ export function getThemeInitScript(
     defaultMode = "system",
   } = options;
 
-  return `(function(){try{var t=localStorage.getItem('${storageKey}')||'${defaultTheme}';var m=localStorage.getItem('${modeStorageKey}')||'${defaultMode}';var rm=m==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;var el=document.documentElement;el.setAttribute('data-theme',t);el.setAttribute('data-mode',rm);}catch(e){}})();`;
+  return `(function(){try{var t=localStorage.getItem(${toScriptString(storageKey)})||${toScriptString(defaultTheme)};var m=localStorage.getItem(${toScriptString(modeStorageKey)})||${toScriptString(defaultMode)};var rm=m==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;var el=document.documentElement;el.setAttribute('data-theme',t);el.setAttribute('data-mode',rm);}catch(e){}})();`;
 }
 
 /**

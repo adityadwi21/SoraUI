@@ -1,4 +1,5 @@
 import { getComponent } from "../registry/adapter";
+import { toExportName } from "../utils/names";
 
 export function handleInspectComponent(params: { name: string }) {
   const component = getComponent(params.name);
@@ -8,8 +9,7 @@ export function handleInspectComponent(params: { name: string }) {
     );
   }
 
-  const capitalized =
-    component.name.charAt(0).toUpperCase() + component.name.slice(1);
+  const exportName = toExportName(component.name);
 
   return {
     name: component.name,
@@ -19,8 +19,8 @@ export function handleInspectComponent(params: { name: string }) {
     dependencies: component.dependencies,
     tags: component.tags || [],
     installation: {
-      cli: `npx soraui add ${component.name}`,
-      npm: `import { ${capitalized} } from '@soraui/react';`,
+      cli: `npx @soraui/cli add ${component.name}`,
+      npm: `import { ${exportName} } from '@soraui/react';`,
     },
     props: component.props || [
       {
@@ -37,6 +37,6 @@ export function handleInspectComponent(params: { name: string }) {
     },
     tokens: component.tokens || [`--sora-${component.name}-*`],
     example:
-      component.example || `<${capitalized}>Example Content</${capitalized}>`,
+      component.example || `<${exportName}>Example Content</${exportName}>`,
   };
 }

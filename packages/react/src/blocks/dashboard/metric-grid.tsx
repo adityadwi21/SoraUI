@@ -1,7 +1,5 @@
-import React from "react";
 import { TrendingUp, TrendingDown } from "lucide-react";
 import { Card, CardContent } from "../../components/card/card";
-import { Statistic } from "../../components/statistic/statistic";
 import type { MetricItem } from "../types";
 
 export interface MetricGridProps {

@@ -17,6 +17,9 @@ import { handleGetInstallCommands } from "./tools/install-commands";
 import { handleResolveDependencies } from "./tools/resolve-dependencies";
 import { handleValidateComposition } from "./tools/validate-composition";
 
+import { isServerEntry } from "./utils/entry";
+import { VERSION } from "./utils/version";
+
 import { getRegistryResource } from "./resources/registry";
 import { getThemesResource } from "./resources/themes";
 import { getGuidelinesResource } from "./resources/guidelines";
@@ -27,7 +30,7 @@ import { getBuildCustomBlockPrompt } from "./prompts/build-custom-block";
 export function createMcpServer(): McpServer {
   const server = new McpServer({
     name: "SoraUI MCP Server",
-    version: "0.1.0",
+    version: VERSION,
   });
 
   // ─── 1. REGISTER TOOLS ──────────────────────────────────────────────────
@@ -348,11 +351,7 @@ export async function runServer(): Promise<void> {
 }
 
 // Auto-run if executed directly as script/binary
-if (
-  process.argv[1] &&
-  (process.argv[1].endsWith("server.js") ||
-    process.argv[1].endsWith("server.ts"))
-) {
+if (isServerEntry(process.argv[1])) {
   runServer().catch((err) => {
     console.error("Fatal MCP Server Error:", err);
     process.exit(1);

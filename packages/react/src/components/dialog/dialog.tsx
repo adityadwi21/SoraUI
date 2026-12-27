@@ -7,12 +7,11 @@ import {
   useCallback,
   useEffect,
   forwardRef,
-  cloneElement,
   isValidElement,
-  type ReactElement,
 } from "react";
 import { Portal, useEscapeKey, useFocusTrap } from "@soraui/hooks";
 import { useScopedTheme } from "../../theme/theme-scope";
+import { cloneAsChild } from "../../utils/as-child";
 import type {
   DialogProps,
   DialogTriggerProps,
@@ -106,7 +105,8 @@ export const DialogTrigger = forwardRef<HTMLElement, DialogTriggerProps>(
     };
 
     if (asChild && isValidElement(children)) {
-      return cloneElement(children as ReactElement, triggerProps);
+      // The trigger class resets button styles; the consumer's element keeps its own
+      return cloneAsChild(children, { ...triggerProps, className });
     }
 
     return (
@@ -249,9 +249,10 @@ export const DialogClose = forwardRef<HTMLButtonElement, DialogCloseProps>(
     };
 
     if (asChild && isValidElement(children)) {
-      return cloneElement(children as ReactElement, {
+      return cloneAsChild(children, {
         ref,
         onClick: handleClick,
+        className,
         ...props,
       });
     }

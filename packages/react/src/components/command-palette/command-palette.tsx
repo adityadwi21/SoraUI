@@ -1,11 +1,4 @@
-import {
-  useState,
-  useRef,
-  useEffect,
-  forwardRef,
-  type ChangeEvent,
-  type KeyboardEvent,
-} from "react";
+import { useState, useEffect, forwardRef } from "react";
 import { Portal, useEscapeKey } from "@soraui/hooks";
 import type {
   CommandPaletteProps,

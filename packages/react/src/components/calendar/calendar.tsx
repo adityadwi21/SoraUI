@@ -455,8 +455,10 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
           {monthsToRender.map((monthDate, monthIndex) => {
             const mYear = monthDate.getFullYear();
             const mMonth = monthDate.getMonth();
+            // Always build full weeks: hidden outside days still take up a cell,
+            // otherwise the first week would shift to the wrong weekdays.
             const grid = getCalendarGrid(mYear, mMonth, {
-              showOutsideDays,
+              showOutsideDays: true,
               fixedWeeks,
               weekStartsOn,
             });
@@ -602,6 +604,14 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 
                           {weekCells.map((cell: CalendarCell, cellIdx: number) => {
                             const { date, isOutside, dayNumber } = cell;
+                            if (isOutside && !showOutsideDays) {
+                              return (
+                                <span
+                                  key={`empty-${cellIdx}`}
+                                  aria-hidden="true"
+                                />
+                              );
+                            }
                             const today = new Date();
                             const isToday = isSameDay(today, date);
                             const isDisabled = checkIsDateDisabled(

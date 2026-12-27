@@ -6,7 +6,7 @@
   "files": [{ "path": "components/ui/separator.tsx", "type": "registry:ui" }],
   "dependencies": [],
   "installation": {
-    "cli": "npx soraui add separator",
+    "cli": "npx @soraui/cli add separator",
     "npm": "import { Separator } from '@soraui/react'"
   }
 }

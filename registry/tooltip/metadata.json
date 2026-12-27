@@ -36,7 +36,7 @@
   "files": [{ "path": "components/ui/tooltip.tsx", "type": "registry:ui" }],
   "dependencies": ["@soraui/hooks"],
   "installation": {
-    "cli": "npx soraui add tooltip",
+    "cli": "npx @soraui/cli add tooltip",
     "npm": "import { Tooltip, TooltipTrigger, TooltipContent } from '@soraui/react'"
   },
   "examples": [

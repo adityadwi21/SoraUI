@@ -9,7 +9,7 @@
   "files": [{ "path": "components/ui/card.tsx", "type": "registry:ui" }],
   "dependencies": [],
   "installation": {
-    "cli": "npx soraui add card",
+    "cli": "npx @soraui/cli add card",
     "npm": "import { Card, CardHeader, CardTitle, CardContent } from '@soraui/react'"
   }
 }

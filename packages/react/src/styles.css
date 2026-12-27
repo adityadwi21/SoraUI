@@ -2446,6 +2446,14 @@ bottom: 0;
 inset-inline-start: 0;
 z-index: 50; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
 }
+.sora-dashboard-sidebar:not([data-mobile-open]) {
+visibility: hidden;
+}
+.sora-dashboard-backdrop {
+position: fixed;
+inset: 0;
+z-index: 49; background-color: rgba(0, 0, 0, 0.4);
+}
 .sora-mobile-menu-toggle {
 display: inline-flex !important;
 }

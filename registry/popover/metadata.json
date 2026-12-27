@@ -26,7 +26,7 @@
   "files": [{ "path": "components/ui/popover.tsx", "type": "registry:ui" }],
   "dependencies": ["@soraui/hooks"],
   "installation": {
-    "cli": "npx soraui add popover",
+    "cli": "npx @soraui/cli add popover",
     "npm": "import { Popover, PopoverTrigger, PopoverContent, PopoverClose } from '@soraui/react'"
   }
 }

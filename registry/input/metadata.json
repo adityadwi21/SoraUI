@@ -6,7 +6,7 @@
   "files": [{ "path": "components/ui/input.tsx", "type": "registry:ui" }],
   "dependencies": [],
   "installation": {
-    "cli": "npx soraui add input",
+    "cli": "npx @soraui/cli add input",
     "npm": "import { Input } from '@soraui/react'"
   }
 }

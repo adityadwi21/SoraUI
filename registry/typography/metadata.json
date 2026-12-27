@@ -6,7 +6,7 @@
   "files": [{ "path": "components/ui/typography.tsx", "type": "registry:ui" }],
   "dependencies": [],
   "installation": {
-    "cli": "npx soraui add typography",
+    "cli": "npx @soraui/cli add typography",
     "npm": "import { Typography } from '@soraui/react'"
   }
 }

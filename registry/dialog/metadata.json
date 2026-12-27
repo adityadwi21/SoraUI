@@ -25,7 +25,7 @@
   "files": [{ "path": "components/ui/dialog.tsx", "type": "registry:ui" }],
   "dependencies": ["@soraui/hooks"],
   "installation": {
-    "cli": "npx soraui add dialog",
+    "cli": "npx @soraui/cli add dialog",
     "npm": "import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@soraui/react'"
   }
 }

@@ -5,12 +5,12 @@ import {
   useRef,
   useId,
   useCallback,
+  useEffect,
   forwardRef,
-  cloneElement,
   isValidElement,
-  type ReactElement,
 } from "react";
 import { usePositioning, Portal, useEscapeKey } from "@soraui/hooks";
+import { cloneAsChild } from "../../utils/as-child";
 import type {
   TooltipProps,
   TooltipTriggerProps,
@@ -77,6 +77,13 @@ export const TooltipTrigger = forwardRef<HTMLElement, TooltipTriggerProps>(
     const { open, setOpen, triggerRef, contentId, delay } = useTooltipContext();
     const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+    useEffect(
+      () => () => {
+        if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      },
+      [],
+    );
+
     const handleOpen = () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       if (delay === 0) {
@@ -114,7 +121,8 @@ export const TooltipTrigger = forwardRef<HTMLElement, TooltipTriggerProps>(
     };
 
     if (asChild && isValidElement(children)) {
-      return cloneElement(children as ReactElement, triggerProps);
+      // The trigger class resets button styles; the consumer's element keeps its own
+      return cloneAsChild(children, { ...triggerProps, className });
     }
 
     return (
@@ -127,7 +135,17 @@ export const TooltipTrigger = forwardRef<HTMLElement, TooltipTriggerProps>(
 TooltipTrigger.displayName = "TooltipTrigger";
 
 export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
-  ({ placement = "top", offset = 6, className, children, ...props }, ref) => {
+  (
+    {
+      placement = "top",
+      offset = 6,
+      className,
+      style: propStyle,
+      children,
+      ...props
+    },
+    ref,
+  ) => {
     const { open, setOpen, triggerRef, contentId } = useTooltipContext();
     const contentRef = useRef<HTMLDivElement | null>(null);
 
@@ -154,7 +172,7 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
           ref={mergedRef}
           id={contentId}
           role="tooltip"
-          style={{ ...style, ...props.style }}
+          style={{ ...style, ...propStyle }}
           className={cx(
             "sora-tooltip__content",
             "sora-tooltip__content--" + actualPlacement,

@@ -1,4 +1,5 @@
-import React, { useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { useEscapeKey } from "@soraui/hooks";
 import { Button } from "../../components/button/button";
 import {
   Avatar,
@@ -44,6 +45,7 @@ export function DashboardShell({
 }: DashboardShellProps) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  useEscapeKey(() => setMobileMenuOpen(false), mobileMenuOpen);
 
   return (
     <div
@@ -55,9 +57,18 @@ export function DashboardShell({
         color: "var(--ui-foreground, #0c1a2b)",
       }}
     >
-      {/* Sidebar (Desktop & Tablet) */}
+      {mobileMenuOpen && (
+        <div
+          className="sora-dashboard-backdrop"
+          aria-hidden="true"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
+
+      {/* Sidebar: static on desktop, off-canvas below 768px */}
       <aside
         className="sora-dashboard-sidebar"
+        data-mobile-open={mobileMenuOpen || undefined}
         style={{
           width: sidebarOpen ? "250px" : "72px",
           borderRight: "1px solid var(--ui-border, #e4e4e7)",
@@ -127,7 +138,10 @@ export function DashboardShell({
               <button
                 key={item.id}
                 type="button"
-                onClick={() => onNavigate?.(item)}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onNavigate?.(item);
+                }}
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -243,6 +257,7 @@ export function DashboardShell({
               className="sora-mobile-menu-toggle"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle mobile navigation"
+              aria-expanded={mobileMenuOpen}
               style={{ display: "none" }}
             >
               ☰

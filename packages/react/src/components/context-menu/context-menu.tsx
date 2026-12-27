@@ -66,7 +66,7 @@ ContextMenuTrigger.displayName = "ContextMenuTrigger";
 export const ContextMenuContent = forwardRef<
   HTMLDivElement,
   ContextMenuContentProps
->(({ className, ...props }, ref) => {
+>(({ className, style, ...props }, ref) => {
   const ctx = useContext(ContextMenuCtx);
   if (!ctx) throw new Error("ContextMenuContent must be inside ContextMenu");
 
@@ -91,7 +91,7 @@ export const ContextMenuContent = forwardRef<
           left: `${ctx.position.x}px`,
           top: `${ctx.position.y}px`,
           zIndex: 50,
-          ...props.style,
+          ...style,
         }}
         className={cx("sora-context-menu__content", className)}
         {...props}

@@ -20,7 +20,7 @@
   "files": [{ "path": "components/ui/badge.tsx", "type": "registry:ui" }],
   "dependencies": [],
   "installation": {
-    "cli": "npx soraui add badge",
+    "cli": "npx @soraui/cli add badge",
     "npm": "import { Badge } from '@soraui/react'"
   }
 }

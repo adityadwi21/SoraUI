@@ -118,14 +118,18 @@ export function resolveDependencies(
   return Array.from(resolved);
 }
 
+function toPascalCase(id: string): string {
+  return id
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join("");
+}
+
 /**
  * Generates component source code.
  */
 export function getComponentCode(name: string): string {
-  const pascalName = name
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join("");
+  const pascalName = toPascalCase(name);
 
   return `import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 
@@ -160,10 +164,7 @@ ${pascalName}.displayName = '${pascalName}';
 export function getBlockCode(blockId: string): string {
   const block = ALL_BLOCKS.find((b) => b.id === blockId);
   const blockName = block ? block.name : blockId;
-  const pascalName = blockId
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join("");
+  const pascalName = toPascalCase(blockId);
 
   return `import React from 'react';
 
@@ -179,6 +180,29 @@ export function ${pascalName}({ className, children }: ${pascalName}Props) {
         {children || <h2>${blockName}</h2>}
       </div>
     </section>
+  );
+}
+`;
+}
+
+/**
+ * Generates template source code: a page that renders the template's blocks.
+ */
+export function getTemplateCode(templateId: string): string {
+  const blocks = ALL_TEMPLATES.find((t) => t.id === templateId)?.blocks ?? [];
+  const imports = blocks
+    .map((id) => `import { ${toPascalCase(id)} } from '../blocks/${id}';`)
+    .join("\n");
+  const body = blocks.map((id) => `      <${toPascalCase(id)} />`).join("\n");
+
+  return `import React from 'react';
+${imports}
+
+export function ${toPascalCase(templateId)}() {
+  return (
+    <main className="sora-template-${templateId}">
+${body}
+    </main>
   );
 }
 `;

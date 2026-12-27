@@ -54,9 +54,10 @@ describe("DatePicker Component & A11y", () => {
     // Open popup then Escape
     const trigger = screen.getByRole("button", { name: /Select date.../i });
     await user.click(trigger);
-    expect(screen.getByText("August 2026")).toBeInTheDocument();
+    // With no date selected the calendar shows the current month
+    expect(screen.getByRole("grid")).toBeInTheDocument();
 
     await user.keyboard("{Escape}");
-    expect(screen.queryByText("August 2026")).not.toBeInTheDocument();
+    expect(screen.queryByRole("grid")).not.toBeInTheDocument();
   });
 });

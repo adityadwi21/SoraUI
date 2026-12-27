@@ -4,7 +4,6 @@ import {
   useRef,
   useEffect,
   type ChangeEvent,
-  type KeyboardEvent,
 } from "react";
 import { Check, Minus } from "lucide-react";
 import type { CheckboxProps } from "./checkbox.types";

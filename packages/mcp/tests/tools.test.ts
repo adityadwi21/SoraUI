@@ -42,7 +42,7 @@ describe("Phase 11 — 11 MCP Tool Handlers Execution", () => {
     const comp = handleInspectComponent({ name: "button" });
     expect(comp.name).toBe("button");
     expect(comp.level).toBe(1);
-    expect(comp.installation.cli).toBe("npx soraui add button");
+    expect(comp.installation.cli).toBe("npx @soraui/cli add button");
     expect(comp.installation.npm).toContain("Button");
   });
 
@@ -90,7 +90,7 @@ describe("Phase 11 — 11 MCP Tool Handlers Execution", () => {
       type: "block",
       method: "cli",
     });
-    expect(cliRes.command).toBe("npx soraui add block metric-grid");
+    expect(cliRes.command).toBe("npx @soraui/cli add block metric-grid");
 
     const npmRes = handleGetInstallCommands({
       target: "metric-grid",

@@ -1,4 +1,4 @@
-import { useCallback, useRef } from "react";
+import { useCallback } from "react";
 
 /**
  * `useDirection` — Detects the reading direction (LTR/RTL) of a given DOM element

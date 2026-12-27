@@ -1,4 +1,4 @@
-import React, { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Check } from "lucide-react";
 import { Input } from "../../components/input/input";
 import { Button } from "../../components/button/button";

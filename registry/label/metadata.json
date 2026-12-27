@@ -6,7 +6,7 @@
   "files": [{ "path": "components/ui/label.tsx", "type": "registry:ui" }],
   "dependencies": [],
   "installation": {
-    "cli": "npx soraui add label",
+    "cli": "npx @soraui/cli add label",
     "npm": "import { Label } from '@soraui/react'"
   }
 }

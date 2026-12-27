@@ -1,4 +1,4 @@
-import React, { type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { LoginForm, type LoginFormProps } from "../blocks/auth/login-form";
 
 export interface LoginPageTemplateProps extends LoginFormProps {

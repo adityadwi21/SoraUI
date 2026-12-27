@@ -84,7 +84,7 @@ describe("Phase 11 — MCP Protocol & Client Integration", () => {
     const parsed = JSON.parse((res.content as any)[0].text);
     expect(parsed.name).toBe("button");
     expect(parsed.level).toBe(1);
-    expect(parsed.installation.cli).toBe("npx soraui add button");
+    expect(parsed.installation.cli).toBe("npx @soraui/cli add button");
   });
 
   it('5. client.callTool("soraui_compose_recipe", { recipe: "auth_flow" }) produces deterministic JSX', async () => {

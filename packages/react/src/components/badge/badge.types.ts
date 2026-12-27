@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode, MouseEvent, CSSProperties } from "react";
+import type { HTMLAttributes, ReactNode, MouseEvent } from "react";
 
 export type BadgeVariant =
   | "default"

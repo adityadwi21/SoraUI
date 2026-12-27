@@ -11,10 +11,10 @@ export function handleGetInstallCommands(params: {
   if (method === "cli" || !method) {
     const cliCmd =
       type === "block"
-        ? `npx soraui add block ${target}`
+        ? `npx @soraui/cli add block ${target}`
         : type === "template"
-          ? `npx soraui add template ${target}`
-          : `npx soraui add ${target}`;
+          ? `npx @soraui/cli add template ${target}`
+          : `npx @soraui/cli add ${target}`;
 
     return {
       target,

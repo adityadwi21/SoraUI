@@ -5,7 +5,6 @@ import {
   useCallback,
   useEffect,
   forwardRef,
-  type ReactNode,
 } from "react";
 import { X } from "lucide-react";
 import { Portal } from "@soraui/hooks";
@@ -16,9 +15,6 @@ import type {
   ToastProps,
   ToastTitleProps,
   ToastDescriptionProps,
-  ToastCloseProps,
-  ToastActionProps,
-  ToastVariant,
 } from "./toast.types";
 
 interface ToastContextValue {
@@ -93,11 +89,7 @@ export const ToastViewport = forwardRef<HTMLDivElement, ToastViewportProps>(
           {...props}
         >
           {toasts.map((item) => (
-            <ToastItem
-              key={item.id}
-              data={item}
-              onDismiss={() => dismiss(item.id)}
-            />
+            <ToastItem key={item.id} data={item} dismiss={dismiss} />
           ))}
         </div>
       </Portal>
@@ -108,16 +100,17 @@ ToastViewport.displayName = "ToastViewport";
 
 function ToastItem({
   data,
-  onDismiss,
+  dismiss,
 }: {
   data: ToastData;
-  onDismiss: () => void;
+  dismiss: (id: string) => void;
 }) {
+  // `dismiss` is stable, so adding another toast does not restart this timer
   useEffect(() => {
     if (!data.duration || data.duration === Infinity) return;
-    const timer = setTimeout(onDismiss, data.duration);
+    const timer = setTimeout(() => dismiss(data.id), data.duration);
     return () => clearTimeout(timer);
-  }, [data.duration, onDismiss]);
+  }, [data.id, data.duration, dismiss]);
 
   const isDestructive = data.variant === "destructive";
 
@@ -135,7 +128,7 @@ function ToastItem({
       {data.action && <div className="sora-toast__action">{data.action}</div>}
       <button
         type="button"
-        onClick={onDismiss}
+        onClick={() => dismiss(data.id)}
         aria-label="Close notification"
         className="sora-toast__close"
       >

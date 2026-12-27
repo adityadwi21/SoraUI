@@ -1,16 +1,15 @@
 import {
   useState,
-  useRef,
   useId,
   useEffect,
   createContext,
   useContext,
   forwardRef,
-  cloneElement,
   isValidElement,
   type MouseEvent,
 } from "react";
 import { Portal, useFocusTrap, useEscapeKey } from "@soraui/hooks";
+import { cloneAsChild } from "../../utils/as-child";
 import type {
   DrawerProps,
   DrawerTriggerProps,
@@ -74,12 +73,10 @@ export const DrawerTrigger = forwardRef<HTMLButtonElement, DrawerTriggerProps>(
     };
 
     if (asChild && isValidElement(children)) {
-      return cloneElement(children as any, {
+      return cloneAsChild(children, {
         ref,
-        onClick: (e: MouseEvent<HTMLButtonElement>) => {
-          (children.props as any)?.onClick?.(e);
-          ctx.setOpen(true);
-        },
+        onClick: handleClick,
+        className,
         ...props,
       });
     }

@@ -211,6 +211,8 @@ async function run() {
         cwd: targetDir,
         shell: true,
         stdio: 'pipe',
+        // Own process group, so the server behind the shell can be stopped too.
+        detached: process.platform !== 'win32',
       });
 
       let serverLogs = '';
@@ -233,7 +235,9 @@ async function run() {
 
         page.on('console', (msg) => {
           if (msg.type() === 'error') {
-            consoleErrors.push(msg.text());
+            // The failing URL is only in the location, not in the message text.
+            const { url } = msg.location();
+            consoleErrors.push(url ? `${msg.text()} (${url})` : msg.text());
           }
         });
         page.on('pageerror', (err) => {
@@ -278,7 +282,7 @@ async function run() {
 
         // Evaluate errors (filter benign favicon or browser extension noise if any)
         const relevantConsoleErrors = consoleErrors.filter(
-          (err) => !err.includes('favicon') && !err.includes('Failed to load resource: net::ERR_CONNECTION_REFUSED')
+          (err) => !err.includes('/favicon.ico') && !err.includes('Failed to load resource: net::ERR_CONNECTION_REFUSED')
         );
 
         const passed = relevantConsoleErrors.length === 0 && pageErrors.length === 0;
@@ -325,7 +329,7 @@ async function run() {
             if (process.platform === 'win32') {
               execSync(`taskkill /pid ${serverProc.pid} /T /F`, { stdio: 'ignore' });
             } else {
-              serverProc.kill('SIGTERM');
+              process.kill(-serverProc.pid, 'SIGTERM');
             }
           } catch {}
         }

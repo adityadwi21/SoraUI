@@ -6,7 +6,7 @@
   "files": [{ "path": "components/ui/skeleton.tsx", "type": "registry:ui" }],
   "dependencies": [],
   "installation": {
-    "cli": "npx soraui add skeleton",
+    "cli": "npx @soraui/cli add skeleton",
     "npm": "import { Skeleton } from '@soraui/react'"
   }
 }

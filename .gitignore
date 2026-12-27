@@ -52,6 +52,9 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 
+# Vite
+vite.config.*.timestamp-*
+
 # Temporary Files & Archives
 *.tgz
 *.tar.gz

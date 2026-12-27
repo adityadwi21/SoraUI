@@ -6,9 +6,7 @@ import {
   useId,
   useCallback,
   forwardRef,
-  cloneElement,
   isValidElement,
-  type ReactElement,
 } from "react";
 import {
   usePositioning,
@@ -17,6 +15,7 @@ import {
   useClickOutside,
   useFocusTrap,
 } from "@soraui/hooks";
+import { cloneAsChild } from "../../utils/as-child";
 import type {
   PopoverProps,
   PopoverTriggerProps,
@@ -102,7 +101,8 @@ export const PopoverTrigger = forwardRef<HTMLElement, PopoverTriggerProps>(
     };
 
     if (asChild && isValidElement(children)) {
-      return cloneElement(children as ReactElement, triggerProps);
+      // The trigger class resets button styles; the consumer's element keeps its own
+      return cloneAsChild(children, { ...triggerProps, className });
     }
 
     return (
@@ -121,6 +121,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
       offset = 8,
       trapFocus = false,
       className,
+      style: propStyle,
       children,
       ...props
     },
@@ -137,10 +138,11 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
 
     useEscapeKey(() => setOpen(false), open);
     useClickOutside([triggerRef, contentRef], () => setOpen(false), open);
-    useFocusTrap(open && trapFocus);
+    const trapRef = useFocusTrap(open && trapFocus);
 
     const mergedRef = (node: HTMLDivElement | null) => {
       contentRef.current = node;
+      trapRef.current = node;
       if (typeof ref === "function") ref(node);
       else if (ref)
         (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
@@ -155,7 +157,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
           id={contentId}
           role="dialog"
           aria-modal={trapFocus ? "true" : "false"}
-          style={{ ...style, ...props.style }}
+          style={{ ...style, ...propStyle }}
           className={cx(
             "sora-popover__content",
             "sora-popover__content--" + actualPlacement,
@@ -181,9 +183,10 @@ export const PopoverClose = forwardRef<HTMLButtonElement, PopoverCloseProps>(
     };
 
     if (asChild && isValidElement(children)) {
-      return cloneElement(children as ReactElement, {
+      return cloneAsChild(children, {
         ref,
         onClick: handleClick,
+        className,
         ...props,
       });
     }

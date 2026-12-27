@@ -1,4 +1,5 @@
 import { getBlock } from "../registry/adapter";
+import { toExportName } from "../utils/names";
 
 export function handleInspectBlock(params: { id: string }) {
   const block = getBlock(params.id);
@@ -23,7 +24,7 @@ export function handleInspectBlock(params: { id: string }) {
     ],
   };
 
-  const compName = block.name.replace(/\s+/g, "");
+  const compName = toExportName(block.name);
 
   return {
     id: block.id,
@@ -33,7 +34,7 @@ export function handleInspectBlock(params: { id: string }) {
     dependencies: block.dependencies,
     tags: block.tags || [],
     installation: {
-      cli: `npx soraui add block ${block.id}`,
+      cli: `npx @soraui/cli add block ${block.id}`,
       npm: `import { ${compName} } from '@soraui/react';`,
     },
     boundaryExplanation,

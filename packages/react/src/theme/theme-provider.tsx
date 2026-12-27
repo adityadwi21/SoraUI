@@ -48,7 +48,9 @@ export function ThemeProvider({
         const storedMode = localStorage.getItem(
           modeStorageKey,
         ) as ThemeMode | null;
-        if (storedMode) return storedMode;
+        if (storedMode && ["light", "dark", "system"].includes(storedMode)) {
+          return storedMode;
+        }
       } catch {
         // Storage access restricted
       }

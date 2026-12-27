@@ -17,14 +17,14 @@
       "dependsOn": ["^build"]
     },
     "test": {
-      "dependsOn": ["^build"],
+      "dependsOn": ["^build", "build"],
       "outputs": ["coverage/**"]
     },
     "test:a11y": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build", "build"]
     },
     "test:contract": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build", "build"]
     },
     "test:browser": {
       "dependsOn": ["^build"],

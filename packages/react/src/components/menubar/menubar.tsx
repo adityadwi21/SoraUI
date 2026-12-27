@@ -89,7 +89,7 @@ export const MenubarTrigger = forwardRef<
 MenubarTrigger.displayName = "MenubarTrigger";
 
 export const MenubarContent = forwardRef<HTMLDivElement, MenubarContentProps>(
-  ({ className, ...props }, ref) => {
+  ({ className, style: propStyle, ...props }, ref) => {
     const ctx = useContext(MenuContext);
     if (!ctx) throw new Error("MenubarContent must be inside MenubarMenu");
 
@@ -119,7 +119,7 @@ export const MenubarContent = forwardRef<HTMLDivElement, MenubarContentProps>(
             else if (ref) (ref as any).current = el;
           }}
           role="menu"
-          style={style}
+          style={{ ...style, ...propStyle }}
           className={cx("sora-menubar__content", className)}
           {...props}
         />
