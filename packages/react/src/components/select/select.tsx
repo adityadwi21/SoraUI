@@ -1,4 +1,5 @@
 import {
+  Children,
   createContext,
   useContext,
   useState,
@@ -6,7 +7,9 @@ import {
   useId,
   useCallback,
   forwardRef,
+  isValidElement,
   type KeyboardEvent,
+  type ReactNode,
 } from "react";
 import {
   usePositioning,
@@ -38,6 +41,23 @@ interface SelectContextValue {
   placeholder?: string | undefined;
 }
 
+/** Items are not mounted while the list is closed, so read the label from the JSX. */
+function findItemLabel(node: ReactNode, value: string): string | undefined {
+  let label: string | undefined;
+  Children.forEach(node, (child) => {
+    if (label !== undefined || !isValidElement(child)) return;
+    const props = child.props as { value?: unknown; children?: ReactNode };
+    if (child.type === SelectItem) {
+      if (props.value === value && typeof props.children === "string") {
+        label = props.children;
+      }
+      return;
+    }
+    label = findItemLabel(props.children, value);
+  });
+  return label;
+}
+
 const SelectContext = createContext<SelectContextValue | null>(null);
 
 function useSelectContext() {
@@ -65,9 +85,13 @@ export function Select({
   children,
 }: SelectProps) {
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
-  const [selectedLabel, setSelectedLabel] = useState("");
+  const [picked, setPicked] = useState({ value: "", label: "" });
   const isControlledValue = controlledValue !== undefined;
   const value = isControlledValue ? controlledValue : uncontrolledValue;
+  const selectedLabel = value
+    ? (findItemLabel(children, value) ??
+      (picked.value === value ? picked.label : ""))
+    : "";
 
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const isControlledOpen = controlledOpen !== undefined;
@@ -87,7 +111,7 @@ export function Select({
   const setValue = useCallback(
     (nextValue: string, nextLabel: string) => {
       if (!isControlledValue) setUncontrolledValue(nextValue);
-      setSelectedLabel(nextLabel);
+      setPicked({ value: nextValue, label: nextLabel });
       onValueChange?.(nextValue);
       setOpen(false);
       triggerRef.current?.focus();

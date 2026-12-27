@@ -8,6 +8,7 @@ import {
 } from "react";
 import { X } from "lucide-react";
 import { Portal } from "@soraui/hooks";
+import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import type {
   ToastData,
   ToastProviderProps,
@@ -74,6 +75,7 @@ function cx(...c: (string | undefined | false | null)[]): string {
 
 export const ToastViewport = forwardRef<HTMLDivElement, ToastViewportProps>(
   ({ className, ...props }, ref) => {
+    const themeAttributes = useScopedThemeAttributes();
     const { toasts, dismiss } = useToast();
 
     if (toasts.length === 0) return null;
@@ -81,6 +83,7 @@ export const ToastViewport = forwardRef<HTMLDivElement, ToastViewportProps>(
     return (
       <Portal>
         <div
+          {...themeAttributes}
           ref={ref}
           role="region"
           aria-label="Notifications"

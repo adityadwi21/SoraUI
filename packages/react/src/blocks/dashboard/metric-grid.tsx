@@ -1,5 +1,6 @@
 import { TrendingUp, TrendingDown } from "lucide-react";
 import { Card, CardContent } from "../../components/card/card";
+import { responsiveColumns } from "../../utils/grid";
 import type { MetricItem } from "../types";
 
 export interface MetricGridProps {
@@ -9,16 +10,12 @@ export interface MetricGridProps {
 }
 
 export function MetricGrid({ items, columns = 4, className }: MetricGridProps) {
-  const getGridTemplateColumns = () => {
-    return `repeat(${columns}, minmax(0, 1fr))`;
-  };
-
   return (
     <div
       className={className}
       style={{
         display: "grid",
-        gridTemplateColumns: getGridTemplateColumns(),
+        gridTemplateColumns: responsiveColumns(columns, "11rem", "1rem"),
         gap: "1rem",
       }}
     >

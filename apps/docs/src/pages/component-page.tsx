@@ -665,7 +665,13 @@ ${doc.props.map((p) => `| ${p.name} | \`${p.type}\` | \`${p.default || "-"}\` | 
       {/* ─── 5. EXAMPLES & VARIATIONS ─── */}
       {doc.examples.length > 0 && (
         <section className="sora-doc-section">
-          <div style={{ display: "grid", gap: "2.5rem" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "minmax(0, 1fr)",
+              gap: "2.5rem",
+            }}
+          >
             {doc.examples.map((ex, index) => {
               const exampleSlug = ex.id || `example-${index}`;
               return (

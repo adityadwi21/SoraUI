@@ -254,7 +254,8 @@ svg {
 .docs-header {
   position: sticky;
   top: 0;
-  z-index: 100;
+  /* Below the overlays of the previewed components (50 and up) */
+  z-index: 40;
   height: var(--docs-header-h);
   background: var(--docs-header-bg);
   border-bottom: 1px solid var(--docs-border);
@@ -2644,7 +2645,7 @@ pre.docs-codeblock-pre {
   background: var(--docs-bg-overlay);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  z-index: 80;
+  z-index: 34;
   animation: fadeIn 0.15s ease;
 }
 
@@ -2657,7 +2658,7 @@ pre.docs-codeblock-pre {
   height: calc(100vh - var(--docs-header-h));
   background: var(--docs-sidebar-bg);
   border-right: 1px solid var(--docs-border);
-  z-index: 90;
+  z-index: 35;
   padding: 1.5rem 1rem 2.5rem 1rem;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -3990,7 +3991,7 @@ pre.docs-codeblock-pre {
 }
 .sora-attachment-group--grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 0.75rem;
 }
 .sora-attachment-item {
@@ -4907,3 +4908,67 @@ pre.docs-codeblock-pre {
 
 
 
+
+/* =======================================================================
+   SMALL SCREENS: previews, code blocks and page navigation
+   ======================================================================= */
+.sora-preview-rendered-content > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.docs-tabbed-codeblock-tabs {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.docs-tabbed-codeblock-tab,
+.docs-tabbed-codeblock-copy {
+  flex-shrink: 0;
+}
+.docs-intro-pagination-btn {
+  min-width: 0;
+}
+.docs-intro-pagination-btn svg {
+  flex-shrink: 0;
+}
+.docs-intro-pagination-btn > div,
+.docs-intro-pagination-text {
+  min-width: 0;
+}
+.docs-intro-pagination-title {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  /* The screen already is a mobile viewport, so the switcher has no use */
+  .sora-preview-toolbar-center {
+    display: none;
+  }
+  .sora-preview-canvas-wrapper {
+    padding: 0.75rem;
+  }
+  .sora-preview-canvas-inner {
+    padding: 1.5rem 0.875rem;
+  }
+  .docs-intro-pagination {
+    gap: 0.5rem;
+  }
+  .docs-intro-pagination-btn {
+    padding: 0.625rem 0.75rem;
+  }
+}
+@media (max-width: 400px) {
+  .sora-preview-toolbar {
+    padding-inline: 0.5rem;
+  }
+  .sora-preview-tab-btn {
+    padding-inline: 0.45rem;
+  }
+  .sora-preview-copy-btn span,
+  .docs-tabbed-codeblock-copy::after {
+    display: none;
+  }
+}
+.home-card-header-flex {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

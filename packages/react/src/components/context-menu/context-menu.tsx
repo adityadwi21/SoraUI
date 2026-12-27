@@ -3,10 +3,12 @@ import {
   useContext,
   useState,
   useRef,
+  useCallback,
   forwardRef,
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { Portal, useClickOutside, useEscapeKey } from "@soraui/hooks";
+import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import type {
   ContextMenuProps,
   ContextMenuTriggerProps,
@@ -70,7 +72,25 @@ export const ContextMenuContent = forwardRef<
   const ctx = useContext(ContextMenuCtx);
   if (!ctx) throw new Error("ContextMenuContent must be inside ContextMenu");
 
+  const themeAttributes = useScopedThemeAttributes();
   const menuRef = useRef<HTMLDivElement | null>(null);
+  const { x, y } = ctx.position;
+
+  // Keep the menu inside the viewport when it opens near an edge
+  const placeMenu = useCallback(
+    (el: HTMLDivElement | null) => {
+      if (!el) return;
+      const { width, height } = el.getBoundingClientRect();
+      const { clientWidth, clientHeight } = document.documentElement;
+      if (x + width > clientWidth - 8 && clientWidth > 0) {
+        el.style.left = `${Math.max(8, clientWidth - width - 8)}px`;
+      }
+      if (y + height > clientHeight - 8 && clientHeight > 0) {
+        el.style.top = `${Math.max(8, clientHeight - height - 8)}px`;
+      }
+    },
+    [x, y],
+  );
 
   useClickOutside([menuRef], () => ctx.setOpen(false), ctx.open);
   useEscapeKey(() => ctx.setOpen(false), ctx.open);
@@ -80,16 +100,18 @@ export const ContextMenuContent = forwardRef<
   return (
     <Portal>
       <div
+        {...themeAttributes}
         ref={(el) => {
           menuRef.current = el;
+          placeMenu(el);
           if (typeof ref === "function") ref(el);
           else if (ref) (ref as any).current = el;
         }}
         role="menu"
         style={{
           position: "fixed",
-          left: `${ctx.position.x}px`,
-          top: `${ctx.position.y}px`,
+          left: `${x}px`,
+          top: `${y}px`,
           zIndex: 50,
           ...style,
         }}

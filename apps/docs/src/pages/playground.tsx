@@ -165,12 +165,13 @@ export const PlaygroundPage: React.FC = () => {
       >
         <div
           style={{
-            padding: "2rem",
+            padding: "clamp(1rem, 4vw, 2rem)",
             borderRadius: "var(--docs-radius)",
             border: "1px solid var(--ui-border)",
             background: "var(--ui-background)",
             color: "var(--ui-foreground)",
             display: "grid",
+            gridTemplateColumns: "minmax(0, 1fr)",
             gap: "2rem",
           }}
         >
@@ -256,6 +257,8 @@ export const PlaygroundPage: React.FC = () => {
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
+                      flexWrap: "wrap",
+                      gap: "0.5rem",
                     }}
                   >
                     <CardTitle>Isolated Subtree ({nestedTheme})</CardTitle>

@@ -184,6 +184,7 @@ export function usePositioning(
     }
 
     // Boundary constraint within viewport only when anchor is visible
+    top = Math.max(8, Math.min(top, viewportHeight - floatingRect.height - 8));
     left = Math.max(8, Math.min(left, viewportWidth - floatingRect.width - 8));
 
     const finalPlacement = (
@@ -211,14 +212,21 @@ export function usePositioning(
     // Run immediately and in the next frame to catch post-mount ref assignment
     updatePosition();
     let ro: ResizeObserver | null = null;
-    const raf1 = requestAnimationFrame(() => {
+    let attempts = 0;
+    let raf1 = 0;
+    const attach = () => {
       updatePosition();
-      // Portal content only exists from this frame on
-      if (typeof ResizeObserver !== "undefined" && floatingRef.current) {
+      if (!floatingRef.current) {
+        // Portal content mounts a render later, which can take several frames
+        if (attempts++ < 60) raf1 = requestAnimationFrame(attach);
+        return;
+      }
+      if (typeof ResizeObserver !== "undefined") {
         ro = new ResizeObserver(() => updatePosition());
         ro.observe(floatingRef.current);
       }
-    });
+    };
+    raf1 = requestAnimationFrame(attach);
     const raf2 = requestAnimationFrame(() => {
       requestAnimationFrame(updatePosition);
     });

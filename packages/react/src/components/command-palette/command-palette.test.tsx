@@ -62,4 +62,44 @@ describe("CommandPalette Component & A11y", () => {
     await user.click(item);
     expect(handleSelect).not.toHaveBeenCalled();
   });
+
+  it("filters items by the typed text and reports when nothing matches", async () => {
+    const user = userEvent.setup();
+    render(
+      <CommandPalette open={true}>
+        <CommandItem>Search Docs</CommandItem>
+        <CommandItem>Open Settings</CommandItem>
+      </CommandPalette>,
+    );
+    const input = screen.getByRole("combobox");
+
+    await user.type(input, "sett");
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+    expect(screen.getByRole("option")).toHaveTextContent("Open Settings");
+
+    await user.type(input, "zzz");
+    expect(screen.queryByRole("option")).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent("No results found.");
+  });
+
+  it("moves with the arrow keys, skips disabled items and selects with Enter", async () => {
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
+    render(
+      <CommandPalette open={true}>
+        <CommandItem>First</CommandItem>
+        <CommandItem disabled>Second</CommandItem>
+        <CommandItem onSelect={onSelect}>Third</CommandItem>
+      </CommandPalette>,
+    );
+    const input = screen.getByRole("combobox");
+    const third = screen.getByRole("option", { name: "Third" });
+
+    await user.type(input, "{ArrowDown}");
+    expect(third).toHaveAttribute("aria-selected", "true");
+    expect(input).toHaveAttribute("aria-activedescendant", third.id);
+
+    await user.keyboard("{Enter}");
+    expect(onSelect).toHaveBeenCalledTimes(1);
+  });
 });

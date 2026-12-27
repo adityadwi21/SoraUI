@@ -1,5 +1,15 @@
-import { useState, useEffect, forwardRef } from "react";
-import { Portal, useEscapeKey } from "@soraui/hooks";
+import {
+  useState,
+  useEffect,
+  useLayoutEffect,
+  useId,
+  useRef,
+  forwardRef,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+import { Portal, useEscapeKey, useFocusTrap } from "@soraui/hooks";
+import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import type {
   CommandPaletteProps,
   CommandItemProps,
@@ -42,34 +52,137 @@ export function CommandPalette({
 
   return (
     <Portal>
-      <div
-        className="sora-command-palette__backdrop"
-        onClick={() => setOpen(false)}
+      <CommandPalettePanel
+        placeholder={placeholder}
+        onClose={() => setOpen(false)}
       >
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Command palette"
-          className="sora-command-palette__dialog"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div className="sora-command-palette__header">
-            <input
-              type="text"
-              autoFocus
-              placeholder={placeholder}
-              className="sora-command-palette__input"
-            />
-          </div>
-          <div className="sora-command-palette__list">{children}</div>
-        </div>
-      </div>
+        {children}
+      </CommandPalettePanel>
     </Portal>
+  );
+}
+
+/** Mounted only while open, so the query starts empty every time. */
+function CommandPalettePanel({
+  placeholder,
+  onClose,
+  children,
+}: {
+  placeholder: string;
+  onClose: () => void;
+  children?: ReactNode;
+}) {
+  const themeAttributes = useScopedThemeAttributes();
+  const dialogRef = useFocusTrap(true);
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const listId = useId();
+  const [query, setQuery] = useState("");
+  const [activeId, setActiveId] = useState<string>();
+  const [isEmpty, setIsEmpty] = useState(false);
+
+  const getItems = () =>
+    Array.from(
+      listRef.current?.querySelectorAll<HTMLElement>('[role="option"]') ?? [],
+    );
+  const getEnabledItems = () =>
+    getItems().filter(
+      (item) => !item.hidden && item.getAttribute("aria-disabled") !== "true",
+    );
+
+  // Items can be wrapped in any markup, so they are matched on rendered text.
+  // Runs after every render because the children may have changed.
+  useLayoutEffect(() => {
+    const needle = query.trim().toLowerCase();
+    const items = getItems();
+    for (const item of items) {
+      item.hidden = !(item.textContent ?? "").toLowerCase().includes(needle);
+    }
+    setIsEmpty(needle !== "" && items.every((item) => item.hidden));
+
+    const enabled = getEnabledItems();
+    const active = enabled.find((item) => item.id === activeId) ?? enabled[0];
+    for (const item of items) {
+      item.setAttribute("aria-selected", String(item === active));
+    }
+    setActiveId(active?.id);
+  });
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.nativeEvent.isComposing) return;
+    const items = getEnabledItems();
+    if (items.length === 0) return;
+    const index = items.findIndex((item) => item.id === activeId);
+
+    if (e.key === "Enter") {
+      e.preventDefault();
+      items[index]?.click();
+      return;
+    }
+    let next: HTMLElement | undefined;
+    if (e.key === "ArrowDown") next = items[(index + 1) % items.length];
+    else if (e.key === "ArrowUp")
+      next = items[(index - 1 + items.length) % items.length];
+    if (!next) return;
+    e.preventDefault();
+    setActiveId(next.id);
+    next.scrollIntoView?.({ block: "nearest" });
+  };
+
+  return (
+    <div
+      {...themeAttributes}
+      className="sora-command-palette__backdrop"
+      onClick={onClose}
+    >
+      <div
+        ref={(el) => {
+          dialogRef.current = el;
+        }}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
+        className="sora-command-palette__dialog"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="sora-command-palette__header">
+          <input
+            type="text"
+            role="combobox"
+            autoFocus
+            autoComplete="off"
+            aria-label={placeholder}
+            aria-expanded="true"
+            aria-controls={listId}
+            aria-activedescendant={activeId}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder={placeholder}
+            className="sora-command-palette__input"
+          />
+        </div>
+        <div
+          ref={listRef}
+          id={listId}
+          role="listbox"
+          aria-label="Commands"
+          className="sora-command-palette__list"
+        >
+          {children}
+        </div>
+        {isEmpty && (
+          <div role="status" className="sora-command-palette__empty">
+            No results found.
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
 export const CommandItem = forwardRef<HTMLDivElement, CommandItemProps>(
   ({ onSelect, disabled = false, className, onClick, ...props }, ref) => {
+    const itemId = useId();
     const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
       if (disabled) return;
       onClick?.(e);
@@ -79,6 +192,7 @@ export const CommandItem = forwardRef<HTMLDivElement, CommandItemProps>(
     return (
       <div
         ref={ref}
+        id={itemId}
         role="option"
         aria-disabled={disabled || undefined}
         onClick={handleClick}
