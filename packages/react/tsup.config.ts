@@ -1,8 +1,8 @@
 /// <reference types="node" />
 import { defineConfig } from "tsup";
-import { transform } from "esbuild";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { buildCss } from "./build-css";
 
 // Rollup's tree-shaking pass strips module directives, so the banner option has
 // no effect; without the directive React Server Components cannot import this.
@@ -61,13 +61,48 @@ export default defineConfig({
     "src/components/timeline/timeline.tsx",
     "src/components/statistic/statistic.tsx",
     "src/components/tree-view/tree-view.tsx",
+    "src/components/alert/alert.tsx",
+    "src/components/aspect-ratio/aspect-ratio.tsx",
+    "src/components/attachment/attachment.tsx",
+    "src/components/bubble/bubble.tsx",
+    "src/components/button-group/button-group.tsx",
+    "src/components/carousel/carousel.tsx",
+    "src/components/chart/chart.tsx",
+    "src/components/code-block/code-block.tsx",
+    "src/components/data-grid/data-grid.tsx",
+    "src/components/direction/direction.tsx",
+    "src/components/empty/empty.tsx",
+    "src/components/field/field.tsx",
+    "src/components/form/form.tsx",
+    "src/components/input-group/input-group.tsx",
+    "src/components/item/item.tsx",
+    "src/components/kbd/kbd.tsx",
+    "src/components/marker/marker.tsx",
+    "src/components/message/message.tsx",
+    "src/components/message-scroller/message-scroller.tsx",
+    "src/components/native-select/native-select.tsx",
+    "src/components/questionnaire/questionnaire.tsx",
+    "src/components/resizable/resizable.tsx",
+    "src/components/scroll-area/scroll-area.tsx",
+    "src/components/sheet/sheet.tsx",
+    "src/components/sidebar/sidebar.tsx",
+    "src/components/spinner/spinner.tsx",
+    "src/components/table/table.tsx",
+    "src/components/toggle/toggle.tsx",
+    "src/components/toggle-group/toggle-group.tsx",
+    "src/components/trace/trace.tsx",
     "src/theme/theme-provider.tsx",
     "src/theme/theme-scope.tsx",
     "src/theme/use-theme.ts",
   ],
   format: ["esm", "cjs"],
   dts: {
-    entry: "src/index.ts",
+    entry: [
+      "src/index.ts",
+      "src/components/chart/chart.tsx",
+      "src/components/form/form.tsx",
+      "src/components/data-grid/data-grid.tsx",
+    ],
   },
   clean: true,
   sourcemap: true,
@@ -77,9 +112,6 @@ export default defineConfig({
   minify: false,
   async onSuccess() {
     await addUseClient(join(__dirname, "dist"));
-    const source = await readFile(join(__dirname, "src/styles.css"), "utf8");
-    const { code } = await transform(source, { loader: "css", minify: true });
-    await writeFile(join(__dirname, "dist/styles.css"), code);
-    await writeFile(join(__dirname, "dist/index.css"), code);
+    await buildCss(join(__dirname, "dist"));
   },
 });

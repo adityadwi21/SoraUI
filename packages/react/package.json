@@ -30,8 +30,24 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
+    "./chart": {
+      "types": "./dist/components/chart/chart.d.ts",
+      "import": "./dist/components/chart/chart.js",
+      "require": "./dist/components/chart/chart.cjs"
+    },
+    "./form": {
+      "types": "./dist/components/form/form.d.ts",
+      "import": "./dist/components/form/form.js",
+      "require": "./dist/components/form/form.cjs"
+    },
+    "./data-grid": {
+      "types": "./dist/components/data-grid/data-grid.d.ts",
+      "import": "./dist/components/data-grid/data-grid.js",
+      "require": "./dist/components/data-grid/data-grid.cjs"
+    },
     "./styles": "./dist/styles.css",
     "./styles.css": "./dist/styles.css",
+    "./styles/*.css": "./dist/styles/*.css",
     "./dist/styles.css": "./dist/styles.css",
     "./dist/index.css": "./dist/styles.css"
   },
@@ -54,7 +70,21 @@
   },
   "peerDependencies": {
     "react": ">=18.0.0",
-    "react-dom": ">=18.0.0"
+    "react-dom": ">=18.0.0",
+    "@tanstack/react-table": ">=9.0.0",
+    "react-hook-form": ">=7.55.0",
+    "recharts": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@tanstack/react-table": {
+      "optional": true
+    },
+    "react-hook-form": {
+      "optional": true
+    },
+    "recharts": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@soraui/core": "workspace:*",
