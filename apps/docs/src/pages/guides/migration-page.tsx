@@ -113,7 +113,7 @@ https://github.com/adityadwi21/SoraUI`;
             variant="outline"
             style={{ fontSize: "0.75rem", padding: "0.2rem 0.6rem" }}
           >
-            v0.1.3
+            v0.2.0
           </Badge>
         </div>
       </div>

@@ -86,6 +86,53 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
 
       {/* ─── TIMELINE ENTRIES ─── */}
       <div className="docs-changelog-timeline">
+        {/* RELEASE: DECEMBER 2026 - v0.2.0 */}
+        <section className="docs-changelog-entry">
+          <div className="docs-changelog-meta">
+            <time className="docs-changelog-date">December 2026</time>
+            <Badge variant="success">v0.2.0</Badge>
+          </div>
+
+          <h2
+            id="december-2026-v0-2-0"
+            className="docs-intro-h2"
+            style={{ marginTop: "0.75rem" }}
+          >
+            <span>SoraUI v0.2.0: Touch, Keyboard and New Examples</span>
+            <a
+              href="#december-2026-v0-2-0"
+              className="docs-intro-anchor"
+              aria-hidden
+            >
+              #
+            </a>
+          </h2>
+
+          <ul>
+            <li>
+              Context Menu opens on a long press, Slider can be dragged, and
+              menus, Select and Tree View work with the arrow keys.
+            </li>
+            <li>
+              Dialogs, popovers and menus can be opened from one another without
+              losing the focus or closing the one below.
+            </li>
+            <li>
+              Event handlers you pass to a component run next to its own instead
+              of replacing them.
+            </li>
+            <li>
+              Changed behavior: Popover moves the focus to its content when it
+              opens, Tooltip no longer opens on tap, and blocks no longer show a
+              default testimonial, badge or discount.
+            </li>
+            <li>
+              Secondary text is a neutral tone in every theme, and the docs have
+              115 more examples.
+            </li>
+          </ul>
+        </section>
+
         {/* RELEASE: DECEMBER 2026 - v0.1.3 */}
         <section className="docs-changelog-entry">
           <div className="docs-changelog-meta">
