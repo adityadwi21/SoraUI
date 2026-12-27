@@ -38,7 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `dist/styles.css` is minified, and stale chunks are removed before each build.
 - Developing the repository requires Node.js 20.19 or later.
-- The release workflow publishes the six public packages through npm trusted publishing instead of the private root, and `test:a11y` now runs the accessibility tests.
+- The release workflow stages the six public packages through npm trusted publishing, for a maintainer to approve, instead of the private root, and `test:a11y` now runs the accessibility tests.
 
 ## [0.1.1] - 2026-08-24
 
