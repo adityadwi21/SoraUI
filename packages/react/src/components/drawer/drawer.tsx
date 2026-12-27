@@ -7,6 +7,7 @@ import {
   forwardRef,
   isValidElement,
   type MouseEvent,
+  type PointerEvent,
 } from "react";
 import {
   Portal,
@@ -27,6 +28,7 @@ import type {
   DrawerDescriptionProps,
   DrawerFooterProps,
   DrawerCloseProps,
+  DrawerHandleProps,
   DrawerSide,
 } from "./drawer.types";
 
@@ -112,7 +114,7 @@ export const DrawerTrigger = forwardRef<HTMLButtonElement, DrawerTriggerProps>(
 DrawerTrigger.displayName = "DrawerTrigger";
 
 export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
-  ({ className, children, ...props }, ref) => {
+  ({ side, className, children, ...props }, ref) => {
     const ctx = useContext(DrawerContext);
     if (!ctx) throw new Error("DrawerContent must be within Drawer");
 
@@ -148,7 +150,7 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
             onClick={(e) => e.stopPropagation()}
             className={cx(
               "sora-drawer__content",
-              `sora-drawer__content--${ctx.side}`,
+              `sora-drawer__content--${side ?? ctx.side}`,
               className,
             )}
             {...props}
@@ -220,20 +222,92 @@ export const DrawerFooter = forwardRef<HTMLDivElement, DrawerFooterProps>(
 DrawerFooter.displayName = "DrawerFooter";
 
 export const DrawerClose = forwardRef<HTMLButtonElement, DrawerCloseProps>(
-  ({ className, onClick, ...props }, ref) => {
+  ({ asChild = false, className, onClick, children, ...props }, ref) => {
     const ctx = useContext(DrawerContext);
+    const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
+      onClick?.(e);
+      ctx?.setOpen(false);
+    };
+
+    if (asChild && isValidElement(children)) {
+      return cloneAsChild(children, {
+        ref,
+        onClick: handleClick,
+        className,
+        ...props,
+      });
+    }
+
     return (
       <button
         ref={ref}
         type="button"
         className={cx("sora-drawer__close", className)}
-        onClick={(e) => {
-          onClick?.(e);
-          ctx?.setOpen(false);
-        }}
+        onClick={handleClick}
+        {...props}
+      >
+        {children}
+      </button>
+    );
+  },
+);
+DrawerClose.displayName = "DrawerClose";
+
+/** Pixels a drawer has to be pulled before it closes. */
+const SWIPE_DISTANCE = 80;
+
+/**
+ * A grip for drawers at the top or bottom. Pulling it towards the edge closes
+ * the drawer; the keyboard has Escape and DrawerClose for that.
+ */
+export const DrawerHandle = forwardRef<HTMLDivElement, DrawerHandleProps>(
+  ({ className, ...props }, ref) => {
+    const ctx = useContext(DrawerContext);
+    const drag = useRef<{ y: number; panel: HTMLElement; sign: number } | null>(
+      null,
+    );
+
+    const pulled = (e: PointerEvent<HTMLDivElement>) =>
+      drag.current
+        ? Math.max(0, (e.clientY - drag.current.y) * drag.current.sign)
+        : 0;
+
+    const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+      const panel = e.currentTarget.closest<HTMLElement>(
+        ".sora-drawer__content",
+      );
+      if (!panel) return;
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+      const isTop = panel.classList.contains("sora-drawer__content--top");
+      drag.current = { y: e.clientY, panel, sign: isTop ? -1 : 1 };
+    };
+
+    const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+      if (!drag.current) return;
+      const { panel, sign } = drag.current;
+      panel.style.translate = `0 ${pulled(e) * sign}px`;
+    };
+
+    const endDrag = (e: PointerEvent<HTMLDivElement>) => {
+      if (!drag.current) return;
+      const isFar = e.type === "pointerup" && pulled(e) > SWIPE_DISTANCE;
+      drag.current.panel.style.translate = "";
+      drag.current = null;
+      if (isFar) ctx?.setOpen(false);
+    };
+
+    return (
+      <div
+        ref={ref}
+        aria-hidden="true"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        className={cx("sora-drawer__handle", className)}
         {...props}
       />
     );
   },
 );
-DrawerClose.displayName = "DrawerClose";
+DrawerHandle.displayName = "DrawerHandle";

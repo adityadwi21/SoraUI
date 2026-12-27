@@ -1,0 +1,65 @@
+.sora-resizable {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.sora-resizable--vertical {
+  flex-direction: column;
+}
+.sora-resizable__panel {
+  flex-basis: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+.sora-resizable__handle {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 1px;
+  min-width: 0;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ui-border);
+  outline: none;
+  touch-action: none;
+}
+/* Wider than the line, so that it is easy to grab */
+.sora-resizable__handle::after {
+  position: absolute;
+  inset: 0 -0.375rem;
+  content: "";
+}
+.sora-resizable--vertical > .sora-resizable__handle::after {
+  inset: -0.375rem 0;
+}
+.sora-resizable--horizontal > .sora-resizable__handle:not([aria-disabled]) {
+  cursor: col-resize;
+}
+.sora-resizable--vertical > .sora-resizable__handle:not([aria-disabled]) {
+  cursor: row-resize;
+}
+.sora-resizable__handle:focus-visible,
+.sora-resizable__handle:active:not([aria-disabled]) {
+  background-color: var(--ui-ring);
+  box-shadow: 0 0 0 1px var(--ui-ring);
+}
+.sora-resizable__grip {
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 0.75rem;
+  height: 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.1875rem;
+  background-color: var(--ui-background);
+  color: var(--ui-muted-foreground);
+}
+.sora-resizable--vertical > .sora-resizable__handle > .sora-resizable__grip {
+  rotate: 90deg;
+}

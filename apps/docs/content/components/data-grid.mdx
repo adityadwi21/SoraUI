@@ -1,0 +1,229 @@
+---
+title: "Data Grid"
+description: "A table with sorting, a filter, hidden columns, selection and pages. Needs the @tanstack/react-table package."
+---
+
+# Data Grid
+
+A table with sorting, a filter, hidden columns, selection and pages. Needs the @tanstack/react-table package.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add data-grid
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks @tanstack/react-table
+
+# Icons used in the examples below
+npm install lucide-react
+```
+
+## Usage
+
+```tsx
+import { DataGrid, createDataGridColumns } from "@soraui/react/data-grid";
+import { Badge } from "@soraui/react";
+
+type Order = {
+  id: string;
+  customer: string;
+  status: "Paid" | "Open";
+  total: number;
+};
+const orders: Order[] = Array.from({ length: 23 }, (_, i) => ({
+  id: `ORD-${100 + i}`,
+  customer: ["Rina", "Budi", "Sari", "Dewi"][i % 4]!,
+  status: i % 3 ? "Paid" : "Open",
+  total: 45000 + ((i * 17000) % 160000),
+}));
+const column = createDataGridColumns<Order>();
+const columns = column.columns([
+  column.accessor("id", { header: "Order" }),
+  column.accessor("customer", { header: "Customer" }),
+  column.accessor("status", {
+    header: "Status",
+    cell: ({ getValue }) => (
+      <Badge variant={getValue() === "Paid" ? "secondary" : "outline"}>
+        {getValue()}
+      </Badge>
+    ),
+  }),
+  column.accessor("total", {
+    header: "Total",
+    cell: ({ getValue }) => `Rp ${getValue().toLocaleString("id-ID")}`,
+  }),
+]);
+
+<DataGrid
+  data={orders}
+  columns={columns}
+  pageSize={5}
+  filterColumn="customer"
+  filterPlaceholder="Filter customers..."
+/>
+```
+
+## Examples
+
+### Default
+
+```tsx
+import { DataGrid, createDataGridColumns } from "@soraui/react/data-grid";
+import { Badge } from "@soraui/react";
+
+type Order = {
+  id: string;
+  customer: string;
+  status: "Paid" | "Open";
+  total: number;
+};
+const orders: Order[] = Array.from({ length: 23 }, (_, i) => ({
+  id: `ORD-${100 + i}`,
+  customer: ["Rina", "Budi", "Sari", "Dewi"][i % 4]!,
+  status: i % 3 ? "Paid" : "Open",
+  total: 45000 + ((i * 17000) % 160000),
+}));
+const column = createDataGridColumns<Order>();
+const columns = column.columns([
+  column.accessor("id", { header: "Order" }),
+  column.accessor("customer", { header: "Customer" }),
+  column.accessor("status", {
+    header: "Status",
+    cell: ({ getValue }) => (
+      <Badge variant={getValue() === "Paid" ? "secondary" : "outline"}>
+        {getValue()}
+      </Badge>
+    ),
+  }),
+  column.accessor("total", {
+    header: "Total",
+    cell: ({ getValue }) => `Rp ${getValue().toLocaleString("id-ID")}`,
+  }),
+]);
+
+export default function DataGridBasicExample() {
+  return (
+    <DataGrid
+      data={orders}
+      columns={columns}
+      pageSize={5}
+      filterColumn="customer"
+      filterPlaceholder="Filter customers..."
+    />
+  );
+}
+```
+
+### Row selection
+
+```tsx
+import { useState } from "react";
+import { DataGrid, createDataGridColumns } from "@soraui/react/data-grid";
+import { Button } from "@soraui/react";
+
+const files = [
+  { name: "menu.pdf", size: 240 },
+  { name: "logo.svg", size: 12 },
+  { name: "prices.csv", size: 36 },
+];
+const column = createDataGridColumns<(typeof files)[number]>();
+const columns = column.columns([
+  column.accessor("name", { header: "Name" }),
+  column.accessor("size", {
+    header: "Size",
+    cell: ({ getValue }) => `${getValue()} KB`,
+  }),
+]);
+
+export default function DataGridSelectionExample() {
+  const [selected, setSelected] = useState<typeof files>([]);
+
+  return (
+    <div style={{ width: "100%" }}>
+      <DataGrid
+        data={files}
+        columns={columns}
+        selectable
+        columnMenu={false}
+        getRowId={(file) => file.name}
+        onSelectionChange={setSelected}
+      />
+      <Button style={{ marginTop: "0.75rem" }} disabled={selected.length === 0}>
+        Download {selected.length} files
+      </Button>
+    </div>
+  );
+}
+```
+
+### Row actions
+
+`display` adds a column that is not in the data.
+
+```tsx
+import { MoreHorizontal } from "lucide-react";
+import { DataGrid, createDataGridColumns } from "@soraui/react/data-grid";
+import {
+  Button,
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownTrigger,
+} from "@soraui/react";
+
+const members = [
+  { name: "Rina Wulandari", role: "Owner" },
+  { name: "Budi Santoso", role: "Barista" },
+];
+const column = createDataGridColumns<(typeof members)[number]>();
+const columns = column.columns([
+  column.accessor("name", { header: "Name" }),
+  column.accessor("role", { header: "Role" }),
+  column.display({
+    id: "actions",
+    header: "Actions",
+    enableHiding: false,
+    cell: ({ row }) => (
+      <Dropdown>
+        <DropdownTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={`Actions for ${row.original.name}`}
+          >
+            <MoreHorizontal size={16} />
+          </Button>
+        </DropdownTrigger>
+        <DropdownContent align="end">
+          <DropdownItem>Edit</DropdownItem>
+          <DropdownItem destructive>Remove</DropdownItem>
+        </DropdownContent>
+      </Dropdown>
+    ),
+  }),
+]);
+
+export default function DataGridRowActionsExample() {
+  return <DataGrid data={members} columns={columns} columnMenu={false} />;
+}
+```
+
+## API reference
+
+### DataGrid
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` (required) | `Row[]` | None | Keep the array itself between renders, for example in state. |
+| `columns` (required) | `DataGridColumn<Row>[]` | None | Number of columns on wide screens. |
+| `caption` | `ReactNode` | None | Describes the table to screen readers and shows below it. |
+| `filterColumn` | `string` | None | The id of the column that the text field above the table filters. |
+| `filterPlaceholder` | `string` | `"Filter..."` | Placeholder of the filter field. |
+| `columnMenu` | `boolean` | `true` | Shows a menu that hides and shows columns. |
+| `selectable` | `boolean` | `false` | Shows a checkbox on every row. |
+| `onSelectionChange` | `(rows: Row[]) => void` | None | Called with the selected rows. |
+| `getRowId` | `(row: Row, index: number) => string` | None | Keeps the selection with its row when `data` changes. |
+| `pageSize` | `number` | `10` | Rows on one page. |
+| `emptyText` | `ReactNode` | `"No results."` | Shown when no row matches. |

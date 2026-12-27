@@ -1,0 +1,42 @@
+.sora-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+.sora-table {
+  width: 100%;
+  border-collapse: collapse;
+  caption-side: bottom;
+  color: var(--ui-foreground);
+  font-family: var(--sora-font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
+}
+.sora-table__row {
+  border-bottom: 1px solid var(--ui-border);
+}
+.sora-table__body .sora-table__row:hover,
+.sora-table__row--selected {
+  background-color: var(--ui-muted);
+}
+.sora-table__body:last-of-type .sora-table__row:last-child,
+.sora-table__footer .sora-table__row:last-child {
+  border-bottom: 0;
+}
+.sora-table__head,
+.sora-table__cell {
+  padding: 0.625rem 0.75rem;
+  text-align: start;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sora-table__head {
+  font-weight: 500;
+}
+.sora-table__footer {
+  border-top: 1px solid var(--ui-border);
+  background-color: var(--ui-muted);
+  font-weight: 500;
+}
+.sora-table__caption {
+  padding-top: 1rem;
+  color: var(--ui-muted-foreground);
+}

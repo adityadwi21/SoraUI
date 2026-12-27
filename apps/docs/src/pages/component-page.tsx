@@ -100,6 +100,7 @@ export const ComponentPage: React.FC<ComponentPageProps> = ({
   };
 
   const minimalUsage = getMinimalUsageSnippet(doc);
+  const composition = getCompositionSnippet(doc.id) ?? doc.composition;
 
   return (
     <div className="docs-page sora-shadcn-page">
@@ -372,7 +373,7 @@ export const ComponentPage: React.FC<ComponentPageProps> = ({
       </section>
 
       {/* ─── 4.5. COMPOSITION ─── */}
-      {getCompositionSnippet(doc.id) && (
+      {composition && (
         <section className="sora-doc-section">
           <h2 id="composition" className="sora-doc-h2">
             <span>Composition</span>
@@ -386,7 +387,7 @@ export const ComponentPage: React.FC<ComponentPageProps> = ({
           </h2>
           <p className="sora-subtext">How the parts nest:</p>
           <div style={{ marginTop: "0.75rem" }}>
-            <CodeBlock code={getCompositionSnippet(doc.id)!} language="text" />
+            <CodeBlock code={composition} language="text" />
           </div>
         </section>
       )}

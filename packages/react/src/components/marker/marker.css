@@ -1,0 +1,79 @@
+.sora-marker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  background: none;
+  color: var(--ui-muted-foreground);
+  font-family: var(--sora-font-sans, system-ui, sans-serif);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: start;
+  text-decoration: none;
+  outline: none;
+}
+a.sora-marker,
+button.sora-marker {
+  width: fit-content;
+  cursor: pointer;
+}
+a.sora-marker:hover,
+button.sora-marker:hover {
+  color: var(--ui-foreground);
+}
+.sora-marker:focus-visible {
+  border-radius: 0.25rem;
+  box-shadow: 0 0 0 2px var(--ui-ring);
+}
+.sora-marker--border {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ui-border);
+}
+.sora-marker--separator {
+  gap: 0.75rem;
+}
+.sora-marker--separator::before,
+.sora-marker--separator::after {
+  flex: 1;
+  height: 1px;
+  background-color: var(--ui-border);
+  content: "";
+}
+.sora-marker__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.sora-marker__icon svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.sora-marker__content {
+  min-width: 0;
+}
+.sora-marker__content--shimmer,
+.sora-trace__line--running .sora-trace__title {
+  background: linear-gradient(
+      90deg,
+      currentColor 40%,
+      color-mix(in srgb, currentColor 35%, transparent) 50%,
+      currentColor 60%
+    )
+    100% / 250% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sora-text-shimmer 2s linear infinite;
+}
+@keyframes sora-text-shimmer {
+  to {
+    background-position-x: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sora-marker__content--shimmer,
+  .sora-trace__line--running .sora-trace__title {
+    animation: none;
+  }
+}

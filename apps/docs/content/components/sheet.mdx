@@ -1,0 +1,280 @@
+---
+title: "Sheet"
+description: "A panel that slides in from an edge, with room for a form or details."
+---
+
+# Sheet
+
+A panel that slides in from an edge, with room for a form or details.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add sheet
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks
+```
+
+## Usage
+
+```tsx
+import {
+  Button,
+  Field,
+  FieldGroup,
+  FieldLabel,
+  Input,
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@soraui/react";
+
+<Sheet>
+  <SheetTrigger asChild>
+    <Button variant="outline">Edit profile</Button>
+  </SheetTrigger>
+  <SheetContent>
+    <SheetHeader>
+      <SheetTitle>Edit profile</SheetTitle>
+      <SheetDescription>
+        Other people see this on your page.
+      </SheetDescription>
+    </SheetHeader>
+    <FieldGroup>
+      <Field>
+        <FieldLabel htmlFor="sheet-name">Name</FieldLabel>
+        <Input id="sheet-name" defaultValue="Rina Wulandari" />
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="sheet-user">Username</FieldLabel>
+        <Input id="sheet-user" defaultValue="rina" />
+      </Field>
+    </FieldGroup>
+    <SheetFooter>
+      <SheetClose asChild>
+        <Button>Save changes</Button>
+      </SheetClose>
+      <SheetClose asChild>
+        <Button variant="outline">Cancel</Button>
+      </SheetClose>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>
+```
+
+## Composition
+
+```text
+Sheet
+├── SheetTrigger
+└── SheetContent
+    ├── SheetHeader
+    │   ├── SheetTitle
+    │   └── SheetDescription
+    └── SheetFooter
+        └── SheetClose
+```
+
+## Examples
+
+### Default
+
+```tsx
+import {
+  Button,
+  Field,
+  FieldGroup,
+  FieldLabel,
+  Input,
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@soraui/react";
+
+export default function SheetBasicExample() {
+  return (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button variant="outline">Edit profile</Button>
+      </SheetTrigger>
+      <SheetContent>
+        <SheetHeader>
+          <SheetTitle>Edit profile</SheetTitle>
+          <SheetDescription>
+            Other people see this on your page.
+          </SheetDescription>
+        </SheetHeader>
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="sheet-name">Name</FieldLabel>
+            <Input id="sheet-name" defaultValue="Rina Wulandari" />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="sheet-user">Username</FieldLabel>
+            <Input id="sheet-user" defaultValue="rina" />
+          </Field>
+        </FieldGroup>
+        <SheetFooter>
+          <SheetClose asChild>
+            <Button>Save changes</Button>
+          </SheetClose>
+          <SheetClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </SheetClose>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  );
+}
+```
+
+### Side
+
+```tsx
+import {
+  Button,
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@soraui/react";
+
+export default function SheetSideExample() {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+      {(["top", "right", "bottom", "left"] as const).map((side) => (
+        <Sheet key={side}>
+          <SheetTrigger asChild>
+            <Button variant="outline">{side}</Button>
+          </SheetTrigger>
+          <SheetContent side={side}>
+            <SheetHeader>
+              <SheetTitle>From the {side}</SheetTitle>
+              <SheetDescription>
+                `side` sets the edge it slides in from.
+              </SheetDescription>
+            </SheetHeader>
+          </SheetContent>
+        </Sheet>
+      ))}
+    </div>
+  );
+}
+```
+
+### No close button
+
+Escape and a click outside still close it.
+
+```tsx
+import {
+  Button,
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@soraui/react";
+
+export default function SheetNoCloseButtonExample() {
+  return (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button variant="outline">Open</Button>
+      </SheetTrigger>
+      <SheetContent showCloseButton={false}>
+        <SheetHeader>
+          <SheetTitle>No close button</SheetTitle>
+          <SheetDescription>
+            Press Escape or click outside to close.
+          </SheetDescription>
+        </SheetHeader>
+      </SheetContent>
+    </Sheet>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import {
+  Button,
+  DirectionProvider,
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@soraui/react";
+
+export default function SheetRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Sheet>
+        <SheetTrigger asChild>
+          <Button variant="outline">فتح</Button>
+        </SheetTrigger>
+        <SheetContent side="left">
+          <SheetHeader>
+            <SheetTitle>تعديل الملف</SheetTitle>
+            <SheetDescription>احفظ التغييرات عند الانتهاء.</SheetDescription>
+          </SheetHeader>
+          <SheetFooter>
+            <SheetClose asChild>
+              <Button>حفظ</Button>
+            </SheetClose>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
+    </DirectionProvider>
+  );
+}
+```
+
+## API reference
+
+### Sheet
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | None | Whether it is open. Set it together with onOpenChange to control it yourself. |
+| `defaultOpen` | `boolean` | None | Whether it starts open. |
+| `onOpenChange` | `(open: boolean) => void` | None | Called when it opens or closes. |
+
+### SheetTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | None | Puts the behavior and styles on the child element instead of rendering an extra one. |
+
+### SheetContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `"top" \| "bottom" \| "left" \| "right"` | `"right"` | The edge it slides in from. |
+| `showCloseButton` | `boolean` | `true` | Shows a close button in the corner. |
+
+### SheetClose
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | None | Puts the behavior and styles on the child element instead of rendering an extra one. |

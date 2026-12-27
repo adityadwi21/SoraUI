@@ -18,6 +18,8 @@ export interface TabsProps extends Omit<
 }
 
 export interface TabsListProps extends HTMLAttributes<HTMLDivElement> {
+  /** `line` underlines the active tab instead of filling it. */
+  variant?: "default" | "line";
   children?: ReactNode;
 }
 

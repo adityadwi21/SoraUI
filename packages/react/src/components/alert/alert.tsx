@@ -1,5 +1,7 @@
 import { forwardRef } from "react";
+import { createPart } from "../../utils/part";
 import type {
+  AlertActionProps,
   AlertProps,
   AlertTitleProps,
   AlertDescriptionProps,
@@ -51,3 +53,10 @@ export const AlertDescription = forwardRef<
   );
 });
 AlertDescription.displayName = "AlertDescription";
+
+/** A button at the end of the alert. */
+export const AlertAction = createPart<AlertActionProps, HTMLDivElement>(
+  "AlertAction",
+  "div",
+  "sora-alert__action",
+);

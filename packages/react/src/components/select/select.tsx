@@ -18,6 +18,7 @@ import {
   useDismissableLayer,
 } from "@soraui/hooks";
 import { ChevronDown, Check } from "../../utils/icons";
+import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import { chain } from "../../utils/events";
 import { OnMount, returnFocus } from "../../utils/focus";
 import {
@@ -298,6 +299,8 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
         (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
     };
 
+    const { dir } = useScopedThemeAttributes();
+
     if (!open) return null;
 
     const scopedTheme =
@@ -318,6 +321,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
           role="listbox"
           tabIndex={-1}
           onKeyDown={handleKeyDown}
+          dir={dir}
           data-theme={scopedTheme}
           data-mode={scopedMode}
           data-docs-theme={scopedMode}

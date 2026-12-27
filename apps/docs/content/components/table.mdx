@@ -1,0 +1,276 @@
+---
+title: "Table"
+description: "The parts of an HTML table. It scrolls sideways in its own box when it is too wide."
+---
+
+# Table
+
+The parts of an HTML table. It scrolls sideways in its own box when it is too wide.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add table
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks
+
+# Icons used in the examples below
+npm install lucide-react
+```
+
+## Usage
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@soraui/react";
+
+const invoices = [
+  ["INV-001", "Paid", "Card", "Rp 250.000"],
+  ["INV-002", "Pending", "Bank transfer", "Rp 150.000"],
+  ["INV-003", "Unpaid", "Cash", "Rp 350.000"],
+];
+
+<Table>
+  <TableCaption>Recent invoices</TableCaption>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Invoice</TableHead>
+      <TableHead>Status</TableHead>
+      <TableHead>Method</TableHead>
+      <TableHead style={{ textAlign: "end" }}>Amount</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    {invoices.map(([id, status, method, amount]) => (
+      <TableRow key={id}>
+        <TableCell style={{ fontWeight: 500 }}>{id}</TableCell>
+        <TableCell>{status}</TableCell>
+        <TableCell>{method}</TableCell>
+        <TableCell style={{ textAlign: "end" }}>{amount}</TableCell>
+      </TableRow>
+    ))}
+  </TableBody>
+</Table>
+```
+
+## Composition
+
+```text
+Table
+├── TableCaption
+├── TableHeader
+│   └── TableRow
+│       └── TableHead
+├── TableBody
+│   └── TableRow
+│       └── TableCell
+└── TableFooter
+```
+
+## Examples
+
+### Default
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@soraui/react";
+
+const invoices = [
+  ["INV-001", "Paid", "Card", "Rp 250.000"],
+  ["INV-002", "Pending", "Bank transfer", "Rp 150.000"],
+  ["INV-003", "Unpaid", "Cash", "Rp 350.000"],
+];
+
+export default function TableBasicExample() {
+  return (
+    <Table>
+      <TableCaption>Recent invoices</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Invoice</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead>Method</TableHead>
+          <TableHead style={{ textAlign: "end" }}>Amount</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {invoices.map(([id, status, method, amount]) => (
+          <TableRow key={id}>
+            <TableCell style={{ fontWeight: 500 }}>{id}</TableCell>
+            <TableCell>{status}</TableCell>
+            <TableCell>{method}</TableCell>
+            <TableCell style={{ textAlign: "end" }}>{amount}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+### Footer
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@soraui/react";
+
+export default function TableFooterExample() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Item</TableHead>
+          <TableHead style={{ textAlign: "end" }}>Price</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Morning blend</TableCell>
+          <TableCell style={{ textAlign: "end" }}>Rp 85.000</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell>Paper filters</TableCell>
+          <TableCell style={{ textAlign: "end" }}>Rp 30.000</TableCell>
+        </TableRow>
+      </TableBody>
+      <TableFooter>
+        <TableRow>
+          <TableCell>Total</TableCell>
+          <TableCell style={{ textAlign: "end" }}>Rp 115.000</TableCell>
+        </TableRow>
+      </TableFooter>
+    </Table>
+  );
+}
+```
+
+### Actions
+
+```tsx
+import { MoreHorizontal } from "lucide-react";
+import {
+  Button,
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownSeparator,
+  DropdownTrigger,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@soraui/react";
+
+export default function TableActionsExample() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Product</TableHead>
+          <TableHead>Stock</TableHead>
+          <TableHead style={{ textAlign: "end" }}>Actions</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {["Morning blend", "House espresso"].map((product, index) => (
+          <TableRow key={product}>
+            <TableCell>{product}</TableCell>
+            <TableCell>{(index + 1) * 12}</TableCell>
+            <TableCell style={{ textAlign: "end" }}>
+              <Dropdown>
+                <DropdownTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Actions for ${product}`}
+                  >
+                    <MoreHorizontal size={16} />
+                  </Button>
+                </DropdownTrigger>
+                <DropdownContent align="end">
+                  <DropdownItem>Edit</DropdownItem>
+                  <DropdownItem>Duplicate</DropdownItem>
+                  <DropdownSeparator />
+                  <DropdownItem destructive>Delete</DropdownItem>
+                </DropdownContent>
+              </Dropdown>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import {
+  DirectionProvider,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@soraui/react";
+
+export default function TableRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>الفاتورة</TableHead>
+            <TableHead>الحالة</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>INV-001</TableCell>
+            <TableCell>مدفوعة</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>INV-002</TableCell>
+            <TableCell>معلقة</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </DirectionProvider>
+  );
+}
+```
+
+## API reference
+
+### TableRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `selected` | `boolean` | None | Highlights the row. |

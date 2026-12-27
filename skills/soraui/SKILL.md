@@ -1,6 +1,6 @@
 ---
 name: soraui
-description: Official SoraUI component construction system skill. Provides AI assistants with deep knowledge of 47 accessible primitives, 24 semantic design tokens, 14 production blocks, 4 page templates, 9 cosmic theme presets, and CLI commands.
+description: Official SoraUI component construction system skill. Provides AI assistants with deep knowledge of 74 accessible primitives, 24 semantic design tokens, 14 production blocks, 4 page templates, 9 cosmic theme presets, and CLI commands.
 ---
 
 # SoraUI Agent Skill
@@ -84,7 +84,7 @@ import { ThemeScope } from "@soraui/react";
 
 ---
 
-## 4. Component Catalog (47 Primitives)
+## 4. Component Catalog (74 Primitives)
 
 ### Level 1: CSS-First Primitives
 
@@ -97,6 +97,9 @@ import { ThemeScope } from "@soraui/react";
 - `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`
 - `Badge` (`variant="default" | "secondary" | "outline" | "destructive" | "success" | "warning"`)
 - `Textarea`, `Separator`, `Skeleton`, `Typography`
+- `Field`, `FieldLabel`, `FieldDescription`, `FieldError`, `FieldGroup`, `FieldSet` (wrap every form control in these)
+- `InputGroup`, `ButtonGroup`, `NativeSelect`, `Toggle`, `Table`, `Item`, `Empty`, `Spinner`, `Kbd`, `ScrollArea`, `DirectionProvider`
+- `Bubble`, `Message`, `Marker` (conversations)
 - `Checkbox`, `Switch`, `NumberInput`, `Breadcrumb`, `Pagination`, `Stepper`, `Progress`, `Avatar`, `Collapsible`, `Timeline`, `Statistic`
 
 ### Level 2: Interactive Primitives (A11y Hooks)
@@ -110,6 +113,7 @@ import { ThemeScope } from "@soraui/react";
 - `Toast`, `ToastProvider`, `useToast`
 - `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectItem`
 - `RadioGroup`, `RadioGroupItem`
+- `Sheet`, `ToggleGroup`, `ResizablePanelGroup`, `Carousel`, `CodeBlock`, `Trace`
 - `Slider`, `InputOTP`, `NavigationMenu`, `Menubar`, `CommandPalette`, `AlertDialog`, `Drawer`, `HoverCard`, `ContextMenu`, `TreeView`
 
 ### Level 3: Advanced Composite Primitives
@@ -117,6 +121,11 @@ import { ThemeScope } from "@soraui/react";
 - `DataTable` (Sorting, pagination, column visibility, row selection)
 - `Combobox` (Searchable filtering dropdown)
 - `DatePicker`, `Calendar`
+- `Sidebar`, `SidebarProvider`, `useSidebar`
+- `Questionnaire`, `MessageScroller`
+- `ChartContainer` from `@soraui/react/chart` (needs `recharts`)
+- `Form`, `FormField` from `@soraui/react/form` (needs `react-hook-form`)
+- `DataGrid`, `createDataGridColumns` from `@soraui/react/data-grid` (needs `@tanstack/react-table`)
 - `FileUploader` (Drag-and-drop file upload with progress state)
 
 ---

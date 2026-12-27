@@ -1,0 +1,148 @@
+---
+title: "Kbd"
+description: "Shows a key or a keyboard shortcut."
+---
+
+# Kbd
+
+Shows a key or a keyboard shortcut.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add kbd
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks
+
+# Icons used in the examples below
+npm install lucide-react
+```
+
+## Usage
+
+```tsx
+import { Kbd, KbdGroup } from "@soraui/react";
+
+<KbdGroup>
+  <Kbd>Ctrl</Kbd>
+  <span>+</span>
+  <Kbd>K</Kbd>
+</KbdGroup>
+```
+
+## Composition
+
+```text
+KbdGroup
+├── Kbd
+└── Kbd
+```
+
+## Examples
+
+### Default
+
+```tsx
+import { Kbd, KbdGroup } from "@soraui/react";
+
+export default function KbdBasicExample() {
+  return (
+    <KbdGroup>
+      <Kbd>Ctrl</Kbd>
+      <span>+</span>
+      <Kbd>K</Kbd>
+    </KbdGroup>
+  );
+}
+```
+
+### Group
+
+```tsx
+import { Kbd, KbdGroup } from "@soraui/react";
+
+export default function KbdGroupExample() {
+  return (
+    <p style={{ margin: 0, fontSize: "0.875rem" }}>
+      Press{" "}
+      <KbdGroup>
+        <Kbd>⌘</Kbd>
+        <Kbd>Shift</Kbd>
+        <Kbd>P</Kbd>
+      </KbdGroup>{" "}
+      to open the menu.
+    </p>
+  );
+}
+```
+
+### Button
+
+```tsx
+import { Button, Kbd } from "@soraui/react";
+
+export default function KbdButtonExample() {
+  return (
+    <Button variant="outline">
+      Accept <Kbd>⏎</Kbd>
+    </Button>
+  );
+}
+```
+
+### Tooltip
+
+```tsx
+import {
+  Button,
+  Kbd,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@soraui/react";
+
+export default function KbdTooltipExample() {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="outline">Save</Button>
+      </TooltipTrigger>
+      <TooltipContent>
+        Save changes <Kbd>S</Kbd>
+      </TooltipContent>
+    </Tooltip>
+  );
+}
+```
+
+### Input group
+
+```tsx
+import { Search } from "lucide-react";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  Kbd,
+  KbdGroup,
+} from "@soraui/react";
+
+export default function KbdInputGroupExample() {
+  return (
+    <InputGroup style={{ maxWidth: "20rem" }}>
+      <InputGroupAddon>
+        <Search size={16} />
+      </InputGroupAddon>
+      <InputGroupInput aria-label="Search" placeholder="Search..." />
+      <InputGroupAddon align="inline-end">
+        <KbdGroup>
+          <Kbd>⌘</Kbd>
+          <Kbd>K</Kbd>
+        </KbdGroup>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```

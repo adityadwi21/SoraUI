@@ -1,0 +1,57 @@
+.sora-native-select {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+.sora-native-select__control {
+  width: 100%;
+  min-width: 0;
+  height: 2.5rem;
+  padding-block: 0;
+  padding-inline: 0.75rem 2.25rem;
+  box-sizing: border-box;
+  appearance: none;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-input-radius, var(--ui-radius, 0.5rem));
+  background-color: var(--ui-background);
+  color: var(--ui-foreground);
+  font-family: var(--sora-font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  outline: none;
+  cursor: pointer;
+}
+.sora-native-select__control--sm {
+  height: 2rem;
+}
+.sora-native-select__control:hover:not(:disabled) {
+  border-color: var(--ui-ring);
+}
+.sora-native-select__control:focus-visible {
+  border-color: var(--ui-ring);
+  box-shadow:
+    0 0 0 2px var(--ui-background),
+    0 0 0 4px var(--ui-ring);
+}
+.sora-native-select__control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.sora-native-select__option {
+  background-color: var(--ui-popover, var(--ui-background));
+  color: var(--ui-popover-foreground, var(--ui-foreground));
+}
+.sora-native-select__icon {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.75rem;
+  translate: 0 -50%;
+  color: var(--ui-muted-foreground);
+  pointer-events: none;
+}
+@media (pointer: coarse) {
+  /* iOS zooms in on controls with smaller text */
+  .sora-native-select__control {
+    font-size: 1rem;
+  }
+}

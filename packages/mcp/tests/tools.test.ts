@@ -17,7 +17,7 @@ describe("Phase 11 — 11 MCP Tool Handlers Execution", () => {
   it("1. soraui_get_context returns full ecosystem context", () => {
     const ctx = handleGetContext();
     expect(ctx.ecosystem).toBe("SoraUI");
-    expect(ctx.catalog.totalComponents).toBe(47);
+    expect(ctx.catalog.totalComponents).toBe(74);
     expect(ctx.catalog.totalBlocks).toBe(14);
     expect(ctx.catalog.totalTemplates).toBe(4);
     expect(ctx.catalog.totalThemes).toBe(9);

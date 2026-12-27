@@ -1,0 +1,58 @@
+.sora-message {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.625rem;
+  width: 100%;
+  font-family: var(--sora-font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.sora-message--end {
+  flex-direction: row-reverse;
+}
+.sora-message-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+}
+.sora-message__avatar {
+  flex-shrink: 0;
+  width: 2rem;
+}
+.sora-message__avatar > .sora-avatar {
+  width: 2rem;
+  height: 2rem;
+}
+.sora-message:has(.sora-message__footer) > .sora-message__avatar {
+  margin-bottom: 1.875rem;
+}
+.sora-message__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  min-width: 0;
+}
+.sora-message--end > .sora-message__content {
+  align-items: flex-end;
+}
+.sora-message--end > .sora-message__content > .sora-bubble {
+  align-self: flex-end;
+}
+.sora-message__header,
+.sora-message__footer {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--ui-muted-foreground);
+  font-size: 0.75rem;
+}
+.sora-message__footer {
+  min-height: 1.5rem;
+}
+.sora-message__footer .sora-button--icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}

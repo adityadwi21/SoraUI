@@ -1,0 +1,39 @@
+.sora-tabs__list--line {
+  align-self: flex-start;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 -1px var(--ui-border);
+}
+.sora-tabs__list--line .sora-tabs__trigger {
+  padding-block: 0.5rem;
+  border-radius: 0;
+  box-shadow: none;
+}
+.sora-tabs__list--line .sora-tabs__trigger--active {
+  background: none;
+  box-shadow: inset 0 -2px var(--ui-primary);
+}
+.sora-tabs--vertical .sora-tabs__list {
+  flex-direction: column;
+  align-items: stretch;
+  align-self: flex-start;
+}
+.sora-tabs--vertical .sora-tabs__trigger {
+  justify-content: flex-start;
+}
+.sora-tabs--vertical .sora-tabs__content {
+  flex: 1;
+  min-width: 0;
+}
+.sora-tabs--vertical .sora-tabs__list--line {
+  box-shadow: none;
+  border-inline-end: 1px solid var(--ui-border);
+}
+.sora-tabs--vertical .sora-tabs__list--line .sora-tabs__trigger--active {
+  box-shadow: none;
+  color: var(--ui-primary);
+}
+.sora-tabs__list--line .sora-tabs__trigger:focus-visible {
+  box-shadow: 0 0 0 2px var(--ui-ring);
+}

@@ -123,12 +123,53 @@ export default function InputOtpDisabledExample() {
 }
 ```
 
+### Separator
+
+`groupSize` puts a dash between groups of slots.
+
+```tsx
+import { InputOTP } from "@soraui/react";
+
+export default function InputOtpSeparatorExample() {
+  return <InputOTP length={6} groupSize={3} />;
+}
+```
+
+### Letters and numbers
+
+`characters` drops everything else that is typed or pasted.
+
+```tsx
+import { InputOTP } from "@soraui/react";
+
+export default function InputOtpAlphanumericExample() {
+  return <InputOTP length={6} characters="alphanumeric" />;
+}
+```
+
+### Invalid
+
+```tsx
+import { Field, FieldError, InputOTP } from "@soraui/react";
+
+export default function InputOtpInvalidExample() {
+  return (
+    <Field invalid>
+      <InputOTP length={4} defaultValue="1234" aria-invalid="true" />
+      <FieldError>This code is not right. Try again.</FieldError>
+    </Field>
+  );
+}
+```
+
 ## API reference
 
 ### InputOTP
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `characters` | `"numeric" \| "alphanumeric"` | None | Drops other characters. `alphanumeric` also shows a letter keyboard. |
+| `groupSize` | `number` | None | Shows a dash after every so many slots. |
 | `length` | `number` | `6` | Number of characters in the code. |
 | `value` | `string` | None | The current value. Set it together with onValueChange to control it yourself. |
 | `defaultValue` | `string` | `""` | The value it starts with. |

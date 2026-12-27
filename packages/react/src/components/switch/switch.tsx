@@ -9,6 +9,7 @@ function cx(...c: (string | undefined | false | null)[]): string {
 export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
   (
     {
+      size = "md",
       checked: controlledChecked,
       defaultChecked = false,
       onCheckedChange,
@@ -41,6 +42,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
         onClick={chain(onClick, toggle)}
         className={cx(
           "sora-switch",
+          size === "sm" && "sora-switch--sm",
           isChecked && "sora-switch--checked",
           disabled && "sora-switch--disabled",
           className,

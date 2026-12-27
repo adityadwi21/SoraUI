@@ -137,6 +137,95 @@ export default function AvatarShapeExample() {
 }
 ```
 
+### Size
+
+```tsx
+import { Avatar, AvatarFallback } from "@soraui/react";
+
+export default function AvatarSizeExample() {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+      {(["xs", "sm", "md", "lg", "xl"] as const).map((size) => (
+        <Avatar key={size} size={size}>
+          <AvatarFallback>RW</AvatarFallback>
+        </Avatar>
+      ))}
+    </div>
+  );
+}
+```
+
+### Dropdown
+
+```tsx
+import {
+  Avatar,
+  AvatarFallback,
+  Button,
+  Dropdown,
+  DropdownContent,
+  DropdownItem,
+  DropdownLabel,
+  DropdownSeparator,
+  DropdownTrigger,
+} from "@soraui/react";
+
+export default function AvatarDropdownExample() {
+  return (
+    <Dropdown>
+      <DropdownTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          rounded
+          aria-label="Open account menu"
+        >
+          <Avatar size="sm">
+            <AvatarFallback>RW</AvatarFallback>
+          </Avatar>
+        </Button>
+      </DropdownTrigger>
+      <DropdownContent>
+        <DropdownLabel>Rina Wulandari</DropdownLabel>
+        <DropdownItem>Profile</DropdownItem>
+        <DropdownItem>Billing</DropdownItem>
+        <DropdownSeparator />
+        <DropdownItem>Log out</DropdownItem>
+      </DropdownContent>
+    </Dropdown>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  DirectionProvider,
+} from "@soraui/react";
+
+export default function AvatarRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <AvatarGroup dir="rtl">
+        <Avatar>
+          <AvatarFallback>أح</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarFallback>لم</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarFallback>سع</AvatarFallback>
+        </Avatar>
+      </AvatarGroup>
+    </DirectionProvider>
+  );
+}
+```
+
 ## API reference
 
 ### Avatar

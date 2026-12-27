@@ -1,0 +1,131 @@
+---
+title: "Toggle"
+description: "A button that stays on or off."
+---
+
+# Toggle
+
+A button that stays on or off.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add toggle
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks
+
+# Icons used in the examples below
+npm install lucide-react
+```
+
+## Usage
+
+```tsx
+import { Bookmark } from "lucide-react";
+import { Toggle } from "@soraui/react";
+
+<Toggle aria-label="Bookmark" variant="outline">
+  <Bookmark size={16} /> Bookmark
+</Toggle>
+```
+
+## Examples
+
+### Default
+
+```tsx
+import { Bookmark } from "lucide-react";
+import { Toggle } from "@soraui/react";
+
+export default function ToggleBasicExample() {
+  return (
+    <Toggle aria-label="Bookmark" variant="outline">
+      <Bookmark size={16} /> Bookmark
+    </Toggle>
+  );
+}
+```
+
+### Outline
+
+```tsx
+import { Bold, Italic } from "lucide-react";
+import { Toggle } from "@soraui/react";
+
+export default function ToggleOutlineExample() {
+  return (
+    <div style={{ display: "flex", gap: "0.5rem" }}>
+      <Toggle variant="outline" aria-label="Italic">
+        <Italic size={16} />
+      </Toggle>
+      <Toggle variant="outline" aria-label="Bold" defaultPressed>
+        <Bold size={16} />
+      </Toggle>
+    </div>
+  );
+}
+```
+
+### With text
+
+```tsx
+import { Italic } from "lucide-react";
+import { Toggle } from "@soraui/react";
+
+export default function ToggleWithTextExample() {
+  return (
+    <Toggle>
+      <Italic size={16} /> Italic
+    </Toggle>
+  );
+}
+```
+
+### Size
+
+```tsx
+import { Toggle } from "@soraui/react";
+
+export default function ToggleSizeExample() {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+      <Toggle variant="outline" size="sm">
+        Small
+      </Toggle>
+      <Toggle variant="outline">Default</Toggle>
+      <Toggle variant="outline" size="lg">
+        Large
+      </Toggle>
+    </div>
+  );
+}
+```
+
+### Disabled
+
+```tsx
+import { Underline } from "lucide-react";
+import { Toggle } from "@soraui/react";
+
+export default function ToggleDisabledExample() {
+  return (
+    <Toggle disabled aria-label="Underline">
+      <Underline size={16} /> Underline
+    </Toggle>
+  );
+}
+```
+
+## API reference
+
+### Toggle
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `pressed` | `boolean` | None | Whether it is on. Use with onPressedChange. |
+| `defaultPressed` | `boolean` | `false` | Whether it starts on. |
+| `onPressedChange` | `(pressed: boolean) => void` | None | Called with the new state. |
+| `variant` | `"outline" \| "default"` | `"default"` | Border and background. |
+| `size` | `"sm" \| "lg" \| "default"` | `"default"` | Height and padding. |

@@ -15,6 +15,9 @@ npx @soraui/cli add input
 
 # Or install the package
 npm install @soraui/react @soraui/core @soraui/hooks
+
+# Icons used in the examples below
+npm install lucide-react
 ```
 
 ## Usage
@@ -209,6 +212,121 @@ export default function InputFormExample() {
         <Button type="submit">Save</Button>
       </div>
     </form>
+  );
+}
+```
+
+### Required
+
+```tsx
+import { Field, Input, Label } from "@soraui/react";
+
+export default function InputRequiredExample() {
+  return (
+    <Field style={{ maxWidth: "20rem" }}>
+      <Label htmlFor="required-name" required>
+        Name
+      </Label>
+      <Input id="required-name" required />
+    </Field>
+  );
+}
+```
+
+### Badge
+
+```tsx
+import { Badge, Field, FieldLabel, Input } from "@soraui/react";
+
+export default function InputBadgeExample() {
+  return (
+    <Field style={{ maxWidth: "20rem" }}>
+      <FieldLabel htmlFor="webhook">
+        Webhook URL <Badge variant="secondary">Beta</Badge>
+      </FieldLabel>
+      <Input id="webhook" type="url" placeholder="https://kopi.example/hook" />
+    </Field>
+  );
+}
+```
+
+### Grid
+
+```tsx
+import { Field, FieldLabel, Input } from "@soraui/react";
+
+export default function InputGridExample() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "1fr 1fr",
+        gap: "1rem",
+        width: "100%",
+        maxWidth: "24rem",
+      }}
+    >
+      <Field>
+        <FieldLabel htmlFor="first-name">First name</FieldLabel>
+        <Input id="first-name" />
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="last-name">Last name</FieldLabel>
+        <Input id="last-name" />
+      </Field>
+    </div>
+  );
+}
+```
+
+### Input group
+
+`InputGroup` puts icons, text and buttons inside the field.
+
+```tsx
+import { Info } from "lucide-react";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "@soraui/react";
+
+export default function InputGroupExample() {
+  return (
+    <InputGroup style={{ maxWidth: "20rem" }}>
+      <InputGroupAddon>
+        <InputGroupText>https://</InputGroupText>
+      </InputGroupAddon>
+      <InputGroupInput aria-label="Website" placeholder="kopi.example" />
+      <InputGroupAddon align="inline-end">
+        <Info size={16} />
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import {
+  DirectionProvider,
+  Field,
+  FieldDescription,
+  FieldLabel,
+  Input,
+} from "@soraui/react";
+
+export default function InputRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <Field style={{ maxWidth: "20rem" }}>
+        <FieldLabel htmlFor="rtl-key">مفتاح الوصول</FieldLabel>
+        <Input id="rtl-key" placeholder="اكتب المفتاح هنا" />
+        <FieldDescription>تجده في صفحة الإعدادات.</FieldDescription>
+      </Field>
+    </DirectionProvider>
   );
 }
 ```

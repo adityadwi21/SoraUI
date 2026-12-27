@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ComponentDoc } from "./types";
 import PROPS from "./props.json";
 import { getExamples } from "./examples";
+import { FILE_COMPONENT_DOCS } from "./file-components";
 
 // SoraUI Primitives
 import {
@@ -1511,7 +1512,7 @@ const DOCS: ComponentDoc[] = [
         description:
           "A standard select dropdown with placeholder and checkmark indicators.",
         code: `<Select defaultValue="apple">
-  <SelectTrigger style={{ maxWidth: '280px', width: '100%' }}>
+  <SelectTrigger aria-label="Fruit" style={{ maxWidth: '280px', width: '100%' }}>
     <SelectValue placeholder="Select a fruit" />
   </SelectTrigger>
   <SelectContent>
@@ -1524,7 +1525,10 @@ const DOCS: ComponentDoc[] = [
 </Select>`,
         render: () => (
           <Select defaultValue="apple">
-            <SelectTrigger style={{ maxWidth: "280px", width: "100%" }}>
+            <SelectTrigger
+              aria-label="Fruit"
+              style={{ maxWidth: "280px", width: "100%" }}
+            >
               <SelectValue placeholder="Select a fruit" />
             </SelectTrigger>
             <SelectContent>
@@ -1588,7 +1592,7 @@ const DOCS: ComponentDoc[] = [
         description:
           "Organize related options into labeled categories with separators.",
         code: `<Select defaultValue="tokyo">
-  <SelectTrigger style={{ maxWidth: '320px', width: '100%' }}>
+  <SelectTrigger aria-label="City" style={{ maxWidth: '320px', width: '100%' }}>
     <SelectValue placeholder="Select a city" />
   </SelectTrigger>
   <SelectContent>
@@ -1616,7 +1620,10 @@ const DOCS: ComponentDoc[] = [
 </Select>`,
         render: () => (
           <Select defaultValue="tokyo">
-            <SelectTrigger style={{ maxWidth: "320px", width: "100%" }}>
+            <SelectTrigger
+              aria-label="City"
+              style={{ maxWidth: "320px", width: "100%" }}
+            >
               <SelectValue placeholder="Select a city" />
             </SelectTrigger>
             <SelectContent>
@@ -1651,7 +1658,7 @@ const DOCS: ComponentDoc[] = [
           "Demonstrating disabled select component and individual disabled options.",
         code: `<div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
   <Select disabled>
-    <SelectTrigger style={{ width: '220px' }}>
+    <SelectTrigger aria-label="Disabled" style={{ width: '220px' }}>
       <SelectValue placeholder="Disabled Select" />
     </SelectTrigger>
     <SelectContent>
@@ -1660,7 +1667,7 @@ const DOCS: ComponentDoc[] = [
   </Select>
 
   <Select defaultValue="enabled-1">
-    <SelectTrigger style={{ width: '220px' }}>
+    <SelectTrigger aria-label="Stock" style={{ width: '220px' }}>
       <SelectValue placeholder="With Disabled Items" />
     </SelectTrigger>
     <SelectContent>
@@ -1673,7 +1680,7 @@ const DOCS: ComponentDoc[] = [
         render: () => (
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
             <Select disabled>
-              <SelectTrigger style={{ width: "220px" }}>
+              <SelectTrigger aria-label="Disabled" style={{ width: "220px" }}>
                 <SelectValue placeholder="Disabled Select" />
               </SelectTrigger>
               <SelectContent>
@@ -1682,7 +1689,7 @@ const DOCS: ComponentDoc[] = [
             </Select>
 
             <Select defaultValue="enabled-1">
-              <SelectTrigger style={{ width: "220px" }}>
+              <SelectTrigger aria-label="Stock" style={{ width: "220px" }}>
                 <SelectValue placeholder="With Disabled Items" />
               </SelectTrigger>
               <SelectContent>
@@ -2020,9 +2027,13 @@ export default function App() {
       {
         id: "basic",
         title: "Slider Range",
-        code: `<Slider defaultValue={50} style={{ maxWidth: '300px' }} />`,
+        code: `<Slider aria-label="Volume" defaultValue={50} style={{ maxWidth: '300px' }} />`,
         render: () => (
-          <Slider defaultValue={50} style={{ maxWidth: "300px" }} />
+          <Slider
+            aria-label="Volume"
+            defaultValue={50}
+            style={{ maxWidth: "300px" }}
+          />
         ),
       },
     ],
@@ -2776,7 +2787,7 @@ export default function App() {
         color: "var(--ui-muted-foreground)",
       }}
     >
-      47 React components styled with CSS variables. MIT licensed.
+      74 React components styled with CSS variables. MIT licensed.
     </p>
   </HoverCardContent>
 </HoverCard>`,
@@ -2798,7 +2809,7 @@ export default function App() {
                   color: "var(--ui-muted-foreground)",
                 }}
               >
-                47 React components styled with CSS variables. MIT licensed.
+                74 React components styled with CSS variables. MIT licensed.
               </p>
             </HoverCardContent>
           </HoverCard>
@@ -2869,8 +2880,14 @@ export default function App() {
       {
         id: "basic",
         title: "Progress Bar",
-        code: `<Progress value={65} style={{ maxWidth: '320px' }} />`,
-        render: () => <Progress value={65} style={{ maxWidth: "320px" }} />,
+        code: `<Progress aria-label="Upload" value={65} style={{ maxWidth: '320px' }} />`,
+        render: () => (
+          <Progress
+            aria-label="Upload"
+            value={65}
+            style={{ maxWidth: "320px" }}
+          />
+        ),
       },
     ],
   },
@@ -3724,8 +3741,11 @@ export default function App() {
   },
 ];
 
-/** The first example of each component is above; the rest are files. */
-export const COMPONENT_DOCS: ComponentDoc[] = DOCS.map((doc) => ({
+/** The first example of the components above is here; the rest are files. */
+export const COMPONENT_DOCS: ComponentDoc[] = [
+  ...DOCS,
+  ...FILE_COMPONENT_DOCS,
+].map((doc) => ({
   ...doc,
   examples: [...doc.examples, ...getExamples(doc.id)],
 }));

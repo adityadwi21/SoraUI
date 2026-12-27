@@ -1,0 +1,144 @@
+.sora-input-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  box-sizing: border-box;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-input-radius, var(--ui-radius, 0.5rem));
+  background-color: var(--ui-background);
+  color: var(--ui-foreground);
+  font-family: var(--sora-font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+.sora-input-group:focus-within:has(.sora-input-group__control:focus-visible) {
+  border-color: var(--ui-ring);
+  box-shadow:
+    0 0 0 2px var(--ui-background),
+    0 0 0 4px var(--ui-ring);
+}
+.sora-input-group:has([aria-invalid="true"]) {
+  border-color: var(--ui-destructive);
+}
+.sora-input-group:has([aria-invalid="true"]:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--ui-background),
+    0 0 0 4px var(--ui-destructive);
+}
+.sora-input-group:has(.sora-input-group__control:disabled) {
+  opacity: 0.5;
+}
+.sora-input-group__control {
+  flex: 1 1 6rem;
+  width: 0;
+  min-width: 0;
+  height: 2.375rem;
+  padding: 0 0.75rem;
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.sora-input-group__control::placeholder {
+  color: var(--ui-muted-foreground);
+}
+.sora-input-group__control:disabled {
+  cursor: not-allowed;
+}
+.sora-input-group__textarea {
+  flex-basis: 100%;
+  height: auto;
+  min-height: 4.5rem;
+  padding-block: 0.625rem;
+  line-height: 1.5;
+  resize: none;
+}
+.sora-input-group__addon {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ui-muted-foreground);
+  font-weight: 500;
+  cursor: text;
+  user-select: none;
+}
+.sora-input-group__addon > svg {
+  width: 1rem;
+  height: 1rem;
+}
+.sora-input-group__addon--inline-start {
+  order: -1;
+  padding-inline-start: 0.75rem;
+}
+.sora-input-group__addon--inline-end {
+  order: 1;
+  padding-inline-end: 0.75rem;
+}
+.sora-input-group__addon--inline-start ~ .sora-input-group__control,
+.sora-input-group:has(> .sora-input-group__addon--inline-start)
+  > .sora-input-group__control {
+  padding-inline-start: 0.5rem;
+}
+.sora-input-group__addon--inline-end:has(> .sora-button:last-child),
+.sora-input-group__addon--inline-end:has(> .sora-kbd:last-child) {
+  padding-inline-end: 0.375rem;
+}
+.sora-input-group__addon--inline-start:has(> .sora-button:first-child) {
+  padding-inline-start: 0.375rem;
+}
+.sora-input-group__addon--block-start,
+.sora-input-group__addon--block-end {
+  flex-basis: 100%;
+  padding: 0.5rem 0.75rem;
+  box-sizing: border-box;
+}
+.sora-input-group__addon--block-start {
+  order: -2;
+}
+.sora-input-group__addon--block-end {
+  order: 2;
+}
+.sora-input-group__text {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sora-input-group__text svg {
+  width: 1rem;
+  height: 1rem;
+}
+.sora-button.sora-input-group__button {
+  height: 1.625rem;
+  padding-inline: 0.5rem;
+  border-radius: calc(var(--ui-input-radius, var(--ui-radius, 0.5rem)) - 3px);
+  box-shadow: none;
+}
+.sora-button.sora-input-group__button--sm {
+  height: 2rem;
+  padding-inline: 0.625rem;
+}
+.sora-button.sora-input-group__button--icon-xs {
+  width: 1.625rem;
+  padding: 0;
+}
+.sora-button.sora-input-group__button--icon-sm {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+}
+.sora-input-group__button svg {
+  width: 1rem;
+  height: 1rem;
+}
+@media (pointer: coarse) {
+  .sora-input-group__control {
+    font-size: 1rem;
+  }
+}

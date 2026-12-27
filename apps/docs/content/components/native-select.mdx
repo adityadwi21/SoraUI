@@ -1,0 +1,158 @@
+---
+title: "Native Select"
+description: "The select of the browser itself, in the style of the other fields. Phones show their own picker."
+---
+
+# Native Select
+
+The select of the browser itself, in the style of the other fields. Phones show their own picker.
+
+## Installation
+
+```bash
+# Copy the source into your project
+npx @soraui/cli add native-select
+
+# Or install the package
+npm install @soraui/react @soraui/core @soraui/hooks
+```
+
+## Usage
+
+```tsx
+import { NativeSelect, NativeSelectOption } from "@soraui/react";
+
+<NativeSelect aria-label="Status" defaultValue="">
+  <NativeSelectOption value="" disabled>
+    Select a status
+  </NativeSelectOption>
+  <NativeSelectOption value="todo">To do</NativeSelectOption>
+  <NativeSelectOption value="doing">In progress</NativeSelectOption>
+  <NativeSelectOption value="done">Done</NativeSelectOption>
+</NativeSelect>
+```
+
+## Composition
+
+```text
+NativeSelect
+├── NativeSelectOption
+└── NativeSelectOptGroup
+    └── NativeSelectOption
+```
+
+## Examples
+
+### Default
+
+```tsx
+import { NativeSelect, NativeSelectOption } from "@soraui/react";
+
+export default function NativeSelectBasicExample() {
+  return (
+    <NativeSelect aria-label="Status" defaultValue="">
+      <NativeSelectOption value="" disabled>
+        Select a status
+      </NativeSelectOption>
+      <NativeSelectOption value="todo">To do</NativeSelectOption>
+      <NativeSelectOption value="doing">In progress</NativeSelectOption>
+      <NativeSelectOption value="done">Done</NativeSelectOption>
+    </NativeSelect>
+  );
+}
+```
+
+### Groups
+
+```tsx
+import {
+  NativeSelect,
+  NativeSelectOptGroup,
+  NativeSelectOption,
+} from "@soraui/react";
+
+export default function NativeSelectGroupsExample() {
+  return (
+    <NativeSelect aria-label="Department" defaultValue="frontend">
+      <NativeSelectOptGroup label="Engineering">
+        <NativeSelectOption value="frontend">Frontend</NativeSelectOption>
+        <NativeSelectOption value="backend">Backend</NativeSelectOption>
+      </NativeSelectOptGroup>
+      <NativeSelectOptGroup label="Sales">
+        <NativeSelectOption value="accounts">Accounts</NativeSelectOption>
+        <NativeSelectOption value="support">Support</NativeSelectOption>
+      </NativeSelectOptGroup>
+    </NativeSelect>
+  );
+}
+```
+
+### Disabled
+
+```tsx
+import { NativeSelect, NativeSelectOption } from "@soraui/react";
+
+export default function NativeSelectDisabledExample() {
+  return (
+    <NativeSelect aria-label="Status" disabled>
+      <NativeSelectOption>Not available</NativeSelectOption>
+    </NativeSelect>
+  );
+}
+```
+
+### Invalid
+
+```tsx
+import {
+  Field,
+  FieldError,
+  FieldLabel,
+  NativeSelect,
+  NativeSelectOption,
+} from "@soraui/react";
+
+export default function NativeSelectInvalidExample() {
+  return (
+    <Field invalid style={{ maxWidth: "16rem" }}>
+      <FieldLabel htmlFor="native-role">Role</FieldLabel>
+      <NativeSelect id="native-role" aria-invalid="true" defaultValue="">
+        <NativeSelectOption value="" disabled>
+          Select a role
+        </NativeSelectOption>
+        <NativeSelectOption value="admin">Admin</NativeSelectOption>
+      </NativeSelect>
+      <FieldError>Choose a role to continue.</FieldError>
+    </Field>
+  );
+}
+```
+
+### RTL
+
+```tsx
+import {
+  DirectionProvider,
+  NativeSelect,
+  NativeSelectOption,
+} from "@soraui/react";
+
+export default function NativeSelectRtlExample() {
+  return (
+    <DirectionProvider dir="rtl">
+      <NativeSelect aria-label="الحالة">
+        <NativeSelectOption>قيد التنفيذ</NativeSelectOption>
+        <NativeSelectOption>مكتمل</NativeSelectOption>
+      </NativeSelect>
+    </DirectionProvider>
+  );
+}
+```
+
+## API reference
+
+### NativeSelect
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "default"` | `"default"` | Height of the field. |

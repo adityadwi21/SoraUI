@@ -1,0 +1,124 @@
+.sora-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius, 0.5rem);
+  color: var(--ui-foreground);
+  font-family: var(--sora-font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
+  text-align: start;
+  text-decoration: none;
+  outline: none;
+}
+.sora-item--sm {
+  gap: 0.625rem;
+  padding: 0.625rem 0.75rem;
+}
+.sora-item--xs {
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+}
+.sora-item--outline {
+  border-color: var(--ui-border);
+}
+.sora-item--muted {
+  background-color: var(--ui-muted);
+}
+a.sora-item:hover,
+button.sora-item:hover {
+  background-color: var(--ui-accent, var(--ui-muted));
+}
+a.sora-item:focus-visible,
+button.sora-item:focus-visible {
+  box-shadow: 0 0 0 2px var(--ui-ring);
+}
+.sora-item-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.sora-item-separator {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background-color: var(--ui-border);
+}
+.sora-item__media {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.sora-item__media--icon {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--ui-border);
+  border-radius: min(var(--ui-radius, 0.375rem), 0.5rem);
+  background-color: var(--ui-muted);
+}
+.sora-item__media--icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+.sora-item__media--image {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: min(var(--ui-radius, 0.375rem), 0.5rem);
+  overflow: hidden;
+}
+.sora-item__media--image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sora-item__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.sora-item__content + .sora-item__content {
+  flex: none;
+}
+.sora-item__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.sora-item__description {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ui-muted-foreground);
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.sora-item__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sora-item__header,
+.sora-item__footer {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.sora-item__header img {
+  width: 100%;
+  border-radius: min(var(--ui-radius, 0.375rem), 0.5rem);
+  object-fit: cover;
+}

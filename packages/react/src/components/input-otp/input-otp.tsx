@@ -1,4 +1,5 @@
 import {
+  Fragment,
   forwardRef,
   useState,
   useRef,
@@ -16,12 +17,15 @@ export const InputOTP = forwardRef<HTMLDivElement, InputOTPProps>(
   (
     {
       length = 6,
+      characters,
+      groupSize,
       value: controlledValue,
       defaultValue = "",
       onValueChange,
       disabled = false,
       autoFocus = false,
       className,
+      "aria-invalid": invalid,
       ...props
     },
     ref,
@@ -32,6 +36,13 @@ export const InputOTP = forwardRef<HTMLDivElement, InputOTPProps>(
     const digits = rawVal.split("").slice(0, length);
     while (digits.length < length) digits.push("");
 
+    const clean = (text: string) =>
+      characters === "numeric"
+        ? text.replace(/\D/g, "")
+        : characters === "alphanumeric"
+          ? text.replace(/[^a-z0-9]/gi, "")
+          : text.replace(/\s/g, "");
+
     const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
     const updateDigits = (newDigits: string[]) => {
@@ -41,7 +52,9 @@ export const InputOTP = forwardRef<HTMLDivElement, InputOTPProps>(
     };
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>, idx: number) => {
-      let text = e.target.value.replace(/\s/g, "");
+      let text = clean(e.target.value);
+      // A character that is not allowed leaves the slot as it was
+      if (!text && e.target.value) return;
       const previous = digits[idx]!;
       // One character typed next to the old one replaces it
       if (previous && text.length === 2) text = text.replace(previous, "");
@@ -86,7 +99,7 @@ export const InputOTP = forwardRef<HTMLDivElement, InputOTPProps>(
 
     const handlePaste = (e: ClipboardEvent<HTMLInputElement>) => {
       e.preventDefault();
-      const pasted = e.clipboardData.getData("text").trim().slice(0, length);
+      const pasted = clean(e.clipboardData.getData("text")).slice(0, length);
       const next = pasted.split("");
       while (next.length < length) next.push("");
       updateDigits(next);
@@ -103,24 +116,29 @@ export const InputOTP = forwardRef<HTMLDivElement, InputOTPProps>(
         {...props}
       >
         {digits.map((digit, i) => (
-          <input
-            key={i}
-            ref={(el) => {
-              inputRefs.current[i] = el;
-            }}
-            type="text"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            autoComplete={i === 0 ? "one-time-code" : "off"}
-            value={digit}
-            disabled={disabled}
-            autoFocus={autoFocus && i === 0}
-            aria-label={`Digit ${i + 1} of ${length}`}
-            onChange={(e) => handleChange(e, i)}
-            onKeyDown={(e) => handleKeyDown(e, i)}
-            onPaste={handlePaste}
-            className="sora-input-otp__slot"
-          />
+          <Fragment key={i}>
+            {!!groupSize && i > 0 && i % groupSize === 0 && (
+              <span className="sora-input-otp__separator" aria-hidden="true" />
+            )}
+            <input
+              ref={(el) => {
+                inputRefs.current[i] = el;
+              }}
+              type="text"
+              inputMode={characters === "alphanumeric" ? "text" : "numeric"}
+              pattern={characters === "alphanumeric" ? undefined : "[0-9]*"}
+              aria-invalid={invalid}
+              autoComplete={i === 0 ? "one-time-code" : "off"}
+              value={digit}
+              disabled={disabled}
+              autoFocus={autoFocus && i === 0}
+              aria-label={`Digit ${i + 1} of ${length}`}
+              onChange={(e) => handleChange(e, i)}
+              onKeyDown={(e) => handleKeyDown(e, i)}
+              onPaste={handlePaste}
+              className="sora-input-otp__slot"
+            />
+          </Fragment>
         ))}
       </div>
     );

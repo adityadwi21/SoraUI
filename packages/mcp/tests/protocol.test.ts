@@ -55,7 +55,7 @@ describe("Phase 11 — MCP Protocol & Client Integration", () => {
     const textContent = (res.content as any)[0].text;
     const parsed = JSON.parse(textContent);
     expect(parsed.ecosystem).toBe("SoraUI");
-    expect(parsed.catalog.totalComponents).toBe(47);
+    expect(parsed.catalog.totalComponents).toBe(74);
   });
 
   it('3. client.callTool("soraui_search", { query: "table" }) returns search results', async () => {
@@ -114,7 +114,7 @@ describe("Phase 11 — MCP Protocol & Client Integration", () => {
     const readRes = await client.readResource({ uri: "soraui://registry" });
     expect(readRes.contents.length).toBe(1);
     const parsedRegistry = JSON.parse((readRes.contents[0] as any).text);
-    expect(parsedRegistry.components.length).toBe(47);
+    expect(parsedRegistry.components.length).toBe(74);
   });
 
   it("8. client.listPrompts() and client.getPrompt() work correctly", async () => {

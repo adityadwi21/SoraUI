@@ -1,0 +1,8 @@
+.sora-input[aria-invalid="true"] {
+  border-color: var(--ui-destructive);
+}
+.sora-input[aria-invalid="true"]:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--ui-background),
+    0 0 0 4px var(--ui-destructive);
+}

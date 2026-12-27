@@ -15,6 +15,7 @@ import {
   useEscapeKey,
   useDismissableLayer,
 } from "@soraui/hooks";
+import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import { cloneAsChild } from "../../utils/as-child";
 import { OnMount, returnFocus } from "../../utils/focus";
 import {
@@ -24,6 +25,16 @@ import {
   moveMenuFocus,
   type MenuFocus,
 } from "../../utils/menu";
+import {
+  MenuCheckboxItem,
+  MenuGroup,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuShortcut,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+} from "../menu/menu";
 import type {
   DropdownProps,
   DropdownTriggerProps,
@@ -205,6 +216,8 @@ export const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
         (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
     };
 
+    const { dir } = useScopedThemeAttributes();
+
     if (!open) return null;
 
     const scopedTheme =
@@ -226,6 +239,7 @@ export const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
           aria-orientation="vertical"
           tabIndex={-1}
           onKeyDown={handleKeyDown}
+          dir={dir}
           data-theme={scopedTheme}
           data-mode={scopedMode}
           data-docs-theme={scopedMode}
@@ -304,3 +318,14 @@ export const DropdownLabel = forwardRef<HTMLDivElement, DropdownLabelProps>(
   ),
 );
 DropdownLabel.displayName = "DropdownLabel";
+
+export {
+  MenuCheckboxItem as DropdownCheckboxItem,
+  MenuGroup as DropdownGroup,
+  MenuRadioGroup as DropdownRadioGroup,
+  MenuRadioItem as DropdownRadioItem,
+  MenuShortcut as DropdownShortcut,
+  MenuSub as DropdownSub,
+  MenuSubContent as DropdownSubContent,
+  MenuSubTrigger as DropdownSubTrigger,
+};
