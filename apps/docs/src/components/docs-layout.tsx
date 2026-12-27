@@ -303,7 +303,7 @@ export const DocsLayout: React.FC<DocsLayoutProps> = ({
                   display: "block",
                 }}
               />
-              <span className="docs-logo-chip">v0.1.1</span>
+              <span className="docs-logo-chip">v0.1.2</span>
             </button>
           </div>
 

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-27
+
 ### Security
 
 - Updated dependencies with known vulnerabilities (Vite 6, Vitest 4, jsdom 27, MCP SDK 1.32 and transitive packages); `pnpm audit` reports none.
@@ -36,7 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `dist/styles.css` is minified, and stale chunks are removed before each build.
 - Developing the repository requires Node.js 20.19 or later.
-- The release workflow publishes the five public packages instead of the private root, and `test:a11y` now runs the accessibility tests.
+- The release workflow publishes the six public packages instead of the private root, and `test:a11y` now runs the accessibility tests.
 
 ## [0.1.1] - 2026-08-24
 

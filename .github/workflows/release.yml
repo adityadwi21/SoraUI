@@ -28,7 +28,7 @@ jobs:
       - name: Publish to NPM
         run: >-
           pnpm --recursive
-          --filter @soraui/core --filter @soraui/hooks --filter @soraui/react
+          --filter @soraui/core --filter @soraui/hooks --filter @soraui/icons --filter @soraui/react
           --filter @soraui/cli --filter @soraui/mcp
           publish --access public --no-git-checks
         env:
