@@ -150,7 +150,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   display: "block",
                 }}
               />
-              <span className="docs-logo-chip">v0.1.1</span>
+              <span className="docs-logo-chip">v0.1.2</span>
             </button>
           </div>
 

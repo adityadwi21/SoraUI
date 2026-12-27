@@ -69,7 +69,7 @@ export function App() {
               }}
             >
               <CardTitle>Welcome to SoraUI</CardTitle>
-              <Badge variant="success">v0.1.1</Badge>
+              <Badge variant="success">v0.1.2</Badge>
             </div>
             <CardDescription>
               Zero-runtime token-first React UI system.

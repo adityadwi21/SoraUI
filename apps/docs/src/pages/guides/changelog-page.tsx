@@ -86,13 +86,68 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
 
       {/* ─── TIMELINE ENTRIES ─── */}
       <div className="docs-changelog-timeline">
+        {/* RELEASE: DECEMBER 2026 - v0.1.2 */}
+        <section className="docs-changelog-entry">
+          <div className="docs-changelog-meta">
+            <time className="docs-changelog-date">December 2026</time>
+            <Badge variant="success">v0.1.2</Badge>
+          </div>
+
+          <h2
+            id="december-2026-v0-1-2"
+            className="docs-intro-h2"
+            style={{ marginTop: "0.75rem" }}
+          >
+            <span>SoraUI v0.1.2: Security, Responsive and Bug Fixes</span>
+            <a
+              href="#december-2026-v0-1-2"
+              className="docs-intro-anchor"
+              aria-hidden
+            >
+              #
+            </a>
+          </h2>
+
+          <ul>
+            <li>
+              Dependencies with known vulnerabilities are updated, and the theme
+              init script escapes its options.
+            </li>
+            <li>
+              Install with <code>npx @soraui/cli</code> instead of{" "}
+              <code>npx soraui</code>.
+            </li>
+            <li>
+              Opening a Combobox no longer re-renders forever, and dialogs,
+              drawers and popovers keep focus inside.
+            </li>
+            <li>
+              Components, blocks and templates fit small screens, and overlays
+              keep the theme of their ThemeScope. In MetricGrid and FeatureGrid,{" "}
+              <code>columns</code> is now a maximum.
+            </li>
+            <li>
+              CommandPalette filters its items, and Select shows the label of
+              the selected item.
+            </li>
+            <li>
+              DataTable, NumberInput, Slider, Calendar, Toast and the
+              DashboardShell mobile menu are fixed.
+            </li>
+            <li>
+              The MCP server starts through <code>npx</code>, and components can
+              be imported from React Server Components.
+            </li>
+          </ul>
+        </section>
+
         {/* ═════════════════════════════════════════════════════════════════════
             RELEASE: AUGUST 2026 - v0.1.0
             ═════════════════════════════════════════════════════════════════════ */}
         <section className="docs-changelog-entry">
           <div className="docs-changelog-meta">
             <time className="docs-changelog-date">August 2026</time>
-            <Badge variant="success">v0.1.1 · Official Stable</Badge>
+            <Badge variant="success">v0.1.1</Badge>
           </div>
 
           <h2

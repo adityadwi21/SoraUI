@@ -95,7 +95,7 @@ export const McpGuidePage: React.FC<McpGuidePageProps> = ({ onNavigate }) => {
             variant="outline"
             style={{ fontSize: "0.75rem", padding: "0.2rem 0.6rem" }}
           >
-            @soraui/mcp v0.1.1
+            @soraui/mcp v0.1.2
           </Badge>
           <Badge
             variant="outline"
