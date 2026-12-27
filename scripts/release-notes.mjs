@@ -35,7 +35,7 @@ function addNotes(notes, body, defaultSection) {
   }
 }
 
-export function releaseChangelog(changelog, changesets, version, date) {
+function collectNotes(changelog, changesets) {
   const match = /^## \[Unreleased\]\n([\s\S]*?)(?=^## \[|(?![\s\S]))/m.exec(
     changelog,
   );
@@ -46,15 +46,32 @@ export function releaseChangelog(changelog, changesets, version, date) {
   for (const { bump, body } of changesets) {
     addNotes(notes, body, DEFAULT_SECTION[bump]);
   }
+  const rank = (name) => SECTIONS.indexOf(name) + 1 || SECTIONS.length + 1;
+  const sections = [...notes].sort(([a], [b]) => rank(a) - rank(b));
+  return { match, sections };
+}
 
-  const rank = (name) => (SECTIONS.indexOf(name) + 1 || SECTIONS.length + 1);
-  const sections = [...notes]
-    .sort(([a], [b]) => rank(a) - rank(b))
-    .map(([name, lists]) => `### ${name}\n\n${lists.join("\n")}\n\n`);
-  const entry = `## [Unreleased]\n\n## [${version}] - ${date}\n\n${sections.join("")}`;
+/** Everything that is merged but not released, one string per note. */
+export function unreleasedNotes(changelog, changesets) {
+  return collectNotes(changelog, changesets).sections.map(
+    ([section, lists]) => ({
+      section,
+      notes: lists
+        .flatMap((list) => list.split(/^[-*] /m))
+        .map((note) => note.replace(/\s*\n\s*/g, " ").trim())
+        .filter(Boolean),
+    }),
+  );
+}
+
+export function releaseChangelog(changelog, changesets, version, date) {
+  const { match, sections } = collectNotes(changelog, changesets);
+  const text = sections
+    .map(([name, lists]) => `### ${name}\n\n${lists.join("\n")}\n\n`)
+    .join("");
   return (
     changelog.slice(0, match.index) +
-    entry +
+    `## [Unreleased]\n\n## [${version}] - ${date}\n\n${text}` +
     changelog.slice(match.index + match[0].length)
   );
 }

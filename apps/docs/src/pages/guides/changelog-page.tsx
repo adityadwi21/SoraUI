@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { Badge } from "@soraui/react";
 import { CodeBlock } from "../../components/code-block";
+import { UnreleasedNotes } from "../../components/unreleased-notes";
+import { UNRELEASED } from "../../registry/unreleased";
 
 export interface ChangelogPageProps {
   onNavigate?: (path: string) => void;
@@ -86,6 +88,8 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onNavigate }) => {
 
       {/* ─── TIMELINE ENTRIES ─── */}
       <div className="docs-changelog-timeline">
+        <UnreleasedNotes sections={UNRELEASED} />
+
         {/* RELEASE: DECEMBER 2026 - v0.2.0 */}
         <section className="docs-changelog-entry">
           <div className="docs-changelog-meta">

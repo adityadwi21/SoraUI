@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseChangeset, releaseChangelog } from "./release-notes.mjs";
+import {
+  parseChangeset,
+  releaseChangelog,
+  unreleasedNotes,
+} from "./release-notes.mjs";
 
 const CHANGELOG = `# Changelog
 
@@ -66,7 +70,12 @@ test("moves changesets and hand-written notes into the new version", () => {
 test("keeps the headings and lists a changeset brings along", () => {
   const result = releaseChangelog(
     CHANGELOG,
-    [{ bump: "minor", body: "### Changed\n\n- One.\n- Two.\n\n### Fixed\n\n- Three." }],
+    [
+      {
+        bump: "minor",
+        body: "### Changed\n\n- One.\n- Two.\n\n### Fixed\n\n- Three.",
+      },
+    ],
     "0.3.0",
     "2027-01-05",
   );
@@ -81,4 +90,22 @@ test("fails without an Unreleased section", () => {
     () => releaseChangelog("# Changelog\n", [], "0.3.0", "2027-01-05"),
     /Unreleased/,
   );
+});
+
+test("lists the unreleased notes one by one", () => {
+  assert.deepEqual(
+    unreleasedNotes(CHANGELOG, [
+      { bump: "minor", body: "- One,\n  on two lines.\n- Two." },
+      { bump: "patch", body: "Three." },
+    ]),
+    [
+      { section: "Added", notes: ["One, on two lines.", "Two."] },
+      { section: "Fixed", notes: ["Written by hand.", "Three."] },
+    ],
+  );
+});
+
+test("has nothing to list right after a release", () => {
+  const released = releaseChangelog(CHANGELOG, [], "0.3.0", "2027-01-05");
+  assert.deepEqual(unreleasedNotes(released, []), []);
 });
