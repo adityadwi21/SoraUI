@@ -1,16 +1,18 @@
 import {
   useState,
   useCallback,
+  useEffect,
   useId,
+  useRef,
   forwardRef,
   useMemo,
   type KeyboardEvent,
   type ChangeEvent,
 } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useDirection } from "@soraui/hooks";
 import {
   isSameDay,
-  isSameMonth,
   isDateDisabled as checkIsDateDisabled,
   isDateInRange,
   isRangeStart,
@@ -30,6 +32,9 @@ import type {
 function cx(...c: (string | undefined | false | null)[]): string {
   return c.filter(Boolean).join(" ");
 }
+
+const dateKey = (date: Date) =>
+  `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
 
 export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
   (
@@ -215,77 +220,104 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
     );
 
     // ─── Keyboard Navigation ───
+    const rootRef = useRef<HTMLDivElement | null>(null);
+    const pendingFocus = useRef<Date | null>(null);
+    const { resolveArrowKey } = useDirection();
+
+    const focusPendingDate = () => {
+      const date = pendingFocus.current;
+      const day =
+        date &&
+        rootRef.current?.querySelector<HTMLElement>(
+          `[data-date="${dateKey(date)}"]`,
+        );
+      if (!day) return;
+      pendingFocus.current = null;
+      day.focus();
+    };
+
+    // The day may be in a month that is not rendered until the next update
+    useEffect(focusPendingDate);
+
+    const focusDate = (target: Date) => {
+      pendingFocus.current = target;
+      focusPendingDate();
+      if (pendingFocus.current) {
+        changeMonth(new Date(target.getFullYear(), target.getMonth(), 1));
+      }
+    };
+
+    const isDisabledDate = (date: Date) =>
+      checkIsDateDisabled(
+        date,
+        minDate || fromDate,
+        maxDate || toDate,
+        isDateDisabled,
+        disabled,
+      );
+
     const handleKeyDown = (
       e: KeyboardEvent<HTMLButtonElement>,
       currentDate: Date,
     ) => {
-      let daysToAdd = 0;
-      if (e.key === "ArrowRight") daysToAdd = 1;
-      else if (e.key === "ArrowLeft") daysToAdd = -1;
-      else if (e.key === "ArrowDown") daysToAdd = 7;
-      else if (e.key === "ArrowUp") daysToAdd = -7;
-      else if (e.key === "Home") {
-        e.preventDefault();
-        const start = new Date(
-          currentDate.getFullYear(),
-          currentDate.getMonth(),
-          1,
-        );
-        const el = document.getElementById(
-          `sora-cal-${start.getFullYear()}-${start.getMonth()}-${start.getDate()}`,
-        );
-        el?.focus();
-        return;
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+      const day = currentDate.getDate();
+      const direction = resolveArrowKey(e);
+      let target: Date;
+      // Where to look when the target is disabled
+      let step = 1;
+
+      if (direction) step = direction === "next" ? 1 : -1;
+      else if (e.key === "ArrowDown") step = 7;
+      else if (e.key === "ArrowUp") step = -7;
+
+      if (direction || e.key === "ArrowDown" || e.key === "ArrowUp") {
+        target = new Date(year, month, day + step);
+      } else if (e.key === "Home") {
+        target = new Date(year, month, 1);
       } else if (e.key === "End") {
-        e.preventDefault();
-        const end = new Date(
-          currentDate.getFullYear(),
-          currentDate.getMonth() + 1,
-          0,
-        );
-        const el = document.getElementById(
-          `sora-cal-${end.getFullYear()}-${end.getMonth()}-${end.getDate()}`,
-        );
-        el?.focus();
-        return;
-      } else if (e.key === "PageUp") {
-        e.preventDefault();
-        if (e.shiftKey) {
-          changeMonth(addMonths(displayedMonth, -12));
-        } else {
-          changeMonth(addMonths(displayedMonth, -1));
-        }
-        return;
-      } else if (e.key === "PageDown") {
-        e.preventDefault();
-        if (e.shiftKey) {
-          changeMonth(addMonths(displayedMonth, 12));
-        } else {
-          changeMonth(addMonths(displayedMonth, 1));
-        }
-        return;
-      } else if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        handleSelectDate(currentDate);
+        target = new Date(year, month + 1, 0);
+        step = -1;
+      } else if (e.key === "PageUp" || e.key === "PageDown") {
+        const months = (e.key === "PageUp" ? -1 : 1) * (e.shiftKey ? 12 : 1);
+        const lastDay = new Date(year, month + months + 1, 0).getDate();
+        target = new Date(year, month + months, Math.min(day, lastDay));
+        if (months < 0) step = -1;
+      } else {
+        // Enter and Space are handled by the button itself
         return;
       }
 
-      if (daysToAdd !== 0) {
-        e.preventDefault();
-        const target = new Date(currentDate);
-        target.setDate(target.getDate() + daysToAdd);
-
-        if (!isSameMonth(target, currentDate)) {
-          changeMonth(new Date(target.getFullYear(), target.getMonth(), 1));
-        }
-
-        setTimeout(() => {
-          const el = document.getElementById(
-            `sora-cal-${target.getFullYear()}-${target.getMonth()}-${target.getDate()}`,
-          );
-          el?.focus();
-        }, 0);
+      e.preventDefault();
+      for (let i = 0; i < 366 && isDisabledDate(target); i++) {
+        target = new Date(
+          target.getFullYear(),
+          target.getMonth(),
+          target.getDate() + step,
+        );
       }
+      if (!isDisabledDate(target)) focusDate(target);
+    };
+
+    /** The one day of a month that Tab goes to. */
+    const getTabStop = (cells: CalendarCell[]): Date | undefined => {
+      const days = cells
+        .filter((cell) => !cell.isOutside && !isDisabledDate(cell.date))
+        .map((cell) => cell.date);
+      const chosen: Date[] =
+        currentSelected instanceof Date
+          ? [currentSelected]
+          : Array.isArray(currentSelected)
+            ? currentSelected
+            : [currentSelected?.from, currentSelected?.to].filter(
+                (date): date is Date => Boolean(date),
+              );
+      return (
+        days.find((date) => chosen.some((c) => isSameDay(c, date))) ??
+        days.find((date) => isSameDay(date, new Date())) ??
+        days[0]
+      );
     };
 
     // ─── Dropdown Options ───
@@ -443,7 +475,11 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 
     return (
       <div
-        ref={ref}
+        ref={(el) => {
+          rootRef.current = el;
+          if (typeof ref === "function") ref(el);
+          else if (ref) ref.current = el;
+        }}
         className={cx(
           "sora-calendar",
           numberOfMonths > 1 && "sora-calendar--multiple-months",
@@ -468,6 +504,8 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
             for (let i = 0; i < grid.length; i += 7) {
               weeks.push(grid.slice(i, i + 7));
             }
+
+            const tabStop = getTabStop(grid);
 
             const showPrevNav = monthIndex === 0;
             const showNextNav = monthIndex === numberOfMonths - 1;
@@ -649,7 +687,9 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
                             return (
                               <button
                                 key={`${date.toISOString()}-${cellIdx}`}
-                                id={`sora-cal-${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`}
+                                data-date={
+                                  isOutside ? undefined : dateKey(date)
+                                }
                                 type="button"
                                 role="gridcell"
                                 aria-label={formatDayAriaLabel(date, dayNumber)}
@@ -659,9 +699,9 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
                                 aria-disabled={isDisabled || undefined}
                                 disabled={isDisabled || undefined}
                                 tabIndex={
-                                  isSelected ||
-                                  isRangeSelected ||
-                                  (dayNumber === 1 && !currentSelected)
+                                  !isOutside &&
+                                  tabStop &&
+                                  isSameDay(tabStop, date)
                                     ? 0
                                     : -1
                                 }

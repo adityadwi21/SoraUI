@@ -8,6 +8,7 @@ import {
   version,
 } from "react";
 import { ChevronDown } from "lucide-react";
+import { chain } from "../../utils/events";
 import type {
   AccordionProps,
   AccordionItemProps,
@@ -62,7 +63,7 @@ function cx(...c: (string | undefined | false | null)[]): string {
 }
 
 export function Accordion(props: AccordionProps) {
-  const { className, children, ...restProps } = props;
+  const { className, children, onKeyDown, ...restProps } = props;
 
   // Single mode state
   const isSingle = props.type === "single";
@@ -155,7 +156,7 @@ export function Accordion(props: AccordionProps) {
     <AccordionContext.Provider value={{ isItemOpen, toggleItem }}>
       <div 
         className={cx("sora-accordion", className)} 
-        onKeyDown={handleKeyDown}
+        onKeyDown={chain(onKeyDown, handleKeyDown)}
         {...domProps}
       >
         {children}
@@ -197,7 +198,7 @@ AccordionItem.displayName = "AccordionItem";
 export const AccordionTrigger = forwardRef<
   HTMLButtonElement,
   AccordionTriggerProps
->(({ className, children, ...props }, ref) => {
+>(({ className, children, onClick, ...props }, ref) => {
   const { isItemOpen, toggleItem } = useAccordionContext();
   const { value, triggerId, contentId, disabled } = useAccordionItemContext();
   const isOpen = isItemOpen(value);
@@ -212,7 +213,7 @@ export const AccordionTrigger = forwardRef<
         aria-controls={contentId}
         disabled={disabled}
         data-state={isOpen ? "open" : "closed"}
-        onClick={() => toggleItem(value)}
+        onClick={chain(onClick, () => toggleItem(value))}
         className={cx(
           "sora-accordion__trigger",
           className,

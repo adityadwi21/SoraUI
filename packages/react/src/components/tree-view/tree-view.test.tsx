@@ -37,9 +37,7 @@ describe("TreeView Component & A11y", () => {
     const user = userEvent.setup();
     render(<TreeView items={treeData} />);
 
-    const srcNode = screen
-      .getByText("src")
-      .closest<HTMLElement>(".sora-tree-view__node")!;
+    const srcNode = screen.getByRole("treeitem", { name: "src" });
     srcNode.focus();
 
     // ArrowRight expands
@@ -56,9 +54,7 @@ describe("TreeView Component & A11y", () => {
     const handleSelect = vi.fn();
     render(<TreeView items={treeData} onSelectNode={handleSelect} />);
 
-    const srcNode = screen
-      .getByText("src")
-      .closest<HTMLElement>(".sora-tree-view__node")!;
+    const srcNode = screen.getByRole("treeitem", { name: "src" });
     srcNode.focus();
 
     await user.keyboard("{Enter}");

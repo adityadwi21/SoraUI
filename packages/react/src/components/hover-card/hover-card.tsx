@@ -6,8 +6,14 @@ import {
   useEffect,
   forwardRef,
 } from "react";
-import { usePositioning, Portal } from "@soraui/hooks";
+import {
+  usePositioning,
+  Portal,
+  useDismissableLayer,
+  useEscapeKey,
+} from "@soraui/hooks";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
+import { chain } from "../../utils/events";
 import type {
   HoverCardProps,
   HoverCardTriggerProps,
@@ -21,6 +27,7 @@ function cx(...c: (string | undefined | false | null)[]): string {
 interface HoverCardContextValue {
   open: boolean;
   scheduleOpen: (v: boolean) => void;
+  setOpenNow: (v: boolean) => void;
   triggerRef: React.RefObject<HTMLSpanElement>;
 }
 
@@ -47,11 +54,17 @@ export function HoverCard({
     else timeoutRef.current = setTimeout(() => setOpen(next), delay);
   };
 
+  const setOpenNow = (next: boolean) => {
+    clearTimeout(timeoutRef.current);
+    setOpen(next);
+  };
+
   return (
     <HoverCardContext.Provider
       value={{
         open,
         scheduleOpen,
+        setOpenNow,
         triggerRef: triggerRef as any,
       }}
     >
@@ -63,35 +76,54 @@ export function HoverCard({
 export const HoverCardTrigger = forwardRef<
   HTMLSpanElement,
   HoverCardTriggerProps
->(({ className, onMouseEnter, onMouseLeave, ...props }, ref) => {
-  const ctx = useContext(HoverCardContext);
-  if (!ctx) throw new Error("HoverCardTrigger must be inside HoverCard");
+>(
+  (
+    {
+      className,
+      onMouseEnter,
+      onMouseLeave,
+      onFocus,
+      onBlur,
+      onPointerUp,
+      ...props
+    },
+    ref,
+  ) => {
+    const ctx = useContext(HoverCardContext);
+    if (!ctx) throw new Error("HoverCardTrigger must be inside HoverCard");
 
-  const handleMouseEnter = (e: React.MouseEvent<HTMLSpanElement>) => {
-    ctx.scheduleOpen(true);
-    onMouseEnter?.(e);
-  };
+    const handleMouseEnter = (e: React.MouseEvent<HTMLSpanElement>) => {
+      ctx.scheduleOpen(true);
+      onMouseEnter?.(e);
+    };
 
-  const handleMouseLeave = (e: React.MouseEvent<HTMLSpanElement>) => {
-    ctx.scheduleOpen(false);
-    onMouseLeave?.(e);
-  };
+    const handleMouseLeave = (e: React.MouseEvent<HTMLSpanElement>) => {
+      ctx.scheduleOpen(false);
+      onMouseLeave?.(e);
+    };
 
-  return (
-    <span
-      ref={(el) => {
-        (ctx.triggerRef as any).current = el;
-        if (typeof ref === "function") ref(el);
-        else if (ref) (ref as any).current = el;
-      }}
-      tabIndex={0}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className={cx("sora-hover-card__trigger", className)}
-      {...props}
-    />
-  );
-});
+    return (
+      <span
+        ref={(el) => {
+          (ctx.triggerRef as any).current = el;
+          if (typeof ref === "function") ref(el);
+          else if (ref) (ref as any).current = el;
+        }}
+        tabIndex={0}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onFocus={chain(onFocus, () => ctx.scheduleOpen(true))}
+        onBlur={chain(onBlur, () => ctx.scheduleOpen(false))}
+        onPointerUp={chain(onPointerUp, (e) => {
+          // There is no hover on a touch screen, so a tap opens the card
+          if (e.pointerType === "touch") ctx.setOpenNow(true);
+        })}
+        className={cx("sora-hover-card__trigger", className)}
+        {...props}
+      />
+    );
+  },
+);
 HoverCardTrigger.displayName = "HoverCardTrigger";
 
 export const HoverCardContent = forwardRef<
@@ -113,6 +145,13 @@ export const HoverCardContent = forwardRef<
       offset: 8,
       enabled: ctx.open,
     });
+
+    useEscapeKey(() => ctx.setOpenNow(false), ctx.open);
+    useDismissableLayer(
+      [ctx.triggerRef, contentRef],
+      () => ctx.setOpenNow(false),
+      ctx.open,
+    );
 
     if (!ctx.open) return null;
 

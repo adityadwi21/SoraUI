@@ -5,13 +5,19 @@ import {
   useRef,
   useId,
   useCallback,
-  useEffect,
   forwardRef,
   isValidElement,
 } from "react";
-import { Portal, useEscapeKey, useFocusTrap } from "@soraui/hooks";
+import {
+  Portal,
+  useDismissableLayer,
+  useEscapeKey,
+  useFocusTrap,
+  useScrollLock,
+} from "@soraui/hooks";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import { cloneAsChild } from "../../utils/as-child";
+import { useLabel, useLabelIds, type LabelIds } from "../../utils/labels";
 import type {
   DialogProps,
   DialogTriggerProps,
@@ -24,11 +30,9 @@ import type {
   DialogCloseProps,
 } from "./dialog.types";
 
-interface DialogContextValue {
+interface DialogContextValue extends LabelIds {
   open: boolean;
   setOpen: (open: boolean) => void;
-  titleId: string;
-  descriptionId: string;
   triggerRef: React.MutableRefObject<HTMLElement | null>;
 }
 
@@ -56,8 +60,7 @@ export function Dialog({
   const isControlled = controlledOpen !== undefined;
   const open = isControlled ? controlledOpen : uncontrolledOpen;
 
-  const titleId = useId();
-  const descriptionId = useId();
+  const labelIds = useLabelIds();
   const triggerRef = useRef<HTMLElement | null>(null);
 
   const setOpen = useCallback(
@@ -71,9 +74,7 @@ export function Dialog({
   );
 
   return (
-    <DialogContext.Provider
-      value={{ open, setOpen, titleId, descriptionId, triggerRef }}
-    >
+    <DialogContext.Provider value={{ open, setOpen, triggerRef, ...labelIds }}>
       {children}
     </DialogContext.Provider>
   );
@@ -134,21 +135,15 @@ DialogOverlay.displayName = "DialogOverlay";
 
 export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
   ({ closeOnOverlayClick = true, className, children, ...props }, ref) => {
-    const { open, setOpen, titleId, descriptionId } = useDialogContext();
+    const { open, setOpen, titleId, descriptionId, triggerRef } =
+      useDialogContext();
     const themeAttributes = useScopedThemeAttributes();
-    const trapRef = useFocusTrap(open, { returnFocusOnDeactivate: true });
+    const wrapperRef = useRef<HTMLDivElement | null>(null);
+    const trapRef = useFocusTrap(open, { returnFocusRef: triggerRef });
 
     useEscapeKey(() => setOpen(false), open);
-
-    // Scroll lock on body
-    useEffect(() => {
-      if (!open || typeof document === "undefined") return;
-      const originalOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.overflow = originalOverflow;
-      };
-    }, [open]);
+    useDismissableLayer(wrapperRef, () => {}, open);
+    useScrollLock(open);
 
     const mergedRef = (node: HTMLDivElement | null) => {
       trapRef.current = node;
@@ -162,6 +157,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
     return (
       <Portal>
         <div
+          ref={wrapperRef}
           className="sora-dialog__wrapper"
           {...themeAttributes}
         >
@@ -196,8 +192,10 @@ export const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
 DialogHeader.displayName = "DialogHeader";
 
 export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(
-  ({ className, children, ...props }, ref) => {
-    const { titleId } = useDialogContext();
+  ({ className, children, id, ...props }, ref) => {
+    const generatedId = useId();
+    const titleId = id ?? generatedId;
+    useLabel(titleId, useDialogContext().setTitleId);
     return (
       <h2
         ref={ref}
@@ -215,8 +213,10 @@ DialogTitle.displayName = "DialogTitle";
 export const DialogDescription = forwardRef<
   HTMLParagraphElement,
   DialogDescriptionProps
->(({ className, children, ...props }, ref) => {
-  const { descriptionId } = useDialogContext();
+>(({ className, children, id, ...props }, ref) => {
+  const generatedId = useId();
+  const descriptionId = id ?? generatedId;
+  useLabel(descriptionId, useDialogContext().setDescriptionId);
   return (
     <p
       ref={ref}

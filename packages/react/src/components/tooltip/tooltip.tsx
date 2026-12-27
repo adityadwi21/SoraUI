@@ -12,6 +12,7 @@ import {
 import { usePositioning, Portal, useEscapeKey } from "@soraui/hooks";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import { cloneAsChild } from "../../utils/as-child";
+import { chain } from "../../utils/events";
 import type {
   TooltipProps,
   TooltipTriggerProps,
@@ -74,9 +75,26 @@ export function Tooltip({
 }
 
 export const TooltipTrigger = forwardRef<HTMLElement, TooltipTriggerProps>(
-  ({ asChild, children, className, ...props }, ref) => {
+  (
+    {
+      asChild,
+      children,
+      className,
+      onPointerDown,
+      onPointerEnter,
+      onPointerLeave,
+      onMouseEnter,
+      onMouseLeave,
+      onFocus,
+      onBlur,
+      ...props
+    },
+    ref,
+  ) => {
     const { open, setOpen, triggerRef, contentId, delay } = useTooltipContext();
     const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const lastTouchRef = useRef(-Infinity);
 
     useEffect(
       () => () => {
@@ -85,7 +103,15 @@ export const TooltipTrigger = forwardRef<HTMLElement, TooltipTriggerProps>(
       [],
     );
 
+    // After a tap, browsers also send the mouse and focus events of a click.
+    // Showing the tooltip then would cover the page until the next tap.
+    const isFromTouch = () => Date.now() - lastTouchRef.current < 1000;
+    const noteTouch = (e: React.PointerEvent<HTMLElement>) => {
+      if (e.pointerType === "touch") lastTouchRef.current = Date.now();
+    };
+
     const handleOpen = () => {
+      if (isFromTouch()) return;
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       if (delay === 0) {
         setOpen(true);
@@ -111,12 +137,19 @@ export const TooltipTrigger = forwardRef<HTMLElement, TooltipTriggerProps>(
     const triggerProps = {
       ref: mergedRef,
       "aria-describedby": open ? contentId : undefined,
-      onPointerEnter: handleOpen,
-      onPointerLeave: handleClose,
-      onMouseEnter: handleOpen,
-      onMouseLeave: handleClose,
-      onFocus: handleOpen,
-      onBlur: handleClose,
+      onPointerDown: chain(onPointerDown, noteTouch),
+      onPointerEnter: chain(onPointerEnter, (e) => {
+        noteTouch(e);
+        handleOpen();
+      }),
+      onPointerLeave: chain(onPointerLeave, (e) => {
+        noteTouch(e);
+        handleClose();
+      }),
+      onMouseEnter: chain(onMouseEnter, handleOpen),
+      onMouseLeave: chain(onMouseLeave, handleClose),
+      onFocus: chain(onFocus, handleOpen),
+      onBlur: chain(onBlur, handleClose),
       className: cx("sora-tooltip__trigger", className),
       ...props,
     };

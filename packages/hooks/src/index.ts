@@ -8,6 +8,8 @@ export { useFocusTrap, type UseFocusTrapOptions } from "./use-focus-trap";
 export { usePortal, Portal, type UsePortalOptions } from "./use-portal";
 export { useEscapeKey } from "./use-escape-key";
 export { useClickOutside } from "./use-click-outside";
+export { useDismissableLayer } from "./use-dismissable-layer";
+export { useScrollLock } from "./use-scroll-lock";
 export {
   usePositioning,
   type Placement,

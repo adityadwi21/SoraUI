@@ -12,7 +12,7 @@ import React, {
   useState,
 } from "react";
 import { Check, ChevronsUpDown, Loader2, X } from "lucide-react";
-import { Portal, useClickOutside, usePositioning } from "@soraui/hooks";
+import { Portal, useDismissableLayer, usePositioning } from "@soraui/hooks";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import type {
   ComboboxChipDeleteProps,
@@ -985,6 +985,7 @@ export const ComboboxChipsInput = forwardRef<
     onChange,
     className,
     style,
+    loading: _loading,
     ...rest
   } = props;
 
@@ -1176,11 +1177,10 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
     const { open, setOpen, dir, triggerRef, listboxRef } =
       useComboboxContext();
 
-    useClickOutside(
+    useDismissableLayer(
       [triggerRef as React.RefObject<HTMLElement>, listboxRef as React.RefObject<HTMLElement>],
-      () => {
-        if (open) setOpen(false);
-      }
+      () => setOpen(false),
+      open
     );
 
     const { style: positionStyle } = usePositioning(

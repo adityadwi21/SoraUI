@@ -15,9 +15,18 @@ import {
   usePositioning,
   Portal,
   useEscapeKey,
-  useClickOutside,
+  useDismissableLayer,
 } from "@soraui/hooks";
 import { ChevronDown, Check } from "lucide-react";
+import { chain } from "../../utils/events";
+import { OnMount, returnFocus } from "../../utils/focus";
+import {
+  focusForClick,
+  focusForKey,
+  focusMenu,
+  moveMenuFocus,
+  type MenuFocus,
+} from "../../utils/menu";
 import type {
   SelectProps,
   SelectTriggerProps,
@@ -37,6 +46,7 @@ interface SelectContextValue {
   setOpen: (open: boolean) => void;
   disabled?: boolean;
   triggerRef: React.MutableRefObject<HTMLButtonElement | null>;
+  focusRef: React.MutableRefObject<MenuFocus>;
   contentId: string;
   placeholder?: string | undefined;
 }
@@ -98,6 +108,7 @@ export function Select({
   const open = isControlledOpen ? controlledOpen : uncontrolledOpen;
 
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const focusRef = useRef<MenuFocus>("first");
   const contentId = useId();
 
   const setOpen = useCallback(
@@ -129,19 +140,22 @@ export function Select({
         setOpen,
         disabled,
         triggerRef,
+        focusRef,
         contentId,
         placeholder,
       }}
     >
       {children}
-      {name && <input type="hidden" name={name} value={value} />}
+      {name && (
+        <input type="hidden" name={name} value={value} disabled={disabled} />
+      )}
     </SelectContext.Provider>
   );
 }
 
 export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
-  ({ className, children, onClick, ...props }, ref) => {
-    const { open, setOpen, disabled, triggerRef, contentId } =
+  ({ className, children, onClick, onKeyDown, ...props }, ref) => {
+    const { open, setOpen, disabled, triggerRef, focusRef, contentId } =
       useSelectContext();
 
     const mergedRef = (node: HTMLButtonElement | null) => {
@@ -155,8 +169,18 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
 
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
       if (disabled) return;
+      focusRef.current = focusForClick(e);
       setOpen(!open);
       onClick?.(e);
+    };
+
+    const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+      onKeyDown?.(e);
+      const target = focusForKey(e.key);
+      if (!target || open || disabled || e.defaultPrevented) return;
+      e.preventDefault();
+      focusRef.current = target;
+      setOpen(true);
     };
 
     return (
@@ -169,6 +193,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
         aria-controls={open ? contentId : undefined}
         disabled={disabled}
         onClick={handleClick}
+        onKeyDown={handleKeyDown}
         className={cx(
           "sora-select__trigger",
           open && "sora-select__trigger--open",
@@ -225,12 +250,14 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
       offset = 4,
       className,
       style: propStyle,
+      onKeyDown,
       children,
       ...props
     },
     ref,
   ) => {
-    const { open, setOpen, triggerRef, contentId } = useSelectContext();
+    const { open, setOpen, triggerRef, focusRef, contentId } =
+      useSelectContext();
     const contentRef = useRef<HTMLDivElement | null>(null);
 
     const { style, actualPlacement } = usePositioning(triggerRef, contentRef, {
@@ -244,44 +271,24 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
       triggerRef.current?.focus();
     }, open);
 
-    useClickOutside([triggerRef, contentRef], () => setOpen(false), open);
+    useDismissableLayer(
+      [triggerRef, contentRef],
+      () => {
+        returnFocus(contentRef.current, triggerRef.current);
+        setOpen(false);
+      },
+      open,
+    );
 
     const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-      const container = contentRef.current;
-      if (!container) return;
-
-      const items = Array.from(
-        container.querySelectorAll<HTMLDivElement>(
-          '[role="option"]:not([aria-disabled="true"])',
-        ),
-      );
-      if (items.length === 0) return;
-
-      const activeIndex = items.indexOf(
-        document.activeElement as HTMLDivElement,
-      );
-      let nextIndex = -1;
-
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        nextIndex = activeIndex === -1 ? 0 : (activeIndex + 1) % items.length;
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        nextIndex =
-          activeIndex === -1
-            ? items.length - 1
-            : (activeIndex - 1 + items.length) % items.length;
-      } else if (e.key === "Home") {
-        e.preventDefault();
-        nextIndex = 0;
-      } else if (e.key === "End") {
-        e.preventDefault();
-        nextIndex = items.length - 1;
+      onKeyDown?.(e);
+      if (e.key === "Tab") {
+        // The browser moves on from the trigger
+        triggerRef.current?.focus();
+        setOpen(false);
+        return;
       }
-
-      if (nextIndex >= 0 && nextIndex < items.length) {
-        items[nextIndex]?.focus();
-      }
+      moveMenuFocus(e, contentRef.current, "option");
     };
 
     const mergedRef = (node: HTMLDivElement | null) => {
@@ -324,6 +331,9 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
         >
           {children}
         </div>
+        <OnMount
+          run={() => focusMenu(contentRef.current, "option", focusRef.current)}
+        />
       </Portal>
     );
   },
@@ -331,7 +341,18 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
 SelectContent.displayName = "SelectContent";
 
 export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(
-  ({ value: itemValue, disabled, className, children, ...props }, ref) => {
+  (
+    {
+      value: itemValue,
+      disabled,
+      className,
+      children,
+      onClick,
+      onKeyDown,
+      ...props
+    },
+    ref,
+  ) => {
     const { value, setValue } = useSelectContext();
     const isSelected = value === itemValue;
 
@@ -356,8 +377,8 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(
         aria-selected={isSelected}
         aria-disabled={disabled ? "true" : undefined}
         tabIndex={disabled ? undefined : -1}
-        onClick={handleSelect}
-        onKeyDown={handleKeyDown}
+        onClick={chain(onClick, handleSelect)}
+        onKeyDown={chain(onKeyDown, handleKeyDown)}
         className={cx(
           "sora-select__item",
           isSelected && "sora-select__item--selected",

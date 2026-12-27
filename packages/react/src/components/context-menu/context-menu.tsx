@@ -4,11 +4,18 @@ import {
   useState,
   useRef,
   useCallback,
+  useEffect,
   forwardRef,
+  type KeyboardEvent,
   type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
+  type TouchEvent as ReactTouchEvent,
 } from "react";
-import { Portal, useClickOutside, useEscapeKey } from "@soraui/hooks";
+import { Portal, useDismissableLayer, useEscapeKey } from "@soraui/hooks";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
+import { chain } from "../../utils/events";
+import { OnMount } from "../../utils/focus";
+import { focusMenu, moveMenuFocus } from "../../utils/menu";
 import type {
   ContextMenuProps,
   ContextMenuTriggerProps,
@@ -22,19 +29,37 @@ function cx(...c: (string | undefined | false | null)[]): string {
 
 interface ContextMenuCtxValue {
   open: boolean;
-  setOpen: (v: boolean) => void;
   position: { x: number; y: number };
-  setPosition: (pos: { x: number; y: number }) => void;
+  openAt: (position: { x: number; y: number }) => void;
+  close: () => void;
 }
+
+const LONG_PRESS_MS = 500;
+/** A finger that moves further than this is scrolling, not pressing */
+const LONG_PRESS_SLOP = 10;
 
 const ContextMenuCtx = createContext<ContextMenuCtxValue | null>(null);
 
 export function ContextMenu({ children }: ContextMenuProps) {
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
+  const previousFocusRef = useRef<Element | null>(null);
+
+  const openAt = (next: { x: number; y: number }) => {
+    if (!open) previousFocusRef.current = document.activeElement;
+    setPosition(next);
+    setOpen(true);
+  };
+
+  const close = () => {
+    (previousFocusRef.current as HTMLElement | null)?.focus?.({
+      preventScroll: true,
+    });
+    setOpen(false);
+  };
 
   return (
-    <ContextMenuCtx.Provider value={{ open, setOpen, position, setPosition }}>
+    <ContextMenuCtx.Provider value={{ open, position, openAt, close }}>
       {children}
     </ContextMenuCtx.Provider>
   );
@@ -43,32 +68,90 @@ export function ContextMenu({ children }: ContextMenuProps) {
 export const ContextMenuTrigger = forwardRef<
   HTMLDivElement,
   ContextMenuTriggerProps
->(({ onContextMenu, className, ...props }, ref) => {
-  const ctx = useContext(ContextMenuCtx);
-  if (!ctx) throw new Error("ContextMenuTrigger must be inside ContextMenu");
+>(
+  (
+    {
+      onContextMenu,
+      onPointerDown,
+      onPointerMove,
+      onPointerUp,
+      onPointerCancel,
+      onTouchEnd,
+      className,
+      ...props
+    },
+    ref,
+  ) => {
+    const ctx = useContext(ContextMenuCtx);
+    if (!ctx) throw new Error("ContextMenuTrigger must be inside ContextMenu");
 
-  const handleContextMenu = (e: ReactMouseEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    ctx.setPosition({ x: e.clientX, y: e.clientY });
-    ctx.setOpen(true);
-    onContextMenu?.(e);
-  };
+    // iOS Safari has no `contextmenu` event, so a long press is timed here
+    const press = useRef<{ x: number; y: number; timer: number } | null>(null);
+    const openedByPress = useRef(false);
 
-  return (
-    <div
-      ref={ref}
-      onContextMenu={handleContextMenu}
-      className={cx("sora-context-menu__trigger", className)}
-      {...props}
-    />
-  );
-});
+    const cancelPress = () => {
+      if (press.current) clearTimeout(press.current.timer);
+      press.current = null;
+    };
+    useEffect(() => cancelPress, []);
+
+    const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+      cancelPress();
+      openedByPress.current = false;
+      if (e.pointerType !== "touch" || !e.isPrimary) return;
+      // A long press in a text field selects text
+      if ((e.target as Element).closest("input, textarea, [contenteditable]"))
+        return;
+      const at = { x: e.clientX, y: e.clientY };
+      const timer = window.setTimeout(() => {
+        press.current = null;
+        openedByPress.current = true;
+        ctx.openAt(at);
+      }, LONG_PRESS_MS);
+      press.current = { ...at, timer };
+    };
+
+    const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+      if (!press.current) return;
+      const { x, y } = press.current;
+      if (Math.hypot(e.clientX - x, e.clientY - y) > LONG_PRESS_SLOP)
+        cancelPress();
+    };
+
+    const handleTouchEnd = (e: ReactTouchEvent<HTMLDivElement>) => {
+      // Lifting the finger must not click what is under it
+      if (openedByPress.current) e.preventDefault();
+      openedByPress.current = false;
+    };
+
+    const handleContextMenu = (e: ReactMouseEvent<HTMLDivElement>) => {
+      e.preventDefault();
+      cancelPress();
+      ctx.openAt({ x: e.clientX, y: e.clientY });
+      onContextMenu?.(e);
+    };
+
+    return (
+      <div
+        ref={ref}
+        onContextMenu={handleContextMenu}
+        onPointerDown={chain(onPointerDown, handlePointerDown)}
+        onPointerMove={chain(onPointerMove, handlePointerMove)}
+        onPointerUp={chain(onPointerUp, cancelPress)}
+        onPointerCancel={chain(onPointerCancel, cancelPress)}
+        onTouchEnd={chain(onTouchEnd, handleTouchEnd)}
+        className={cx("sora-context-menu__trigger", className)}
+        {...props}
+      />
+    );
+  },
+);
 ContextMenuTrigger.displayName = "ContextMenuTrigger";
 
 export const ContextMenuContent = forwardRef<
   HTMLDivElement,
   ContextMenuContentProps
->(({ className, style, ...props }, ref) => {
+>(({ className, style, onKeyDown, children, ...props }, ref) => {
   const ctx = useContext(ContextMenuCtx);
   if (!ctx) throw new Error("ContextMenuContent must be inside ContextMenu");
 
@@ -92,8 +175,15 @@ export const ContextMenuContent = forwardRef<
     [x, y],
   );
 
-  useClickOutside([menuRef], () => ctx.setOpen(false), ctx.open);
-  useEscapeKey(() => ctx.setOpen(false), ctx.open);
+  useDismissableLayer(menuRef, ctx.close, ctx.open);
+  useEscapeKey(ctx.close, ctx.open);
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      ctx.close();
+    } else moveMenuFocus(e, menuRef.current, "menuitem");
+  };
 
   if (!ctx.open) return null;
 
@@ -108,16 +198,21 @@ export const ContextMenuContent = forwardRef<
           else if (ref) (ref as any).current = el;
         }}
         role="menu"
+        tabIndex={-1}
+        onKeyDown={chain(onKeyDown, handleKeyDown)}
         style={{
           position: "fixed",
           left: `${x}px`,
           top: `${y}px`,
-          zIndex: 50,
+          zIndex: 9999,
           ...style,
         }}
         className={cx("sora-context-menu__content", className)}
         {...props}
-      />
+      >
+        {children}
+      </div>
+      <OnMount run={() => focusMenu(menuRef.current, "menuitem", "menu")} />
     </Portal>
   );
 });
@@ -129,16 +224,16 @@ export const ContextMenuItem = forwardRef<HTMLDivElement, ContextMenuItemProps>(
 
     const handleClick = (e: ReactMouseEvent<HTMLDivElement>) => {
       if (disabled) return;
+      ctx?.close();
       onClick?.(e);
-      ctx?.setOpen(false);
     };
 
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
       if (disabled) return;
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
+        ctx?.close();
         onClick?.(e as any);
-        ctx?.setOpen(false);
       }
       onKeyDown?.(e);
     };
@@ -147,7 +242,7 @@ export const ContextMenuItem = forwardRef<HTMLDivElement, ContextMenuItemProps>(
       <div
         ref={ref}
         role="menuitem"
-        tabIndex={disabled ? -1 : 0}
+        tabIndex={-1}
         aria-disabled={disabled || undefined}
         onClick={handleClick}
         onKeyDown={handleKeyDown}

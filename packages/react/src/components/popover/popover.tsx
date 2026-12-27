@@ -12,11 +12,18 @@ import {
   usePositioning,
   Portal,
   useEscapeKey,
-  useClickOutside,
+  useDismissableLayer,
   useFocusTrap,
 } from "@soraui/hooks";
 import { useScopedThemeAttributes } from "../../theme/theme-scope";
 import { cloneAsChild } from "../../utils/as-child";
+import { chain } from "../../utils/events";
+import {
+  OnMount,
+  getTabbable,
+  handleEdgeTab,
+  returnFocus,
+} from "../../utils/focus";
 import type {
   PopoverProps,
   PopoverTriggerProps,
@@ -28,6 +35,8 @@ interface PopoverContextValue {
   open: boolean;
   setOpen: (open: boolean) => void;
   triggerRef: React.MutableRefObject<HTMLElement | null>;
+  /** How the trigger opened it, if it did */
+  openedByRef: React.MutableRefObject<"pointer" | "keyboard" | null>;
   contentId: string;
 }
 
@@ -56,6 +65,7 @@ export function Popover({
   const open = isControlled ? controlledOpen : uncontrolledOpen;
 
   const triggerRef = useRef<HTMLElement | null>(null);
+  const openedByRef = useRef<"pointer" | "keyboard" | null>(null);
   const contentId = useId();
 
   const setOpen = useCallback(
@@ -69,7 +79,9 @@ export function Popover({
   );
 
   return (
-    <PopoverContext.Provider value={{ open, setOpen, triggerRef, contentId }}>
+    <PopoverContext.Provider
+      value={{ open, setOpen, triggerRef, openedByRef, contentId }}
+    >
       {children}
     </PopoverContext.Provider>
   );
@@ -77,7 +89,8 @@ export function Popover({
 
 export const PopoverTrigger = forwardRef<HTMLElement, PopoverTriggerProps>(
   ({ asChild, children, className, onClick, ...props }, ref) => {
-    const { open, setOpen, triggerRef, contentId } = usePopoverContext();
+    const { open, setOpen, triggerRef, openedByRef, contentId } =
+      usePopoverContext();
 
     const mergedRef = (node: HTMLElement | null) => {
       (triggerRef as React.MutableRefObject<HTMLElement | null>).current = node;
@@ -87,6 +100,7 @@ export const PopoverTrigger = forwardRef<HTMLElement, PopoverTriggerProps>(
     };
 
     const handleClick = (e: React.MouseEvent<HTMLElement>) => {
+      openedByRef.current = e.detail === 0 ? "keyboard" : "pointer";
       setOpen(!open);
       onClick?.(e as React.MouseEvent<HTMLButtonElement>);
     };
@@ -123,12 +137,14 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
       trapFocus = false,
       className,
       style: propStyle,
+      onKeyDown,
       children,
       ...props
     },
     ref,
   ) => {
-    const { open, setOpen, triggerRef, contentId } = usePopoverContext();
+    const { open, setOpen, triggerRef, openedByRef, contentId } =
+      usePopoverContext();
     const themeAttributes = useScopedThemeAttributes();
     const contentRef = useRef<HTMLDivElement | null>(null);
 
@@ -138,9 +154,26 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
       enabled: open,
     });
 
-    useEscapeKey(() => setOpen(false), open);
-    useClickOutside([triggerRef, contentRef], () => setOpen(false), open);
-    const trapRef = useFocusTrap(open && trapFocus);
+    const close = () => {
+      returnFocus(contentRef.current, triggerRef.current);
+      setOpen(false);
+    };
+    useEscapeKey(close, open);
+    useDismissableLayer([triggerRef, contentRef], close, open);
+    const trapRef = useFocusTrap(open && trapFocus, {
+      returnFocusRef: triggerRef,
+    });
+
+    // A popover that opens by itself must not take the focus away
+    const focusContent = () => {
+      const content = contentRef.current;
+      const openedBy = openedByRef.current;
+      openedByRef.current = null;
+      if (!content || !openedBy || trapFocus) return;
+      if (content.contains(document.activeElement)) return;
+      const first = openedBy === "keyboard" && getTabbable(content)[0];
+      (first || content).focus();
+    };
 
     const mergedRef = (node: HTMLDivElement | null) => {
       contentRef.current = node;
@@ -160,6 +193,10 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
           id={contentId}
           role="dialog"
           aria-modal={trapFocus ? "true" : "false"}
+          tabIndex={-1}
+          onKeyDown={chain(onKeyDown, (e) => {
+            if (!trapFocus) handleEdgeTab(e, triggerRef.current, close);
+          })}
           style={{ ...style, ...propStyle }}
           className={cx(
             "sora-popover__content",
@@ -170,6 +207,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
         >
           {children}
         </div>
+        <OnMount run={focusContent} />
       </Portal>
     );
   },
@@ -178,9 +216,10 @@ PopoverContent.displayName = "PopoverContent";
 
 export const PopoverClose = forwardRef<HTMLButtonElement, PopoverCloseProps>(
   ({ asChild, children, className, onClick, ...props }, ref) => {
-    const { setOpen } = usePopoverContext();
+    const { setOpen, triggerRef } = usePopoverContext();
 
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+      triggerRef.current?.focus();
       setOpen(false);
       onClick?.(e);
     };
